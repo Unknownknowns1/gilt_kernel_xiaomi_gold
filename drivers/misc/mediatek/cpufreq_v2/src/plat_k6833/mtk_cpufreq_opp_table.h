@@ -229,9 +229,9 @@
 
 /* B24G */
 /* for DVFS OPP table L */
-#define CPU_DVFS_FREQ0_LL_B24G		2000000         /* KHz */
-#define CPU_DVFS_FREQ1_LL_B24G		1916000         /* KHz */
-#define CPU_DVFS_FREQ2_LL_B24G		1812000		/* KHz */
+#define CPU_DVFS_FREQ0_LL_B24G		2300000         /* KHz (OC +300 MHz) */
+#define CPU_DVFS_FREQ1_LL_B24G		2150000         /* KHz */
+#define CPU_DVFS_FREQ2_LL_B24G		2000000		/* KHz */
 #define CPU_DVFS_FREQ3_LL_B24G		1750000		/* KHz */
 #define CPU_DVFS_FREQ4_LL_B24G		1645000		/* KHz */
 #define CPU_DVFS_FREQ5_LL_B24G		1500000		/* KHz */
@@ -247,9 +247,9 @@
 #define CPU_DVFS_FREQ15_LL_B24G		500000		/* KHz */
 
 /* for DVFS OPP table B */
-#define CPU_DVFS_FREQ0_L_B24G		2400000		/* KHz */
-#define CPU_DVFS_FREQ1_L_B24G		2306000		/* KHz */
-#define CPU_DVFS_FREQ2_L_B24G		2203000		/* KHz */
+#define CPU_DVFS_FREQ0_L_B24G		2600000		/* KHz (OC +200 MHz) */
+#define CPU_DVFS_FREQ1_L_B24G		2500000		/* KHz */
+#define CPU_DVFS_FREQ2_L_B24G		2400000		/* KHz */
 #define CPU_DVFS_FREQ3_L_B24G		2118000		/* KHz */
 #define CPU_DVFS_FREQ4_L_B24G		1993000		/* KHz */
 #define CPU_DVFS_FREQ5_L_B24G		1837000		/* KHz */
