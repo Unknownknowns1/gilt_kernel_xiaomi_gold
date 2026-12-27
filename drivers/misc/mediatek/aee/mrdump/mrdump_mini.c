@@ -43,20 +43,13 @@ static struct mrdump_mini_elf_header *mrdump_mini_ehdr;
 
 
 #ifdef CONFIG_MODULES
-struct module_sect_attr {
-	struct bin_attribute battr;
-	unsigned long address;
-};
-
 struct module_sect_attrs {
 	struct attribute_group grp;
-	unsigned int nsections;
-	struct module_sect_attr attrs[];
+	struct bin_attribute attrs[];
 };
 
 struct module_notes_attrs {
-	struct kobject *dir;
-	unsigned int notes;
+	struct attribute_group grp;
 	struct bin_attribute attrs[];
 };
 
@@ -88,39 +81,45 @@ static void fill_ko_list(unsigned int idx, struct module *mod)
 {
 	unsigned long text_addr = 0;
 	unsigned long init_addr = 0;
-	const void *build_id;
+	const void *build_id = NULL;
+	const struct bin_attribute *const *bin_attr;
 	struct elf_note *note;
-	int i, search_nm, build_id_sz = 0;
+	int search_nm, build_id_sz = 0;
 
 	if (idx >= MAX_KO_NUM)
 		return;
 
-	if (mod->sect_attrs == NULL)
+	if (!mod->sect_attrs || !mod->sect_attrs->grp.bin_attrs)
 		return;
 
 	search_nm = 2;
-	for (i = 0; i < mod->sect_attrs->nsections; i++) {
-		if (!strcmp(mod->sect_attrs->attrs[i].battr.attr.name,
-			    ".text")) {
-			text_addr = mod->sect_attrs->attrs[i].address;
+	for (bin_attr = mod->sect_attrs->grp.bin_attrs; *bin_attr; bin_attr++) {
+		if (!(*bin_attr)->attr.name)
+			continue;
+		if (!strcmp((*bin_attr)->attr.name, ".text")) {
+			text_addr = (unsigned long)(*bin_attr)->private;
 			search_nm--;
-		} else if (!strcmp(mod->sect_attrs->attrs[i].battr.attr.name,
-				   ".init.text")) {
-			init_addr = mod->sect_attrs->attrs[i].address;
+		} else if (!strcmp((*bin_attr)->attr.name, ".init.text")) {
+			init_addr = (unsigned long)(*bin_attr)->private;
 			search_nm--;
 		}
 		if (!search_nm)
 			break;
 	}
 
-	for (i = 0; i < mod->notes_attrs->notes; i++) {
-		if (!strcmp(mod->notes_attrs->attrs[i].attr.name,
-			    ".note.gnu.build-id")) {
-			note = mod->notes_attrs->attrs[i].private;
-			build_id = (void *)round_up(((unsigned long)(note + 1)
-						     + note->n_namesz), 4);
-			build_id_sz = note->n_descsz;
-			break;
+	if (mod->notes_attrs && mod->notes_attrs->grp.bin_attrs) {
+		for (bin_attr = mod->notes_attrs->grp.bin_attrs; *bin_attr; bin_attr++) {
+			if (!(*bin_attr)->attr.name)
+				continue;
+			if (!strcmp((*bin_attr)->attr.name, ".note.gnu.build-id")) {
+				note = (*bin_attr)->private;
+				if (note) {
+					build_id = (void *)round_up(((unsigned long)(note + 1)
+								     + note->n_namesz), 4);
+					build_id_sz = note->n_descsz;
+				}
+				break;
+			}
 		}
 	}
 
@@ -134,7 +133,7 @@ static void fill_ko_list(unsigned int idx, struct module *mod)
 			memcpy(ko_info_list[idx].build_id, build_id,
 					build_id_sz);
 	} else {
-		memset(&ko_info_list[i], 0, sizeof(struct ko_info));
+		memset(&ko_info_list[idx], 0, sizeof(struct ko_info));
 	}
 }
 
