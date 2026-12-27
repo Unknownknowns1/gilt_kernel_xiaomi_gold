@@ -275,7 +275,7 @@ unsigned long pd_get_util_cpufreq(struct energy_env *eenv,
 EXPORT_SYMBOL_GPL(pd_get_util_cpufreq);
 
 static inline
-int pd_get_efficient_state_opp(struct em_perf_domain *pd, int cpu,
+static int pd_get_efficient_state_opp(struct em_perf_domain *pd, int cpu,
 						unsigned long freq, int wl)
 {
 	int opp = -1;
@@ -305,7 +305,7 @@ int pd_get_efficient_state_opp(struct em_perf_domain *pd, int cpu,
 DEFINE_PER_CPU(cpumask_var_t, em_energy_mask);
 
 static inline
-unsigned long estimate_energy(struct em_perf_domain *pd,
+static unsigned long estimate_energy(struct em_perf_domain *pd,
 		int opp, unsigned long sum_util, struct energy_env *eenv,
 		unsigned long scale_cpu, unsigned long freq, unsigned long extern_volt, unsigned long max_util)
 {
@@ -701,7 +701,7 @@ EXPORT_SYMBOL_GPL(get_thermal_headroom_interval_tick);
 
 static DEFINE_RAW_SPINLOCK(migration_lock);
 
-int select_idle_cpu_from_domains(struct task_struct *p,
+static int select_idle_cpu_from_domains(struct task_struct *p,
 					struct perf_domain **prefer_pds, unsigned int len)
 {
 	unsigned int i = 0;
@@ -726,7 +726,7 @@ int select_idle_cpu_from_domains(struct task_struct *p,
 	return best_cpu;
 }
 
-int select_bigger_idle_cpu(struct task_struct *p)
+static int select_bigger_idle_cpu(struct task_struct *p)
 {
 	struct root_domain *rd = cpu_rq(smp_processor_id())->rd;
 	struct perf_domain *pd, *prefer_pds[MAX_NR_CPUS];
@@ -896,6 +896,7 @@ void mtk_hook_after_enqueue_task(void *data, struct rq *rq,
 
 #if IS_ENABLED(CONFIG_MTK_OPP_CAP_INFO) && IS_ENABLED(CONFIG_MTK_GEARLESS_SUPPORT)
 static inline
+unsigned long aligned_freq_to_legacy_freq(int cpu, unsigned long freq);
 unsigned long aligned_freq_to_legacy_freq(int cpu, unsigned long freq)
 {
 	return pd_get_opp_freq_legacy(cpu, pd_get_freq_opp_legacy(cpu, freq));
@@ -925,6 +926,7 @@ unsigned long calc_pwr_eff(int wl, int cpu, unsigned long cpu_util, int *val_s)
 }
 
 __always_inline
+unsigned long calc_pwr_eff_v2(struct energy_env *eenv, int cpu, unsigned long max_util, unsigned long pd_freq, struct cpumask *cpus, unsigned long extern_volt);
 unsigned long calc_pwr_eff_v2(struct energy_env *eenv, int cpu, unsigned long max_util,
 		unsigned long pd_freq, struct cpumask *cpus, unsigned long extern_volt)
 {
@@ -1012,6 +1014,7 @@ unsigned long calc_pwr_eff(int wl, int cpu, unsigned long task_util, int *val_s)
 }
 
 __always_inline
+unsigned long calc_pwr_eff_v2(struct energy_env *eenv, int cpu, unsigned long max_util, struct cpumask *cpus, unsigned long extern_volt);
 unsigned long calc_pwr_eff_v2(struct energy_env *eenv, int cpu, unsigned long max_util,
 		struct cpumask *cpus, unsigned long extern_volt)
 {
@@ -1057,6 +1060,7 @@ static inline s64 entity_key(struct cfs_rq *cfs_rq, struct sched_entity *se)
 	return (s64)(se->vruntime - cfs_rq->min_vruntime);
 }
 
+int _entity_eligible(struct cfs_rq *cfs_rq, struct sched_entity *se);
 int _entity_eligible(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
 	struct sched_entity *curr = cfs_rq->curr;

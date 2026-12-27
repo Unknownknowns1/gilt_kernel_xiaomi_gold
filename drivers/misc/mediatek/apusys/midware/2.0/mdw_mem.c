@@ -932,7 +932,7 @@ void mdw_mem_deinit(struct mdw_device *mdev)
 {
 }
 
-struct mdw_mem *mdw_mem_query_mem(uint64_t kva)
+static struct mdw_mem *mdw_mem_query_mem(uint64_t kva)
 {
 	struct mdw_mem *m = NULL, *tmp = NULL;
 

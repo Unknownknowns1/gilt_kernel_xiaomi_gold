@@ -118,6 +118,7 @@ void print_buffer(int *buffer, int length, int line_num)
 	}
 }
 
+void show_buffer(int *buffer, int length, int line_num);
 void show_buffer(int *buffer, int length, int line_num)
 {
 	int i = 0;
@@ -415,7 +416,7 @@ read_massdata_err:
 	return ret;
 }
 
-int read_mass_data_u16(u8 addr, int byte_num, int *buf)
+static int read_mass_data_u16(u8 addr, int byte_num, int *buf)
 {
 	int ret = 0;
 	int i = 0;
@@ -1299,6 +1300,7 @@ static int fts_test_save_test_data(char *file_name, char *data_buf, int len)
 }
 
 #if defined(TEST_SAVE_FAIL_RESULT) && TEST_SAVE_FAIL_RESULT
+void fts_test_save_fail_result(struct fts_test *tdata, char *prefix, char *suffix, char *buf, int len);
 void fts_test_save_fail_result(struct fts_test *tdata, char *prefix,
 			       char *suffix, char *buf, int len)
 {

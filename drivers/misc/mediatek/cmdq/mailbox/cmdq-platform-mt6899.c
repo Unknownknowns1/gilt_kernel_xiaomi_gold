@@ -201,6 +201,7 @@ u32 cmdq_util_hw_id(u32 pa)
 	return 0;
 }
 
+u32 cmdq_test_get_subsys_list(u32 **regs_out);
 u32 cmdq_test_get_subsys_list(u32 **regs_out)
 {
 	static u32 regs[] = {
@@ -215,6 +216,7 @@ u32 cmdq_test_get_subsys_list(u32 **regs_out)
 	return ARRAY_SIZE(regs);
 }
 
+void cmdq_test_set_ostd(void);
 void cmdq_test_set_ostd(void)
 {
 	void __iomem	*va_base;
@@ -271,17 +273,20 @@ bool cmdq_mbox_hw_trace_thread(void *chan)
 	return true;
 }
 
+void cmdq_error_irq_debug(void *chan);
 void cmdq_error_irq_debug(void *chan)
 {
 	cmdq_mbox_dump_gce_req(chan);
 }
 
+bool cmdq_check_tf(struct device *dev, u32 sid, u32 tbu, u32 *axids);
 bool cmdq_check_tf(struct device *dev,
 	u32 sid, u32 tbu, u32 *axids)
 {
 	return false;
 }
 
+uint cmdq_get_mdp_min_thread(void);
 uint cmdq_get_mdp_min_thread(void)
 {
 	return MDP_THRD_MIN;

@@ -46,6 +46,7 @@ struct pause_thread_data drain_data = {
 
 struct task_struct *pause_drain_thread;
 
+void detach_one_task_clone(struct task_struct *p, struct rq *rq, struct list_head *tasks);
 void detach_one_task_clone(struct task_struct *p, struct rq *rq, struct list_head *tasks)
 {
 	lockdep_assert_rq_held(rq);
@@ -54,6 +55,7 @@ void detach_one_task_clone(struct task_struct *p, struct rq *rq, struct list_hea
 	list_add(&p->se.group_node, tasks);
 }
 
+void attach_tasks_clone(struct list_head *tasks, struct rq *rq);
 void attach_tasks_clone(struct list_head *tasks, struct rq *rq)
 {
 	struct task_struct *p;
@@ -181,6 +183,7 @@ static void migrate_tasks(struct rq *dead_rq, struct rq_flags *rf)
 	rq->stop = stop;
 }
 
+int drain_rq_cpu_stop(void *data);
 int drain_rq_cpu_stop(void *data)
 {
 	struct rq *rq = this_rq();
@@ -193,6 +196,7 @@ int drain_rq_cpu_stop(void *data)
 	return 0;
 }
 
+int cpu_drain_rq(unsigned int cpu);
 int cpu_drain_rq(unsigned int cpu)
 {
 	if (!cpu_online(cpu) || !cpu_active(cpu))
@@ -204,6 +208,7 @@ int cpu_drain_rq(unsigned int cpu)
 	return stop_one_cpu(cpu, drain_rq_cpu_stop, NULL);
 }
 
+int __ref try_drain_rqs(void *data);
 int __ref try_drain_rqs(void *data)
 {
 	cpumask_t *cpus_ptr = &((struct pause_thread_data *)data)->cpus_to_drain;
@@ -233,6 +238,7 @@ int __ref try_drain_rqs(void *data)
 	return 0;
 }
 
+int pause_cpus(struct cpumask *cpus);
 int pause_cpus(struct cpumask *cpus)
 {
 	int err = 0;
@@ -391,6 +397,7 @@ int sched_resume_cpu(int cpu)
 }
 EXPORT_SYMBOL(sched_resume_cpu);
 
+void hook_rvh_is_cpus_allowed(void *unused, struct task_struct *p, int cpu, bool *allowed);
 void hook_rvh_is_cpus_allowed(void *unused, struct task_struct *p, int cpu, bool *allowed)
 {
 	if (cpu_paused(cpu)) {
@@ -401,6 +408,7 @@ void hook_rvh_is_cpus_allowed(void *unused, struct task_struct *p, int cpu, bool
 	}
 }
 
+void hook_rvh_set_cpus_allowed_by_task(void __always_unused *data, const struct cpumask *cpu_valid_mask, const struct cpumask *new_mask, struct task_struct *p, unsigned int *dest_cpu);
 void hook_rvh_set_cpus_allowed_by_task(void __always_unused *data,
 			const struct cpumask *cpu_valid_mask, const struct cpumask *new_mask,
 			struct task_struct *p, unsigned int *dest_cpu)
@@ -425,6 +433,7 @@ void hook_rvh_set_cpus_allowed_by_task(void __always_unused *data,
 	}
 }
 
+void hook_rvh_rto_next_cpu(void __always_unused *data, int rto_cpu, struct cpumask *rto_mask, int *cpu);
 void hook_rvh_rto_next_cpu(void __always_unused *data,
 			int rto_cpu, struct cpumask *rto_mask, int *cpu)
 {
@@ -436,6 +445,7 @@ void hook_rvh_rto_next_cpu(void __always_unused *data,
 	}
 }
 
+void hook_rvh_get_nohz_timer_target(void __always_unused *data, int *cpu, bool *done);
 void hook_rvh_get_nohz_timer_target(void __always_unused *data,
 					int *cpu, bool *done)
 {
@@ -529,6 +539,7 @@ unlock:
 	rcu_read_unlock();
 }
 
+void hook_rvh_can_migrate_task(void __always_unused *data, struct task_struct *p, int dst_cpu, int *can_migrate);
 void hook_rvh_can_migrate_task(void __always_unused *data,
 				struct task_struct *p, int dst_cpu,
 				int *can_migrate)
@@ -538,6 +549,7 @@ void hook_rvh_can_migrate_task(void __always_unused *data,
 
 }
 
+void hook_rvh_find_busiest_queue(void *data, int dst_cpu, struct sched_group *group, struct cpumask *env_cpus, struct rq **busiest, int *done);
 void hook_rvh_find_busiest_queue(void *data, int dst_cpu, struct sched_group *group,
 			struct cpumask *env_cpus, struct rq **busiest,
 			int *done)
@@ -546,6 +558,7 @@ void hook_rvh_find_busiest_queue(void *data, int dst_cpu, struct sched_group *gr
 		*done = 1;
 }
 
+void hook_rvh_find_new_ilb(void *data, struct cpumask *nohz_idle_cpus_mask, int *ilb);
 void hook_rvh_find_new_ilb(void *data, struct cpumask *nohz_idle_cpus_mask, int *ilb)
 {
 	int cpu;

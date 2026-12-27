@@ -556,7 +556,7 @@ static s32 rrot_buf_map(struct mml_comp *comp, struct mml_task *task,
 	return 0;
 }
 
-s32 rrot_tile_prepare(struct mml_comp *comp, struct mml_task *task,
+static s32 rrot_tile_prepare(struct mml_comp *comp, struct mml_task *task,
 	struct mml_comp_config *ccfg,
 	struct tile_func_block *func,
 	union mml_tile_data *data)

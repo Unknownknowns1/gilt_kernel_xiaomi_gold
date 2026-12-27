@@ -564,7 +564,7 @@ static int disp_tdshp_cfg_set_reg(struct mtk_ddp_comp *comp,
 	return ret;
 }
 
-int disp_tdshp_act_get_size(struct mtk_ddp_comp *comp, void *data)
+static int disp_tdshp_act_get_size(struct mtk_ddp_comp *comp, void *data)
 {
 	struct mtk_drm_crtc *mtk_crtc = comp->mtk_crtc;
 	struct drm_crtc *crtc = &mtk_crtc->base;
@@ -898,7 +898,7 @@ static int disp_tdshp_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	return 0;
 }
 
-void disp_tdshp_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_tdshp_first_cfg(struct mtk_ddp_comp *comp,
 		struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	pr_notice("%s\n", __func__);

@@ -398,7 +398,7 @@ static const struct mtk_panel_cust simple_panel_cust = {
 	.free_ops = simple_free_ops,
 };
 
-int mtk_simple_lcm_cust_drv_deinit(char func)
+static int mtk_simple_lcm_cust_drv_deinit(char func)
 {
 	int ret = 0;
 
@@ -419,7 +419,7 @@ int mtk_simple_lcm_cust_drv_deinit(char func)
 	return ret;
 }
 
-int mtk_simple_lcm_cust_drv_init(char func)
+static int mtk_simple_lcm_cust_drv_init(char func)
 {
 	int ret = 0;
 

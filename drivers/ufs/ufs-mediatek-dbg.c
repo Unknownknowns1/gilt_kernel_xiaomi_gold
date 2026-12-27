@@ -2130,6 +2130,7 @@ void ufs_mtk_dbg_dump(u32 latest_cnt)
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_dbg_dump);
 
+void ufs_mtk_dbg_get_aee_buffer(unsigned long *vaddr, unsigned long *size);
 void ufs_mtk_dbg_get_aee_buffer(unsigned long *vaddr, unsigned long *size)
 {
 	unsigned long free_size = UFS_AEE_BUFFER_SIZE;

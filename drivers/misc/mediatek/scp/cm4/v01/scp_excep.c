@@ -129,7 +129,7 @@ static uint8_t *core_write_cpu_note(int cpu, struct elf32_phdr *nhdr,
 	return storenote(&notes, bufp);
 }
 
-void exception_header_init(void *oldbufp, enum scp_core_id id)
+static void exception_header_init(void *oldbufp, enum scp_core_id id)
 {
 	struct elf32_phdr *nhdr, *phdr;
 	struct elf32_hdr *elf;
@@ -214,7 +214,7 @@ void exception_header_init(void *oldbufp, enum scp_core_id id)
 		bufp = core_write_cpu_note(cpu, nhdr, bufp, id);
 }
 /*dump scp reg*/
-void scp_reg_copy(void *bufp)
+static void scp_reg_copy(void *bufp)
 {
 	struct scp_reg_dump_list *scp_reg;
 	uint32_t tmp;
@@ -254,7 +254,7 @@ void scp_reg_copy(void *bufp)
 }
 
 /*dump scp l1c header*/
-void scp_sub_header_init(void *bufp)
+static void scp_sub_header_init(void *bufp)
 {
 	struct scp_dump_header_list *scp_sub_head;
 

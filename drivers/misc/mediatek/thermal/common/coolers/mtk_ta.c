@@ -95,7 +95,7 @@ static int g_ta_counter;
 
 
 
-void atm_ctrl_cmd_from_user(void *nl_data, struct tad_nl_msg_t *ret_msg)
+static void atm_ctrl_cmd_from_user(void *nl_data, struct tad_nl_msg_t *ret_msg)
 {
 	struct tad_nl_msg_t *msg;
 

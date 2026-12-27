@@ -65,6 +65,7 @@ static struct {
 	struct notifier_block nb;
 } accdet_data;
 
+void switch_set_state(int state);
 void switch_set_state(int state)
 {
 	struct switch_dev *sdev = &accdet_data.sdev;

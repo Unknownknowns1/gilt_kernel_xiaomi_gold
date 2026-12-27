@@ -174,11 +174,13 @@ out:
 	return NULL;
 }
 
+int cmp_uint(const void *a, const void *b);
 int cmp_uint(const void *a, const void *b)
 {
 	return *(unsigned int *)b - *(unsigned int *)a;
 }
 
+void cpu_policy_init(void);
 void cpu_policy_init(void)
 {
 	int cpu;
@@ -227,6 +229,7 @@ void cpu_policy_init(void)
 	}
 }
 
+int get_cpu_opp_info(int **opp_cnt, unsigned int ***opp_tbl);
 int get_cpu_opp_info(int **opp_cnt, unsigned int ***opp_tbl)
 {
 	int i, j;
@@ -251,6 +254,7 @@ int get_cpu_opp_info(int **opp_cnt, unsigned int ***opp_tbl)
 	return 0;
 }
 
+int get_cpu_topology(void);
 int get_cpu_topology(void)
 {
 	if (get_cpu_opp_info(&_opp_cnt, &cpu_opp_tbl) < 0)
@@ -259,7 +263,7 @@ int get_cpu_topology(void)
 	return 0;
 }
 
-int update_userlimit_cpufreq_max(int cid, int value)
+static int update_userlimit_cpufreq_max(int cid, int value)
 {
 	int ret = -1;
 
@@ -269,7 +273,7 @@ int update_userlimit_cpufreq_max(int cid, int value)
 	return ret;
 }
 
-int update_userlimit_cpufreq_min(int cid, int value)
+static int update_userlimit_cpufreq_min(int cid, int value)
 {
 	int ret = -1;
 
@@ -475,7 +479,7 @@ int adpf_unregister_callback(int idx)
 }
 EXPORT_SYMBOL(adpf_unregister_callback);
 
-int adpf_notify_callback(unsigned int cmd, unsigned int sid)
+static int adpf_notify_callback(unsigned int cmd, unsigned int sid)
 {
 	int i = 0;
 	struct _SESSION session;
@@ -510,7 +514,7 @@ int adpf_notify_callback(unsigned int cmd, unsigned int sid)
 	return 0;
 }
 
-int adpf_create_session_hint(unsigned int sid, unsigned int tgid,
+static int adpf_create_session_hint(unsigned int sid, unsigned int tgid,
 							unsigned int uid, int *threadIds,
 							int threadIds_size, long durationNanos)
 {
@@ -558,14 +562,14 @@ int adpf_create_session_hint(unsigned int sid, unsigned int tgid,
 	return 0;
 }
 
-int adpf_get_hint_session_preferred_rate(long long *preferredRate)
+static int adpf_get_hint_session_preferred_rate(long long *preferredRate)
 {
 	// Implement in the native layer
 
 	return 0;
 }
 
-int adpf_update_work_duaration(unsigned int sid, long targetDurationNanos)
+static int adpf_update_work_duaration(unsigned int sid, long targetDurationNanos)
 {
 	char log[256];
 	int tgid = 0;
@@ -598,7 +602,7 @@ int adpf_update_work_duaration(unsigned int sid, long targetDurationNanos)
 	return 0;
 }
 
-int adpf_report_actual_work_duaration(unsigned int sid,
+static int adpf_report_actual_work_duaration(unsigned int sid,
 		struct _ADPF_WORK_DURATION *workDuration, int work_duration_size)
 {
 	int i = 0, tgid = 0;
@@ -653,7 +657,7 @@ int adpf_report_actual_work_duaration(unsigned int sid,
 	return 0;
 }
 
-int adpf_pause(unsigned int sid)
+static int adpf_pause(unsigned int sid)
 {
 	char log[256];
 	int tgid = 0;
@@ -685,7 +689,7 @@ int adpf_pause(unsigned int sid)
 	return 0;
 }
 
-int adpf_resume(unsigned int sid)
+static int adpf_resume(unsigned int sid)
 {
 	char log[256];
 	int tgid = 0;
@@ -717,7 +721,7 @@ int adpf_resume(unsigned int sid)
 	return 0;
 }
 
-int adpf_close(unsigned int sid)
+static int adpf_close(unsigned int sid)
 {
 	char log[256];
 	int tgid = 0;
@@ -749,7 +753,7 @@ int adpf_close(unsigned int sid)
 	return 0;
 }
 
-int adpf_sent_hint(unsigned int sid, int hint)
+static int adpf_sent_hint(unsigned int sid, int hint)
 {
 	char log[256];
 	int tgid = 0;
@@ -789,7 +793,7 @@ int adpf_sent_hint(unsigned int sid, int hint)
 	return 0;
 }
 
-int adpf_set_threads(unsigned int sid, int *threadIds, int threadIds_size)
+static int adpf_set_threads(unsigned int sid, int *threadIds, int threadIds_size)
 {
 	char log[256];
 	int tgid = 0;
@@ -839,7 +843,7 @@ int adpf_set_threads(unsigned int sid, int *threadIds, int threadIds_size)
 	return 0;
 }
 
-int dsu_sport_mode(unsigned int mode)
+static int dsu_sport_mode(unsigned int mode)
 {
 #if !IS_ENABLED(CONFIG_MEDIATEK_CPU_DVFS)
 	pr_debug("[%s] mode: %d",  __func__, mode);

@@ -227,6 +227,7 @@ struct set_affinity_pending {
 	struct migration_arg	arg;
 };
 //static void mtk_check_d_tasks(void *data, struct task_struct *p,
+void mtk_check_d_tasks(void *data, struct task_struct *p, unsigned long t, bool *need_check);
 void mtk_check_d_tasks(void *data, struct task_struct *p,
 				unsigned long t, bool *need_check)
 {
@@ -293,7 +294,7 @@ void mtk_check_d_tasks(void *data, struct task_struct *p,
 }
 #endif
 
-void mtk_setscheduler_uclamp(void *data, struct task_struct *tsk,
+static void mtk_setscheduler_uclamp(void *data, struct task_struct *tsk,
 	int clamp_id, unsigned int value)
 {
 	if (!get_eas_hook())
@@ -983,11 +984,13 @@ static struct platform_driver mtk_platform_flt_driver = {
 	.id_table = platform_flt_id_table,
 };
 
+void init_flt_platform(void);
 void init_flt_platform(void)
 {
 	platform_driver_register(&mtk_platform_flt_driver);
 }
 
+void exit_flt_platform(void);
 void exit_flt_platform(void)
 {
 	platform_driver_unregister(&mtk_platform_flt_driver);

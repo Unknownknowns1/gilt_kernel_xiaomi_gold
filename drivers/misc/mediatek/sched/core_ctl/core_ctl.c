@@ -182,6 +182,7 @@ static unsigned int enable_policy;
  *  core_ctl_enable_policy - enable policy of core control
  *  @enable: true if set, false if unset.
  */
+int core_ctl_enable_policy(unsigned int policy);
 int core_ctl_enable_policy(unsigned int policy)
 {
 	unsigned int old_val;
@@ -244,7 +245,7 @@ static inline void cpumask_complement(struct cpumask *dstp,
 					      nr_cpumask_bits);
 }
 
-int sched_isolate_count(const cpumask_t *mask, bool include_offline)
+static int sched_isolate_count(const cpumask_t *mask, bool include_offline)
 {
 	cpumask_t count_mask = CPU_MASK_NONE;
 
@@ -294,6 +295,7 @@ static void wake_up_core_ctl_thread(struct cluster_data *cluster)
 	wake_up_process(cluster->core_ctl_thread);
 }
 
+bool is_cluster_init(unsigned int cid);
 bool is_cluster_init(unsigned int cid)
 {
 	return  cluster_state[cid].inited;
@@ -474,7 +476,7 @@ static void set_thermal_up_thres(struct cluster_data *cluster, unsigned int val)
 	wake_up_core_ctl_thread(cluster);
 }
 
-void set_offline_throttle_ms(struct cluster_data *cluster, unsigned int val)
+static void set_offline_throttle_ms(struct cluster_data *cluster, unsigned int val)
 {
 	unsigned long flags;
 
@@ -485,7 +487,7 @@ void set_offline_throttle_ms(struct cluster_data *cluster, unsigned int val)
 }
 
 static inline
-void update_next_cluster_down_thres(unsigned int index,
+static void update_next_cluster_down_thres(unsigned int index,
 				     unsigned int new_thresh)
 {
 	struct cluster_data *next_cluster;
@@ -498,7 +500,7 @@ void update_next_cluster_down_thres(unsigned int index,
 }
 
 static inline
-void set_not_preferred_locked(int cpu, bool enable)
+static void set_not_preferred_locked(int cpu, bool enable)
 {
 	struct cpu_data *c;
 	struct cluster_data *cluster;
@@ -551,6 +553,7 @@ static int set_up_thres(struct cluster_data *cluster, unsigned int val)
 
 /* ==================== export function ======================== */
 
+int core_ctl_set_min_cpus(unsigned int cid, unsigned int min);
 int core_ctl_set_min_cpus(unsigned int cid, unsigned int min)
 {
 	struct cluster_data *cluster;
@@ -564,6 +567,7 @@ int core_ctl_set_min_cpus(unsigned int cid, unsigned int min)
 }
 EXPORT_SYMBOL(core_ctl_set_min_cpus);
 
+int core_ctl_set_max_cpus(unsigned int cid, unsigned int max);
 int core_ctl_set_max_cpus(unsigned int cid, unsigned int max)
 {
 	struct cluster_data *cluster;
@@ -585,6 +589,7 @@ EXPORT_SYMBOL(core_ctl_set_max_cpus);
  *
  *  return 0 if success, else return errno
  */
+int core_ctl_set_limit_cpus(unsigned int cid, unsigned int min, unsigned int max);
 int core_ctl_set_limit_cpus(unsigned int cid,
 			     unsigned int min,
 			     unsigned int max)
@@ -619,6 +624,7 @@ EXPORT_SYMBOL(core_ctl_set_limit_cpus);
  *
  *  return 0 if success, else return errno
  */
+int core_ctl_set_offline_throttle_ms(unsigned int cid, unsigned int throttle_ms);
 int core_ctl_set_offline_throttle_ms(unsigned int cid,
 				     unsigned int throttle_ms)
 {
@@ -639,6 +645,7 @@ EXPORT_SYMBOL(core_ctl_set_offline_throttle_ms);
  *
  *  When boost is enbled, all cluster of CPUs will be core-on.
  */
+int core_ctl_set_boost(bool boost);
 int core_ctl_set_boost(bool boost)
 {
 	int ret = 0;
@@ -683,6 +690,7 @@ EXPORT_SYMBOL(core_ctl_set_boost);
  *
  *  return 0 if success, else return errno
  */
+int core_ctl_set_not_preferred(unsigned int not_preferred_cpus);
 int core_ctl_set_not_preferred(unsigned int not_preferred_cpus)
 {
 	unsigned long flags;
@@ -709,6 +717,7 @@ EXPORT_SYMBOL_GPL(core_ctl_set_not_preferred);
  *
  *  return 0 if success, else return errno
  */
+int core_ctl_set_up_thres(int cid, unsigned int val);
 int core_ctl_set_up_thres(int cid, unsigned int val)
 {
 	struct cluster_data *cluster;
@@ -833,6 +842,7 @@ static ssize_t store_thermal_up_thres(struct cluster_data *state,
  *
  *  return 0 if success, else return errno
  */
+int core_ctl_set_cpu_busy_thres(unsigned int cid, unsigned int pct);
 int core_ctl_set_cpu_busy_thres(unsigned int cid, unsigned int pct)
 {
 	unsigned long flags;
@@ -1407,7 +1417,7 @@ EXPORT_SYMBOL(calc_eff_hook);
 static int need_update_ppm_eff = 1;
 static int update_ppm_eff(void);
 
-void core_ctl_tick(void *data, struct rq *rq)
+static void core_ctl_tick(void *data, struct rq *rq)
 {
 	unsigned int index = 0;
 	unsigned long flags;
@@ -1985,7 +1995,7 @@ static inline int get_opp_count(struct cpufreq_policy *policy)
  * x2: B  cap
  * y2, B  eff
  */
-bool check_eff_precisely(unsigned int x1,
+static bool check_eff_precisely(unsigned int x1,
 			 unsigned long y1,
 			 unsigned int x2,
 			 unsigned long y2)

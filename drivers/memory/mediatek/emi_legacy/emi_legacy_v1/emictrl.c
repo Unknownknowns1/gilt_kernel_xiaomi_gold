@@ -107,7 +107,7 @@ static struct scn_name_t scn_name[BWL_SCN_MAX] = {
 
 //========= Function ==================
 
-unsigned int decode_bwl_env(unsigned int ch_num)
+static unsigned int decode_bwl_env(unsigned int ch_num)
 {
 	if (ch_num == 1)
 		return BWL_ENV_LPDDR3_1CH;
@@ -115,7 +115,7 @@ unsigned int decode_bwl_env(unsigned int ch_num)
 		return BWL_ENV_LPDDR4_2CH;
 }
 
-void set_emi_reg(unsigned int scn)
+static void set_emi_reg(unsigned int scn)
 {
 	int i, j;
 	unsigned int value, offset;
@@ -136,7 +136,7 @@ void set_emi_reg(unsigned int scn)
 }
 
 // op: 0 for disable, 1 for enable
-int bwl_ctrl(unsigned int scn, unsigned int op)
+static int bwl_ctrl(unsigned int scn, unsigned int op)
 {
 	int i;
 	int highest;
@@ -273,7 +273,7 @@ static ssize_t concurrency_scenario_show
 
 static DRIVER_ATTR_RW(concurrency_scenario);
 
-void bwl_init(struct platform_driver *emictrl_drv)
+static void bwl_init(struct platform_driver *emictrl_drv)
 {
 	int ret;
 	unsigned int env;

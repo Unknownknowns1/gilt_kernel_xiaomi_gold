@@ -37,6 +37,7 @@ static struct nanohub_ipi_data *g_nanohub_ipi_data;
 int scp_nano_ipi_status;
 
 #define NANOHUB_IPI_SEND_RETRY 100
+void mtk_ipi_scp_isr_sim(int got_size);
 void mtk_ipi_scp_isr_sim(int got_size)
 {
 	int token = got_size;
@@ -80,6 +81,7 @@ static struct notifier_block nano_ipi_notifier = {
 	.notifier_call = nano_ipi_event,
 };
 
+int nanohub_ipi_write(void *data, u8 *tx, int length, int timeout);
 int nanohub_ipi_write(void *data, u8 *tx, int length, int timeout)
 {
 	int ret;
@@ -109,6 +111,7 @@ int nanohub_ipi_write(void *data, u8 *tx, int length, int timeout)
 		return ERROR_NACK;
 }
 
+int nanohub_ipi_read(void *data, u8 *rx, int max_length, int timeout);
 int nanohub_ipi_read(void *data, u8 *rx, int max_length, int timeout)
 {
 	int ret;
@@ -171,6 +174,7 @@ struct platform_device nanohub_ipi_pdev = {
 	.id = -1,
 };
 
+int nanohub_ipi_suspend(struct platform_device *dev, pm_message_t state);
 int nanohub_ipi_suspend(struct platform_device *dev, pm_message_t state)
 {
 	int ret = 0;
@@ -183,6 +187,7 @@ int nanohub_ipi_suspend(struct platform_device *dev, pm_message_t state)
 	return ret;
 }
 
+int nanohub_ipi_resume(struct platform_device *dev);
 int nanohub_ipi_resume(struct platform_device *dev)
 {
 	int ret = 0;
@@ -195,6 +200,7 @@ int nanohub_ipi_resume(struct platform_device *dev)
 	return ret;
 }
 
+void scp_to_ap_ipi_handler(int id, void *data, unsigned int len);
 void scp_to_ap_ipi_handler(int id, void *data, unsigned int len)
 {
 #if CHRE_IPI_DEBUG
@@ -212,6 +218,7 @@ void scp_to_ap_ipi_handler(int id, void *data, unsigned int len)
 	complete(&nanohub_ipi_rx.isr_comp);
 }
 
+int nanohub_ipi_probe(struct platform_device *pdev);
 int nanohub_ipi_probe(struct platform_device *pdev)
 {
 	struct nanohub_ipi_data *ipi_data;

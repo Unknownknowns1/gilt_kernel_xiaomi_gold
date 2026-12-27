@@ -18,7 +18,7 @@
 #include "hw_logger.h"
 #include "mvpu_config.h"
 
-void apu_config_user_ptr_init(const struct mtk_apu *apu)
+static void apu_config_user_ptr_init(const struct mtk_apu *apu)
 {
 	struct config_v1 *config;
 	struct config_v1_entry_table *entry_table;

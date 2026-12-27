@@ -74,6 +74,7 @@ static const tBT_DEV_DBG_STRUCT bt_dev_dbg_struct[] = {
 ********************************************************************************
 */
 
+void _bt_dbg_reset_dump_buf(void);
 void _bt_dbg_reset_dump_buf(void)
 {
 	memset(g_bt_dump_buf, '\0', BT_DBG_DUMP_BUF_SIZE);
@@ -130,6 +131,7 @@ int bt_dbg_setlog_level(int par1, int par2, int par3)
 	return 0;
 }
 
+ssize_t bt_dbg_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos);
 ssize_t bt_dbg_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
 #if (CFG_ENABLE_DEBUG_WRITE == 0)
@@ -172,6 +174,7 @@ exit:
 #endif
 }
 
+int _osal_strtol(const char *str, unsigned int adecimal, long *res);
 int _osal_strtol(const char *str, unsigned int adecimal, long *res)
 {
 	if (sizeof(long) == 4)
@@ -180,6 +183,7 @@ int _osal_strtol(const char *str, unsigned int adecimal, long *res)
 		return kstrtol(str, adecimal, res);
 }
 
+void bt_dbg_user_trx_cb(char *buf, int len);
 void bt_dbg_user_trx_cb(char *buf, int len)
 {
 	unsigned char *ptr = g_bt_dbg_st.rx_buf;
@@ -230,6 +234,7 @@ void bt_dbg_user_trx_cb(char *buf, int len)
 }
 
 #if (CFG_ENABLE_DEBUG_WRITE == 1)
+void bt_dbg_user_trx_proc(char *cmd_raw);
 void bt_dbg_user_trx_proc(char *cmd_raw)
 {
 #define LEN_64 64
@@ -269,6 +274,7 @@ void bt_dbg_user_trx_proc(char *cmd_raw)
 }
 #endif
 
+ssize_t bt_dbg_write(struct file *filp, const char __user *buffer, size_t count, loff_t *f_pos);
 ssize_t bt_dbg_write(struct file *filp, const char __user *buffer, size_t count, loff_t *f_pos)
 {
 #if (CFG_ENABLE_DEBUG_WRITE == 0)
@@ -420,6 +426,7 @@ int bt_dev_dbg_deinit(void)
 }
 
 
+int bt_dev_dbg_set_state(bool turn_on);
 int bt_dev_dbg_set_state(bool turn_on)
 {
 	g_bt_turn_on = turn_on;

@@ -54,7 +54,7 @@ static int miev_release(struct inode *inode, struct file *filp)
 	return 0;
 }
 
-int write_buf_inner(char *kbuf, int size)
+static int write_buf_inner(char *kbuf, int size)
 {
 	int ret = 0;
 	int tmp_in_size = 0;
@@ -128,7 +128,7 @@ char** miev_get_work_msg(void)
 	return &(p_wk->msg);
 }
 
-bool check_work(struct miev_work_struct *wk)
+static bool check_work(struct miev_work_struct *wk)
 {
 	return (wk >= miev_works && wk < miev_works + WORK_MAX_CNT);
 }

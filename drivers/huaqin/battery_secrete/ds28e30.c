@@ -248,6 +248,7 @@ static unsigned char read_bit(void)
 	return vamm;
 }
 
+void write_bit(char bitval);
 void write_bit(char bitval)
 {
 	ONE_WIRE_OUT_LOW;
@@ -518,7 +519,7 @@ int ds28e30_read_ROMNO_MANID_HardwareVersion(void)
 
 //---------------------------------------------------------------------------
 //setting expected MAN_ID, protection status, counter value, system-level public key, authority public key and certificate constants
-void ConfigureDS28E30Parameters(void)
+static void ConfigureDS28E30Parameters(void)
 {
 	//MI device
 	Expected_CID[0] = MI_CID_LSB;
@@ -1772,6 +1773,7 @@ int ds28e30_cmd_readDevicePublicKey(unsigned char *data)
 //--------------------------------------------------------------------------
 /// write EEPROM page 1 as an example
 ///
+int ds28e30_func_write_pg1(int pg, unsigned char *data, unsigned char *sig_r, unsigned char *sig_s);
 int ds28e30_func_write_pg1(int pg, unsigned char *data,
 			   unsigned char *sig_r, unsigned char *sig_s)
 {
@@ -1881,7 +1883,7 @@ int ds28e30_get_page_data_retry(int page, unsigned char *data)
 	return DS_FALSE;
 }
 
-int ds28e30_get_page_status_retry(unsigned char *data)
+static int ds28e30_get_page_status_retry(unsigned char *data)
 {
 	int i, pg;
 
@@ -2315,7 +2317,7 @@ static ssize_t ds28e30_ds_cycle_count_read(struct device *dev,
 	return scnprintf(buf, PAGE_SIZE, "%d\n", cycle_count);
 }
 
-int DS28E30_cmd_decrementCounter(void)
+static int DS28E30_cmd_decrementCounter(void)
 {
 	unsigned char write_buf[255];
 	unsigned char read_buf[255];

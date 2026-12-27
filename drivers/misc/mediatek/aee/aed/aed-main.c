@@ -83,7 +83,7 @@ static int kernelapi_num;
  * DEBUG UTILITIES
  *****************************************************************************/
 
-void msg_show(const char *prefix, struct AE_Msg *msg)
+static void msg_show(const char *prefix, struct AE_Msg *msg)
 {
 	const char *cmd_type;
 	const char *cmd_id;
@@ -1465,6 +1465,7 @@ static ssize_t aed_ke_write(struct file *filp, const char __user *buf,
 }
 
 #if IS_ENABLED(CONFIG_MTK_AVOID_TRUNCATE_COREDUMP)
+void Maps2Buffer(unsigned char *Userthread_maps, int *Userthread_mapsLength, const char *fmt, ...);
 void Maps2Buffer(unsigned char *Userthread_maps, int *Userthread_mapsLength,
 	const char *fmt, ...)
 {
@@ -2302,7 +2303,7 @@ static struct attribute_group bootinfo_attr_group = {
 	.attrs = bootinfo_attrs,
 };
 static struct kobject *bootinfo_kobj;
-int bootinfo_sys_init(void)
+static int bootinfo_sys_init(void)
 {
 	int ret = -ENOMEM;;
 	bootinfo_kobj = kobject_create_and_add("bootinfo", NULL);

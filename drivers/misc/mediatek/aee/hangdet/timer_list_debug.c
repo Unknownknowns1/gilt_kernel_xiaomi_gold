@@ -24,7 +24,7 @@ static DEFINE_PER_CPU(int, debug_hrtimer_ready) = -1;
 static char *timer_list_info;
 static int write_timer_list_buf_index;
 
-struct timerqueue_node *timerqueue_iterate_next_mtk(struct timerqueue_node *node)
+static struct timerqueue_node *timerqueue_iterate_next_mtk(struct timerqueue_node *node)
 {
 	struct rb_node *next;
 

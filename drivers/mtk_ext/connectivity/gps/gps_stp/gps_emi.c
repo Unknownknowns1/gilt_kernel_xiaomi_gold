@@ -194,6 +194,7 @@ int gps_emi_get_reserved_memory(struct device *dev)
 
 }
 
+void mtk_wcn_consys_gps_memory_reserve(void);
 void mtk_wcn_consys_gps_memory_reserve(void)
 {
 #if 0
@@ -219,6 +220,7 @@ void mtk_wcn_consys_gps_memory_reserve(void)
 		GPS_DBG("memblock fail\n");
 }
 
+INT32 gps_emi_mpu_set_region_protection(INT32 region);
 INT32 gps_emi_mpu_set_region_protection(INT32 region)
 {
 #if EMI_MPU_PROTECTION_IS_READY
@@ -254,6 +256,7 @@ INT32 gps_emi_mpu_set_region_protection(INT32 region)
 	return 0;
 }
 
+INT32 gps_emi_patch_get(PUINT8 pPatchName, osal_firmware **ppPatch);
 INT32 gps_emi_patch_get(PUINT8 pPatchName, osal_firmware **ppPatch)
 {
 	INT32 iRet;
@@ -279,6 +282,7 @@ INT32 gps_emi_patch_get(PUINT8 pPatchName, osal_firmware **ppPatch)
 	return iRet;
 }
 
+INT32 mtk_wcn_consys_gps_emi_init(void);
 INT32 mtk_wcn_consys_gps_emi_init(void)
 {
 	INT32 iRet;
@@ -366,6 +370,7 @@ INT32 mtk_wcn_consys_gps_emi_init(void)
 }
 
 /*---------------------------------------------------------------------------*/
+long gps_emi_unlocked_ioctl(struct file *file, unsigned int cmd, unsigned long arg);
 long gps_emi_unlocked_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
 	int retval;
@@ -410,6 +415,7 @@ long gps_emi_unlocked_ioctl(struct file *file, unsigned int cmd, unsigned long a
 }
 
 /******************************************************************************/
+long gps_emi_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long gps_emi_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	return gps_emi_unlocked_ioctl(filp, cmd, arg);

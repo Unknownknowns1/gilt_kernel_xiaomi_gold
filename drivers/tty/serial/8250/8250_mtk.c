@@ -668,7 +668,7 @@ static void mtk8250_debug_regs_dump(struct uart_8250_port *up, const char *str)
 		uart_reg_buf[31]);
 }
 
-void mtk8250_data_dump(void)
+static void mtk8250_data_dump(void)
 {
 #ifdef CONFIG_UART_DATA_RECORD
 	int idx = 0;
@@ -722,6 +722,7 @@ void mtk8250_data_dump(void)
 #endif
 }
 
+int mtk8250_uart_hub_inband_enable_ctrl(int enable);
 int mtk8250_uart_hub_inband_enable_ctrl(int enable)
 {
 	if (uarthub_drv_cbs.inband_enable_ctrl)
@@ -731,6 +732,7 @@ int mtk8250_uart_hub_inband_enable_ctrl(int enable)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_inband_enable_ctrl);
 
+int mtk8250_uart_hub_inband_is_support(void);
 int mtk8250_uart_hub_inband_is_support(void)
 {
 	if (uarthub_drv_cbs.inband_is_support)
@@ -749,6 +751,7 @@ int mtk8250_uart_hub_bt_on_count_inc(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_bt_on_count_inc);
 
+int mtk8250_uart_hub_is_txrx_idle(int rx);
 int mtk8250_uart_hub_is_txrx_idle(int rx)
 {
 	if (uarthub_drv_cbs.dev0_is_txrx_idle)
@@ -758,6 +761,7 @@ int mtk8250_uart_hub_is_txrx_idle(int rx)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_is_txrx_idle);
 
+int mtk8250_uart_hub_inband_irq_register_cb(UARTHUB_INBAND_IRQ_CB inband_irq_callback);
 int mtk8250_uart_hub_inband_irq_register_cb(UARTHUB_INBAND_IRQ_CB inband_irq_callback)
 {
 	if (uarthub_drv_cbs.inband_irq_register_cb)
@@ -767,6 +771,7 @@ int mtk8250_uart_hub_inband_irq_register_cb(UARTHUB_INBAND_IRQ_CB inband_irq_cal
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_inband_irq_register_cb);
 
+int mtk8250_uart_hub_inband_set_esc_sta(unsigned int esc_sta);
 int mtk8250_uart_hub_inband_set_esc_sta(unsigned int esc_sta)
 {
 	if (uarthub_drv_cbs.inband_set_esc_sta)
@@ -776,6 +781,7 @@ int mtk8250_uart_hub_inband_set_esc_sta(unsigned int esc_sta)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_inband_set_esc_sta);
 
+int mtk8250_uart_hub_inband_inband_trigger_ctrl(void);
 int mtk8250_uart_hub_inband_inband_trigger_ctrl(void)
 {
 	if (uarthub_drv_cbs.inband_trigger_ctrl)
@@ -785,6 +791,7 @@ int mtk8250_uart_hub_inband_inband_trigger_ctrl(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_inband_inband_trigger_ctrl);
 
+int mtk8250_uart_hub_inband_is_tx_complete(void);
 int mtk8250_uart_hub_inband_is_tx_complete(void)
 {
 	if (uarthub_drv_cbs.inband_is_tx_complete)
@@ -803,6 +810,7 @@ int mtk8250_uart_hub_dump_with_tag(const char *tag)
 EXPORT_SYMBOL(mtk8250_uart_hub_dump_with_tag);
 
 
+int mtk8250_uart_dump_bus_status_info(struct tty_struct *tty);
 int mtk8250_uart_dump_bus_status_info(struct tty_struct *tty)
 {
 	int ret = 0;
@@ -1175,6 +1183,7 @@ void mtk8250_uart_end_record(struct tty_struct *tty)
 }
 EXPORT_SYMBOL(mtk8250_uart_end_record);
 
+int mtk8250_uart_hub_get_host_fw_own_status(void);
 int mtk8250_uart_hub_get_host_fw_own_status(void)
 {
 	if (uarthub_drv_cbs.get_host_set_fw_own_status)
@@ -1427,6 +1436,7 @@ exit:
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_dev0_clear_rx_request);
 
+int mtk8250_uart_hub_get_uart_cmm_rx_count(void);
 int mtk8250_uart_hub_get_uart_cmm_rx_count(void)
 {
 	if (uarthub_drv_cbs.get_uart_cmm_rx_count)
@@ -1454,6 +1464,7 @@ int mtk8250_uart_hub_assert_bit_ctrl(int ctrl)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_assert_bit_ctrl);
 
+int mtk8250_uart_hub_dump(void);
 int mtk8250_uart_hub_dump(void)
 {
 	if (uarthub_drv_cbs.dump_debug_info)
@@ -1526,6 +1537,7 @@ int mtk8250_uart_hub_clear_request(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_clear_request);
 
+int mtk8250_uart_hub_is_assert(void);
 int mtk8250_uart_hub_is_assert(void)
 {
 	if (uarthub_drv_cbs.is_assert_state)

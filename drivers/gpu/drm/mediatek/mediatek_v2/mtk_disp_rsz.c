@@ -245,7 +245,7 @@ static void mtk_rsz_for_taps(int inStart, int inEnd, int inMaxEnd, int step, int
 		*outEnd = outMaxEnd;
 }
 
-int mtk_rsz_calc_tile_params(u32 frm_in_len, u32 frm_out_len, bool tile_mode,
+static int mtk_rsz_calc_tile_params(u32 frm_in_len, u32 frm_out_len, bool tile_mode,
 			     struct rsz_tile_params t[])
 {
 	u32 out_tile_loss[2] = {OUT_TILE_LOSS, OUT_TILE_LOSS};

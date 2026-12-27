@@ -39,13 +39,13 @@ static int tweetnacl_crypto_verify_32(const u8 *x,const u8 *y)
   return vn(x,y,32);
 }
 
-sv set25519(gf r, const gf a)
+static sv set25519(gf r, const gf a)
 {
   int i;
   FOR(i,16) r[i]=a[i];
 }
 
-sv car25519(gf o)
+static sv car25519(gf o)
 {
   int i;
   i64 c;
@@ -57,7 +57,7 @@ sv car25519(gf o)
   }
 }
 
-sv sel25519(gf p,gf q,int b)
+static sv sel25519(gf p,gf q,int b)
 {
   i64 t,i,c=~(b-1);
   FOR(i,16) {
@@ -67,7 +67,7 @@ sv sel25519(gf p,gf q,int b)
   }
 }
 
-sv pack25519(u8 *o,const gf n)
+static sv pack25519(u8 *o,const gf n)
 {
   int i,j,b;
   gf m,t;
@@ -107,7 +107,7 @@ static u8 par25519(const gf a)
   return d[0]&1;
 }
 
-sv unpack25519(gf o, const u8 *n)
+static sv unpack25519(gf o, const u8 *n)
 {
   int i;
   FOR(i,16) o[i]=n[2*i]+((i64)n[2*i+1]<<8);
@@ -120,6 +120,7 @@ sv A(gf o,const gf a,const gf b)
   FOR(i,16) o[i]=a[i]+b[i];
 }
 
+sv Z(gf o,const gf a,const gf b);
 sv Z(gf o,const gf a,const gf b)
 {
   int i;
@@ -142,7 +143,7 @@ sv S(gf o,const gf a)
   M(o,a,a);
 }
 
-sv inv25519(gf o,const gf i)
+static sv inv25519(gf o,const gf i)
 {
   gf c;
   int a;
@@ -154,7 +155,7 @@ sv inv25519(gf o,const gf i)
   FOR(a,16) o[a]=c[a];
 }
 
-sv pow2523(gf o,const gf i)
+static sv pow2523(gf o,const gf i)
 {
   gf c;
   int a;
@@ -261,7 +262,7 @@ sv add(gf p[4],gf q[4])
   M(p[3], e, h);
 }
 
-sv cswap(gf p[4],gf q[4],u8 b)
+static sv cswap(gf p[4],gf q[4],u8 b)
 {
   int i;
   FOR(i,4)
@@ -278,6 +279,7 @@ sv pack(u8 *r,gf p[4])
   r[31] ^= par25519(tx) << 7;
 }
 
+sv scalarmult(gf p[4],gf q[4],const u8 *s);
 sv scalarmult(gf p[4],gf q[4],const u8 *s)
 {
   int i;
@@ -294,7 +296,7 @@ sv scalarmult(gf p[4],gf q[4],const u8 *s)
   }
 }
 
-sv scalarbase(gf p[4],const u8 *s)
+static sv scalarbase(gf p[4],const u8 *s)
 {
   gf q[4];
   set25519(q[0],X);
@@ -343,7 +345,7 @@ int tweetnacl_crypto_sign_keypair(prng_state *prng, int wprng, u8 *pk, u8 *sk)
 
 static const u64 L[32] = {0xed, 0xd3, 0xf5, 0x5c, 0x1a, 0x63, 0x12, 0x58, 0xd6, 0x9c, 0xf7, 0xa2, 0xde, 0xf9, 0xde, 0x14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10};
 
-sv modL(u8 *r,i64 x[64])
+static sv modL(u8 *r,i64 x[64])
 {
   i64 carry,i,j;
   for (i = 63;i >= 32;--i) {
@@ -369,6 +371,7 @@ sv modL(u8 *r,i64 x[64])
   }
 }
 
+sv reduce(u8 *r);
 sv reduce(u8 *r)
 {
   i64 x[64],i;

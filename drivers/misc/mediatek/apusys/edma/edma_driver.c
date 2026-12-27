@@ -102,7 +102,7 @@ out:
 }
 #endif
 
-int edma_send_cmd(int cmd, void *hnd, struct apusys_device *adev)
+static int edma_send_cmd(int cmd, void *hnd, struct apusys_device *adev)
 {
 	struct edma_sub *edma_sub;
 	int result = 0;

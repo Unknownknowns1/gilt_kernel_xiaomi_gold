@@ -1024,6 +1024,7 @@ struct thermal_cooling_device *cool_dev, unsigned long v)
 }
 /* -mtktspa_cooling_pa2_ops- */
 
+int wmt_wifi_tx_thro_read(struct seq_file *m, void *v);
 int wmt_wifi_tx_thro_read(struct seq_file *m, void *v)
 {
 	seq_printf(m, "%lu\n", tx_throughput);
@@ -1039,6 +1040,7 @@ static int wmt_wifi_tx_thro_open(struct inode *inode, struct file *file)
 }
 
 
+int wmt_wifi_tx_thro_limit_read(struct seq_file *m, void *v);
 int wmt_wifi_tx_thro_limit_read(struct seq_file *m, void *v)
 {
 	seq_printf(m, "%d\n", g_limit_tput);
@@ -1055,6 +1057,7 @@ static int wmt_wifi_tx_thro_limit_open(struct inode *inode, struct file *file)
 
 int wmt_test_thro;
 /* New Wifi throttling Algo+ */
+ssize_t wmt_wifi_algo_write( struct file *filp, const char __user *buf, size_t len, loff_t *data);
 ssize_t wmt_wifi_algo_write(
 struct file *filp, const char __user *buf, size_t len, loff_t *data)
 {
@@ -1126,6 +1129,7 @@ struct file *filp, const char __user *buf, size_t len, loff_t *data)
 	return -EINVAL;
 }
 
+int wmt_wifi_algo_read(struct seq_file *m, void *v);
 int wmt_wifi_algo_read(struct seq_file *m, void *v)
 {
 	/* int ret; */
@@ -1152,6 +1156,7 @@ static int wmt_wifi_algo_open(struct inode *inode, struct file *file)
 }
 /* New Wifi throttling Algo- */
 
+ssize_t wmt_tm_wfd_write( struct file *filp, const char __user *buf, size_t len, loff_t *data);
 ssize_t wmt_tm_wfd_write(
 struct file *filp, const char __user *buf, size_t len, loff_t *data)
 {
@@ -1168,6 +1173,7 @@ struct file *filp, const char __user *buf, size_t len, loff_t *data)
 	return len;
 }
 
+int wmt_tm_wfd_read(struct seq_file *m, void *v);
 int wmt_tm_wfd_read(struct seq_file *m, void *v)
 {
 	/* int len; */
@@ -1189,6 +1195,7 @@ static int wmt_tm_wfd_open(struct inode *inode, struct file *file)
 	return single_open(file, wmt_tm_wfd_read, pde_data(inode));
 }
 
+ssize_t wmt_wifi_in_soc_write( struct file *filp, const char __user *buf, size_t len, loff_t *data);
 ssize_t wmt_wifi_in_soc_write(
 struct file *filp, const char __user *buf, size_t len, loff_t *data)
 {
@@ -1243,6 +1250,7 @@ struct file *filp, const char __user *buf, size_t len, loff_t *data)
 	return len;
 }
 
+int wmt_wifi_in_soc_read(struct seq_file *m, void *v);
 int wmt_wifi_in_soc_read(struct seq_file *m, void *v)
 {
 	seq_printf(m, "%d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
@@ -1268,6 +1276,7 @@ static int wmt_wifi_in_soc_open(struct inode *inode, struct file *file)
 	return single_open(file, wmt_wifi_in_soc_read, pde_data(inode));
 }
 
+ssize_t wmt_tm_pid_write( struct file *filp, const char __user *buf, size_t len, loff_t *data);
 ssize_t wmt_tm_pid_write(
 struct file *filp, const char __user *buf, size_t len, loff_t *data)
 {
@@ -1288,6 +1297,7 @@ struct file *filp, const char __user *buf, size_t len, loff_t *data)
 	return len;
 }
 
+int wmt_tm_pid_read(struct seq_file *m, void *v);
 int wmt_tm_pid_read(struct seq_file *m, void *v)
 {
 	/* int ret; */

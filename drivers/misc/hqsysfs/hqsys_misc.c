@@ -21,7 +21,7 @@ MISC_INFO(MISC_OTP_SN, otp_sn);
 extern unsigned int msdc_get_capacity(int get_emmc_total);
 extern char *get_emmc_name(void);
 
-unsigned int round_kbytes_to_readable_mbytes(unsigned int k)
+static unsigned int round_kbytes_to_readable_mbytes(unsigned int k)
 {
 	unsigned int r_size_m = 0;
 	unsigned int in_mega = k/1024;
@@ -189,7 +189,7 @@ static struct kobj_type hq_misc_ktype = {
 };
 
 
-int create_misc(void)
+static int create_misc(void)
 {
 	int ret;
 

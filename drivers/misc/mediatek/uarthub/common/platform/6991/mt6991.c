@@ -1771,6 +1771,7 @@ int uarthub_config_host_fifoe_ctrl_mt6991(int dev_index, int enable)
 	return 0;
 }
 
+int uarthub_get_rx_error_crc_info_mt6991(int dev_index, int *p_crc_error_data, int *p_crc_result);
 int uarthub_get_rx_error_crc_info_mt6991(int dev_index, int *p_crc_error_data, int *p_crc_result)
 {
 	if (dev_index < 0 || dev_index >= UARTHUB_MAX_NUM_DEV_HOST) {
@@ -1804,6 +1805,7 @@ int uarthub_get_rx_error_crc_info_mt6991(int dev_index, int *p_crc_error_data, i
 	return 0;
 }
 
+int uarthub_get_trx_timeout_info_mt6991( int dev_index, enum uarthub_trx_type trx, int *p_timeout_counter, int *p_pkt_counter);
 int uarthub_get_trx_timeout_info_mt6991(
 	int dev_index, enum uarthub_trx_type trx,
 	int *p_timeout_counter, int *p_pkt_counter)
@@ -2022,7 +2024,7 @@ int uarthub_get_host_awake_sta_mt6991(int dev_index)
 	return state;
 }
 
-int uarthub_host_awake_sta_ctrl_mt6991(int dev_index, int set, const char *tag)
+static int uarthub_host_awake_sta_ctrl_mt6991(int dev_index, int set, const char *tag)
 {
 #define DUMP_HOST_AWAKE_STA_DEBUG_INFO 1
 

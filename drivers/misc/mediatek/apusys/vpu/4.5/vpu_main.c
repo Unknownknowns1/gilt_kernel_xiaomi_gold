@@ -111,6 +111,7 @@ int vpu_set_init_info(struct mtk_apu *apu)
 }
 EXPORT_SYMBOL(vpu_set_init_info);
 
+int vpu_init_info_remove(struct mtk_apu *apu);
 int vpu_init_info_remove(struct mtk_apu *apu)
 {
 	int i;
@@ -228,7 +229,7 @@ static int vpu_req_check(struct apusys_cmd_handle *cmd)
 	return ret;
 }
 
-int vpu_send_cmd_rt(int op, void *hnd, struct apusys_device *adev)
+static int vpu_send_cmd_rt(int op, void *hnd, struct apusys_device *adev)
 {
 	int ret = 0;
 	struct vpu_device *vd;
@@ -278,7 +279,7 @@ int vpu_send_cmd_rt(int op, void *hnd, struct apusys_device *adev)
 }
 
 /* interface to APUSYS */
-int vpu_send_cmd(int op, void *hnd, struct apusys_device *adev)
+static int vpu_send_cmd(int op, void *hnd, struct apusys_device *adev)
 {
 	int ret = 0;
 	struct vpu_device *vd;

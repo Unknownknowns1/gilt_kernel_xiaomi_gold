@@ -54,6 +54,7 @@ static void mtk_dp_mst_hal_enc_enable(struct mtk_dp *mtk_dp, const enum dp_encod
 		ENHANCED_FRAME_EN_DP_ENCODER0_P0_FLDMASK);
 }
 
+void mtk_dp_mst_hal_mst_enable(struct mtk_dp *mtk_dp, const u8 enable);
 void mtk_dp_mst_hal_mst_enable(struct mtk_dp *mtk_dp, const u8 enable)
 {
 	WRITE_BYTE_MASK(mtk_dp, REG_3808_DP_MST_DPTX,
@@ -104,6 +105,7 @@ static void mtk_dp_mst_hal_trans_enable(struct mtk_dp *mtk_dp, const bool enable
  * mtk_dp_mst_hal_tx_enable() - set lane count & enable encoder + transmitter
  * @enable: set true if want to enable MST function
  */
+void mtk_dp_mst_hal_tx_enable(struct mtk_dp *mtk_dp, const u8 enable);
 void mtk_dp_mst_hal_tx_enable(struct mtk_dp *mtk_dp, const u8 enable)
 {
 	enum dp_encoder_id encoder_id;
@@ -119,6 +121,7 @@ void mtk_dp_mst_hal_tx_enable(struct mtk_dp *mtk_dp, const u8 enable)
 /**
  * mtk_dp_mst_hal_tx_init() - initialize MST HW function
  */
+void mtk_dp_mst_hal_tx_init(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_hal_tx_init(struct mtk_dp *mtk_dp)
 {
 	u32 reg_offset_enc;
@@ -185,6 +188,7 @@ void mtk_dp_mst_hal_tx_init(struct mtk_dp *mtk_dp)
 	//WRITE_BYTE_MASK(mtk_dp, REG_0054_DP_TX_TOP_GP, 0x07, TX_MAINLINK_CLK_SEL_0);
 }
 
+void mtk_dp_mst_hal_mst_config(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_hal_mst_config(struct mtk_dp *mtk_dp)
 {
 	/* This function is executed after link training done */
@@ -209,6 +213,7 @@ void mtk_dp_mst_hal_mst_config(struct mtk_dp *mtk_dp)
  * mtk_dp_mst_hal_set_mtp_size() - set slots number according to lane count
  * @num_slots: target slots number
  */
+void mtk_dp_mst_hal_set_mtp_size(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, const u8 num_slots);
 void mtk_dp_mst_hal_set_mtp_size(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 				 const u8 num_slots)
 {
@@ -246,6 +251,7 @@ void mtk_dp_mst_hal_set_mtp_size(struct mtk_dp *mtk_dp, const enum dp_encoder_id
  * Means from MTP slots 5 ~ 20 will set vcpi = 1
  * Even slots use LSB, Odd slots use MSB
  */
+void mtk_dp_mst_hal_set_timeslot(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, const u16 start_slot, const u16 end_slot, const u32 vcpi);
 void mtk_dp_mst_hal_set_timeslot(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 				 const u16 start_slot, const u16 end_slot, const u32 vcpi)
 {
@@ -310,6 +316,7 @@ void mtk_dp_mst_hal_set_timeslot(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 #endif
 }
 
+void mtk_dp_mst_hal_set_id_buf(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, const u32 vcpi);
 void mtk_dp_mst_hal_set_id_buf(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			       const u32 vcpi)
 {
@@ -335,6 +342,7 @@ static void mtk_dp_mst_hal_clear_id_buf(struct mtk_dp *mtk_dp)
 /**
  * mtk_dp_mst_hal_reset_payload() - reset vcpi = 0 for each slots
  */
+void mtk_dp_mst_hal_reset_payload(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_hal_reset_payload(struct mtk_dp *mtk_dp)
 {
 	u32 encoder_id, i;
@@ -367,6 +375,7 @@ void mtk_dp_mst_hal_reset_payload(struct mtk_dp *mtk_dp)
 /**
  * mtk_dp_mst_hal_vcp_table_update() - trigger vcpi update
  */
+void mtk_dp_mst_hal_vcp_table_update(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_hal_vcp_table_update(struct mtk_dp *mtk_dp)
 {
 	/* update TX ID buffer */
@@ -387,6 +396,7 @@ void mtk_dp_mst_hal_vcp_table_update(struct mtk_dp *mtk_dp)
  *
  * Default mapping encoder N to stream N
  */
+void mtk_dp_mst_hal_stream_enable(struct mtk_dp *mtk_dp, const u8 vcpi_mask, const u32 max_payloads);
 void mtk_dp_mst_hal_stream_enable(struct mtk_dp *mtk_dp,
 				  const u8 vcpi_mask, const u32 max_payloads)
 {
@@ -426,6 +436,7 @@ void mtk_dp_mst_hal_stream_enable(struct mtk_dp *mtk_dp,
 /**
  * mtk_dp_mst_hal_trigger_act() - trigger ACT update event
  */
+void mtk_dp_mst_hal_trigger_act(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_hal_trigger_act(struct mtk_dp *mtk_dp)
 {
 	/* trigger VCPF */

@@ -34,7 +34,7 @@ unsigned int gpueb_mem_num = 0;
 struct gpueb_reserve_mblock *gpueb_reserve_mblock_ary;
 const char *gpueb_reserve_mblock_ary_name[20];
 
-int gpueb_reserve_mem_of_init(struct reserved_mem *rmem)
+static int gpueb_reserve_mem_of_init(struct reserved_mem *rmem)
 {
 	gpueb_log_d(GPUEB_TAG, "%pa %pa", &rmem->base, &rmem->size);
 	gpueb_mem_base_phys = (phys_addr_t) rmem->base;

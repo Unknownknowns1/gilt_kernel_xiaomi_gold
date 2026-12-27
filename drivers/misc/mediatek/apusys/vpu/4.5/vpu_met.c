@@ -389,31 +389,32 @@ static uint32_t pm_sel[VPU_MET_PM_MAX] = {
 #define PM_STAT     0x1180
 
 static inline
-unsigned long vpu_dbg_base(struct vpu_device *vd)
+static unsigned long vpu_dbg_base(struct vpu_device *vd)
 {
 	return (unsigned long)vd->dbg.m;
 }
 
 static inline
-uint32_t vpu_dbg_read(struct vpu_device *vd, int offset)
+static uint32_t vpu_dbg_read(struct vpu_device *vd, int offset)
 {
 	return ioread32((void *) (vpu_dbg_base(vd) + offset));
 }
 
 static inline
-void vpu_dbg_write(struct vpu_device *vd, int offset, uint32_t val)
+static void vpu_dbg_write(struct vpu_device *vd, int offset, uint32_t val)
 {
 	iowrite32(val, (void *) (vpu_dbg_base(vd) + offset));
 }
 
 static inline
+void vpu_dbg_clr(struct vpu_device *vd, int offset, uint32_t mask);
 void vpu_dbg_clr(struct vpu_device *vd, int offset, uint32_t mask)
 {
 	vpu_dbg_write(vd, offset, vpu_dbg_read(vd, offset) & ~mask);
 }
 
 static inline
-void vpu_dbg_set(struct vpu_device *vd, int offset, uint32_t mask)
+static void vpu_dbg_set(struct vpu_device *vd, int offset, uint32_t mask)
 {
 	vpu_dbg_write(vd, offset, vpu_dbg_read(vd, offset) | mask);
 }

@@ -618,6 +618,7 @@ static inline void ignore_dl_rate_limit(struct sugov_cpu *sg_cpu)
 }
 
 #if IS_ENABLED(CONFIG_MTK_OPP_MIN)
+void mtk_set_cpu_min_opp(unsigned int cpu, unsigned long min_util);
 void mtk_set_cpu_min_opp(unsigned int cpu, unsigned long min_util)
 {
 	int gear_id, min_opp;
@@ -628,6 +629,7 @@ void mtk_set_cpu_min_opp(unsigned int cpu, unsigned long min_util)
 	set_cpu_min_opp(gear_id, min_opp);
 }
 
+void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu);
 void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu)
 {
 	int cpu = sg_cpu->cpu;
@@ -638,6 +640,7 @@ void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu)
 	mtk_set_cpu_min_opp(cpu, min_util);
 }
 
+void mtk_set_cpu_min_opp_shared(struct sugov_cpu *sg_cpu);
 void mtk_set_cpu_min_opp_shared(struct sugov_cpu *sg_cpu)
 {
 	int cpu, i;
@@ -658,10 +661,12 @@ void mtk_set_cpu_min_opp_shared(struct sugov_cpu *sg_cpu)
 }
 #else
 
+void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu);
 void mtk_set_cpu_min_opp_single(struct sugov_cpu *sg_cpu)
 {
 }
 
+void mtk_set_cpu_min_opp_shared(struct sugov_cpu *sg_cpu);
 void mtk_set_cpu_min_opp_shared(struct sugov_cpu *sg_cpu)
 {
 }
@@ -1224,7 +1229,7 @@ struct cpufreq_governor mtk_gov = {
 	.limits			= sugov_limits,
 };
 
-int init_mtk_rq_data(void)
+static int init_mtk_rq_data(void)
 {
 	int cpu;
 	struct mtk_rq *data;

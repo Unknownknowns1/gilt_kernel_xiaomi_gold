@@ -952,21 +952,21 @@ static const struct drm_bridge_funcs mtk_dvo_bridge_funcs = {
 	.atomic_reset = drm_atomic_helper_bridge_reset,
 };
 
-void mtk_dvo_start(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
+static void mtk_dvo_start(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
 	struct mtk_dvo *dvo = container_of(comp, struct mtk_dvo, ddp_comp);
 
 	dev_info(dvo->dev, "%s %s\n", EDP_DVO_DEBUG_INFO, __func__);
 }
 
-void mtk_dvo_stop(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
+static void mtk_dvo_stop(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
 	struct mtk_dvo *dvo = container_of(comp, struct mtk_dvo, ddp_comp);
 
 	dev_info(dvo->dev, "%s %s\n", EDP_DVO_DEBUG_INFO, __func__);
 }
 
-unsigned long long mtk_dvo_get_frame_hrt_bw_base_by_datarate(
+static unsigned long long mtk_dvo_get_frame_hrt_bw_base_by_datarate(
 		struct mtk_drm_crtc *mtk_crtc,
 		struct mtk_dvo *dvo)
 {

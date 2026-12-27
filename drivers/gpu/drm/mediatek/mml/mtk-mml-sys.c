@@ -1234,7 +1234,7 @@ static const struct mml_comp_debug_ops sys_debug_ops_mt6991_mml0 = {
 	.reset = &sys_reset_current,
 };
 
-s32 mml_sys_pw_enable(struct mml_comp *comp, const s8 mode)
+static s32 mml_sys_pw_enable(struct mml_comp *comp, const s8 mode)
 {
 	int ret;
 	struct mml_sys *sys = comp_to_sys(comp);
@@ -1256,7 +1256,7 @@ s32 mml_sys_pw_enable(struct mml_comp *comp, const s8 mode)
 	return ret;
 }
 
-s32 mml_sys_pw_disable(struct mml_comp *comp, const s8 mode)
+static s32 mml_sys_pw_disable(struct mml_comp *comp, const s8 mode)
 {
 	int ret;
 	struct mml_sys *sys = comp_to_sys(comp);
@@ -1276,7 +1276,7 @@ s32 mml_sys_pw_disable(struct mml_comp *comp, const s8 mode)
 	return ret;
 }
 
-s32 mml_mminfra_pw_enable(struct mml_comp *comp)
+static s32 mml_mminfra_pw_enable(struct mml_comp *comp)
 {
 	struct mml_sys *sys = comp_to_sys(comp);
 	int ret = 0;
@@ -1311,7 +1311,7 @@ s32 mml_mminfra_pw_enable(struct mml_comp *comp)
 	return ret;
 }
 
-s32 mml_mminfra_pw_disable(struct mml_comp *comp)
+static s32 mml_mminfra_pw_disable(struct mml_comp *comp)
 {
 	struct mml_sys *sys = comp_to_sys(comp);
 	int ret = 0;
@@ -2740,7 +2740,7 @@ static const struct component_ops mml_comp_ops = {
 	.unbind = mml_unbind,
 };
 
-void *mml_sys_get_drv(struct platform_device *pdev)
+static void *mml_sys_get_drv(struct platform_device *pdev)
 {
 	struct platform_device *mml_master_pdev = mml_get_plat_device(pdev);
 

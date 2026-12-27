@@ -194,6 +194,7 @@ static void camaf_power_off(void)
 	}
 }
 
+void SUBAF_PowerDown(void);
 void SUBAF_PowerDown(void)
 {
 	if (g_pstAF_I2Cclient != NULL) {

@@ -198,6 +198,7 @@ inline void __unset_cpu_irqRatio_threshold(int cpu)
 	irq_ratio[cpu] = 100;
 }
 
+int set_cpu_irqUtil_threshold(int cpu, int min_util);
 int set_cpu_irqUtil_threshold(int cpu, int min_util)
 {
 	int ret = 0;
@@ -222,6 +223,7 @@ done:
 }
 EXPORT_SYMBOL_GPL(set_cpu_irqUtil_threshold);
 
+int unset_cpu_irqUtil_threshold(int cpu);
 int unset_cpu_irqUtil_threshold(int cpu)
 {
 	int ret = 0;
@@ -261,6 +263,7 @@ done:
 }
 EXPORT_SYMBOL_GPL(get_cpu_irqUtil_threshold);
 
+int set_cpu_irqRatio_threshold(int cpu, int min_ratio);
 int set_cpu_irqRatio_threshold(int cpu, int min_ratio)
 {
 	int ret = 0;
@@ -285,6 +288,7 @@ done:
 }
 EXPORT_SYMBOL_GPL(set_cpu_irqRatio_threshold);
 
+int unset_cpu_irqRatio_threshold(int cpu);
 int unset_cpu_irqRatio_threshold(int cpu)
 {
 	int ret = 0;

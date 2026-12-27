@@ -100,6 +100,7 @@ static void apu_deepidle_pwron_dbg_fn(struct work_struct *work)
 		__func__, ioread32(apu->apu_ao_ctl + MD32_PRE_DEFINE));
 }
 
+int apu_deepidle_power_on_aputop(struct mtk_apu *apu);
 int apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;

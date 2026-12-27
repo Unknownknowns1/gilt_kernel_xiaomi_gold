@@ -1193,6 +1193,7 @@ for (i = start; i <= end; i += 0x10) {                                     \
 /**************************************************************
  *
  **************************************************************/
+signed int dpe_enque_cb(struct frame *frames, void *req);
 signed int dpe_enque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt, t, ucnt;
@@ -1328,6 +1329,7 @@ signed int dpe_enque_cb(struct frame *frames, void *req)
 	}
 	return 0;
 }
+signed int dpe_deque_cb(struct frame *frames, void *req);
 signed int dpe_deque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt, ucnt;
@@ -1368,6 +1370,7 @@ signed int dpe_deque_cb(struct frame *frames, void *req)
 	_req->m_ReqNum = ucnt;
 	return 0;
 }
+int DPE_Config_DVS(struct DPE_Config *pDpeConfig, struct DPE_Kernel_Config *pConfigToKernel);
 int DPE_Config_DVS(struct DPE_Config *pDpeConfig,
 	struct DPE_Kernel_Config *pConfigToKernel)
 {
@@ -1593,6 +1596,7 @@ pConfigToKernel->DVS_SRC_34_DCV_L_FRM0 =
 	sizeof(pDpeConfig->Dpe_DVSSettings.TuningBuf_OCC));
 	return 0;
 }
+int DPE_Config_DVP(struct DPE_Config *pDpeConfig, struct DPE_Kernel_Config *pConfigToKernel);
 int DPE_Config_DVP(struct DPE_Config *pDpeConfig,
 	struct DPE_Kernel_Config *pConfigToKernel)
 {
@@ -1783,6 +1787,7 @@ pConfigToKernel->DVP_EXT_SRC_18_ASF_RMDV =
 	sizeof(pDpeConfig->Dpe_DVPSettings.TuningBuf_CORE));
 	return 0;
 }
+void DPE_DumpUserSpaceReg(struct DPE_Kernel_Config *pDpeConfig);
 void DPE_DumpUserSpaceReg(struct DPE_Kernel_Config *pDpeConfig)
 {
 	LOG_INF("DPE Config From User Space\n");
@@ -2005,6 +2010,7 @@ static void mmu_release(struct tee_mmu *mmu)
 		dma_buf_put(mmu->dma_buf);
 	}
 }
+void cmdq_cb_destroy(struct cmdq_cb_data data);
 void cmdq_cb_destroy(struct cmdq_cb_data data)
 {
 	int i = 0;
@@ -2040,6 +2046,7 @@ err_attach:
 	dma_buf_put(mmu->dma_buf);
 	return false;
 }
+signed int CmdqDPEHW(struct frame *frame);
 signed int CmdqDPEHW(struct frame *frame)
 {
 	struct DPE_Kernel_Config *pDpeConfig;
@@ -2560,6 +2567,7 @@ cmdq_pkt_write(handle, dpe_clt_base, DVS_CTRL00_HW, 0x00000000, 0x20000000);
 
 	return 0;
 }
+signed int dpe_feedback(struct frame *frame);
 signed int dpe_feedback(struct frame *frame)
 {
 	struct DPE_Config *pDpeConfig __maybe_unused;
@@ -2575,6 +2583,7 @@ static const struct engine_ops dpe_ops = {
 	.req_feedback_cb = dpe_feedback,
 };
 #if defined(DPE_PMQOS_EN) && IS_ENABLED(CONFIG_MTK_QOS_SUPPORT)
+void cmdq_pm_qos_start(struct TaskStruct *task, struct TaskStruct *task_list[], u32 size);
 void cmdq_pm_qos_start(struct TaskStruct *task, struct TaskStruct *task_list[],
 								u32 size)
 {
@@ -2583,6 +2592,7 @@ void cmdq_pm_qos_start(struct TaskStruct *task, struct TaskStruct *task_list[],
 	pm_qos_update_request(&dpe_pm_qos_request, dma_bandwidth);
 	LOG_INF("+ PMQOS Bandwidth : %d MB/sec\n", dma_bandwidth);
 }
+void cmdq_pm_qos_stop(struct TaskStruct *task, struct TaskStruct *task_list[], u32 size);
 void cmdq_pm_qos_stop(struct TaskStruct *task, struct TaskStruct *task_list[],
 								u32 size)
 {
@@ -2590,6 +2600,7 @@ void cmdq_pm_qos_stop(struct TaskStruct *task, struct TaskStruct *task_list[],
 	LOG_DBG("- PMQOS Bandwidth : %d\n", 0);
 }
 #endif
+unsigned int Compute_Para(struct DPE_Config *pDpeConfig, unsigned int tile_occ_width);
 unsigned int Compute_Para(struct DPE_Config *pDpeConfig,
 	unsigned int tile_occ_width)
 {
@@ -2608,6 +2619,7 @@ unsigned int Compute_Para(struct DPE_Config *pDpeConfig,
 	pDpeConfig->Dpe_DVSSettings.pd_frame_num = 1;
 	return 0;
 }
+void Get_Tile_Info(struct DPE_Config *pDpeConfig);
 void Get_Tile_Info(struct DPE_Config *pDpeConfig)
 {
 	unsigned int tile_occ_width[TILE_WITH_NUM] = {640, 512, 384};
@@ -4492,6 +4504,7 @@ static int dpe_fop_release(struct file *file)
 	DPE_release(NULL, file);
 	return 0;
 }
+unsigned int dpe_fop_poll(struct file *file, poll_table *wait);
 unsigned int dpe_fop_poll(struct file *file, poll_table *wait)
 {
 	struct DPE_USER_INFO_STRUCT *pUserInfo;
@@ -5168,6 +5181,7 @@ static int dpe_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
+int DPE_pm_suspend(struct device *device);
 int DPE_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -5175,6 +5189,7 @@ int DPE_pm_suspend(struct device *device)
 	LOG_DBG("calling %s()\n", __func__);
 	return DPE_suspend(pdev, PMSG_SUSPEND);
 }
+int DPE_pm_resume(struct device *device);
 int DPE_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -5186,6 +5201,7 @@ int DPE_pm_resume(struct device *device)
 /*extern void mt_irq_set_sens(unsigned int irq, unsigned int sens);*/
 /*extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity);*/
 #endif
+int DPE_pm_restore_noirq(struct device *device);
 int DPE_pm_restore_noirq(struct device *device)
 {
 	pr_debug("calling %s()\n", __func__);
@@ -5492,6 +5508,7 @@ static const struct file_operations dpe_reg_proc_fops __maybe_unused = {
 enum mtk_iommu_callback_ret_t DPE_M4U_TranslationFault_callback(int port,
 	unsigned long mva, void *data)
 #else
+enum m4u_callback_ret_t DPE_M4U_TranslationFault_callback(int port, unsigned int mva, void *data);
 enum m4u_callback_ret_t DPE_M4U_TranslationFault_callback(int port,
 	unsigned int mva, void *data)
 #endif
@@ -5513,6 +5530,7 @@ enum m4u_callback_ret_t DPE_M4U_TranslationFault_callback(int port,
 /*******************************************************************************
  *
 ******************************************************************************/
+int32_t DPE_ClockOnCallback(uint64_t engineFlag);
 int32_t DPE_ClockOnCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("DPE_ClockOnCallback"); */
@@ -5520,6 +5538,7 @@ int32_t DPE_ClockOnCallback(uint64_t engineFlag)
 	/* DPE_EnableClock(MTRUE); */
 	return 0;
 }
+int32_t DPE_DumpCallback(uint64_t engineFlag, int level);
 int32_t DPE_DumpCallback(uint64_t engineFlag, int level)
 {
 	LOG_DBG("DPE DumpCallback");
@@ -5527,12 +5546,14 @@ int32_t DPE_DumpCallback(uint64_t engineFlag, int level)
 	dpe_request_dump_isp6(&dpe_reqs);
 	return 0;
 }
+int32_t DPE_ResetCallback(uint64_t engineFlag);
 int32_t DPE_ResetCallback(uint64_t engineFlag)
 {
 	LOG_DBG("DPE ResetCallback");
 	DPE_Reset();
 	return 0;
 }
+int32_t DPE_ClockOffCallback(uint64_t engineFlag);
 int32_t DPE_ClockOffCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("DPE_ClockOffCallback"); */

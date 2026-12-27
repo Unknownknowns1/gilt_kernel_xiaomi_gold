@@ -590,7 +590,7 @@ static int parse_lcm_ops_basic(struct mtk_lcm_ops_data *lcm_op, u8 *dts,
 	return ret;
 }
 
-int parse_lcm_ops_check(struct mtk_lcm_ops_data *ops, u8 *dts,
+static int parse_lcm_ops_check(struct mtk_lcm_ops_data *ops, u8 *dts,
 		unsigned int len, int curr_status, unsigned int phase)
 {
 	unsigned int i = 0, phase_tmp = 0;
@@ -2275,7 +2275,7 @@ out:
 	return ret;
 }
 
-int mtk_execute_func_ddic_cmd(void *dev,
+static int mtk_execute_func_ddic_cmd(void *dev,
 		struct mtk_lcm_ops_data *lcm_op,
 		struct mtk_lcm_ops_input_packet *input)
 {
@@ -2425,7 +2425,7 @@ int mtk_execute_func_ddic_cmd(void *dev,
 	return ret;
 }
 
-int mtk_execute_func_util(struct mtk_lcm_ops_data *lcm_op)
+static int mtk_execute_func_util(struct mtk_lcm_ops_data *lcm_op)
 {
 	unsigned int data = 0;
 	int ret = 0;
@@ -2478,7 +2478,7 @@ int mtk_execute_func_util(struct mtk_lcm_ops_data *lcm_op)
 	return ret;
 }
 
-int mtk_execute_func_gpio(struct mtk_lcm_ops_data *lcm_op,
+static int mtk_execute_func_gpio(struct mtk_lcm_ops_data *lcm_op,
 		const struct device *device,
 		const char **lcm_pinctrl_name,
 		unsigned int pinctrl_count)
@@ -2573,6 +2573,7 @@ int mtk_execute_func_gpio(struct mtk_lcm_ops_data *lcm_op,
 	return ret;
 }
 
+int mtk_is_lcm_read_ops(unsigned int type);
 int mtk_is_lcm_read_ops(unsigned int type)
 {
 	if (type == MTK_LCM_CMD_TYPE_READ_CMD ||

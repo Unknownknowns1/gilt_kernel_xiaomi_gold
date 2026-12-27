@@ -68,6 +68,7 @@ static u32 DAL_GetLayerSize(void)
 	return size;
 }
 
+int mtk_drm_dal_setscreencolor(enum DAL_COLOR color);
 int mtk_drm_dal_setscreencolor(enum DAL_COLOR color)
 {
 	u32 i, size, bg_color, offset;

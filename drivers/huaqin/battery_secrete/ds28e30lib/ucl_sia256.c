@@ -293,6 +293,7 @@ u32 sha_bigsigma256_0(u32 x)
 //----------------------------------------------------------------------
 // SHA-256 support function
 //
+u32 sha_bigsigma256_1(u32 x);
 u32 sha_bigsigma256_1(u32 x)
 {
    return sha_rotr_32(x,6) ^ sha_rotr_32(x,11) ^ sha_rotr_32(x,25);

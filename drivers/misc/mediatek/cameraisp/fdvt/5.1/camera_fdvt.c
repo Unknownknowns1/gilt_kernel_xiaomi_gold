@@ -1011,6 +1011,7 @@ static inline unsigned int fdvt_us_to_jiffies(unsigned int us)
  *
  *****************************************************************************/
 
+struct dma_buf *aie_imem_sec_alloc(u32 size, bool IsSecure);
 struct dma_buf *aie_imem_sec_alloc(u32 size, bool IsSecure)
 {
 	struct dma_heap *dma_heap;
@@ -1033,6 +1034,7 @@ struct dma_buf *aie_imem_sec_alloc(u32 size, bool IsSecure)
 	return my_dma_buf;
 }
 
+unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf, struct imem_buf_info *bufinfo, int type);
 unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf,
 				struct imem_buf_info *bufinfo, int type)
 {
@@ -1062,6 +1064,7 @@ unsigned long long fdvt_get_sec_iova(struct dma_buf *my_dma_buf,
 	return iova;
 }
 
+void *aie_get_va(struct dma_buf *my_dma_buf, struct imem_buf_info *bufinfo);
 void *aie_get_va(struct dma_buf *my_dma_buf, struct imem_buf_info *bufinfo)
 {
 	void *buf_ptr = NULL;
@@ -1082,6 +1085,7 @@ void *aie_get_va(struct dma_buf *my_dma_buf, struct imem_buf_info *bufinfo)
 	return buf_ptr;
 }
 
+void aie_result_dmabuf2fd(void);
 void aie_result_dmabuf2fd(void)
 {
 	int file_desp = 0;
@@ -1678,6 +1682,7 @@ static void mmu_release(struct tee_mmu *mmu)
 		dma_buf_put(mmu->dma_buf);
 	}
 }
+void rsc_cmdq_cb_destroy(struct cmdq_cb_data data);
 void rsc_cmdq_cb_destroy(struct cmdq_cb_data data)
 {
 	if (data.data) {
@@ -3197,7 +3202,7 @@ EXIT:
 /*****************************************************************************
  *
  *****************************************************************************/
-signed int FDVT_Enque_Func_64B(unsigned long Param, struct FDVT_USER_INFO_STRUCT *pUserInfo)
+static signed int FDVT_Enque_Func_64B(unsigned long Param, struct FDVT_USER_INFO_STRUCT *pUserInfo)
 {
 	signed int ret = 0;
 	FDVT_Request *fdvt_FdvtReq = NULL;
@@ -3270,7 +3275,7 @@ signed int FDVT_Enque_Func_64B(unsigned long Param, struct FDVT_USER_INFO_STRUCT
 	return ret;
 }
 
-signed int FDVT_Deque_Func_64B(unsigned long Param)
+static signed int FDVT_Deque_Func_64B(unsigned long Param)
 {
 	signed int ret = 0;
 	FDVT_Request *fdvt_FdvtReq = NULL;
@@ -4299,6 +4304,7 @@ enum mtk_iommu_callback_ret_t
 					   unsigned int mva,
 					   void *data)
 #else
+enum m4u_callback_ret_t FDVT_M4U_TranslationFault_callback(int port, unsigned int mva, void *data);
 enum m4u_callback_ret_t FDVT_M4U_TranslationFault_callback(int port,
 							   unsigned int mva,
 							   void *data)
@@ -4873,6 +4879,7 @@ static int fdvt_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
+int FDVT_pm_suspend(struct device *device);
 int FDVT_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -4886,6 +4893,7 @@ int FDVT_pm_suspend(struct device *device)
 	return FDVT_suspend(pdev, PMSG_SUSPEND);
 }
 
+int FDVT_pm_resume(struct device *device);
 int FDVT_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -4904,6 +4912,7 @@ int FDVT_pm_resume(struct device *device)
 /*extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity);*/
 #endif
 
+int FDVT_pm_restore_noirq(struct device *device);
 int FDVT_pm_restore_noirq(struct device *device)
 {
 	pr_debug("calling %s()\n", __func__);
@@ -5190,6 +5199,7 @@ static const struct file_operations fdvt_reg_proc_fops __maybe_unused = {
  *
  *****************************************************************************/
 
+int32_t FDVT_ClockOnCallback(uint64_t engineFlag);
 int32_t FDVT_ClockOnCallback(uint64_t engineFlag)
 {
 	/* log_dbg("FDVT_ClockOnCallback"); */
@@ -5199,6 +5209,7 @@ int32_t FDVT_ClockOnCallback(uint64_t engineFlag)
 	return 0;
 }
 
+int32_t FDVT_DumpCallback(uint64_t engineFlag, int level);
 int32_t FDVT_DumpCallback(uint64_t engineFlag, int level)
 {
 	log_dbg("[FDVT]DumpCallback");
@@ -5208,6 +5219,7 @@ int32_t FDVT_DumpCallback(uint64_t engineFlag, int level)
 	return 0;
 }
 
+int32_t FDVT_ResetCallback(uint64_t engineFlag);
 int32_t FDVT_ResetCallback(uint64_t engineFlag)
 {
 	log_dbg("[FDVT]ResetCallback");
@@ -5216,6 +5228,7 @@ int32_t FDVT_ResetCallback(uint64_t engineFlag)
 	return 0;
 }
 
+int32_t FDVT_ClockOffCallback(uint64_t engineFlag);
 int32_t FDVT_ClockOffCallback(uint64_t engineFlag)
 {
 	/* log_dbg("FDVT_ClockOffCallback"); */

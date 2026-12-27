@@ -2042,7 +2042,7 @@ void smmu_qos_print_trace(void (*trace)(struct va_format *),
 	va_end(args);
 }
 
-int mtk_smmu_qos_probe(struct platform_device *pdev)
+static int mtk_smmu_qos_probe(struct platform_device *pdev)
 {
 	struct mtk_smmu_data *data;
 	void __iomem *wp_base;

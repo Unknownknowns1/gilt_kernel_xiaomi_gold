@@ -471,7 +471,7 @@ int fts_gesture_resume(struct fts_ts_data *ts_data)
 /* N17 code for HQ-291091 by liunianliang at 2023/5/31 start */
 #define	WAKEUP_OFF	0x04
 #define	WAKEUP_ON	0x05
-int fts_gesture_switch(struct input_dev *dev, unsigned int type,
+static int fts_gesture_switch(struct input_dev *dev, unsigned int type,
     unsigned int code, int value)
 {
     FTS_FUNC_ENTER();

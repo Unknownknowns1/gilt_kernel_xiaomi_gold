@@ -245,21 +245,25 @@ void prepare_pmic_config(struct mt_cpu_dvfs *p)
 {
 }
 
+int __weak sync_dcm_set_mp0_freq(unsigned int mhz);
 int __weak sync_dcm_set_mp0_freq(unsigned int mhz)
 {
 	return 0;
 }
 
+int __weak sync_dcm_set_mp1_freq(unsigned int mhz);
 int __weak sync_dcm_set_mp1_freq(unsigned int mhz)
 {
 	return 0;
 }
 
+int __weak sync_dcm_set_mp2_freq(unsigned int mhz);
 int __weak sync_dcm_set_mp2_freq(unsigned int mhz)
 {
 	return 0;
 }
 
+int __weak sync_dcm_set_cci_freq(unsigned int mhz);
 int __weak sync_dcm_set_cci_freq(unsigned int mhz)
 {
 	return 0;

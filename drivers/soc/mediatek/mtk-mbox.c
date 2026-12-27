@@ -21,7 +21,7 @@
  * @param src: src address
  * @param size: memory size
  */
-void mtk_memcpy_to_tinysys(void __iomem *dest, const void *src, uint32_t size)
+static void mtk_memcpy_to_tinysys(void __iomem *dest, const void *src, uint32_t size)
 {
 	int i;
 	u32 __iomem *t = dest;
@@ -37,7 +37,7 @@ void mtk_memcpy_to_tinysys(void __iomem *dest, const void *src, uint32_t size)
  * @param src: src address
  * @param size: memory size
  */
-void mtk_memcpy_from_tinysys(void *dest, const void __iomem *src, uint32_t size)
+static void mtk_memcpy_from_tinysys(void *dest, const void __iomem *src, uint32_t size)
 {
 	int i;
 	u32 *t = dest;
@@ -353,6 +353,7 @@ EXPORT_SYMBOL_GPL(mtk_mbox_read_recv_irq);
  * set mbox base address to init register
  *
  */
+int mtk_mbox_set_base_reg(struct mtk_mbox_device *mbdev, unsigned int mbox, unsigned int addr);
 int mtk_mbox_set_base_reg(struct mtk_mbox_device *mbdev, unsigned int mbox,
 		unsigned int addr)
 {
@@ -866,6 +867,7 @@ EXPORT_SYMBOL_GPL(mtk_mbox_get_index_record);
 /*
  *mbox print receive pin function
  */
+void mtk_mbox_print_recv(struct mtk_mbox_device *mbdev, struct mtk_mbox_pin_recv *pin_recv);
 void mtk_mbox_print_recv(struct mtk_mbox_device *mbdev,
 	struct mtk_mbox_pin_recv *pin_recv)
 {
@@ -894,6 +896,7 @@ EXPORT_SYMBOL_GPL(mtk_mbox_print_recv);
 /*
  *mbox print send pin function
  */
+void mtk_mbox_print_send(struct mtk_mbox_device *mbdev, struct mtk_mbox_pin_send *pin_send);
 void mtk_mbox_print_send(struct mtk_mbox_device *mbdev,
 	struct mtk_mbox_pin_send *pin_send)
 {
@@ -911,6 +914,7 @@ EXPORT_SYMBOL_GPL(mtk_mbox_print_send);
 /*
  *mbox print mbox function
  */
+void mtk_mbox_print_minfo(struct mtk_mbox_device *mbdev, struct mtk_mbox_info *minfo);
 void mtk_mbox_print_minfo(struct mtk_mbox_device *mbdev,
 	struct mtk_mbox_info *minfo)
 {

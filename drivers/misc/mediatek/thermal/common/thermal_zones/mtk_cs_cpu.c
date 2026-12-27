@@ -770,7 +770,7 @@ static int get_hw_cscpu_temp(void)
 
 static DEFINE_MUTEX(CSCPU_lock);
 /*int ts_AP_at_boot_time = 0;*/
-int mtkcs_cpu_get_hw_temp(void)
+static int mtkcs_cpu_get_hw_temp(void)
 {
 	int t_ret = 0;
 	int t_ret2 = 0;
@@ -1085,7 +1085,7 @@ struct file *file, const char __user *buffer, size_t count, loff_t *data)
 	return -EINVAL;
 }
 
-void mtkcs_cpu_prepare_table(int table_num)
+static void mtkcs_cpu_prepare_table(int table_num)
 {
 
 	switch (table_num) {

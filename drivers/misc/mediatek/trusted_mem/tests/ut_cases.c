@@ -859,6 +859,7 @@ void tmem_ut_cases_exit(void)
 {
 }
 
+void tmem_ut_cases(void);
 void tmem_ut_cases(void)
 {
 	tmem_region_on_off_stress_test(NULL, NULL);

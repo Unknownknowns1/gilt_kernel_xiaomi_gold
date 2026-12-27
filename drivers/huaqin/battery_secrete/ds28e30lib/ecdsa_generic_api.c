@@ -58,7 +58,7 @@
 
 //default modular reduction
 //not efficient for special NIST primes, as not using their structure
-void ecc_mod(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits)
+static void ecc_mod(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits)
 {
   bignum_mod(b,c,cDigits,p,pDigits);
 }
@@ -66,6 +66,7 @@ void ecc_mod(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits)
 #ifdef P192
 //default modular reduction
 //not efficient for special NIST primes, as not using their structure
+void ecc_mod192r1(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits);
 void ecc_mod192r1(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits)
 {
   bignum_mod(b,c,cDigits,p,pDigits);
@@ -74,12 +75,14 @@ void ecc_mod192r1(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits)
 #ifdef P256
 //default modular reduction
 //not efficient for special NIST primes, as not using their structure
+void ecc_mod256r1(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits);
 void ecc_mod256r1(u32 *b,u32 *c,u32 cDigits,u32 *p,u32 pDigits)
 {
   bignum_mod(b,c,cDigits,p,pDigits);
 }
 #endif//P256
 
+int point_less_than_psquare(u32 *c,u32 cDigits,u32 *psquare,u32 pDigits);
 int point_less_than_psquare(u32 *c,u32 cDigits,u32 *psquare,u32 pDigits)
 {
   if(cDigits<pDigits)
@@ -94,7 +97,7 @@ int point_less_than_psquare(u32 *c,u32 cDigits,u32 *psquare,u32 pDigits)
 	return(UCL_TRUE);
 }
 
-void ecc_modcurve(u32 *b,u32 *c,u32 cDigits,ucl_type_curve *curve_params)
+static void ecc_modcurve(u32 *b,u32 *c,u32 cDigits,ucl_type_curve *curve_params)
 {
   switch(curve_params->curve)
     {
@@ -114,7 +117,7 @@ void ecc_modcurve(u32 *b,u32 *c,u32 cDigits,ucl_type_curve *curve_params)
     }
 }
 
-int ecc_modsub(u32 *p_result, u32 *p_left, u32 *p_right,ucl_type_curve *curve_params)
+static int ecc_modsub(u32 *p_result, u32 *p_left, u32 *p_right,ucl_type_curve *curve_params)
 {
   u32 carry;
   carry= bignum_sub(p_result, p_left, p_right,curve_params->curve_wsize);
@@ -123,6 +126,7 @@ int ecc_modsub(u32 *p_result, u32 *p_left, u32 *p_right,ucl_type_curve *curve_pa
   return(UCL_OK);
 }
 
+int ecc_modadd(u32 *r,u32 *a,u32 *b,ucl_type_curve *curve_params);
 int ecc_modadd(u32 *r,u32 *a,u32 *b,ucl_type_curve *curve_params)
 {
   u32 resu[1+ECDSA_DIGITS];
@@ -131,7 +135,7 @@ int ecc_modadd(u32 *r,u32 *a,u32 *b,ucl_type_curve *curve_params)
   return(UCL_OK);
 }
 
-int ecc_modleftshift(u32 *a,u32 *b,u32 c,u32 digits,ucl_type_curve *curve_params)
+static int ecc_modleftshift(u32 *a,u32 *b,u32 c,u32 digits,ucl_type_curve *curve_params)
 {
   u32 tmp[ECDSA_DIGITS+1];
   tmp[digits]=bignum_leftshift(tmp,b,c,digits);
@@ -139,7 +143,7 @@ int ecc_modleftshift(u32 *a,u32 *b,u32 c,u32 digits,ucl_type_curve *curve_params
   return(UCL_OK);
 }
 
-int ecc_modmult(u32 *r,u32 *a,u32 *b,ucl_type_curve *curve_params)
+static int ecc_modmult(u32 *r,u32 *a,u32 *b,ucl_type_curve *curve_params)
 {
   u32 mult[2*ECDSA_DIGITS];
   bignum_mult(mult,a,b,curve_params->curve_wsize);
@@ -147,14 +151,14 @@ int ecc_modmult(u32 *r,u32 *a,u32 *b,ucl_type_curve *curve_params)
   return(UCL_OK);
 }
 
-void ecc_modmultscalar(u32 *r,u32 a,u32 *b,ucl_type_curve *curve_params)
+static void ecc_modmultscalar(u32 *r,u32 a,u32 *b,ucl_type_curve *curve_params)
 {
   u32 mult[2*ECDSA_DIGITS];
   bignum_multscalar(mult,a,b,curve_params->curve_wsize);
   ecc_modcurve(r,mult,2*curve_params->curve_wsize,curve_params);
 }
 
-int ecc_modsquare(u32 *r,u32 *a,ucl_type_curve *curve_params)
+static int ecc_modsquare(u32 *r,u32 *a,ucl_type_curve *curve_params)
 {
   u32 mult[2*ECDSA_DIGITS];
   bignum_square(mult,a,curve_params->curve_wsize);
@@ -162,14 +166,14 @@ int ecc_modsquare(u32 *r,u32 *a,ucl_type_curve *curve_params)
   return(UCL_OK);
 }
 
-int  ecc_infinite_affine(ucl_type_ecc_digit_affine_point Q,ucl_type_curve *curve_params)
+static int  ecc_infinite_affine(ucl_type_ecc_digit_affine_point Q,ucl_type_curve *curve_params)
 {
   if(bignum_isnul(Q.x,(u32)(curve_params->curve_wsize)) && bignum_isnul(Q.y,(u32)(curve_params->curve_wsize)))
     return(UCL_TRUE);
   return(UCL_ERROR);
 }
 
-int ecc_infinite_jacobian(ucl_type_ecc_jacobian_point Q,ucl_type_curve *curve_params)
+static int ecc_infinite_jacobian(ucl_type_ecc_jacobian_point Q,ucl_type_curve *curve_params)
 {
   int i;
   if( (Q.x[0]!=1) || (Q.y[0]!=1))
@@ -183,7 +187,7 @@ int ecc_infinite_jacobian(ucl_type_ecc_jacobian_point Q,ucl_type_curve *curve_pa
   return(UCL_TRUE);
 }
 
-int ecc_double_jacobian(ucl_type_ecc_jacobian_point Q3,ucl_type_ecc_jacobian_point Q1,ucl_type_curve *curve_params)
+static int ecc_double_jacobian(ucl_type_ecc_jacobian_point Q3,ucl_type_ecc_jacobian_point Q1,ucl_type_curve *curve_params)
 {
   u32 t1[ECDSA_DIGITS];
   u32 t2[ECDSA_DIGITS];
@@ -237,7 +241,7 @@ int ecc_double_jacobian(ucl_type_ecc_jacobian_point Q3,ucl_type_ecc_jacobian_poi
   return(UCL_OK);
 }
 
-int ecc_add_jacobian_affine(ucl_type_ecc_jacobian_point Q3,ucl_type_ecc_jacobian_point Q1,ucl_type_ecc_digit_affine_point Q2,ucl_type_curve *curve_params)
+static int ecc_add_jacobian_affine(ucl_type_ecc_jacobian_point Q3,ucl_type_ecc_jacobian_point Q1,ucl_type_ecc_digit_affine_point Q2,ucl_type_curve *curve_params)
 {
   u32 t1[ECDSA_DIGITS];
   u32 t2[ECDSA_DIGITS];
@@ -328,7 +332,7 @@ int ecc_add_jacobian_affine(ucl_type_ecc_jacobian_point Q3,ucl_type_ecc_jacobian
   return(UCL_OK);
 }
 
-int ecc_convert_affine_to_jacobian(ucl_type_ecc_jacobian_point Q,ucl_type_ecc_digit_affine_point X1,ucl_type_curve *curve_params)
+static int ecc_convert_affine_to_jacobian(ucl_type_ecc_jacobian_point Q,ucl_type_ecc_digit_affine_point X1,ucl_type_curve *curve_params)
 {
   //conversion from x:y to x*z^2:y*z^3:z; direct and simple for z=1
   bignum_copy(Q.x,X1.x,(u32)curve_params->curve_wsize);
@@ -337,7 +341,7 @@ int ecc_convert_affine_to_jacobian(ucl_type_ecc_jacobian_point Q,ucl_type_ecc_di
   return(UCL_OK);
 }
 
-int ecc_convert_jacobian_to_affine(u32 *x,u32 *y,u32 *xq,u32 *yq,u32 *zq,ucl_type_curve *curve_params)
+static int ecc_convert_jacobian_to_affine(u32 *x,u32 *y,u32 *xq,u32 *yq,u32 *zq,ucl_type_curve *curve_params)
 {
   u32 tmp[ECDSA_DIGITS];
   u32 tmp1[ECDSA_DIGITS];

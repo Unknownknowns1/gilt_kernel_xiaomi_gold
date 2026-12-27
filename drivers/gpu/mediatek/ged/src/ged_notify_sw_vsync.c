@@ -436,7 +436,7 @@ static bool g_bGPUClock;
  * void timer_switch(bool bTock)
  * only set the staus, not really operating on real timer
  */
-void timer_switch(bool bTock)
+static void timer_switch(bool bTock)
 {
 	mutex_lock(&gsVsyncStampLock);
 	g_timer_on = bTock;
@@ -445,7 +445,7 @@ void timer_switch(bool bTock)
 	mutex_unlock(&gsVsyncStampLock);
 }
 
-void timer_switch_locked(bool bTock)
+static void timer_switch_locked(bool bTock)
 {
 	g_timer_on = bTock;
 	if (bTock)
@@ -633,7 +633,7 @@ GED_ERROR ged_notify_sw_vsync(GED_VSYNC_TYPE eType,
 
 
 extern unsigned int gpu_loading;
-enum hrtimer_restart ged_sw_vsync_check_cb(struct hrtimer *timer)
+static enum hrtimer_restart ged_sw_vsync_check_cb(struct hrtimer *timer)
 {
 	unsigned long long temp;
 	long long llDiff;
@@ -838,6 +838,7 @@ void ged_set_apo_lp_thr_ns(unsigned long long apo_lp_thr_ns)
 }
 EXPORT_SYMBOL(ged_set_apo_lp_thr_ns);
 
+void ged_set_all_apo_thr_ns_nolock(unsigned long long apo_thr_ns);
 void ged_set_all_apo_thr_ns_nolock(unsigned long long apo_thr_ns)
 {
 	g_apo_thr_ns = apo_thr_ns;

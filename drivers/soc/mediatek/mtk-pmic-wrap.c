@@ -3086,7 +3086,7 @@ static void pwrap_reenable_pmic_logging(void)
 
 }
 
-void pwrap_dump_all_register(void)
+static void pwrap_dump_all_register(void)
 {
 	unsigned int rdata = 0;
 
@@ -3339,6 +3339,7 @@ static void pwrap_sw_monitor_clr(void)
 	}
 }
 
+void pwrap_dump_and_recovery(void);
 void pwrap_dump_and_recovery(void)
 {
 	pwrap_dump_ap_register();
@@ -3562,6 +3563,7 @@ static int pwrap_read32(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 	return 0;
 }
 
+int pwrap_read_hal(struct pmic_wrapper *wrp, u32 adr, u32 *rdata);
 int pwrap_read_hal(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 {
 	return wrp->slave->pwrap_read(wrp, adr, rdata);
@@ -3622,6 +3624,7 @@ static int pwrap_write32(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 	return 0;
 }
 
+int pwrap_write_hal(struct pmic_wrapper *wrp, u32 adr, u32 wdata);
 int pwrap_write_hal(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 {
 	return wrp->slave->pwrap_write(wrp, adr, wdata);
@@ -4044,7 +4047,7 @@ static int pwrap_mt8183_init_soc_specific(struct pmic_wrapper *wrp)
 	return 0;
 }
 
-void wake_up_pwrap(void)
+static void wake_up_pwrap(void)
 {
 	dev_notice(wrp->dev, "[PWRAP] %s\n", __func__);
 	if (pwrap_thread_handle != NULL) {
@@ -4057,6 +4060,7 @@ void wake_up_pwrap(void)
 	}
 }
 
+int pwrap_thread_kthread(void *x);
 int pwrap_thread_kthread(void *x)
 {
 	dev_notice(wrp->dev, "[PWRAP] enter kernel thread\n");
@@ -5015,6 +5019,7 @@ EXPORT_SYMBOL_GPL(pwrap_node_to_regmap);
 /* [2]: CPU IRQ status in PMIC2 */
 /* [3]: RESERVED */
 /********************************************************************/
+u32 pmic_wrap_eint_status(void);
 u32 pmic_wrap_eint_status(void)
 {
 	dev_notice(wrp->dev,
@@ -5031,6 +5036,7 @@ EXPORT_SYMBOL(pmic_wrap_eint_status);
 /* [3]: RESERVED */
 /* para: offset is shift of clear bit which needs to clear */
 /********************************************************************/
+void pmic_wrap_eint_clr(int offset);
 void pmic_wrap_eint_clr(int offset)
 {
 	dev_notice(wrp->dev, "%s set value(W1C): %d\n", __func__, offset);

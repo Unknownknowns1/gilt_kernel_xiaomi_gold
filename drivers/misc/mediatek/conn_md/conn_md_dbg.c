@@ -148,6 +148,7 @@ int conn_md_dbg_init(void)
 
 }
 
+int conn_md_dbg_deinit(void);
 int conn_md_dbg_deinit(void)
 {
 

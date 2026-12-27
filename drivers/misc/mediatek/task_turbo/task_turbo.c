@@ -1859,7 +1859,7 @@ static void init_turbo_attr(struct task_struct *p)
 	turbo_data->throttle_time_backup = 0;
 }
 
-int get_turbo_feats(void)
+static int get_turbo_feats(void)
 {
 	return task_turbo_feats;
 }
@@ -2325,6 +2325,7 @@ static void sys_set_turbo_task(struct task_struct *p)
 	add_turbo_list(p);
 }
 
+int init_cpu_time(void);
 int init_cpu_time(void)
 {
 	int i;
@@ -2369,7 +2370,7 @@ err_cur_wall_time:
 	return -ENOMEM;
 }
 
-int init_tt_input_handler(void)
+static int init_tt_input_handler(void)
 {
 	cur_touch_time = 0;
 	cur_touch_down_time = 0;

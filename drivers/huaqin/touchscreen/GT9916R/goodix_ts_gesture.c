@@ -409,6 +409,7 @@ static int gsx_gesture_before_resume(struct goodix_ts_core *cd,
 /* N17 code for HQ-291091 by jiangyue at 2023/6/2 start */
 #define	WAKEUP_OFF	0x04
 #define	WAKEUP_ON	0x05
+int gsx_gesture_switch(struct input_dev *dev, unsigned int type, unsigned int code, int value);
 int gsx_gesture_switch(struct input_dev *dev, unsigned int type, unsigned int code, int value)
 {
 	if (type == EV_SYN && code == SYN_CONFIG) {

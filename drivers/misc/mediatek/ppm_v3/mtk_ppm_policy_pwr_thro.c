@@ -123,6 +123,7 @@ end:
 #endif
 
 #ifndef DISABLE_LOW_BATTERY_PROTECT
+void ppm_pwrthro_low_bat_protect(enum LOW_BATTERY_LEVEL_TAG level, void *data);
 void ppm_pwrthro_low_bat_protect(enum LOW_BATTERY_LEVEL_TAG level, void *data)
 {
 	unsigned int limited_power = ~0;

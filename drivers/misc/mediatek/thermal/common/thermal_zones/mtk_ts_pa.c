@@ -562,6 +562,7 @@ static const struct proc_ops mtktspa_fops = {
 };
 
 #if Feature_Thro_update
+int pa_mobile_tx_thro_read(struct seq_file *m, void *v);
 int pa_mobile_tx_thro_read(struct seq_file *m, void *v)
 {
 	seq_printf(m, "%lu\n", tx_throughput);
@@ -624,7 +625,7 @@ static void mtkts_pa_start_thermal_timer(void)
 }
 
 
-int mtktspa_register_cooler(void)
+static int mtktspa_register_cooler(void)
 {
 	/* cooling devices */
 	cl_dev_sysrst = mtk_thermal_cooling_device_register(
@@ -648,7 +649,7 @@ static int mtktspa_register_thermal(void)
 	return 0;
 }
 
-void mtktspa_unregister_cooler(void)
+static void mtktspa_unregister_cooler(void)
 {
 	if (cl_dev_sysrst) {
 		mtk_thermal_cooling_device_unregister(cl_dev_sysrst);

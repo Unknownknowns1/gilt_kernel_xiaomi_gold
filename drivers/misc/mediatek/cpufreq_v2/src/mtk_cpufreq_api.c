@@ -113,6 +113,7 @@ void mt_cpufreq_ctrl_cci_volt(unsigned int volt)
 }
 EXPORT_SYMBOL(mt_cpufreq_ctrl_cci_volt);
 
+int mt_cpufreq_set_iccs_frequency_by_cluster(int en, unsigned int cluster_id, unsigned int freq);
 int mt_cpufreq_set_iccs_frequency_by_cluster(int en, unsigned int cluster_id,
 	unsigned int freq)
 {
@@ -465,6 +466,7 @@ unsigned int mt_cpufreq_get_cpu_level(void)
 }
 EXPORT_SYMBOL(mt_cpufreq_get_cpu_level);
 #ifdef DFD_WORKAROUND
+void dfd_workaround(void);
 void dfd_workaround(void)
 {
 	_dfd_workaround();

@@ -71,7 +71,7 @@ static struct perf_event_attr pmu_e8_event_attr = {
 static unsigned long long stall_val[4];
 static int stall_val_dbg;
 
-int ppm_perf_event_read_local(struct perf_event *ev, u64 *value)
+static int ppm_perf_event_read_local(struct perf_event *ev, u64 *value)
 {
 	return perf_event_read_local(ev, value, NULL, NULL);
 }
@@ -517,6 +517,7 @@ static unsigned int ppm_get_core_cpi_locked(unsigned int cpu)
 	return (val[1] * 100) / val[0];
 }
 
+void stall_val_dbg_enable(int enable);
 void stall_val_dbg_enable(int enable)
 {
 	ppm_lock(&cpi_lock);
@@ -524,6 +525,7 @@ void stall_val_dbg_enable(int enable)
 	ppm_unlock(&cpi_lock);
 }
 
+void stall_pmu_enable(int enable);
 void stall_pmu_enable(int enable)
 {
 	int cpu;

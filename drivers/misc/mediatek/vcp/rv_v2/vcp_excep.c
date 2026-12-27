@@ -244,6 +244,7 @@ void vcp_dump_last_regs(int mmup_enable)
 		mmup_do_tbufdump_RV33();
 }
 
+void vcp_do_tbufdump_RV33(void);
 void vcp_do_tbufdump_RV33(void)
 {
 	uint32_t tmp, index, offset, wbuf_ptr;
@@ -260,6 +261,7 @@ void vcp_do_tbufdump_RV33(void)
 	}
 }
 
+void vcp_do_tbufdump_RV55(void);
 void vcp_do_tbufdump_RV55(void)
 {
 	uint32_t tmp, tmp1, index, offset, wbuf_ptr, wbuf1_ptr;

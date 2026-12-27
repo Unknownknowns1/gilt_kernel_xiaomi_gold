@@ -449,7 +449,7 @@ void cmdq_print_trace(char *fmt, ...)
 }
 EXPORT_SYMBOL(cmdq_print_trace);
 
-int cmdq_hw_trace_set(const char *val, const struct kernel_param *kp)
+static int cmdq_hw_trace_set(const char *val, const struct kernel_param *kp)
 {
 	struct cmdq_hw_trace_bit bit;
 	struct cmdq *cmdq;
@@ -1035,6 +1035,7 @@ static void cmdq_thread_resume(struct cmdq_thread *thread)
 			__func__, cmdq->hwid, thread->idx);
 }
 
+int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread);
 int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
 	u32 warm_reset;
@@ -1325,7 +1326,7 @@ void cmdq_init_cmds(void *dev_cmdq)
 	cmdq_trace_ex_end();
 }
 
-void cmdq_thread_pause(struct cmdq_thread *thread, bool lock)
+static void cmdq_thread_pause(struct cmdq_thread *thread, bool lock)
 {
 	struct cmdq *cmdq;
 	unsigned long flags;
@@ -3384,6 +3385,7 @@ static void cmdq_config_init_buf(struct device *dev, struct cmdq *cmdq)
 		va[cmdq->tokens[i] * 2] = 0x80010000;
 }
 
+int cmdq_iommu_fault_callback(int port, dma_addr_t mva, void *cb_data);
 int cmdq_iommu_fault_callback(int port, dma_addr_t mva, void *cb_data)
 {
 	struct cmdq *cmdq = (struct cmdq *)cb_data;

@@ -51,7 +51,7 @@ static void dcm_get_default(void)
 	mutex_unlock(&dcm_lock);
 }
 
-void dcm_set_state(unsigned int type, int state)
+static void dcm_set_state(unsigned int type, int state)
 {
 	struct DCM *dcm;
 

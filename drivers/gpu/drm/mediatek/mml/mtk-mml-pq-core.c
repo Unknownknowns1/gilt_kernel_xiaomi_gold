@@ -103,7 +103,7 @@ static struct mml_pq_dev_data *dev_data[MML_MAX_OUTPUTS];
 
 #define MML_CLARITY_RB_ENG_NUM (2)
 
-int check_pq_buf_limit(u32 buffer_num,int default_buf_limit)
+static int check_pq_buf_limit(u32 buffer_num,int default_buf_limit)
 {
 	int exceed_flag = 0;
 	int buf_limit;
@@ -590,7 +590,7 @@ void mml_pq_put_readback_buffer(struct mml_task *task, u8 pipe,
 	*hist = NULL;
 }
 
-void get_dma_buffer(struct mml_task *task, u8 pipe,
+static void get_dma_buffer(struct mml_task *task, u8 pipe,
 	struct device *dev, struct mml_pq_dma_buffer **buf, u32 size)
 {
 	struct mml_pq_dma_buffer *temp_buffer = NULL;
@@ -650,7 +650,7 @@ void get_dma_buffer(struct mml_task *task, u8 pipe,
 		dma_buf_num, size);
 }
 
-void put_dma_buffer(struct mml_task *task, u8 pipe,
+static void put_dma_buffer(struct mml_task *task, u8 pipe,
 	struct device *dev, struct mml_pq_dma_buffer **buf, u32 size)
 {
 	struct mutex *list_lock = NULL;

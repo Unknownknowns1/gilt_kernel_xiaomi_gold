@@ -45,14 +45,14 @@ inline unsigned int get_num_higher_prio_vip(int cpu, int vip_prio)
 	return sum_num;
 }
 
-struct task_struct *vts_to_ts(struct vip_task_struct *vts)
+static struct task_struct *vts_to_ts(struct vip_task_struct *vts)
 {
 	struct mtk_task *mts = container_of(vts, struct mtk_task, vip_task);
 	struct task_struct *ts = mts_to_ts(mts);
 	return ts;
 }
 
-pid_t list_head_to_pid(struct list_head *lh)
+static pid_t list_head_to_pid(struct list_head *lh)
 {
 	int cpu;
 	pid_t pid;
@@ -78,7 +78,7 @@ void turn_off_vip_in_gh(void)
 }
 EXPORT_SYMBOL_GPL(turn_off_vip_in_gh);
 
-struct cpumask find_min_num_vip_cpus_slow(int vip_prio, struct cpumask *allowed_cpu_mask_for_slow)
+static struct cpumask find_min_num_vip_cpus_slow(int vip_prio, struct cpumask *allowed_cpu_mask_for_slow)
 {
 	int cpu, num_same_vip, num_higher_vip, min_num_same_vip = UINT_MAX, min_num_higher_vip = UINT_MAX;
 	struct cpumask vip_candidate;
@@ -278,12 +278,14 @@ struct task_struct *next_vip_runnable_in_cpu(struct rq *rq, int type)
 }
 
 bool balance_vvip_overutilied;
+void turn_on_vvip_balance_overutilized(void);
 void turn_on_vvip_balance_overutilized(void)
 {
 	balance_vvip_overutilied = true;
 }
 EXPORT_SYMBOL_GPL(turn_on_vvip_balance_overutilized);
 
+void turn_off_vvip_balance_overutilized(void);
 void turn_off_vvip_balance_overutilized(void)
 {
 	balance_vvip_overutilied = false;
@@ -291,12 +293,14 @@ void turn_off_vvip_balance_overutilized(void)
 EXPORT_SYMBOL_GPL(turn_off_vvip_balance_overutilized);
 
 bool balance_vip_overutilized;
+void turn_on_vip_balance_overutilized(void);
 void turn_on_vip_balance_overutilized(void)
 {
 	balance_vip_overutilized = true;
 }
 EXPORT_SYMBOL_GPL(turn_on_vip_balance_overutilized);
 
+void turn_off_vip_balance_overutilized(void);
 void turn_off_vip_balance_overutilized(void)
 {
 	balance_vip_overutilized = false;
@@ -381,7 +385,7 @@ static inline unsigned int vip_task_limit(struct task_struct *p)
 	return vts->throttle_time;
 }
 
-void check_vip_num(struct rq *rq)
+static void check_vip_num(struct rq *rq)
 {
 	struct vip_rq *vrq = &per_cpu(vip_rq, cpu_of(rq));
 	int vip_prio = 0;
@@ -478,7 +482,7 @@ static void deactivate_vip_task(struct task_struct *p, struct rq *rq)
 	}
 }
 
-void __set_group_vip_prio(struct task_group *tg, unsigned int prio)
+static void __set_group_vip_prio(struct task_group *tg, unsigned int prio)
 {
 	struct vip_task_group *vtg;
 
@@ -489,6 +493,7 @@ void __set_group_vip_prio(struct task_group *tg, unsigned int prio)
 	vtg->threshold = prio;
 }
 
+int unset_group_vip_prio(unsigned int cpuctl_id);
 int unset_group_vip_prio(unsigned int cpuctl_id)
 {
 	struct task_group *tg = search_tg_by_cpuctl_id(cpuctl_id);
@@ -501,7 +506,7 @@ int unset_group_vip_prio(unsigned int cpuctl_id)
 }
 EXPORT_SYMBOL_GPL(unset_group_vip_prio);
 
-void set_group_vip_prio_by_name(char *group_name, unsigned int prio)
+static void set_group_vip_prio_by_name(char *group_name, unsigned int prio)
 {
 	struct task_group *tg = search_tg_by_name(group_name);
 
@@ -565,7 +570,7 @@ void unset_background_vip(void)
 EXPORT_SYMBOL_GPL(unset_background_vip);
 /* end of background interface */
 
-int get_group_threshold(struct task_struct *p)
+static int get_group_threshold(struct task_struct *p)
 {
 	struct cgroup_subsys_state *css = task_css(p, cpu_cgrp_id);
 	struct task_group *tg = container_of(css, struct task_group, css);
@@ -577,7 +582,7 @@ int get_group_threshold(struct task_struct *p)
 	return -1;
 }
 
-bool is_VIP_task_group(struct task_struct *p)
+static bool is_VIP_task_group(struct task_struct *p)
 {
 	if (p->prio <= get_group_threshold(p))
 		return true;
@@ -599,7 +604,7 @@ void unset_ls_task_vip(void)
 EXPORT_SYMBOL_GPL(unset_ls_task_vip);
 /* end of ls vip interface */
 
-bool is_VIP_latency_sensitive(struct task_struct *p)
+static bool is_VIP_latency_sensitive(struct task_struct *p)
 {
 	if (is_task_latency_sensitive(p) && p->prio <= ls_vip_threshold)
 		return true;
@@ -845,7 +850,7 @@ out:
 }
 EXPORT_SYMBOL(unset_tgid_vip);
 
-bool is_VIP_tgid(struct task_struct *p)
+static bool is_VIP_tgid(struct task_struct *p)
 {
 	int slot_id = 0;
 
@@ -869,7 +874,7 @@ void turn_off_tgid_vip(void)
 }
 EXPORT_SYMBOL(turn_off_tgid_vip);
 
-int tgid_vip_on(void)
+static int tgid_vip_on(void)
 {
 	return tgid_vip_status;
 }
@@ -1078,7 +1083,7 @@ static void account_vip_runtime(struct rq *rq, struct task_struct *curr)
 	insert_vip_task(rq, vts, false, true, NOT_VIP);
 }
 
-void vip_check_preempt_wakeup(void *unused, struct rq *rq, struct task_struct *p,
+static void vip_check_preempt_wakeup(void *unused, struct rq *rq, struct task_struct *p,
 				bool *preempt, bool *nopreempt, int wake_flags,
 				struct sched_entity *se, struct sched_entity *pse)
 {
@@ -1129,7 +1134,7 @@ preempt:
 	*preempt = true;
 }
 
-void vip_cfs_tick(struct rq *rq)
+static void vip_cfs_tick(struct rq *rq)
 {
 	struct vip_rq *vrq = &per_cpu(vip_rq, cpu_of(rq));
 	struct vip_task_struct *vts;
@@ -1156,12 +1161,12 @@ out:
 	rq_unlock(rq, &rf);
 }
 
-void vip_lb_tick(struct rq *rq)
+static void vip_lb_tick(struct rq *rq)
 {
 	vip_cfs_tick(rq);
 }
 
-void vip_scheduler_tick(void *unused, struct rq *rq)
+static void vip_scheduler_tick(void *unused, struct rq *rq)
 {
 	struct task_struct *p = rq->curr;
 
@@ -1182,7 +1187,7 @@ void vip_scheduler_tick(void *unused, struct rq *rq)
 	for (; se; se = NULL)
 #endif
 
-void vip_replace_next_task_fair(void *unused, struct rq *rq, struct task_struct **p,
+static void vip_replace_next_task_fair(void *unused, struct rq *rq, struct task_struct **p,
 				struct task_struct *prev)
 {
 	struct vip_rq *vrq = &per_cpu(vip_rq, cpu_of(rq));
@@ -1206,7 +1211,7 @@ void vip_replace_next_task_fair(void *unused, struct rq *rq, struct task_struct 
 }
 
 __no_kcsan
-void vip_dequeue_task(void *unused, struct rq *rq, struct task_struct *p, int flags,
+static void vip_dequeue_task(void *unused, struct rq *rq, struct task_struct *p, int flags,
 		      bool *dequeue_task_result)
 {
 	struct vip_task_struct *vts = &(mtk_task_get(p))->vip_task;
@@ -1233,7 +1238,7 @@ inline bool vip_fair_task(struct task_struct *p)
 	return p->prio >= MAX_RT_PRIO && !is_idle_task(p);
 }
 
-void init_vip_task_struct(struct task_struct *p)
+static void init_vip_task_struct(struct task_struct *p)
 {
 	struct vip_task_struct *vts = &(mtk_task_get(p))->vip_task;
 
@@ -1248,7 +1253,7 @@ void init_vip_task_struct(struct task_struct *p)
 	vts->throttle_time = VIP_TIME_LIMIT_DEFAULT;
 }
 
-void init_task_gear_hints(struct task_struct *p)
+static void init_task_gear_hints(struct task_struct *p)
 {
 	struct task_gear_hints *ghts = &(mtk_task_get(p))->gear_hints;
 
@@ -1263,7 +1268,7 @@ static void vip_new_tasks(void *unused, struct task_struct *new)
 	init_task_gear_hints(new);
 }
 
-void __init_vip_group(struct cgroup_subsys_state *css)
+static void __init_vip_group(struct cgroup_subsys_state *css)
 {
 	struct task_group *tg = container_of(css, struct task_group, css);
 	struct vip_task_group *vtg = &((struct mtk_tg *) tg->android_vendor_data1)->vtg;
@@ -1277,7 +1282,7 @@ static void vip_rvh_cpu_cgroup_online(void *unused, struct cgroup_subsys_state *
 	_init_tg_mask(css);
 }
 
-void init_vip_group(void)
+static void init_vip_group(void)
 {
 	struct cgroup_subsys_state *css = &root_task_group.css;
 	struct cgroup_subsys_state *top_css = css;
@@ -1290,7 +1295,7 @@ void init_vip_group(void)
 }
 
 DEFINE_PER_CPU(struct task_struct *, runnable_vip);
-void vip_push_runnable(struct rq *src_rq)
+static void vip_push_runnable(struct rq *src_rq)
 {
 	int this_cpu = cpu_of(src_rq);
 	int new_cpu = -1;
@@ -1369,7 +1374,7 @@ void vip_sched_switch(struct task_struct *prev, struct task_struct *next, struct
 	queue_balance_callback(rq, &per_cpu(vip_push_head, rq->cpu), vip_push_runnable);
 }
 
-void register_vip_hooks(void)
+static void register_vip_hooks(void)
 {
 	int ret = 0;
 

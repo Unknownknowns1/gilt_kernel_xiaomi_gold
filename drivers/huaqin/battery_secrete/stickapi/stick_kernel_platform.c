@@ -89,6 +89,7 @@ int stick_platform_init (void)
 	return 0;
 }
 
+void stick_platform_wake (void);
 void stick_platform_wake (void)
 {
 	// nothing special

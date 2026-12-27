@@ -516,6 +516,7 @@ EXPORT_SYMBOL(mtk_emimpu_prehandle_register);
  *
  * Return 0 for success, -EINVAL for fail
  */
+int mtk_emimpu_postclear_register(emimpu_post_clear clear_func);
 int mtk_emimpu_postclear_register(emimpu_post_clear clear_func)
 {
 	struct emi_mpu *mpu;
@@ -630,6 +631,7 @@ EXPORT_SYMBOL(mtk_clear_md_violation);
  *
  * Return 0 for success, -EINVAL for fail
  */
+int mtk_emimpu_debugdump_register(emimpu_debug_dump debug_func);
 int mtk_emimpu_debugdump_register(emimpu_debug_dump debug_func)
 {
 	struct emimpu_dbg_cb *targ_dbg_cb;

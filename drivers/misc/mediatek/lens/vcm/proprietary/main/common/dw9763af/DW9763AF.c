@@ -255,6 +255,7 @@ int DW9763AF_Release(struct inode *a_pstInode, struct file *a_pstFile)
 	LOG_INF("End\n");
 	return 0;
 }
+int DW9763AF_PowerDown(struct i2c_client *pstAF_I2Cclient, int *pAF_Opened);
 int DW9763AF_PowerDown(struct i2c_client *pstAF_I2Cclient,
 			int *pAF_Opened)
 {

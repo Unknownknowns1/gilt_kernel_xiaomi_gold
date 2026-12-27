@@ -222,7 +222,7 @@ static int mdw_queue_deadline_delete(struct mdw_ap_sc *sc, void *q)
 	return -EINVAL;
 }
 
-void mdw_queue_deadline_destroy(void *q)
+static void mdw_queue_deadline_destroy(void *q)
 {
 	struct deadline_root *root = (struct deadline_root *)q;
 

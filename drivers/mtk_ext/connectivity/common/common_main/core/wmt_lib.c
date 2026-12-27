@@ -1186,7 +1186,7 @@ VOID wmt_lib_sdio_reg_rw_cb(PF_WMT_SDIO_DEBUG reg_rw_cb)
 	sdio_reg_rw = reg_rw_cb;
 }
 
-UINT32 wmt_lib_wait_event_checker(P_OSAL_THREAD pThread)
+static UINT32 wmt_lib_wait_event_checker(P_OSAL_THREAD pThread)
 {
 	P_DEV_WMT pDevWmt;
 
@@ -1198,7 +1198,7 @@ UINT32 wmt_lib_wait_event_checker(P_OSAL_THREAD pThread)
 	return 0;
 }
 
-UINT32 wmt_lib_worker_wait_event_checker(P_OSAL_THREAD pThread)
+static UINT32 wmt_lib_worker_wait_event_checker(P_OSAL_THREAD pThread)
 {
 	P_DEV_WMT pDevWmt;
 

@@ -105,6 +105,7 @@ static struct m4u_port_larbX_cam m4u_port;
 struct dentry *cam_qos_dbg_root;
 #endif
 
+void mtk_pmqos_remove(enum ISP_IRQ_TYPE_ENUM module);
 void mtk_pmqos_remove(enum ISP_IRQ_TYPE_ENUM module)
 {
 	switch (module) {
@@ -128,6 +129,7 @@ void mtk_pmqos_remove(enum ISP_IRQ_TYPE_ENUM module)
 }
 
 /* if module and portID are valid, return true. */
+bool check_module_and_portID(enum ISP_IRQ_TYPE_ENUM module, u32 portID);
 bool check_module_and_portID(enum ISP_IRQ_TYPE_ENUM module, u32 portID)
 {
 	if (IS_2RAW_PLATFORM(g_cam_qos_platform_id)) {
@@ -165,6 +167,7 @@ bool check_module_and_portID(enum ISP_IRQ_TYPE_ENUM module, u32 portID)
 	return true;
 }
 
+void mtk_pmqos_add(struct device *dev, enum ISP_IRQ_TYPE_ENUM module, u32 portID);
 void mtk_pmqos_add(struct device *dev, enum ISP_IRQ_TYPE_ENUM module, u32 portID)
 {
 	unsigned int slave_common_id;
@@ -642,6 +645,7 @@ void mtk_pmqos_add(struct device *dev, enum ISP_IRQ_TYPE_ENUM module, u32 portID
 	}
 }
 
+void mtk_pmqos_set(enum ISP_IRQ_TYPE_ENUM module, u32 portID, struct ISP_BW bw);
 void mtk_pmqos_set(enum ISP_IRQ_TYPE_ENUM module, u32 portID, struct ISP_BW bw)
 {
 	if (IS_2RAW_PLATFORM(g_cam_qos_platform_id)) {
@@ -761,6 +765,7 @@ void mtk_pmqos_set(enum ISP_IRQ_TYPE_ENUM module, u32 portID, struct ISP_BW bw)
 	}
 }
 
+void mtk_pmqos_clr(enum ISP_IRQ_TYPE_ENUM module);
 void mtk_pmqos_clr(enum ISP_IRQ_TYPE_ENUM module)
 {
 	unsigned short portID = 0;
@@ -812,6 +817,7 @@ void mtk_pmqos_clr(enum ISP_IRQ_TYPE_ENUM module)
 }
 
 
+unsigned int mtk_dfs_get_cur_freq(void);
 unsigned int mtk_dfs_get_cur_freq(void)
 {
 	/* dev_pm_opp_find_freq_ceil_by_volt is not supported since kernel-6.1.

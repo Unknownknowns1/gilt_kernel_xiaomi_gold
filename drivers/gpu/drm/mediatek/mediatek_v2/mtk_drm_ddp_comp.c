@@ -253,7 +253,7 @@ static void mtk_write_cpu_relaxed(void __iomem *addr,
 	writel_relaxed(tmp, addr);
 }
 
-void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
+static void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
 		    unsigned int CFG, struct cmdq_pkt *handle)
 {
 	/* If bpc equal to 0, the dithering function didn't be enabled */

@@ -307,7 +307,7 @@ inline uint32_t dsp_get_num_messages_in_queue(
  */
 
 
-int ipi_queue_init_by_dsp(uint32_t dsp_id)
+static int ipi_queue_init_by_dsp(uint32_t dsp_id)
 {
 	struct dsp_msg_queue_t *msg_queue = NULL;
 
@@ -378,6 +378,7 @@ int dsp_dispatch_ipi_handler_to_queue_wrap(
 	return ret;
 }
 
+void audio_ipi_queue_dump_worker(struct work_struct *work);
 void audio_ipi_queue_dump_worker(struct work_struct *work)
 {
 	struct dump_ipi_worker_t *wk = container_of(work, struct dump_ipi_worker_t, work);

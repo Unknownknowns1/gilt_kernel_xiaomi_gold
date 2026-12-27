@@ -427,7 +427,7 @@ struct CRTC_MMP_Events *get_crtc_mmp_events(unsigned long id)
 
 #define DISP_PAGE_MASK 0xfffL
 
-int mtk_drm_check_fmt(unsigned int fmt, struct mmp_metadata_bitmap_t *bitmap)
+static int mtk_drm_check_fmt(unsigned int fmt, struct mmp_metadata_bitmap_t *bitmap)
 {
 	switch (fmt) {
 	case DRM_FORMAT_RGB565:
@@ -481,6 +481,7 @@ int mtk_drm_check_fmt(unsigned int fmt, struct mmp_metadata_bitmap_t *bitmap)
 	}
 }
 
+void *mtk_drm_buffer_map_kernel(struct drm_framebuffer *fb, struct iosys_map *map);
 void *mtk_drm_buffer_map_kernel(struct drm_framebuffer *fb, struct iosys_map *map)
 {
 	struct drm_gem_object *gem_obj = NULL;
@@ -516,6 +517,7 @@ void *mtk_drm_buffer_map_kernel(struct drm_framebuffer *fb, struct iosys_map *ma
 	return dma_va;
 }
 
+int mtk_drm_buffer_unmap_kernel(struct drm_framebuffer *fb, struct iosys_map *map);
 int mtk_drm_buffer_unmap_kernel(struct drm_framebuffer *fb, struct iosys_map *map)
 {
 	struct drm_gem_object *gem_obj;

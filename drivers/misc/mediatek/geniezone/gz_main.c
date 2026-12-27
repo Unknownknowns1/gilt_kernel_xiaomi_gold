@@ -875,7 +875,7 @@ us_map_fail:
 	return cret;
 }
 
-int gz_adjust_task_attr(struct trusty_task_attr *manual_task_attr)
+static int gz_adjust_task_attr(struct trusty_task_attr *manual_task_attr)
 {
 	if (IS_ERR_OR_NULL(tz_system_dev)) {
 		KREE_ERR("GZ KREE is still not initialized!\n");
@@ -885,7 +885,7 @@ int gz_adjust_task_attr(struct trusty_task_attr *manual_task_attr)
 	return trusty_adjust_task_attr(tz_system_dev->dev.parent, manual_task_attr);
 }
 
-TZ_RESULT gz_manual_adjust_trusty_wq_attr(void __user *user_req)
+static TZ_RESULT gz_manual_adjust_trusty_wq_attr(void __user *user_req)
 {
 	int err;
 	char str[32];

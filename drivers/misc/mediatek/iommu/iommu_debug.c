@@ -2156,6 +2156,7 @@ static void mtk_iommu_mrdump(const char *fmt, ...)
 	iommu_mrdump_size += len;
 }
 
+void get_iommu_mrdump_buffer(unsigned long *vaddr, unsigned long *size);
 void get_iommu_mrdump_buffer(unsigned long *vaddr, unsigned long *size)
 {
 	if (!iommu_mrdump_buffer) {
@@ -2624,6 +2625,7 @@ static char *generate_trace_info(const unsigned long *entries,
 	return trace_info;
 }
 
+void mtk_iova_add_trace_info(struct iova_info *iova_buf);
 void mtk_iova_add_trace_info(struct iova_info *iova_buf)
 {
 	unsigned long stack_entries[SMMU_STACK_DEPTH];
@@ -2649,6 +2651,7 @@ static void mtk_iova_del_trace_info(struct iova_info *iova_buf)
 /*
  * For ktf test case alloc_iova_in_rbtree
  */
+int __maybe_unused test_check_iova_count_in_rbtree(void);
 int __maybe_unused test_check_iova_count_in_rbtree(void)
 {
 	struct rb_root *root = &iova_list.iova_rb_root;

@@ -276,6 +276,7 @@ static void mtk_ccu_set_log_memory_address(struct mtk_ccu *ccu)
 	ccu->log_info[3].va = ccu->log_info[0].va;
 }
 
+int mtk_ccu_sw_hw_reset(struct mtk_ccu *ccu);
 int mtk_ccu_sw_hw_reset(struct mtk_ccu *ccu)
 {
 	uint32_t duration = 0;

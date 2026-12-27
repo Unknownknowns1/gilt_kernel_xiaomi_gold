@@ -176,7 +176,7 @@ static void c3d_relay(struct mml_comp *comp, struct cmdq_pkt *pkt,
 	}
 }
 
-s32 c3d_tile_prepare(struct mml_comp *comp, struct mml_task *task,
+static s32 c3d_tile_prepare(struct mml_comp *comp, struct mml_task *task,
 	struct mml_comp_config *ccfg,
 	struct tile_func_block *func,
 	union mml_tile_data *data)

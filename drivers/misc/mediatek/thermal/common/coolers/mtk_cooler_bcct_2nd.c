@@ -1035,6 +1035,7 @@ static const struct proc_ops _cl_x_chrlmt_fops = {
 };
 
 
+int mtk_cooler_is_abcct_2nd_unlimit(void);
 int mtk_cooler_is_abcct_2nd_unlimit(void)
 {
 	return (cl_abcct_2nd_state == 0 &&  cl_abcct_2nd_lcmoff_state == 0) ?

@@ -48,6 +48,7 @@ static LIST_HEAD(info_pool_head);
 static DEFINE_MUTEX(_disp_fence_mutex);
 static DEFINE_MUTEX(fence_buffer_mutex);
 
+void mtk_fence_log_enable(bool enable);
 void mtk_fence_log_enable(bool enable)
 {
 	mtk_fence_on = enable;
@@ -197,6 +198,7 @@ disp_get_session_sync_info(unsigned int session_id)
 	return _get_session_sync_info(session_id);
 }
 
+struct mtk_fence_info *_disp_sync_get_sync_info(unsigned int session_id, unsigned int timeline_id);
 struct mtk_fence_info *_disp_sync_get_sync_info(unsigned int session_id,
 						unsigned int timeline_id)
 {

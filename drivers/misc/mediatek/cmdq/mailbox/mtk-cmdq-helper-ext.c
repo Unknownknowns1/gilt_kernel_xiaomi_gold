@@ -205,6 +205,7 @@ struct cmdq_flush_item {
 };
 
 #if IS_ENABLED(CONFIG_VIRTIO_CMDQ)
+bool is_virtio_client(struct cmdq_client *cl);
 bool is_virtio_client(struct cmdq_client *cl)
 {
 	struct cmdq_thread *thread = cl->chan->con_priv;
@@ -214,10 +215,12 @@ bool is_virtio_client(struct cmdq_client *cl)
 #endif
 
 #ifdef CMDQ_DCACHE_INVAL
+void __weak dcache_inval_poc(unsigned long start, unsigned long end);
 void __weak dcache_inval_poc(unsigned long start, unsigned long end)
 {
 }
 
+int __weak set_memory_valid(unsigned long addr, int numpages, int enable);
 int __weak set_memory_valid(unsigned long addr, int numpages, int enable)
 {
 	return 0;
@@ -226,7 +229,7 @@ int __weak set_memory_valid(unsigned long addr, int numpages, int enable)
 
 struct mutex buffer_size_mutex;
 
-void cmdq_set_thrd_pkt_buf(struct cmdq_client *client, u32 debug_id, bool add)
+static void cmdq_set_thrd_pkt_buf(struct cmdq_client *client, u32 debug_id, bool add)
 {
 	struct cmdq_thread *thread = cmdq_client_get_thread(client);
 
@@ -243,7 +246,7 @@ void cmdq_set_thrd_pkt_buf(struct cmdq_client *client, u32 debug_id, bool add)
 	}
 }
 
-void cmdq_set_thrd_pkt_id(struct cmdq_pkt *pkt, bool add)
+static void cmdq_set_thrd_pkt_id(struct cmdq_pkt *pkt, bool add)
 {
 	struct cmdq_thread *thread;
 
@@ -338,7 +341,7 @@ char *cmdq_dump_buffer_size_seq(char *buf_start, char *buf_end)
 }
 EXPORT_SYMBOL(cmdq_dump_buffer_size_seq);
 
-void cmdq_set_buffer_size(struct cmdq_client *cl, bool b)
+static void cmdq_set_buffer_size(struct cmdq_client *cl, bool b)
 {
 	s32 hwid, thd;
 
@@ -380,7 +383,7 @@ void cmdq_set_buffer_size(struct cmdq_client *cl, bool b)
 	mutex_unlock(&buffer_size_mutex);
 }
 
-void cmdq_set_pkt_size(struct cmdq_client *cl, bool b)
+static void cmdq_set_pkt_size(struct cmdq_client *cl, bool b)
 {
 	s32 hwid, thd;
 
@@ -2001,7 +2004,7 @@ u32 cmdq_pkt_backup_get(struct cmdq_pkt *pkt, struct cmdq_backup *backup)
 }
 EXPORT_SYMBOL(cmdq_pkt_backup_get);
 
-void cmdq_pkt_reuse_jump(struct cmdq_pkt *pkt, struct cmdq_reuse *reuse)
+static void cmdq_pkt_reuse_jump(struct cmdq_pkt *pkt, struct cmdq_reuse *reuse)
 {
 	struct cmdq_instruction *inst;
 	dma_addr_t cmd_pa;
@@ -3893,6 +3896,7 @@ static void cmdq_pkt_call_item_cb(struct cmdq_flush_item *item)
 }
 #endif
 
+void cmdq_pkt_err_dump_cb(struct cmdq_cb_data data);
 void cmdq_pkt_err_dump_cb(struct cmdq_cb_data data)
 {
 #if IS_ENABLED(CONFIG_MTK_CMDQ_MBOX_EXT)

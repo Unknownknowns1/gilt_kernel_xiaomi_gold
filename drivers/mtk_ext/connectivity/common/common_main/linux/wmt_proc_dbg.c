@@ -244,6 +244,7 @@ static ssize_t wmt_dev_proc_for_aee_write(struct file *filp, const char __user *
 	return 0;
 }
 
+INT32 wmt_dev_proc_for_aee_setup(VOID);
 INT32 wmt_dev_proc_for_aee_setup(VOID)
 {
 #if (LINUX_VERSION_CODE <= KERNEL_VERSION(5, 6, 0))
@@ -269,6 +270,7 @@ INT32 wmt_dev_proc_for_aee_setup(VOID)
 	return 0;
 }
 
+INT32 wmt_dev_proc_for_aee_remove(VOID);
 INT32 wmt_dev_proc_for_aee_remove(VOID)
 {
 	if (gWmtAeeEntry != NULL)

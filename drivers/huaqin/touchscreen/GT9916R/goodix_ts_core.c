@@ -1044,6 +1044,7 @@ int goodix_ts_register_notifier(struct notifier_block *nb)
  * @nb: notifier block to callback on events
  *	see enum ts_notify_event in goodix_ts_core.h
  */
+int goodix_ts_unregister_notifier(struct notifier_block *nb);
 int goodix_ts_unregister_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_unregister(&ts_notifier_list, nb);
@@ -1707,6 +1708,7 @@ static int goodix_ts_pen_dev_config(struct goodix_ts_core *core_data)
 	return 0;
 }
 
+void goodix_ts_input_dev_remove(struct goodix_ts_core *core_data);
 void goodix_ts_input_dev_remove(struct goodix_ts_core *core_data)
 {
 	if (!core_data->input_dev)
@@ -1716,6 +1718,7 @@ void goodix_ts_input_dev_remove(struct goodix_ts_core *core_data)
 	core_data->input_dev = NULL;
 }
 
+void goodix_ts_pen_dev_remove(struct goodix_ts_core *core_data);
 void goodix_ts_pen_dev_remove(struct goodix_ts_core *core_data)
 {
 	if (!core_data->pen_dev)
@@ -2250,6 +2253,7 @@ static void goodix_self_check(struct work_struct *work)
 	}
 }
 
+int goodix_ts_stage2_init(struct goodix_ts_core *cd);
 int goodix_ts_stage2_init(struct goodix_ts_core *cd)
 {
 	int ret;

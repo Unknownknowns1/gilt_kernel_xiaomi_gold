@@ -335,14 +335,14 @@ static struct thermal_cooling_device_ops mtktscharger2_cooling_sysrst_ops = {
 	.set_cur_state = mtktscharger2_sysrst_set_cur_state,
 };
 
-int mtktscharger2_register_cooler(void)
+static int mtktscharger2_register_cooler(void)
 {
 	cl_dev_sysrst = mtk_thermal_cooling_device_register("mtktscharger2-rst",
 				NULL, &mtktscharger2_cooling_sysrst_ops);
 	return 0;
 }
 
-void mtktscharger2_unregister_cooler(void)
+static void mtktscharger2_unregister_cooler(void)
 {
 	if (cl_dev_sysrst) {
 		mtk_thermal_cooling_device_unregister(cl_dev_sysrst);

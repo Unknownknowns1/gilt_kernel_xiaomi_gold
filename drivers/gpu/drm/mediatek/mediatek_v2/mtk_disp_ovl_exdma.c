@@ -518,10 +518,11 @@ static inline struct mtk_disp_ovl_exdma *comp_to_ovl_exdma(struct mtk_ddp_comp *
 	return container_of(comp, struct mtk_disp_ovl_exdma, ddp_comp);
 }
 
-int mtk_ovl_exdma_layer_num(struct mtk_ddp_comp *comp)
+static int mtk_ovl_exdma_layer_num(struct mtk_ddp_comp *comp)
 {
 	return 1;
 }
+resource_size_t mtk_ovl_mmsys_mapping_MT6991(struct mtk_ddp_comp *comp);
 resource_size_t mtk_ovl_mmsys_mapping_MT6991(struct mtk_ddp_comp *comp)
 {
 	struct mtk_drm_private *priv = comp->mtk_crtc->base.dev->dev_private;
@@ -555,6 +556,7 @@ resource_size_t mtk_ovl_mmsys_mapping_MT6991(struct mtk_ddp_comp *comp)
 	}
 }
 
+unsigned int mtk_ovl_sys_mapping_MT6991(struct mtk_ddp_comp *comp);
 unsigned int mtk_ovl_sys_mapping_MT6991(struct mtk_ddp_comp *comp)
 {
 	switch (comp->id) {
@@ -586,6 +588,7 @@ unsigned int mtk_ovl_sys_mapping_MT6991(struct mtk_ddp_comp *comp)
 	}
 }
 
+unsigned int mtk_ovl_aid_sel_MT6991(struct mtk_ddp_comp *comp);
 unsigned int mtk_ovl_aid_sel_MT6991(struct mtk_ddp_comp *comp)
 {
 	switch (comp->id) {
@@ -736,7 +739,7 @@ static void mtk_ovl_update_hrt_usage(struct mtk_drm_crtc *mtk_crtc,
 	}
 }
 
-int mtk_ovl_exdma_aid_bit(struct mtk_ddp_comp *comp, bool is_ext, int id)
+static int mtk_ovl_exdma_aid_bit(struct mtk_ddp_comp *comp, bool is_ext, int id)
 {
 	if (is_ext)
 		return mtk_ovl_exdma_layer_num(comp) + id;
@@ -1507,7 +1510,7 @@ static unsigned int mtk_crtc_dynamic_WCG_off(struct drm_crtc *crtc)
 /* we want WCG first ==> bri ==> CT                              */
 /* for combination:                                              */
 /* (CT 4x4 matrix) x (bri 4x4 matrix) x (WCG 4x4 matrix) x (RGB) */
-void mtk_ovl_csc_exdma_combination(bool csc_wcg_en, unsigned int ocfbn, s32 *csc,
+static void mtk_ovl_csc_exdma_combination(bool csc_wcg_en, unsigned int ocfbn, s32 *csc,
 	struct mtk_crtc_ovl_csc_config *occ, s32 *csc_final)
 {
 	unsigned int i, j;
@@ -1616,7 +1619,7 @@ void mtk_ovl_csc_exdma_combination(bool csc_wcg_en, unsigned int ocfbn, s32 *csc
 	}
 }
 
-void mtk_ovl_exdma_swap(int *a, int *b)
+static void mtk_ovl_exdma_swap(int *a, int *b)
 {
 	int tmp;
 
@@ -1625,7 +1628,7 @@ void mtk_ovl_exdma_swap(int *a, int *b)
 	*b = tmp;
 }
 
-void mtk_ovl_exdma_transpose(int *matrix, int size)
+static void mtk_ovl_exdma_transpose(int *matrix, int size)
 {
 	int i, j;
 
@@ -1635,7 +1638,7 @@ void mtk_ovl_exdma_transpose(int *matrix, int size)
 				mtk_ovl_exdma_swap(matrix + i * size + j, matrix + j * size + i);
 }
 
-void mtk_ovl_get_ovl_exdma_csc_data(struct drm_crtc *crtc,
+static void mtk_ovl_get_ovl_exdma_csc_data(struct drm_crtc *crtc,
 	struct mtk_plane_state *mtk_plane_state, int *csc_bc_en,
 	struct mtk_crtc_ovl_csc_config *occ)
 {
@@ -3367,7 +3370,7 @@ static void mtk_ovl_exdma_connect(struct mtk_ddp_comp *comp, struct cmdq_pkt *ha
 	DDPINFO("%s,%d\n", __func__, __LINE__);
 }
 
-void mtk_ovl_exdma_cal_golden_setting(bool cfg_dc,
+static void mtk_ovl_exdma_cal_golden_setting(bool cfg_dc,
 				struct mtk_ddp_comp *comp, unsigned int *gs)
 {
 	bool is_dc = cfg_dc;
@@ -4203,7 +4206,7 @@ static int mtk_ovl_exdma_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *hand
 	return ret;
 }
 
-void mtk_ovl_exdma_dump_golden_setting(struct mtk_ddp_comp *comp)
+static void mtk_ovl_exdma_dump_golden_setting(struct mtk_ddp_comp *comp)
 {
 	void __iomem *baddr = comp->regs;
 	unsigned long rg0 = 0, rg1 = 0, rg2 = 0, rg3 = 0, rg4 = 0;
@@ -4844,6 +4847,7 @@ static const struct mtk_ddp_comp_funcs mtk_disp_ovl_exdma_funcs = {
 };
 
 /* TODO: to be refactored */
+int drm_ovl_exdma_tf_cb(int port, unsigned long mva, void *data);
 int drm_ovl_exdma_tf_cb(int port, unsigned long mva, void *data)
 {
 	struct mtk_disp_ovl_exdma *ovl = (struct mtk_disp_ovl_exdma *)data;

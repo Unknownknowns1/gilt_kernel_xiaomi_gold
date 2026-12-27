@@ -968,6 +968,7 @@ static struct mbox_chan *cmdq_bdg_xlate(struct mbox_controller *mbox,
 	return &mbox->chans[idx];
 }
 
+void cmdq_bdg_mmprofile_task_wait(struct mbox_chan *chan, struct cmdq_pkt *pkt);
 void cmdq_bdg_mmprofile_task_wait(struct mbox_chan *chan, struct cmdq_pkt *pkt)
 {
 	struct cmdq_thread *thread = chan->con_priv;

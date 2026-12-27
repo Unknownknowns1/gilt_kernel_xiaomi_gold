@@ -2024,6 +2024,7 @@ static int mtk_spi_runtime_resume(struct device *dev)
 	return 0;
 }
 
+void mtk_spi_set_autosuspend_delay(struct spi_device *spi, int delay_ms);
 void mtk_spi_set_autosuspend_delay(struct spi_device *spi, int delay_ms)
 {
 	struct mtk_spi *mdata = spi_controller_get_devdata(spi->controller);

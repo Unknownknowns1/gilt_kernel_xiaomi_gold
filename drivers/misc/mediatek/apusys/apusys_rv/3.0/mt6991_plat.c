@@ -456,7 +456,7 @@ end:
 }
 
 
-int apu_infra_lock(struct mtk_apu *apu, uint32_t op, enum apu_infra_bit_id id)
+static int apu_infra_lock(struct mtk_apu *apu, uint32_t op, enum apu_infra_bit_id id)
 {
 	uint32_t timeout_cnt = 0;
 	uint32_t timeout = 1000000;
@@ -489,7 +489,7 @@ end:
 }
 
 
-int apu_polling_rpc_pwr_off(struct mtk_apu *apu)
+static int apu_polling_rpc_pwr_off(struct mtk_apu *apu)
 {
 	int timeout_cnt = 0;
 	int timeout = 1200000;
@@ -510,7 +510,7 @@ int apu_polling_rpc_pwr_off(struct mtk_apu *apu)
 }
 
 
-int apu_infra_check_last_pwr_vote(struct mtk_apu *apu, enum apu_infra_bit_id id)
+static int apu_infra_check_last_pwr_vote(struct mtk_apu *apu, enum apu_infra_bit_id id)
 {
 	struct device *dev = apu->dev;
 	int pwr_total_cnt = ioread32(apu->apu_infra + 0xc10);//bit 1~16 for APU use

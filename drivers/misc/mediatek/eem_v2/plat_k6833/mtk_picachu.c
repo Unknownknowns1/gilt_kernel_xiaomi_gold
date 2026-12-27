@@ -332,6 +332,7 @@ static int create_procfs(void)
 	return 0;
 }
 
+phys_addr_t picachu_reserve_mem_get_phys(unsigned int id);
 phys_addr_t picachu_reserve_mem_get_phys(unsigned int id)
 {
 	if (id >= NUMS_MEM_ID) {

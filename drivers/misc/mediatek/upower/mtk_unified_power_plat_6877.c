@@ -334,6 +334,7 @@ void get_original_table(void)
 }
 
 #ifdef SUPPORT_UPOWER_DCONFIG
+void upower_by_doe(void);
 void upower_by_doe(void)
 {
 	struct upower_doe *d = &upower_bank_name;

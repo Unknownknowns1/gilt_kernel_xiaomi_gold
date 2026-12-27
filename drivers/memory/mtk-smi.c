@@ -285,6 +285,7 @@ static unsigned int smi_pd_ctrl_num;
 #if IS_ENABLED(CONFIG_MTK_SMI_DEBUG) && IS_ENABLED(CONFIG_MTK_MME_SUPPORT)
 #define SMI_MME_LOG_SIZE	(160 * 1024)
 
+void smi_mme_init(void);
 void smi_mme_init(void)
 {
 	MME_REGISTER_BUFFER(MME_MODULE_MMSYS, "SMI",
@@ -293,6 +294,7 @@ void smi_mme_init(void)
 
 #define SMI_MME_INFO(fmt, arg...) MME_INFO(MME_MODULE_MMSYS, MME_BUFFER_INDEX_2, fmt, ##arg)
 #else
+void smi_mme_init(void);
 void smi_mme_init(void) {}
 #define SMI_MME_INFO(fmt, arg...)
 #endif
@@ -338,7 +340,7 @@ void mtk_smi_common_bw_set(struct device *dev, const u32 port, const u32 val)
 }
 EXPORT_SYMBOL_GPL(mtk_smi_common_bw_set);
 
-bool is_other_ostd_existed(const u32 value, bool is_write)
+static bool is_other_ostd_existed(const u32 value, bool is_write)
 {
 	bool existed;
 

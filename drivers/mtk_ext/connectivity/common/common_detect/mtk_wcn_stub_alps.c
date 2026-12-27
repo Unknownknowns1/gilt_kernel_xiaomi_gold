@@ -433,6 +433,7 @@ void mtk_wcn_wmt_set_chipid(int chipid)
 }
 EXPORT_SYMBOL(mtk_wcn_wmt_set_chipid);
 
+int mtk_wcn_cmb_stub_do_reset(unsigned int type);
 int mtk_wcn_cmb_stub_do_reset(unsigned int type)
 {
 	if (cmb_stub_do_reset_cb)
@@ -471,6 +472,7 @@ static void mtk_wcn_cmb_sdio_disable_eirq(void)
 	}
 }
 
+irqreturn_t mtk_wcn_cmb_sdio_eirq_handler_stub(int irq, void *data);
 irqreturn_t mtk_wcn_cmb_sdio_eirq_handler_stub(int irq, void *data)
 {
 	if ((mtk_wcn_cmb_sdio_eirq_handler != NULL) && (atomic_read(&sdio_claim_irq_enable_flag) != 0))

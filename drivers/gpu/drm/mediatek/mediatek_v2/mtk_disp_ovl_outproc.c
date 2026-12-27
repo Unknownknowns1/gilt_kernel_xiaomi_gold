@@ -147,12 +147,12 @@ static inline struct mtk_disp_ovl_outproc *comp_to_ovl_outproc(struct mtk_ddp_co
 	return container_of(comp, struct mtk_disp_ovl_outproc, ddp_comp);
 }
 
-int mtk_ovl_outproc_layer_num(struct mtk_ddp_comp *comp)
+static int mtk_ovl_outproc_layer_num(struct mtk_ddp_comp *comp)
 {
 	return 1;
 }
 
-resource_size_t mtk_ovl_outproc_mmsys_mapping_MT6991(struct mtk_ddp_comp *comp)
+static resource_size_t mtk_ovl_outproc_mmsys_mapping_MT6991(struct mtk_ddp_comp *comp)
 {
 	struct mtk_drm_private *priv = comp->mtk_crtc->base.dev->dev_private;
 
@@ -177,6 +177,7 @@ resource_size_t mtk_ovl_outproc_mmsys_mapping_MT6991(struct mtk_ddp_comp *comp)
 	}
 }
 
+unsigned int mtk_ovl_outproc_sys_mapping_MT6991(struct mtk_ddp_comp *comp);
 unsigned int mtk_ovl_outproc_sys_mapping_MT6991(struct mtk_ddp_comp *comp)
 {
 	switch (comp->id) {
@@ -200,7 +201,7 @@ unsigned int mtk_ovl_outproc_sys_mapping_MT6991(struct mtk_ddp_comp *comp)
 	}
 }
 
-unsigned int mtk_ovl_outproc_aid_sel_MT6991(struct mtk_ddp_comp *comp)
+static unsigned int mtk_ovl_outproc_aid_sel_MT6991(struct mtk_ddp_comp *comp)
 {
 	switch (comp->id) {
 	case DDP_COMPONENT_OVL0_OUTPROC0:
@@ -228,6 +229,7 @@ unsigned int mtk_ovl_outproc_aid_sel_MT6991(struct mtk_ddp_comp *comp)
 	}
 }
 
+int mtk_ovl_outproc_aid_bit(struct mtk_ddp_comp *comp, bool is_ext, int id);
 int mtk_ovl_outproc_aid_bit(struct mtk_ddp_comp *comp, bool is_ext, int id)
 {
 	if (is_ext)
@@ -395,7 +397,7 @@ static void mtk_ovl_outproc_layer_off(struct mtk_ddp_comp *comp, unsigned int id
 	DDPDBG("%s+ %s\n", __func__, mtk_dump_comp_str(comp));
 }
 
-void mtk_ovl_outproc_swap(int *a, int *b)
+static void mtk_ovl_outproc_swap(int *a, int *b)
 {
 	int tmp;
 
@@ -404,6 +406,7 @@ void mtk_ovl_outproc_swap(int *a, int *b)
 	*b = tmp;
 }
 
+void mtk_ovl_outproc_transpose(int *matrix, int size);
 void mtk_ovl_outproc_transpose(int *matrix, int size)
 {
 	int i, j;
@@ -619,6 +622,7 @@ static int mtk_ovl_outproc_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *ha
 }
 
 #ifdef IF_ZERO
+void mtk_ovl_outproc_dump_golden_setting(struct mtk_ddp_comp *comp);
 void mtk_ovl_outproc_dump_golden_setting(struct mtk_ddp_comp *comp)
 {
 	void __iomem *baddr = comp->regs;

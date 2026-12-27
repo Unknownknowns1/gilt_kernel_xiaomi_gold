@@ -34,6 +34,7 @@ static struct clkbuf_dts *get_dts_array(void)
 	return _array;
 }
 
+int read_with_ofs(struct clkbuf_hw *hw, struct reg_t *reg, u32 *val, u32 ofs);
 int read_with_ofs(struct clkbuf_hw *hw, struct reg_t *reg, u32 *val, u32 ofs)
 {
 	int ret = 0;
@@ -80,6 +81,7 @@ int read_with_ofs(struct clkbuf_hw *hw, struct reg_t *reg, u32 *val, u32 ofs)
 	return ret;
 }
 
+int write_with_ofs(struct clkbuf_hw *hw, struct reg_t *reg, u32 val, u32 ofs);
 int write_with_ofs(struct clkbuf_hw *hw, struct reg_t *reg, u32 val, u32 ofs)
 {
 	int ret = 0;
@@ -131,11 +133,13 @@ int write_with_ofs(struct clkbuf_hw *hw, struct reg_t *reg, u32 val, u32 ofs)
 	return ret;
 }
 
+int platform_read(struct clkbuf_hw *hw, struct reg_t *reg, u32 *val);
 int platform_read(struct clkbuf_hw *hw, struct reg_t *reg, u32 *val)
 {
 	return read_with_ofs(hw, reg, val, 0);
 }
 
+int platform_write(struct clkbuf_hw *hw, struct reg_t *reg, u32 val);
 int platform_write(struct clkbuf_hw *hw, struct reg_t *reg, u32 val)
 {
 	return write_with_ofs(hw, reg, val, 0);
@@ -355,6 +359,7 @@ static struct match_platform *matches_platform[] = {
 	NULL,
 };
 
+int count_plat_hdlr_node(struct device_node *clkbuf_node);
 int count_plat_hdlr_node(struct device_node *clkbuf_node)
 {
 	/*create a node to represent platform handler management*/

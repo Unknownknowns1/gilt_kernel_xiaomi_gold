@@ -723,6 +723,7 @@ static void mtk_disp_clear_channel_srt_bw_MT6991(struct mtk_drm_crtc *mtk_crtc)
 }
 
 #ifdef CONFIG_MTK_FB_MMDVFS_SUPPORT
+void mtk_disp_hrt_mmclk_request_mt6768(struct mtk_drm_crtc *mtk_crtc, unsigned int bw);
 void mtk_disp_hrt_mmclk_request_mt6768(struct mtk_drm_crtc *mtk_crtc, unsigned int bw)
 {
 	int layer_num;
@@ -774,6 +775,7 @@ void mtk_disp_hrt_mmclk_request_mt6768(struct mtk_drm_crtc *mtk_crtc, unsigned i
 	}
 }
 
+void mtk_disp_hrt_mmclk_request_mt6761(struct mtk_drm_crtc *mtk_crtc, unsigned int bw);
 void mtk_disp_hrt_mmclk_request_mt6761(struct mtk_drm_crtc *mtk_crtc, unsigned int bw)
 {
 	int layer_num;
@@ -812,6 +814,7 @@ void mtk_disp_hrt_mmclk_request_mt6761(struct mtk_drm_crtc *mtk_crtc, unsigned i
 	}
 }
 
+void mtk_disp_hrt_mmclk_request_mt6765(struct mtk_drm_crtc *mtk_crtc, unsigned int bw);
 void mtk_disp_hrt_mmclk_request_mt6765(struct mtk_drm_crtc *mtk_crtc, unsigned int bw)
 {
 	int layer_num;
@@ -1312,7 +1315,7 @@ void mtk_disp_hrt_repaint_blocking(const unsigned int hrt_idx)
 }
 
 /* force report all display's mmqos BW include SRT & HRT */
-void mtk_disp_mmqos_bw_repaint(struct mtk_drm_private *priv)
+static void mtk_disp_mmqos_bw_repaint(struct mtk_drm_private *priv)
 {
 	struct drm_crtc *crtc;
 	struct mtk_drm_crtc *mtk_crtc;
@@ -1364,7 +1367,7 @@ void mtk_disp_mmqos_bw_repaint(struct mtk_drm_private *priv)
 	}
 }
 
-int mtk_disp_hrt_cond_change_cb(struct notifier_block *nb, unsigned long value,
+static int mtk_disp_hrt_cond_change_cb(struct notifier_block *nb, unsigned long value,
 				void *v)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(dev_crtc);

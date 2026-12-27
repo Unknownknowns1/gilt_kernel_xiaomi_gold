@@ -875,6 +875,7 @@ static void mtk_i2c_clock_disable(struct mtk_i2c *i2c)
 		i2c->clk_flag = 4;
 }
 
+int mtk_i2c_clock_enable_ex(struct i2c_adapter *adap);
 int mtk_i2c_clock_enable_ex(struct i2c_adapter *adap)
 {
 	int ret = 0;
@@ -908,6 +909,7 @@ err:
 }
 EXPORT_SYMBOL(mtk_i2c_clock_enable_ex);
 
+int mtk_i2c_clock_disable_ex(struct i2c_adapter *adap);
 int mtk_i2c_clock_disable_ex(struct i2c_adapter *adap)
 {
 	int ret = 0;

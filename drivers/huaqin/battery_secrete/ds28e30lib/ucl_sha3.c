@@ -118,6 +118,7 @@ static void kcf(unsigned long long state[25])
     }
 }
 
+int ucl_shake128_init(ucl_sha3_ctx_t *ctx);
 int  ucl_shake128_init(ucl_sha3_ctx_t *ctx)
 {
   if (NULL == ctx)
@@ -127,6 +128,7 @@ int  ucl_shake128_init(ucl_sha3_ctx_t *ctx)
   return UCL_OK;
 }
 
+int ucl_sha3_224_init(ucl_sha3_ctx_t *ctx);
 int  ucl_sha3_224_init(ucl_sha3_ctx_t *ctx)
 {
   if (NULL == ctx)
@@ -136,6 +138,7 @@ int  ucl_sha3_224_init(ucl_sha3_ctx_t *ctx)
   return UCL_OK;
 }
 
+int ucl_sha3_256_init(ucl_sha3_ctx_t *ctx);
 int  ucl_sha3_256_init(ucl_sha3_ctx_t *ctx)
 {
   if (NULL == ctx)
@@ -145,11 +148,13 @@ int  ucl_sha3_256_init(ucl_sha3_ctx_t *ctx)
   return UCL_OK;
 }
 
+int ucl_shake256_init(ucl_sha3_ctx_t *ctx);
 int ucl_shake256_init(ucl_sha3_ctx_t *ctx)
 {
   return ucl_sha3_256_init(ctx);
 }
 
+int ucl_sha3_384_init(ucl_sha3_ctx_t *ctx);
 int  ucl_sha3_384_init(ucl_sha3_ctx_t *ctx)
 {
   if (NULL == ctx)
@@ -159,6 +164,7 @@ int  ucl_sha3_384_init(ucl_sha3_ctx_t *ctx)
   return UCL_OK;
  }
 
+int ucl_sha3_512_init(ucl_sha3_ctx_t *ctx);
 int ucl_sha3_512_init(ucl_sha3_ctx_t *ctx)
 {
   if (NULL == ctx)
@@ -168,6 +174,7 @@ int ucl_sha3_512_init(ucl_sha3_ctx_t *ctx)
   return UCL_OK;
 }
 
+int ucl_sha3_core(ucl_sha3_ctx_t *ctx, const unsigned char *bufIn, unsigned int len);
 int ucl_sha3_core(ucl_sha3_ctx_t *ctx, const unsigned char *bufIn, unsigned int len)
 {
   unsigned int old_tail = (8 - ctx->byteIndex) & 7;
@@ -219,6 +226,7 @@ int ucl_sha3_core(ucl_sha3_ctx_t *ctx, const unsigned char *bufIn, unsigned int 
   return (UCL_OK);
 }
 
+int ucl_sha3_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx);
 int ucl_sha3_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx)
 {
   int i;
@@ -248,6 +256,7 @@ int ucl_sha3_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx)
   return UCL_OK;
 }
 
+int ucl_shake_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx);
 int ucl_shake_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx)
 {
   int i;
@@ -277,6 +286,7 @@ int ucl_shake_finish(unsigned char *digest, ucl_sha3_ctx_t *ctx)
   return UCL_OK;
 }
 
+int ucl_sha3_224(unsigned char *digest, unsigned char *msg, unsigned int msgLen);
 int ucl_sha3_224(unsigned char *digest, unsigned char *msg, unsigned int msgLen)
 {
 ucl_sha3_ctx_t ctx;
@@ -293,6 +303,7 @@ ucl_sha3_ctx_t ctx;
   return UCL_OK;
 }
 
+int ucl_sha3_256(unsigned char *digest, unsigned char *msg, unsigned int msgLen);
 int ucl_sha3_256(unsigned char *digest, unsigned char *msg, unsigned int msgLen)
 {
 ucl_sha3_ctx_t ctx;
@@ -310,6 +321,7 @@ ucl_sha3_ctx_t ctx;
   return UCL_OK;
 }
 
+int ucl_shake128(unsigned char *digest, unsigned char *msg, unsigned int msgLen);
 int ucl_shake128(unsigned char *digest, unsigned char *msg, unsigned int msgLen)
 {
 ucl_sha3_ctx_t ctx;
@@ -327,6 +339,7 @@ ucl_sha3_ctx_t ctx;
   return UCL_OK;
 }
 
+int ucl_sha3_384(unsigned char *digest, unsigned char *msg, unsigned int msgLen);
 int ucl_sha3_384(unsigned char *digest, unsigned char *msg, unsigned int msgLen)
 {
 ucl_sha3_ctx_t ctx;
@@ -344,6 +357,7 @@ ucl_sha3_ctx_t ctx;
   return UCL_OK;
 }
 
+int ucl_sha3_512(unsigned char *digest, unsigned char *msg, unsigned int msgLen);
 int ucl_sha3_512(unsigned char *digest, unsigned char *msg, unsigned int msgLen)
 {
 ucl_sha3_ctx_t ctx;
@@ -361,6 +375,7 @@ ucl_sha3_ctx_t ctx;
   return UCL_OK;
 }
 
+int ucl_shake256(unsigned char *digest, unsigned char *msg, unsigned int msgLen);
 int ucl_shake256(unsigned char *digest, unsigned char *msg, unsigned int msgLen)
 {
 ucl_sha3_ctx_t ctx;

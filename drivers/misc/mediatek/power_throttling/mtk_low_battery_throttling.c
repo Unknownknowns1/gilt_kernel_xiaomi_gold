@@ -238,6 +238,7 @@ int register_low_battery_mbrain_cb(low_battery_mbrain_callback cb)
 }
 EXPORT_SYMBOL(register_low_battery_mbrain_cb);
 
+void exec_throttle(unsigned int thl_level, enum LOW_BATTERY_USER_TAG user, unsigned int thd_volt, unsigned int input);
 void exec_throttle(unsigned int thl_level, enum LOW_BATTERY_USER_TAG user, unsigned int thd_volt, unsigned int input)
 {
 	int i;
@@ -477,7 +478,7 @@ static int lbat_thd_to_lv(unsigned int thd, unsigned int temp_stage, enum LOW_BA
 	return level;
 }
 
-void exec_low_battery_callback(unsigned int thd)
+static void exec_low_battery_callback(unsigned int thd)
 {
 	unsigned int lbat_lv = 0;
 
@@ -493,6 +494,7 @@ void exec_low_battery_callback(unsigned int thd)
 	decide_and_throttle(LBAT_INTR_1, lbat_lv, thd);
 }
 
+void exec_dual_low_battery_callback(unsigned int thd);
 void exec_dual_low_battery_callback(unsigned int thd)
 {
 	unsigned int lbat_lv = 0;
@@ -845,7 +847,7 @@ static void pt_timer_func(struct timer_list *t)
 	wake_up_interruptible(&lbat_data->notify_waiter);
 }
 
-int pt_psy_event(struct notifier_block *nb, unsigned long event, void *v)
+static int pt_psy_event(struct notifier_block *nb, unsigned long event, void *v)
 {
 	int ret = 0, soc = 2;
 	struct power_supply *psy = v;

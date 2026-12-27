@@ -108,6 +108,7 @@ void qos_sram_init(void __iomem *regs, unsigned int bound)
 }
 
 #if IS_ENABLED(CONFIG_MTK_QOS_LEGACY) || IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_V2)
+unsigned int mtk_qos_get_boot_mode(void);
 unsigned int mtk_qos_get_boot_mode(void)
 {
 	struct device_node *qos_dev = NULL;

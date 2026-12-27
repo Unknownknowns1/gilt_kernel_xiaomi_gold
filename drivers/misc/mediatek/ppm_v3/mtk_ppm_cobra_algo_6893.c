@@ -56,6 +56,7 @@ void ppm_cpufreq_get_volt_by_idx_register(unsigned int (*cb)(unsigned int, int))
 }
 EXPORT_SYMBOL(ppm_cpufreq_get_volt_by_idx_register);
 
+struct ppm_cobra_data *ppm_cobra_pass_tbl(void);
 struct ppm_cobra_data *ppm_cobra_pass_tbl(void)
 {
 	if (cobra_init_done)
@@ -63,11 +64,13 @@ struct ppm_cobra_data *ppm_cobra_pass_tbl(void)
 	return NULL;
 }
 
+int eara_is_perf_first(void);
 int eara_is_perf_first(void)
 {
 	return is_perf_fist;
 }
 
+void eara_pass_perf_first_hint(int enable);
 void eara_pass_perf_first_hint(int enable)
 {
 	ppm_lock(&ppm_main_info.lock);

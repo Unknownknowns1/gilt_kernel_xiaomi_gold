@@ -115,6 +115,7 @@ static int devmpu_vio_get(struct devmpu_vio_stat *vio, bool do_clear)
 	return 0;
 }
 
+void devmpu_vio_clear(unsigned int emi_id);
 void devmpu_vio_clear(unsigned int emi_id)
 {
 	struct arm_smccc_res smc_res;

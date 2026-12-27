@@ -85,6 +85,7 @@ static void mdw_rsc_ws_destroy(void)
 #endif
 }
 
+void mdw_rsc_ws_lock(void);
 void mdw_rsc_ws_lock(void)
 {
 #if IS_ENABLED(CONFIG_PM_SLEEP)
@@ -100,6 +101,7 @@ void mdw_rsc_ws_lock(void)
 #endif
 }
 
+void mdw_rsc_ws_unlock(void);
 void mdw_rsc_ws_unlock(void)
 {
 #if IS_ENABLED(CONFIG_PM_SLEEP)
@@ -198,7 +200,7 @@ struct mdw_rsc_tab *mdw_rsc_get_tab(int type)
 	return rsc_mgr.tabs[type];
 }
 
-int mdw_rsc_avl_dev_num(int type)
+static int mdw_rsc_avl_dev_num(int type)
 {
 	struct mdw_rsc_tab *tab = NULL;
 

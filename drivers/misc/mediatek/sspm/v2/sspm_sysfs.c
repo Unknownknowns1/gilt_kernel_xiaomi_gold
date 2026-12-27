@@ -19,11 +19,13 @@
 
 static wait_queue_head_t logwait;
 
+ssize_t __weak sspm_log_read(char __user *data, size_t len);
 ssize_t __weak sspm_log_read(char __user *data, size_t len)
 {
 	return 0;
 }
 
+unsigned int __weak sspm_log_poll(void);
 unsigned int __weak sspm_log_poll(void)
 {
 	return 0;

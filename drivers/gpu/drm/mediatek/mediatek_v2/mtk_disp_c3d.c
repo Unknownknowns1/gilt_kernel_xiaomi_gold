@@ -399,7 +399,7 @@ static bool disp_c3d_flush_3dlut_sram(struct mtk_ddp_comp *comp, int cmd_type)
 	return true;
 }
 
-void disp_c3d_flip_3dlut_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static void disp_c3d_flip_3dlut_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	const char *caller)
 {
 	struct mtk_disp_c3d *c3d_data = comp_to_c3d(comp);
@@ -819,7 +819,7 @@ static void disp_c3d_init_primary_data(struct mtk_ddp_comp *comp)
 	primary_data->relay_state = 0x1 << PQ_FEATURE_DEFAULT;
 }
 
-void disp_c3d_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_c3d_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	int _path_order, ret;
@@ -853,7 +853,7 @@ static int disp_c3d_act_get_bin_num(struct mtk_ddp_comp *comp, void *data)
 	return ret;
 }
 
-int disp_c3d_cfg_set_lut(struct mtk_ddp_comp *comp,
+static int disp_c3d_cfg_set_lut(struct mtk_ddp_comp *comp,
 	struct cmdq_pkt *handle, void *data, unsigned int data_size)
 {
 	struct mtk_disp_c3d *c3d = comp_to_c3d(comp);
@@ -1084,7 +1084,7 @@ void disp_c3d_dump(struct mtk_ddp_comp *comp)
 	mtk_cust_dump_reg(baddr, 0x7C, 0x80, 0x84, 0x88);
 }
 
-void disp_c3d_3dlut_dump(struct mtk_ddp_comp *comp)
+static void disp_c3d_3dlut_dump(struct mtk_ddp_comp *comp)
 {
 	struct mtk_disp_c3d *c3d_data = comp_to_c3d(comp);
 	struct mtk_disp_c3d_primary *primary_data = c3d_data->primary_data;

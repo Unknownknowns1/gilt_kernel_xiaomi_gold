@@ -25,6 +25,7 @@ static struct eem_det *id_to_eem_det(enum eem_det_id id)
 		return NULL;
 }
 
+void drcc_offset_set(void);
 void drcc_offset_set(void)
 {
 	enum eem_det_id id = EEM_DET_L;

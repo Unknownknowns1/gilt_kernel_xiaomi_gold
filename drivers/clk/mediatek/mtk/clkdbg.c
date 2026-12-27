@@ -145,6 +145,7 @@ static void print_fclk_freq(const struct fmeter_clk *fclk, u32 freq, void *data)
 	pr_dbg("%2d: %-29s: %d\n", fclk->id, fclk->name, freq);
 }
 
+void print_fmeter_all(void);
 void print_fmeter_all(void)
 {
 	proc_all_fclk_freq(print_fclk_freq, NULL);
@@ -187,6 +188,7 @@ static void print_reg(const struct regname *rn, void *data)
 			rn->name, PHYSADDR(rn), ADDR(rn), clk_readl(ADDR(rn)));
 }
 
+void print_regs(void);
 void print_regs(void)
 {
 	proc_all_regname(print_reg, NULL);
@@ -292,6 +294,7 @@ static int clkdbg_dump_muxes(struct seq_file *s, void *v)
 
 static char last_cmd[128] = "null";
 
+const char *get_last_cmd(void);
 const char *get_last_cmd(void)
 {
 	return last_cmd;
@@ -500,7 +503,7 @@ static int clkdbg_disable_unprepare(struct seq_file *s, void *v)
 					"clk_disable_unprepare", s, v);
 }
 
-void prepare_enable_provider(const char *pvd)
+static void prepare_enable_provider(const char *pvd)
 {
 	bool allpvd = !strcmp(pvd, "all");
 	struct provider_clk *pvdck = get_all_provider_clks(false);
@@ -528,7 +531,7 @@ void prepare_enable_provider(const char *pvd)
 	}
 }
 
-void disable_unprepare_provider(const char *pvd)
+static void disable_unprepare_provider(const char *pvd)
 {
 	bool allpvd = !strcmp(pvd, "all");
 	struct provider_clk *pvdck = get_all_provider_clks(false);
@@ -1540,6 +1543,7 @@ static int clkdbg_unreg_pdrv(struct seq_file *s, void *v)
 
 #endif /* CLKDBG_PM_DOMAIN */
 
+void reg_pdrv(const char *pdname);
 void reg_pdrv(const char *pdname)
 {
 #if CLKDBG_PM_DOMAIN
@@ -1547,6 +1551,7 @@ void reg_pdrv(const char *pdname)
 #endif
 }
 
+void unreg_pdrv(const char *pdname);
 void unreg_pdrv(const char *pdname)
 {
 #if CLKDBG_PM_DOMAIN

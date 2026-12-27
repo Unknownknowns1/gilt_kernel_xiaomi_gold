@@ -206,6 +206,7 @@ u32 cmdq_util_hw_id(u32 pa)
 	return 0;
 }
 
+u32 cmdq_test_get_subsys_list(u32 **regs_out);
 u32 cmdq_test_get_subsys_list(u32 **regs_out)
 {
 	static u32 regs[] = {
@@ -219,6 +220,7 @@ u32 cmdq_test_get_subsys_list(u32 **regs_out)
 	return ARRAY_SIZE(regs);
 }
 
+void cmdq_test_set_ostd(void);
 void cmdq_test_set_ostd(void)
 {
 	void __iomem	*va_base;
@@ -276,6 +278,7 @@ bool cmdq_mbox_hw_trace_thread(void *chan)
 }
 
 #if IS_ENABLED(CONFIG_VIRTIO_CMDQ)
+s32 cmdq_get_thread_id(void *chan);
 s32 cmdq_get_thread_id(void *chan)
 {
 	const s32 idx = cmdq_mbox_chan_id(chan);
@@ -283,6 +286,7 @@ s32 cmdq_get_thread_id(void *chan)
 	return idx;
 }
 
+s32 cmdq_check_pkt_finalize(void *pkt);
 s32 cmdq_check_pkt_finalize(void *pkt)
 {
 	s32 result = cmdq_pkt_finalize((struct cmdq_pkt *)pkt);
@@ -291,6 +295,7 @@ s32 cmdq_check_pkt_finalize(void *pkt)
 }
 #endif
 
+void cmdq_error_irq_debug(void *chan);
 void cmdq_error_irq_debug(void *chan)
 {
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_ARM_SMMU_V3)
@@ -307,6 +312,7 @@ void cmdq_error_irq_debug(void *chan)
 #endif
 }
 
+bool cmdq_check_tf(struct device *dev, u32 sid, u32 tbu, u32 *axids);
 bool cmdq_check_tf(struct device *dev,
 	u32 sid, u32 tbu, u32 *axids)
 {

@@ -19,6 +19,7 @@ void __init sspm_set_emi_mpu(phys_addr_t base, phys_addr_t size)
 	sspm_end = base + size - 1;
 }
 
+int post_sspm_set_emi_mpu(void);
 int  post_sspm_set_emi_mpu(void)
 {
 	struct emimpu_region_t rg_info = {};

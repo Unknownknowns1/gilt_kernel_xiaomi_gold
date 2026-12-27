@@ -85,6 +85,7 @@ static struct fts_esdcheck_st fts_esdcheck_data;
 #if LCD_ESD_PATCH
 int lcd_need_reset;
 static int tp_need_recovery; /* LCD reset cause Tp reset */
+int idc_esdcheck_lcderror(struct fts_ts_data *ts_data);
 int idc_esdcheck_lcderror(struct fts_ts_data *ts_data)
 {
     int ret = 0;

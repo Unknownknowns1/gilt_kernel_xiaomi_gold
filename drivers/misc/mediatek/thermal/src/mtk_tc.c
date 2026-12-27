@@ -368,6 +368,7 @@ static int get_thermal_calibration_data(struct platform_device *pdev, __u32 *dat
 	return 0;
 }
 
+void mtkts_dump_cali_info(void);
 void mtkts_dump_cali_info(void)
 {
 	tscpu_printk("[cal] g_adc_ge_t      = %d\n", g_adc_ge_t);
@@ -390,6 +391,7 @@ void mtkts_dump_cali_info(void)
 
 }
 
+void eDataCorrector(void);
 void eDataCorrector(void)
 {
 
@@ -672,6 +674,7 @@ static __s32 raw_to_temperature_roomt(__u32 ret, enum thermal_sensor ts_name)
 	return t_current;
 }
 
+int get_immediate_none_wrap(void);
 int get_immediate_none_wrap(void)
 {
 	return -127000;
@@ -745,6 +748,7 @@ int get_immediate_cpuB_wrap(void)
 	return curr_temp;
 }
 
+int get_immediate_coreSoC_wrap(void);
 int get_immediate_coreSoC_wrap(void)
 {
 	int curr_temp;
@@ -1280,6 +1284,7 @@ int tscpu_thermal_fast_init(int tc_num)
 	return 0;
 }
 
+int tscpu_thermal_ADCValueOfMcu(enum thermal_sensor type);
 int tscpu_thermal_ADCValueOfMcu(enum thermal_sensor type)
 {
 	switch (type) {

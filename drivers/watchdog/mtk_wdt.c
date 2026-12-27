@@ -335,6 +335,7 @@ static const struct watchdog_ops mtk_wdt_ops = {
 };
 
 #if IS_ENABLED(CONFIG_GRT_HYPERVISOR)
+void mtk_wdt_set_sw_rst_status(void);
 void mtk_wdt_set_sw_rst_status(void)
 {
 	u32 reg;

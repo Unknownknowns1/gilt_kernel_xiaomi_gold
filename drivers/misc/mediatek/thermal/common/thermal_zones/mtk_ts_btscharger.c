@@ -921,6 +921,7 @@ static struct thermal_cooling_device_ops mtktscharger_cooling_sysrst_ops = {
 	.set_cur_state = mtktscharger_sysrst_set_cur_state,
 };
 
+int mtktscharger_register_cooler(void);
 int mtktscharger_register_cooler(void)
 {
 	cl_dev_sysrst = mtk_thermal_cooling_device_register(
@@ -929,6 +930,7 @@ int mtktscharger_register_cooler(void)
 	return 0;
 }
 
+void mtktscharger_unregister_cooler(void);
 void mtktscharger_unregister_cooler(void)
 {
 	if (cl_dev_sysrst) {
@@ -936,7 +938,7 @@ void mtktscharger_unregister_cooler(void)
 		cl_dev_sysrst = NULL;
 	}
 }
-void mtkts_btscharger_prepare_table(int table_num)
+static void mtkts_btscharger_prepare_table(int table_num)
 {
 
 	switch (table_num) {

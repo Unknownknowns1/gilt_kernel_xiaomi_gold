@@ -264,7 +264,7 @@ static void conn_dbg_log_deinit(void)
 	conn_kobj = NULL;
 }
 
-ssize_t conn_dbg_dev_write(struct file *filp, const char __user *buffer,
+static ssize_t conn_dbg_dev_write(struct file *filp, const char __user *buffer,
 				size_t count, loff_t *f_pos)
 {
 	if (g_dbg_bridge.write_cb)
@@ -273,7 +273,7 @@ ssize_t conn_dbg_dev_write(struct file *filp, const char __user *buffer,
 	return 0;
 }
 
-ssize_t conn_dbg_dev_read(struct file *filp, char __user *buffer,
+static ssize_t conn_dbg_dev_read(struct file *filp, char __user *buffer,
 				size_t count, loff_t *f_pos)
 {
 	ssize_t ret = 0;
@@ -435,6 +435,7 @@ void mtk_wcn_cmb_stub_clock_fail_dump(void)
 		bridge.clock_fail_dump_cb();
 }
 
+int mtk_wcn_conninfra_reg_readable(void);
 int mtk_wcn_conninfra_reg_readable(void)
 {
 	static DEFINE_RATELIMIT_STATE(_rs, 5*HZ, 1);
@@ -447,6 +448,7 @@ int mtk_wcn_conninfra_reg_readable(void)
 		return bridge.conninfra_reg_readable_cb();
 }
 
+int mtk_wcn_conninfra_is_bus_hang(void);
 int mtk_wcn_conninfra_is_bus_hang(void)
 {
 	static DEFINE_RATELIMIT_STATE(_rs, 5*HZ, 1);

@@ -894,6 +894,7 @@ static const struct iio_info mt635x_auxadc_info = {
 	.fwnode_xlate = &mt635x_auxadc_fwnode_xlate,
 };
 
+int auxadc_priv_read_channel(struct mt635x_auxadc_device *adc_dev, int channel);
 int auxadc_priv_read_channel(struct mt635x_auxadc_device *adc_dev, int channel)
 {
 	const struct auxadc_channels *auxadc_chan;
@@ -1213,6 +1214,7 @@ out:
 	return bat_temp;
 }
 
+void auxadc_set_convert_fn(int channel, void (*convert_fn)(struct mt635x_auxadc_device *, unsigned char convert));
 void auxadc_set_convert_fn(int channel,
 			   void (*convert_fn)(struct mt635x_auxadc_device *,
 					      unsigned char convert))
@@ -1220,6 +1222,7 @@ void auxadc_set_convert_fn(int channel,
 	auxadc_chans[channel].convert_fn = convert_fn;
 }
 
+void auxadc_set_cali_fn(int channel, int (*cali_fn)(struct mt635x_auxadc_device *, int, int));
 void auxadc_set_cali_fn(int channel,
 			int (*cali_fn)(struct mt635x_auxadc_device *, int, int))
 {

@@ -42,7 +42,7 @@ int conn_md_dmp_deinit(struct conn_md_dmp_msg_log *p_log)
 	return i_ret;
 }
 
-int __conn_md_dmp_in(struct ipc_ilm *p_ilm, enum conn_md_msg_type msg_type,
+static int __conn_md_dmp_in(struct ipc_ilm *p_ilm, enum conn_md_msg_type msg_type,
 		     struct conn_md_dmp_msg_log *p_msg_log)
 {
 	struct timespec64 now;
@@ -104,7 +104,7 @@ int conn_md_dmp_in(struct ipc_ilm *p_ilm, enum conn_md_msg_type msg_type,
 	return i_ret;
 }
 
-int __conn_md_dmp_msg_filter(struct conn_md_dmp_msg_str *p_msg,
+static int __conn_md_dmp_msg_filter(struct conn_md_dmp_msg_str *p_msg,
 				uint32 src_id, uint32 dst_id)
 {
 	struct ipc_ilm *p_ilm = &p_msg->ilm;

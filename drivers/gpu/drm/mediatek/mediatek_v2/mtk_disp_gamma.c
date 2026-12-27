@@ -877,7 +877,7 @@ static void disp_gamma_unprepare(struct mtk_ddp_comp *comp)
 	mutex_unlock(&primary_data->clk_lock);
 }
 
-int disp_gamma_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int disp_gamma_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	      enum mtk_ddp_io_cmd cmd, void *params)
 {
 	struct mtk_disp_gamma *data = comp_to_gamma(comp);
@@ -926,7 +926,7 @@ int disp_gamma_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	return 0;
 }
 
-void disp_gamma_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_gamma_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	disp_gamma_config(comp, cfg, handle);

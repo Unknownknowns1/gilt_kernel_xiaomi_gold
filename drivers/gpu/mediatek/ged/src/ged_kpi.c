@@ -489,6 +489,7 @@ EXPORT_SYMBOL(ged_kpi_gpu_dvfs_fp);
 /* ------------------------------------------------------------------- */
 void (*ged_kpi_trigger_fb_dvfs_fp)(void);
 
+void ged_kpi_trigger_fb_dvfs(void);
 void ged_kpi_trigger_fb_dvfs(void)
 {
 	if (ged_kpi_trigger_fb_dvfs_fp)
@@ -498,6 +499,7 @@ EXPORT_SYMBOL(ged_kpi_trigger_fb_dvfs_fp);
 /* ------------------------------------------------------------------- */
 int (*ged_kpi_check_if_fallback_mode_fp)(void);
 
+int ged_kpi_check_if_fallback_mode(void);
 int ged_kpi_check_if_fallback_mode(void)
 {
 	if (ged_kpi_check_if_fallback_mode_fp)
@@ -2306,6 +2308,7 @@ static void ged_kpi_fence_put_cb(struct work_struct *psWork)
 }
 static
 /* ------------------------------------------------------------------- */
+void ged_kpi_pre_fence_sync_cb(struct dma_fence *sFence, struct dma_fence_cb *waiter);
 void ged_kpi_pre_fence_sync_cb(struct dma_fence *sFence,
 	struct dma_fence_cb *waiter)
 {
@@ -2739,6 +2742,7 @@ void ged_kpi_update_sysram_uncompleted_tgpu(struct ged_sysram_info *info)
 
 
 /* ------------------------------------------------------------------- */
+void ged_dfrc_fps_limit_cb(unsigned int target_fps);
 void ged_dfrc_fps_limit_cb(unsigned int target_fps)
 {
 #if IS_ENABLED(CONFIG_MTK_GPU_FW_IDLE)

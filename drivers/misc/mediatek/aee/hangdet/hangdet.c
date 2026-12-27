@@ -299,7 +299,7 @@ static int start_kicker_thread_with_default_setting(void)
 	return 0;
 }
 
-void wk_start_kick_cpu(int cpu)
+static void wk_start_kick_cpu(int cpu)
 {
 	if (IS_ERR(wk_tsk[cpu])) {
 		pr_debug("[wdk] wk_task[%d] is NULL\n", cpu);
@@ -314,6 +314,7 @@ void wk_start_kick_cpu(int cpu)
 #if IS_ENABLED(CONFIG_MTK_TICK_BROADCAST_DEBUG)
 static char tick_broadcast_mtk_aee_dump_buf[128];
 
+void tick_broadcast_mtk_aee_dump(void);
 void tick_broadcast_mtk_aee_dump(void)
 {
 	int i, ret = -1;
@@ -382,7 +383,7 @@ void tick_broadcast_mtk_aee_dump(void)
 }
 #endif
 
-void dump_wdk_bind_info(bool to_aee_sram)
+static void dump_wdk_bind_info(bool to_aee_sram)
 {
 	int i = 0, ret = -1;
 
@@ -426,7 +427,7 @@ void dump_wdk_bind_info(bool to_aee_sram)
 #endif
 }
 
-void kicker_cpu_bind(int cpu)
+static void kicker_cpu_bind(int cpu)
 {
 	if (IS_ERR(wk_tsk[cpu]))
 		pr_debug("[wdk]wk_task[%d] is NULL\n", cpu);
@@ -453,7 +454,7 @@ void kicker_cpu_bind(int cpu)
 	}
 }
 
-void wk_cpu_update_bit_flag(int cpu, int plug_status, int set_check)
+static void wk_cpu_update_bit_flag(int cpu, int plug_status, int set_check)
 {
 	if (plug_status == 1) {	/* plug on */
 		spin_lock_bh(&lock);

@@ -506,6 +506,7 @@ static int cpuqos_ipi_cb(unsigned int ipi_id,
 	return 0;
 }
 
+int mcupm_plat_init(void);
 int mcupm_plat_init(void)
 {
 	int ret = 0;

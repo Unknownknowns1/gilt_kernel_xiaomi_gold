@@ -483,6 +483,7 @@ int deep_cover_compute_ECDH(char *pubkey_x, char *pubkey_y, char *private_key, c
 ///  TRUE - compute successful @n
 ///  FALSE - failure to compute
 ///
+int deep_cover_compute_ECDH_EX(char *pubkey_x, char *pubkey_y, char *private_key, char *shared_secret);
 int deep_cover_compute_ECDH_EX(char *pubkey_x, char *pubkey_y, char *private_key,  char *shared_secret)
 {
    ucl_type_ecc_digit_affine_point ecdh_point, public_key;

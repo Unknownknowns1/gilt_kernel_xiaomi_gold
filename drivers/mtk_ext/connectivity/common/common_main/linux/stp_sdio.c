@@ -664,7 +664,7 @@ out:
  * \retval 0 success
  * \retval !=0 fail
  */
-INT32 stp_sdio_own_ctrl(SDIO_PS_OP op)
+static INT32 stp_sdio_own_ctrl(SDIO_PS_OP op)
 {
 	INT32 ret = -1;
 	P_OSAL_SIGNAL pOsalSignal = NULL;
@@ -1087,6 +1087,7 @@ static VOID stp_sdio_tx_rx_handling(PVOID pData)
  * \todo return !0 when fail case (TBD)
  */
 #if STP_SDIO_NEW_TXRING
+INT32 stp_sdio_tx(const PUINT8 data, const UINT32 size, PUINT32 written_size);
 INT32 stp_sdio_tx(const PUINT8 data, const UINT32 size, PUINT32 written_size)
 {
 	PUINT8 pkt_bufp;
@@ -1282,6 +1283,7 @@ INT32 stp_sdio_tx(const PUINT8 data, const UINT32 size, PUINT32 written_size)
 }
 
 #else
+INT32 stp_sdio_tx(const PUINT8 data, const UINT32 size, PUINT32 written_size);
 INT32 stp_sdio_tx(const PUINT8 data, const UINT32 size, PUINT32 written_size)
 {
 	PUINT8 pkt_bufp;

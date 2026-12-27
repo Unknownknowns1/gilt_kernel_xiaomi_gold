@@ -11,6 +11,7 @@
 #define PATTERN1	0x5A5A5A5A
 #define PATTERN2	0xA5A5A5A5
 
+int mtk_dramc_binning_test(void);
 int mtk_dramc_binning_test(void)
 {
 	unsigned char *mem8_base;

@@ -502,6 +502,7 @@ EXPORT_SYMBOL(flashlight_dev_unregister_by_device_id);
  *
  * Already be removed from kernel-4.4.
  */
+ssize_t strobe_VDIrq(void);
 ssize_t strobe_VDIrq(void)
 {
 	return 0;

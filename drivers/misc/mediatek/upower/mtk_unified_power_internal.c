@@ -36,6 +36,7 @@ void upower_read_unlock(void)
 #endif
 /* used to profile api latency */
 #ifdef UPOWER_PROFILE_API_TIME
+unsigned long long upower_get_current_time_us(void);
 unsigned long long upower_get_current_time_us(void)
 {
 	struct timeval t;

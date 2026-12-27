@@ -164,6 +164,7 @@ void mtk_drm_refresh_tag_end(struct mtk_ddp_comp *ddp_comp)
 }
 
 #ifdef DRM_MMPATH
+int get_HWC_gpid(struct mtk_ddp_comp *ddp_comp);
 int get_HWC_gpid(struct mtk_ddp_comp *ddp_comp)
 {
 	struct drm_crtc *crtc = &ddp_comp->mtk_crtc->base;
@@ -172,6 +173,7 @@ int get_HWC_gpid(struct mtk_ddp_comp *ddp_comp)
 	return priv->HWC_gpid;
 }
 
+void MMPathTraceOVL2DSI(struct mtk_ddp_comp *ddp_comp);
 void MMPathTraceOVL2DSI(struct mtk_ddp_comp *ddp_comp)
 {
 	char str[1300] = "";
@@ -187,6 +189,7 @@ void MMPathTraceOVL2DSI(struct mtk_ddp_comp *ddp_comp)
 	//trace_MMPath(str);
 }
 
+void MMPathTraceRDMA2DSI(struct mtk_ddp_comp *ddp_comp);
 void MMPathTraceRDMA2DSI(struct mtk_ddp_comp *ddp_comp)
 {
 	char str[1300] = "";
@@ -202,6 +205,7 @@ void MMPathTraceRDMA2DSI(struct mtk_ddp_comp *ddp_comp)
 	//trace_MMPath(str);
 }
 
+void MMPathTraceOVL2WDMA(struct mtk_ddp_comp *ddp_comp);
 void MMPathTraceOVL2WDMA(struct mtk_ddp_comp *ddp_comp)
 {
 	char str[1300] = "";

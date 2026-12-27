@@ -71,6 +71,7 @@ signed int dpe_init_ring_ctl(struct ring_ctrl *rctl)
 	return 0;
 }
 
+signed int dpe_set_ring_size(struct ring_ctrl *rctl, unsigned int size);
 signed int dpe_set_ring_size(struct ring_ctrl *rctl, unsigned int size)
 {
 	if (rctl == NULL)
@@ -81,6 +82,7 @@ signed int dpe_set_ring_size(struct ring_ctrl *rctl, unsigned int size)
 	return 0;
 }
 
+signed int dpe_init_frame(struct frame *frame);
 signed int dpe_init_frame(struct frame *frame)
 {
 	if (frame == NULL)

@@ -159,6 +159,7 @@ bool sched_post_init_util_enable_get(void)
 }
 EXPORT_SYMBOL_GPL(sched_post_init_util_enable_get);
 
+void sched_post_init_util_set(bool enable);
 void sched_post_init_util_set(bool enable)
 {
 	_post_init_util_ctl = enable;
@@ -171,6 +172,7 @@ bool sched_percore_l3_bw_get(void)
 }
 EXPORT_SYMBOL_GPL(sched_percore_l3_bw_get);
 
+void sched_percore_l3_bw_set(bool enable);
 void sched_percore_l3_bw_set(bool enable)
 {
 	_percore_l3_bw = enable;
@@ -183,6 +185,7 @@ bool sched_dsu_pwr_enable_get(void)
 }
 EXPORT_SYMBOL_GPL(sched_dsu_pwr_enable_get);
 
+void sched_dsu_pwr_enable_set(bool enable);
 void sched_dsu_pwr_enable_set(bool enable)
 {
 	_dsu_pwr_enable = enable;

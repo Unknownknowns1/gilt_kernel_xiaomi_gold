@@ -175,6 +175,7 @@ static int rt4831a_enable_backlight(void)
 }
 
 #ifdef LEDS_BRIGHTNESS_CHANGED
+int rt4831a_backlight_event(struct notifier_block *nb, unsigned long event, void *v);
 int rt4831a_backlight_event(struct notifier_block *nb, unsigned long event,
 	void *v)
 {

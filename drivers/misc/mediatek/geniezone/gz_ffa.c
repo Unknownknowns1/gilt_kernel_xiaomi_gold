@@ -165,7 +165,7 @@ enum message_t {
 	FF_A_OP_MAX = 65535
 };
 
-int ffa_send_to_ha(struct ffa_send_direct_data *data, unsigned short vmid)
+static int ffa_send_to_ha(struct ffa_send_direct_data *data, unsigned short vmid)
 {
 	int ret;
 	struct ffa_device target_device = {0};
@@ -195,7 +195,7 @@ int ffa_send_to_ha(struct ffa_send_direct_data *data, unsigned short vmid)
  * @retval 0:successful
  * @retval -ENOMEM: cannot allocate memory
  */
-int kmalloc_aligned(size_t mem_size, void **origin_ptr, void **ptr)
+static int kmalloc_aligned(size_t mem_size, void **origin_ptr, void **ptr)
 {
 	size_t alignment = PAGE_SIZE;
 	size_t mask = alignment - 1;

@@ -2358,6 +2358,7 @@ stick_ReturnCode_t stick_reset_zone_ac(stick_Handler_t *pSTICK, uint8_t zone_ind
 	return pSTICK->rsp.header;
 }
 
+stick_ReturnCode_t stick_repeat(stick_Handler_t *pSTICK);
 stick_ReturnCode_t stick_repeat(stick_Handler_t *pSTICK)
 {
 	stick_ReturnCode_t ret = STICK_INVALID_PARAMETER;
@@ -2371,6 +2372,7 @@ stick_ReturnCode_t stick_repeat(stick_Handler_t *pSTICK)
 
 //------
 // Kernel driver specific logic
+void stickapi_exit(void);
 void stickapi_exit(void)
 {
 	stick_printf("Unloading module");
@@ -2378,6 +2380,7 @@ void stickapi_exit(void)
 }
 EXPORT_SYMBOL_GPL(stickapi_exit);
 
+void stickapi_allow_sessions(void);
 void stickapi_allow_sessions(void)
 {
 	stick_printf("Allowing sessons. USE ONLY WITH REGEN CHIPS");

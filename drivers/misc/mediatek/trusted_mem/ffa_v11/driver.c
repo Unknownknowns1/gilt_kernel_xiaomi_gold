@@ -1164,6 +1164,7 @@ static const struct ffa_ops ffa_drv_ops = {
 	.notifier_ops = &ffa_drv_notifier_ops,
 };
 
+const struct ffa_ops *get_ffa_ops(void);
 const struct ffa_ops *get_ffa_ops(void)
 {
 	return &ffa_drv_ops;

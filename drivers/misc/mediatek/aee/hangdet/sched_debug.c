@@ -178,6 +178,7 @@ print_task_at_AEE(struct seq_file *m, struct rq *rq, struct task_struct *p)
 	 1 : ({ local_irq_restore(flags); 0; }); \
 	 })
 
+int read_trylock_n_irqsave(rwlock_t *lock, unsigned long *flags, struct seq_file *m, char *msg);
 int read_trylock_n_irqsave(rwlock_t *lock,
 		unsigned long *flags, struct seq_file *m, char *msg)
 {
@@ -223,6 +224,7 @@ int read_trylock_n_irqsave(rwlock_t *lock,
 	return locked;
 }
 
+int raw_spin_trylock_n_irqsave(raw_spinlock_t *lock, unsigned long *flags, struct seq_file *m, char *msg);
 int raw_spin_trylock_n_irqsave(raw_spinlock_t *lock,
 		unsigned long *flags, struct seq_file *m, char *msg)
 {
@@ -272,7 +274,7 @@ int raw_spin_trylock_n_irqsave(raw_spinlock_t *lock,
 	return locked;
 }
 
-int spin_trylock_n_irqsave(spinlock_t *lock,
+static int spin_trylock_n_irqsave(spinlock_t *lock,
 		unsigned long *flags, struct seq_file *m, char *msg)
 {
 	int locked, trylock_cnt = 0;
@@ -392,7 +394,7 @@ static void print_cfs_group_stats_at_AEE(struct seq_file *m,
 }
 #endif
 
-void print_cfs_rq_at_AEE(struct seq_file *m, int cpu, struct cfs_rq *cfs_rq)
+static void print_cfs_rq_at_AEE(struct seq_file *m, int cpu, struct cfs_rq *cfs_rq)
 {
 #if NO_EXPORT
 	s64 MIN_vruntime = -1, min_vruntime, max_vruntime = -1,
@@ -481,7 +483,7 @@ void print_cfs_rq_at_AEE(struct seq_file *m, int cpu, struct cfs_rq *cfs_rq)
 	list_for_each_entry_rcu(cfs_rq, &rq->leaf_cfs_rq_list, leaf_cfs_rq_list)
 
 
-void print_cfs_stats_at_AEE(struct seq_file *m, int cpu)
+static void print_cfs_stats_at_AEE(struct seq_file *m, int cpu)
 {
 	struct cfs_rq *cfs_rq;
 
@@ -492,7 +494,7 @@ void print_cfs_stats_at_AEE(struct seq_file *m, int cpu)
 	rcu_read_unlock();
 }
 
-void print_rt_rq_at_AEE(struct seq_file *m, int cpu, struct rt_rq *rt_rq)
+static void print_rt_rq_at_AEE(struct seq_file *m, int cpu, struct rt_rq *rt_rq)
 {
 #if IS_ENABLED(CONFIG_RT_GROUP_SCHED)
 	SEQ_printf_at_AEE(m, "\n");
@@ -551,7 +553,7 @@ static inline struct task_group *next_task_group(struct task_group *tg)
 
 #endif
 
-void print_rt_stats_at_AEE(struct seq_file *m, int cpu)
+static void print_rt_stats_at_AEE(struct seq_file *m, int cpu)
 {
 	struct rt_rq *rt_rq;
 
@@ -563,7 +565,7 @@ void print_rt_stats_at_AEE(struct seq_file *m, int cpu)
 	rcu_read_unlock();
 }
 
-void print_dl_rq_at_AEE(struct seq_file *m, int cpu, struct dl_rq *dl_rq)
+static void print_dl_rq_at_AEE(struct seq_file *m, int cpu, struct dl_rq *dl_rq)
 {
 	struct dl_bw *dl_bw;
 
@@ -585,7 +587,7 @@ void print_dl_rq_at_AEE(struct seq_file *m, int cpu, struct dl_rq *dl_rq)
 #undef PU
 }
 
-void print_dl_stats_at_AEE(struct seq_file *m, int cpu)
+static void print_dl_stats_at_AEE(struct seq_file *m, int cpu)
 {
 	print_dl_rq_at_AEE(m, cpu, &cpu_rq(cpu)->dl);
 }
@@ -721,6 +723,7 @@ static void sched_debug_header_at_AEE(struct seq_file *m)
 	SEQ_printf_at_AEE(m, "\n");
 }
 
+void sysrq_sched_debug_show_at_AEE(void);
 void sysrq_sched_debug_show_at_AEE(void)
 {
 	int cpu;

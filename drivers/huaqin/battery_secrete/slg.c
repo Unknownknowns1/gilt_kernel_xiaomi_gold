@@ -380,7 +380,7 @@ static int w1_reset_select_slave(void)
 }
 
 
-void *hex2asc(unsigned char *dest, unsigned char *src, unsigned int len)
+static void *hex2asc(unsigned char *dest, unsigned char *src, unsigned int len)
 {
 	unsigned int i;
 	unsigned char *p;
@@ -401,6 +401,7 @@ void *hex2asc(unsigned char *dest, unsigned char *src, unsigned int len)
 }
 
 
+void printf_hex(unsigned char *output, int output_len);
 void printf_hex(unsigned char *output, int output_len)
 {
 	char buffer[1024];
@@ -543,7 +544,7 @@ static int bus_send_recv(unsigned char *input, int input_len,
  * @param output_len: Memory data length
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_memory_read(int index, unsigned char *output, int *output_len)
+static int slg_memory_read(int index, unsigned char *output, int *output_len)
 {
 	unsigned char send[8];
 	unsigned char recv[64];
@@ -582,7 +583,7 @@ int slg_memory_read(int index, unsigned char *output, int *output_len)
  * @param input_len: Memory data length
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_memory_write(int index, const unsigned char *input, int input_len)
+static int slg_memory_write(int index, const unsigned char *input, int input_len)
 {
 	unsigned char send[64];
 	unsigned char recv[8];
@@ -615,7 +616,7 @@ int slg_memory_write(int index, const unsigned char *input, int input_len)
  * @param output_len: The length of the signature data
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_ecdsa_sign(unsigned char *input, int input_len,
+static int slg_ecdsa_sign(unsigned char *input, int input_len,
 		   unsigned char *output, int *output_len)
 {
 	unsigned char send[128];
@@ -653,7 +654,7 @@ int slg_ecdsa_sign(unsigned char *input, int input_len,
  * @param counter: The initial value of the DC
  * @return: postive=The DC value; negative=failure, see Error code
  */
-int slg_dc_get(void)
+static int slg_dc_get(void)
 {
 	unsigned char send[8];
 	unsigned char recv[8];
@@ -686,7 +687,7 @@ int slg_dc_get(void)
  *
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_dc_decrease(void)
+static int slg_dc_decrease(void)
 {
 	unsigned char send[8];
 	unsigned char recv[8];
@@ -717,7 +718,7 @@ int slg_dc_decrease(void)
  * @param output_len: 8 bytes
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_romid_get(unsigned char *output, int *output_len)
+static int slg_romid_get(unsigned char *output, int *output_len)
 {
 	unsigned char send[4];
 	unsigned char recv[64];
@@ -752,7 +753,7 @@ int slg_romid_get(unsigned char *output, int *output_len)
  * @param output_len: 2 bytes
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_manid_get(unsigned char *output, int *output_len)
+static int slg_manid_get(unsigned char *output, int *output_len)
 {
 	unsigned char send[4];
 	unsigned char recv[64];
@@ -785,6 +786,7 @@ int slg_manid_get(unsigned char *output, int *output_len)
  *
  * @return: 0=Success; others=failure, see Error code
  */
+int slg_poweroff_mode(void);
 int slg_poweroff_mode(void)
 {
 	unsigned char send[8];
@@ -816,6 +818,7 @@ int slg_poweroff_mode(void)
  *
  * @return: postive=Success; negative=failure, see Error code
  */
+int slg_ecdsa_disable(void);
 int slg_ecdsa_disable(void)
 {
 	unsigned char ecdsa_disable[] =
@@ -850,6 +853,7 @@ int slg_ecdsa_disable(void)
  *
  * @return: postive=Success; negative=failure, see Error code
  */
+int slg_chip_kill(void);
 int slg_chip_kill(void)
 {
 	unsigned char chip_kill[] =
@@ -1292,7 +1296,7 @@ static int authenticate_battery(void)
  * @param cycle_count: The cycle count
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_get_cycle_count(struct auth_device *auth_dev, u32 * cycle_count)
+static int slg_get_cycle_count(struct auth_device *auth_dev, u32 * cycle_count)
 {
 	unsigned char data[255];
 	int len;
@@ -1341,7 +1345,7 @@ int slg_get_cycle_count(struct auth_device *auth_dev, u32 * cycle_count)
  *                    in between decrements the counter
  * @return: 0=Success; others=failure, see Error code
  */
-int slg_set_cycle_count(struct auth_device *auth_dev, u32 cycle_count,
+static int slg_set_cycle_count(struct auth_device *auth_dev, u32 cycle_count,
 			u32 last_count)
 {
 	unsigned char data[32];

@@ -510,6 +510,7 @@ unsigned int ged_get_cur_volt(void)
 	return gpufreq_get_cur_volt(TARGET_DEFAULT);
 }
 
+unsigned int ged_get_cur_top_volt(void);
 unsigned int ged_get_cur_top_volt(void)
 {
 	return gpufreq_get_cur_volt(TARGET_GPU);

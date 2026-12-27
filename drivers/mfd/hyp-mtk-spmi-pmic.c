@@ -463,6 +463,7 @@ static const struct mtk_spmi_pmic_data mt6377_data = {
 	.pmic_ints = mt6377_ints,
 };
 
+int pmic_spmi_device_add(struct pmic_core *core, char sid);
 int pmic_spmi_device_add(struct pmic_core *core, char sid)
 {
 	if (core == NULL) {
@@ -485,6 +486,7 @@ int pmic_spmi_device_add(struct pmic_core *core, char sid)
 }
 EXPORT_SYMBOL_GPL(pmic_spmi_device_add);
 
+struct pmic_core *pmic_spmi_device_find(char sid);
 struct pmic_core *pmic_spmi_device_find(char sid)
 {
 	struct pmic_core *core = NULL;

@@ -140,12 +140,12 @@ enum {
 
 static enum perf_mode cpuqos_perf_mode = DISABLE;
 
-int task_curr_clone(const struct task_struct *p)
+static int task_curr_clone(const struct task_struct *p)
 {
 	return cpu_curr(task_cpu(p)) == p;
 }
 
-unsigned int get_task_pd(struct task_struct *p)
+static unsigned int get_task_pd(struct task_struct *p)
 {
 	unsigned int pd;
 	struct cpuqos_task_struct *cqts = &(mtk_task_get(p))->cpuqos_task;
@@ -155,7 +155,7 @@ unsigned int get_task_pd(struct task_struct *p)
 	return pd;
 }
 
-unsigned int get_task_rank(struct task_struct *p)
+static unsigned int get_task_rank(struct task_struct *p)
 {
 	unsigned int rank;
 	struct cpuqos_task_struct *cqts = &(mtk_task_get(p))->cpuqos_task;
@@ -172,7 +172,7 @@ int (*mtk_cpuqos_css_map)(int id);
 EXPORT_SYMBOL(mtk_cpuqos_css_map);
 int css_init;
 
-int mtk_cpuqos_map(int id)
+static int mtk_cpuqos_map(int id)
 {
 	int num = 0;
 
@@ -184,7 +184,7 @@ int mtk_cpuqos_map(int id)
 	return num;
 }
 
-void css_map(void)
+static void css_map(void)
 {
 	int i;
 
@@ -201,7 +201,7 @@ void css_map(void)
 	}
 }
 
-void mtk_register_cpuqos_set(int pd)
+static void mtk_register_cpuqos_set(int pd)
 {
 	if (mtk_cpuqos_set) {
 		mtk_cpuqos_set(pd);
@@ -1040,12 +1040,12 @@ static struct platform_driver mtk_platform_cpuqos_v3_driver = {
 	.id_table = platform_cpuqos_v3_id_table,
 };
 
-void init_cpuqos_v3_platform(void)
+static void init_cpuqos_v3_platform(void)
 {
 	platform_driver_register(&mtk_platform_cpuqos_v3_driver);
 }
 
-void exit_cpuqos_v3_platform(void)
+static void exit_cpuqos_v3_platform(void)
 {
 	plat_enable = 0;
 	platform_driver_unregister(&mtk_platform_cpuqos_v3_driver);

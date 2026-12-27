@@ -544,7 +544,7 @@ static void disp_dither_unprepare(struct mtk_ddp_comp *comp)
  * }
  */
 
-void disp_dither_set_param(struct mtk_ddp_comp *comp,
+static void disp_dither_set_param(struct mtk_ddp_comp *comp,
 			struct cmdq_pkt *handle,
 			bool relay, uint32_t mode)
 {
@@ -611,7 +611,7 @@ static int disp_dither_user_cmd(struct mtk_ddp_comp *comp,
 	return 0;
 }
 
-int disp_dither_cfg_set_dither_param(struct mtk_ddp_comp *comp,
+static int disp_dither_cfg_set_dither_param(struct mtk_ddp_comp *comp,
 	struct cmdq_pkt *handle, void *data, unsigned int data_size)
 {
 	struct mtk_disp_dither *dither_data = comp_to_dither(comp);

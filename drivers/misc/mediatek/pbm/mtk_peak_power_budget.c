@@ -115,7 +115,7 @@ int ppb_set_wifi_pwr_addr(unsigned int val)
 }
 EXPORT_SYMBOL(ppb_set_wifi_pwr_addr);
 
-int ppb_set_wifi_pwr_addr_impl(const char *node_name, const char *addr_name)
+static int ppb_set_wifi_pwr_addr_impl(const char *node_name, const char *addr_name)
 {
 	struct device_node *wifi_node = NULL;
 	unsigned long long wlan_emi_pa = 0;
@@ -144,7 +144,7 @@ int ppb_set_wifi_pwr_addr_impl(const char *node_name, const char *addr_name)
 	return 0;
 }
 
-int ppb_set_wifi_pwr_addr_by_dts(void)
+static int ppb_set_wifi_pwr_addr_by_dts(void)
 {
 	if (!ppb_sram_base) {
 		pr_info("%s: ppb_sram_base error %p\n", __func__, ppb_sram_base);
@@ -646,7 +646,7 @@ static int __used soc_to_rdc(int soc, unsigned int table_idx)
 	return ret;
 }
 
-void dump_ocv_table(unsigned int idx)
+static void dump_ocv_table(unsigned int idx)
 {
 	int i, j, offset, cnt = 5;
 	char str[256];
@@ -675,7 +675,7 @@ void dump_ocv_table(unsigned int idx)
 	}
 }
 
-void update_ocv_table(int temp, int qmax)
+static void update_ocv_table(int temp, int qmax)
 {
 	int i, j, ht, lt;
 	struct fg_info_t *h_info_p, *l_info_p, *c_info_p;
@@ -974,7 +974,7 @@ static void bat_handler(struct work_struct *work)
 	}
 }
 
-int ppb_psy_event(struct notifier_block *nb, unsigned long event, void *v)
+static int ppb_psy_event(struct notifier_block *nb, unsigned long event, void *v)
 {
 	struct power_supply *psy = v;
 

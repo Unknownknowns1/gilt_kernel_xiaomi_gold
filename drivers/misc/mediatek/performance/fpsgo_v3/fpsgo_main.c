@@ -539,7 +539,7 @@ static int kfpsgo(void *arg)
 
 	return 0;
 }
-int fpsgo_notify_qudeq(int qudeq,
+static int fpsgo_notify_qudeq(int qudeq,
 		unsigned int startend,
 		int pid, unsigned long long id, unsigned long long sf_buf_id)
 {
@@ -587,7 +587,7 @@ int fpsgo_notify_qudeq(int qudeq,
 
 	return FPSGO_VERSION_CODE;
 }
-void fpsgo_notify_connect(int pid,
+static void fpsgo_notify_connect(int pid,
 		int connectedAPI, unsigned long long id)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -619,7 +619,7 @@ void fpsgo_notify_connect(int pid,
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_notify_bqid(int pid, unsigned long long bufID,
+static void fpsgo_notify_bqid(int pid, unsigned long long bufID,
 	int queue_SF, unsigned long long id, int create)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -651,7 +651,7 @@ void fpsgo_notify_bqid(int pid, unsigned long long bufID,
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_notify_acquire(int consumer_pid, int producer_pid,
+static void fpsgo_notify_acquire(int consumer_pid, int producer_pid,
 	int connectedAPI, unsigned long long buffer_id)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -701,7 +701,7 @@ void fpsgo_set_perfserv_ta(int value)
 }
 
 
-void fpsgo_notify_vsync(void)
+static void fpsgo_notify_vsync(void)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
 
@@ -730,7 +730,7 @@ void fpsgo_notify_vsync(void)
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_notify_vsync_period(unsigned long long period)
+static void fpsgo_notify_vsync_period(unsigned long long period)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
 
@@ -760,7 +760,7 @@ void fpsgo_notify_vsync_period(unsigned long long period)
 }
 
 
-void fpsgo_notify_swap_buffer(int pid)
+static void fpsgo_notify_swap_buffer(int pid)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
 
@@ -789,7 +789,7 @@ void fpsgo_notify_swap_buffer(int pid)
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_notify_sbe_rescue(int pid, int start, int enhance,
+static void fpsgo_notify_sbe_rescue(int pid, int start, int enhance,
 		int rescue_type, unsigned long long rescue_target, unsigned long long frameID)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -824,7 +824,7 @@ void fpsgo_notify_sbe_rescue(int pid, int start, int enhance,
 	fpsgo_queue_work(vpPush);
 }
 
-void fpsgo_get_fps(int *pid, int *fps)
+static void fpsgo_get_fps(int *pid, int *fps)
 {
 	//int pid = -1, fps = -1;
 	if (unlikely(powerhal_tid == 0))
@@ -837,7 +837,7 @@ void fpsgo_get_fps(int *pid, int *fps)
 	//return fps;
 }
 
-void fpsgo_get_cmd(int *cmd, int *value1, int *value2)
+static void fpsgo_get_cmd(int *cmd, int *value1, int *value2)
 {
 	int _cmd = -1, _value1 = -1, _value2 = -1;
 
@@ -851,12 +851,12 @@ void fpsgo_get_cmd(int *cmd, int *value1, int *value2)
 
 }
 
-int fpsgo_get_fstb_active(long long time_diff)
+static int fpsgo_get_fstb_active(long long time_diff)
 {
 	return is_fstb_active(time_diff);
 }
 
-int fpsgo_wait_fstb_active(void)
+static int fpsgo_wait_fstb_active(void)
 {
 	return fpsgo_ctrl2fstb_wait_fstb_active();
 }
@@ -867,7 +867,7 @@ bool get_cam_status_for_task_turbo(void)
 }
 EXPORT_SYMBOL(get_cam_status_for_task_turbo);
 
-void fpsgo_get_pid(int cmd, int *pid, int value1, int value2)
+static void fpsgo_get_pid(int cmd, int *pid, int value1, int value2)
 {
 	unsigned long long cur_ts;
 
@@ -903,7 +903,7 @@ void fpsgo_get_pid(int cmd, int *pid, int value1, int value2)
 	}
 }
 
-void fpsgo_notify_buffer_quota(int pid, int quota, unsigned long long identifier)
+static void fpsgo_notify_buffer_quota(int pid, int quota, unsigned long long identifier)
 {
 	unsigned long long cur_ts;
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
@@ -939,7 +939,7 @@ void fpsgo_notify_buffer_quota(int pid, int quota, unsigned long long identifier
 	fpsgo_queue_work(vpPush);
 }
 
-int fpsgo_notify_frame_hint(int qudeq,
+static int fpsgo_notify_frame_hint(int qudeq,
 	int pid, int frameID, unsigned long long id,
 	int dep_mode, char *dep_name, int dep_num, long long frame_flags)
 {
@@ -991,7 +991,7 @@ int fpsgo_notify_frame_hint(int qudeq,
 	return ret;
 }
 
-int fpsgo_notify_sbe_policy(int pid, char *name, unsigned long mask,
+static int fpsgo_notify_sbe_policy(int pid, char *name, unsigned long mask,
 	int start, char *specific_name, int num)
 {
 	unsigned long long cur_ts;
@@ -1035,7 +1035,7 @@ int fpsgo_notify_sbe_policy(int pid, char *name, unsigned long mask,
 	return 0;
 }
 
-int fpsgo_notify_ux_buffer_count(int pid, int count, int maxCount)
+static int fpsgo_notify_ux_buffer_count(int pid, int count, int maxCount)
 {
 	struct FPSGO_NOTIFIER_PUSH_TAG *vpPush;
 
@@ -1065,6 +1065,7 @@ int fpsgo_notify_ux_buffer_count(int pid, int count, int maxCount)
 	return 0;
 }
 
+int fpsgo_notify_magt_target_fps(int *pid_arr, int *tid_arr, int *tfps_arr, int num);
 int fpsgo_notify_magt_target_fps(int *pid_arr, int *tid_arr,
 	int *tfps_arr, int num)
 {
@@ -1102,6 +1103,7 @@ int fpsgo_notify_magt_target_fps(int *pid_arr, int *tid_arr,
 	return 0;
 }
 
+int fpsgo_notify_magt_dep_list(int pid, void *dep_task_arr, int dep_task_num);
 int fpsgo_notify_magt_dep_list(int pid, void *dep_task_arr, int dep_task_num)
 {
 	struct dep_and_prio *param = (struct dep_and_prio *)dep_task_arr;
@@ -1145,6 +1147,7 @@ int fpsgo_notify_magt_dep_list(int pid, void *dep_task_arr, int dep_task_num)
 	return 0;
 }
 
+int get_fpsgo_frame_info(int max_num, unsigned long mask, struct render_frame_info *frame_info_arr);
 int get_fpsgo_frame_info(int max_num, unsigned long mask,
 	struct render_frame_info *frame_info_arr)
 {
@@ -1160,6 +1163,7 @@ int get_fpsgo_frame_info(int max_num, unsigned long mask,
 }
 EXPORT_SYMBOL(get_fpsgo_frame_info);
 
+void dfrc_fps_limit_cb(unsigned int fps_limit);
 void dfrc_fps_limit_cb(unsigned int fps_limit)
 {
 	unsigned int vTmp = TARGET_UNLIMITED_FPS;
@@ -1310,6 +1314,7 @@ out:
 #endif
 }
 
+void register_fpsgo_android_cpufreq_transition_hook(void);
 void register_fpsgo_android_cpufreq_transition_hook(void)
 {
 	int ret = 0;
@@ -1398,6 +1403,7 @@ static void tracepoint_cleanup(void)
 	}
 }
 
+void register_fpsgo_cpufreq_transition_hook(void);
 void register_fpsgo_cpufreq_transition_hook(void)
 {
 	int i, ret = 0;

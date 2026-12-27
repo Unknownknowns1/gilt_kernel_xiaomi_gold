@@ -1772,6 +1772,7 @@ err:
 
 
 /*N17 code for HQ-306105 by p-lizongrui at 2023/07/25 start*/
+int panel_get_doze_brightness(struct drm_panel *panel, u32 *brightness);
 int panel_get_doze_brightness(struct drm_panel *panel, u32 *brightness) {
 	struct lcm *ctx = NULL;
 	if (!panel) {

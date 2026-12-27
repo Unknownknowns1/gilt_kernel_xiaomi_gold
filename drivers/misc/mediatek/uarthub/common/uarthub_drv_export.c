@@ -17,11 +17,11 @@
 #include <linux/interrupt.h>
 #include <linux/ratelimit.h>
 
-int uarthub_export_dump_debug_info(void)
+static int uarthub_export_dump_debug_info(void)
 {
 	return uarthub_core_debug_info(NULL);
 }
-int uarthub_export_dump_debug_info_with_tag(const char *tag)
+static int uarthub_export_dump_debug_info_with_tag(const char *tag)
 {
 	return uarthub_core_debug_info(tag);
 }
@@ -192,12 +192,14 @@ int UARTHUB_get_intfhub_active_sta(void)
 }
 EXPORT_SYMBOL(UARTHUB_get_intfhub_active_sta);
 
+int UARTHUB_debug_monitor_stop(int stop);
 int UARTHUB_debug_monitor_stop(int stop)
 {
 	return uarthub_core_debug_monitor_stop(stop);
 }
 EXPORT_SYMBOL(UARTHUB_debug_monitor_stop);
 
+int UARTHUB_debug_monitor_clr(void);
 int UARTHUB_debug_monitor_clr(void)
 {
 	return uarthub_core_debug_monitor_clr();

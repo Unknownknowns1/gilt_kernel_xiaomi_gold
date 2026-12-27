@@ -42,7 +42,7 @@ struct task_rotate_work {
 	int dst_cpu;
 };
 
-int is_reserved(int cpu)
+static int is_reserved(int cpu)
 {
 	struct rq *rq = cpu_rq(cpu);
 	int reserved = 0;
@@ -59,7 +59,7 @@ int is_reserved(int cpu)
 	return reserved;
 }
 
-bool is_min_capacity_cpu(int cpu)
+static bool is_min_capacity_cpu(int cpu)
 {
 	if (arch_scale_cpu_capacity(cpu) ==
 		arch_scale_cpu_capacity(sched_min_cap_orig_cpu))
@@ -68,7 +68,7 @@ bool is_min_capacity_cpu(int cpu)
 	return false;
 }
 
-bool is_max_capacity_cpu(int cpu)
+static bool is_max_capacity_cpu(int cpu)
 {
 	return arch_scale_cpu_capacity(cpu) == SCHED_CAPACITY_SCALE;
 }
@@ -115,7 +115,7 @@ static void task_rotate_work_func(struct work_struct *work)
 	irq_log_store();
 }
 
-void task_rotate_work_init(void)
+static void task_rotate_work_init(void)
 {
 	int i;
 
@@ -359,6 +359,7 @@ void task_check_for_rotation(struct rq *src_rq)
 	irq_log_store();
 }
 
+void set_big_task_rotation(bool enable);
 void set_big_task_rotation(bool enable)
 {
 	big_task_rotation_enable = enable;

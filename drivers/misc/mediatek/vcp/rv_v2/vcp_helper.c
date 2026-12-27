@@ -356,6 +356,7 @@ void memcpy_from_vcp(void *trg, const void __iomem *src, int size)
  * return  1 :get sema success
  *        -1 :get sema timeout
  */
+int get_vcp_semaphore(int flag);
 int get_vcp_semaphore(int flag)
 {
 	int read_back;
@@ -405,6 +406,7 @@ int get_vcp_semaphore(int flag)
  * return  1 :release sema success
  *        -1 :release sema fail
  */
+int release_vcp_semaphore(int flag);
 int release_vcp_semaphore(int flag)
 {
 	int read_back;
@@ -456,7 +458,7 @@ int vcp_register_mminfra_cb(mminfra_pwr_ptr fpt_on, mminfra_pwr_ptr fpt_off,
 	return 0;
 }
 
-enum vcp_core_id get_core_by_feature(enum feature_id id)
+static enum vcp_core_id get_core_by_feature(enum feature_id id)
 {
 	int i = 0;
 
@@ -549,6 +551,7 @@ void vcp_schedule_work(struct vcp_work_struct *vcp_ws)
 		queue_work(vcp_workqueue, &vcp_ws->work);
 }
 
+void vcp_schedule_reset_work(struct vcp_work_struct *vcp_ws);
 void vcp_schedule_reset_work(struct vcp_work_struct *vcp_ws)
 {
 	if (!vcp_reset_workqueue)
@@ -696,6 +699,7 @@ static const char *get_module_by_taskname(const char *taskname)
 	return "VCP";
 }
 
+void trigger_vcp_dump(enum vcp_core_id core_id, char *user);
 void trigger_vcp_dump(enum vcp_core_id core_id, char *user)
 {
 	int i, j;
@@ -857,6 +861,7 @@ unsigned int vcp_cmd(enum feature_id id, enum vcp_cmd_id cmd_id, char *user)
 	return 0;
 }
 
+uint32_t vcp_wait_ready_sync(void);
 uint32_t vcp_wait_ready_sync(void)
 {
 	int i = 0;
@@ -1097,6 +1102,7 @@ static struct notifier_block vcp_pm_notifier_block = {
 	.priority = 0,
 };
 
+void vcp_set_clk(void);
 void vcp_set_clk(void)
 {
 	int ret;
@@ -1605,6 +1611,7 @@ DEVICE_ATTR_RW(vcp_ipi_test);
 #endif  //  CONFIG_MTK_TINYSYS_VCP_DEBUG_SUPPORT
 
 #if VCP_RECOVERY_SUPPORT
+void vcp_wdt_reset(int cpu_id);
 void vcp_wdt_reset(int cpu_id)
 {
 	switch (cpu_id) {
@@ -1821,6 +1828,7 @@ struct device *vcp_get_io_device(enum VCP_IOMMU_DEV io_num)
 
 #if VCP_RESERVED_MEM && defined(CONFIG_OF_RESERVED_MEM)
 #define VCP_MEM_RESERVED_KEY "mediatek,reserve-memory-vcp_share"
+int vcp_reserve_mem_of_init(struct reserved_mem *rmem);
 int vcp_reserve_mem_of_init(struct reserved_mem *rmem)
 {
 	pr_notice("[VCP]%s %pa %pa\n", __func__, &rmem->base, &rmem->size);
@@ -2413,6 +2421,7 @@ unsigned int vcp_set_reset_status(void)
  * and should not be called in interrupt context
  * @param ws:   work struct
  */
+void vcp_sys_reset_ws(struct work_struct *ws);
 void vcp_sys_reset_ws(struct work_struct *ws)
 {
 	struct vcp_work_struct *sws = container_of(ws
@@ -2529,6 +2538,7 @@ void vcp_send_reset_wq(enum vcp_core_id core_id, enum VCP_RESET_TYPE type)
 }
 #endif
 
+void vcp_recovery_init(void);
 void vcp_recovery_init(void)
 {
 #if VCP_RECOVERY_SUPPORT

@@ -111,6 +111,7 @@ phys_addr_t upower_data_phy_addr, upower_data_virt_addr;
 unsigned long long upower_data_size;
 
 #ifdef UPOWER_UT
+void upower_ut(void);
 void upower_ut(void)
 {
 	struct upower_tbl_info **addr_ptr_tbl_info;
@@ -606,6 +607,7 @@ int upower_cal_turn_point(void)
 
 #ifdef UPOWER_USE_QOS_IPI
 #if UPOWER_ENABLE_TINYSYS_SSPM
+void upower_send_data_ipi(phys_addr_t phy_addr, unsigned long long size);
 void upower_send_data_ipi(phys_addr_t phy_addr, unsigned long long size)
 {
 	struct upower_ipi_data qos_d;
@@ -616,6 +618,7 @@ void upower_send_data_ipi(phys_addr_t phy_addr, unsigned long long size)
 	upower_qos_ipi_to_sspm(&qos_d, 3);
 }
 
+void upower_dump_data_ipi(void);
 void upower_dump_data_ipi(void)
 {
 	struct upower_ipi_data qos_d;

@@ -53,7 +53,7 @@ static void mtk_disp_secure_cb(struct cmdq_cb_data data)
 	sec_config.sec_cmdq_handle = NULL;
 }
 
-int mtk_disp_cmdq_secure_init(void)
+static int mtk_disp_cmdq_secure_init(void)
 {
 	if (!sec_config.disp_sec_client) {
 		DDPINFO("%s:%d, sec_config.disp_sec_client is NULL\n",
@@ -83,7 +83,7 @@ int mtk_disp_cmdq_secure_init(void)
 	return true;
 }
 
-int mtk_disp_cmdq_secure_end(void)
+static int mtk_disp_cmdq_secure_end(void)
 {
 	if (!sec_config.sec_cmdq_handle) {
 		DDPPR_ERR("%s cmdq_handle is NULL\n", __func__);
@@ -105,7 +105,7 @@ int mtk_disp_cmdq_secure_end(void)
 	return true;
 }
 
-int mtk_disp_secure_domain_enable(struct cmdq_pkt *handle,
+static int mtk_disp_secure_domain_enable(struct cmdq_pkt *handle,
 									resource_size_t dummy_larb)
 {
 	int retry_count = 0;
@@ -129,7 +129,7 @@ int mtk_disp_secure_domain_enable(struct cmdq_pkt *handle,
 	return true;
 }
 
-int mtk_disp_secure_domain_disable(struct cmdq_pkt *handle,
+static int mtk_disp_secure_domain_disable(struct cmdq_pkt *handle,
 									resource_size_t dummy_larb)
 {
 	int retry_count = 0;
@@ -153,7 +153,7 @@ int mtk_disp_secure_domain_disable(struct cmdq_pkt *handle,
 	return true;
 }
 
-int mtk_disp_secure_get_dma_sec_status(struct dma_buf *buf_hnd)
+static int mtk_disp_secure_get_dma_sec_status(struct dma_buf *buf_hnd)
 {
 #if IS_ENABLED(CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM)
 	int sec_check = 0;
@@ -272,7 +272,7 @@ static struct platform_driver disp_sec_drv = {
 
 
 #define GET_M4U_PORT 0x1F
-int mtk_disp_mtee_domain_enable(struct cmdq_pkt *handle, struct mtk_ddp_comp *comp,
+static int mtk_disp_mtee_domain_enable(struct cmdq_pkt *handle, struct mtk_ddp_comp *comp,
 				u32 regs_addr, u32 lye_addr, u32 offset, u32 size)
 {
 	int port = 0, ret = 0, sec_id = 0;
@@ -340,7 +340,7 @@ static u64 mtk_crtc_secure_dapc_lookup(struct mtk_ddp_comp *comp)
 	return ret;
 }
 
-int mtk_disp_mtee_cmdq_secure_start(int value, struct cmdq_pkt *cmdq_handle,
+static int mtk_disp_mtee_cmdq_secure_start(int value, struct cmdq_pkt *cmdq_handle,
 				struct mtk_ddp_comp *comp, u32 crtc_id)
 {
 	u64 sec_disp_port, sec_disp_dapc;

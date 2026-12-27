@@ -67,6 +67,7 @@ static unsigned int mcupm_log_if_poll(struct file *file, poll_table *wait)
 	return ret;
 }
 
+void mcupm_log_if_wake(void);
 void mcupm_log_if_wake(void)
 {
 	wake_up(&logwait);

@@ -274,6 +274,7 @@ static void mtk_dsc_unprepare(struct mtk_ddp_comp *comp)
 	mtk_ddp_comp_clk_unprepare(comp);
 }
 
+struct mtk_panel_dsc_params *mtk_dsc_default_setting(void);
 struct mtk_panel_dsc_params *mtk_dsc_default_setting(void)
 {
 	__maybe_unused u8 dsc_cap[16] = {0};

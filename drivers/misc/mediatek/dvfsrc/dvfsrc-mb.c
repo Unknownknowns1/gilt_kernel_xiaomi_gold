@@ -19,7 +19,7 @@ static inline u32 dvfsrc_read(struct mtk_dvfsrc_mb *dvfs, u32 offset)
 	return readl(dvfs->regs + offset);
 }
 
-void dvfsrc_mt6989_get_data(struct mtk_dvfsrc_header *header)
+static void dvfsrc_mt6989_get_data(struct mtk_dvfsrc_header *header)
 {
 	header->module_id = dvfsrc_drv->dvd->module_id;
 	header->data_offset = dvfsrc_drv->dvd->data_offset;

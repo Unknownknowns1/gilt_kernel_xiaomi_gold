@@ -4059,6 +4059,7 @@ static int mtk_oddmr_od_init_sram(struct mtk_ddp_comp *comp,
 	return 0;
 }
 
+int mtk_oddmr_od_init_sram_dual(struct cmdq_pkt *pkg, int table_idx, int sram_idx);
 int mtk_oddmr_od_init_sram_dual(struct cmdq_pkt *pkg, int table_idx, int sram_idx)
 {
 	int ret;
@@ -5226,7 +5227,7 @@ void mtk_oddmr_bl_chg(uint32_t bl_level, struct cmdq_pkt *handle)
 		mtk_oddmr_od_bl_chg(bl_level, handle);
 }
 
-void mtk_oddmr_set_pq_dirty(void)
+static void mtk_oddmr_set_pq_dirty(void)
 {
 	atomic_set(&g_oddmr_pq_dirty, 1);
 }
@@ -5365,7 +5366,7 @@ static int mtk_oddmr_sum_hrt(struct mtk_ddp_comp *comp, int *oddmr_hrt)
 	return sum;
 }
 
-void mtk_oddmr_od_sec_bypass(uint32_t sec_on, struct cmdq_pkt *handle)
+static void mtk_oddmr_od_sec_bypass(uint32_t sec_on, struct cmdq_pkt *handle)
 {
 	uint32_t enable;
 	static uint32_t prev;
@@ -5471,7 +5472,7 @@ static void mtk_cal_oddmr_valid_partial_roi(struct mtk_ddp_comp *comp,
 		__func__, __LINE__, partial_roi->y, partial_roi->height);
 }
 
-int mtk_oddmr_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int mtk_oddmr_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 		enum mtk_ddp_io_cmd cmd, void *params)
 {
 	ODDMRLOW_LOG("cmd %d+\n", cmd);
@@ -7019,7 +7020,7 @@ static void mtk_oddmr_dmr_static_cfg(struct mtk_ddp_comp *comp,
 		ODDMRFLOW_LOG("dmr static config data error\n");
 }
 
-int mtk_oddmr_linear_interpolation(int x, int x1, int y1, int x2, int y2)
+static int mtk_oddmr_linear_interpolation(int x, int x1, int y1, int x2, int y2)
 {
 	int y;
 
@@ -7615,7 +7616,7 @@ fail:
 
 }
 
-void *oddmr_realloc_buffer(void *a, int old_size, int new_size)
+static void *oddmr_realloc_buffer(void *a, int old_size, int new_size)
 {
 	void *b;
 
@@ -7627,7 +7628,7 @@ void *oddmr_realloc_buffer(void *a, int old_size, int new_size)
 	return b;
 }
 
-void insert_buffer(struct bitstream_buffer *a, uint8_t element)
+static void insert_buffer(struct bitstream_buffer *a, uint8_t element)
 {
 	uint8_t *extended_array = NULL;
 
@@ -7646,7 +7647,7 @@ void insert_buffer(struct bitstream_buffer *a, uint8_t element)
 		a->_buffer[a->used_entry++] = element;
 }
 
-void init_buffer(struct bitstream_buffer *a, uint32_t initialSize)
+static void init_buffer(struct bitstream_buffer *a, uint32_t initialSize)
 {
 	a->_buffer = vmalloc(initialSize * sizeof(uint8_t));
 	a->used_entry = 0;
@@ -7662,11 +7663,12 @@ void free_buffer(struct bitstream_buffer *a)
 }
 
 
-void init_read(struct bitstream_buffer *a)
+static void init_read(struct bitstream_buffer *a)
 {
 	a->read_bit = 0;
 }
 
+int get_buffer(struct bitstream_buffer *a, int bits);
 int get_buffer(struct bitstream_buffer *a, int bits)
 {
 	int data = 0;
@@ -7697,7 +7699,7 @@ int get_buffer(struct bitstream_buffer *a, int bits)
 	return data;
 }
 
-void put_buffer(struct bitstream_buffer *a, uint32_t data, uint32_t data_bits)
+static void put_buffer(struct bitstream_buffer *a, uint32_t data, uint32_t data_bits)
 {
 	uint32_t bytes = a->used_bit >> 3;
 	uint32_t res_bits = a->used_bit & 0x7;
@@ -7724,7 +7726,7 @@ void put_buffer(struct bitstream_buffer *a, uint32_t data, uint32_t data_bits)
 		insert_buffer(a, (data & ((1 << data_bits) - 1)) << (8 - data_bits));
 }
 
-unsigned char _reverse(unsigned char n)
+static unsigned char _reverse(unsigned char n)
 {
 	unsigned char tmp = n & 0xf;
 	unsigned char tmp1 = n >> 4;
@@ -7733,7 +7735,7 @@ unsigned char _reverse(unsigned char n)
 	return (lookup[tmp] << 4) | lookup[tmp1];
 }
 
-int mtk_oddmr_dbi_copy_static_cfg(struct bitstream_buffer *ret_drm_data,
+static int mtk_oddmr_dbi_copy_static_cfg(struct bitstream_buffer *ret_drm_data,
 	struct mtk_drm_dbi_cfg_info *dbi_bin_struct)
 {
 	int size = sizeof(uint32_t) * dbi_bin_struct->static_cfg.reg_num;
@@ -7756,7 +7758,7 @@ int mtk_oddmr_dbi_copy_static_cfg(struct bitstream_buffer *ret_drm_data,
 	return 0;
 }
 
-int mtk_oddmr_dbi_copy_chg_cfg(struct bitstream_buffer *ret_drm_data,
+static int mtk_oddmr_dbi_copy_chg_cfg(struct bitstream_buffer *ret_drm_data,
 	struct mtk_drm_dbi_cfg_info *dbi_bin_struct)
 {
 	int size = sizeof(uint32_t) * dbi_bin_struct->fps_dbv_change_cfg.reg_num;
@@ -7822,7 +7824,7 @@ static unsigned int mtk_oddmr_dbi_block_v(struct mtk_drm_dbi_cfg_info *dbi_bin_s
 	return ret;
 }
 
-void kernel_dbi_table_update_V2(struct bitstream_buffer *ret_drm_data)
+static void kernel_dbi_table_update_V2(struct bitstream_buffer *ret_drm_data)
 {
 	struct mtk_drm_dbi_cfg_info *dbi_bin_struct = &g_oddmr_priv->dbi_cfg_info;
 	struct mtk_drm_dbi_cfg_info *dbi_bin_struct_tb1 = &g_oddmr_priv->dbi_cfg_info_tb1;
@@ -7921,7 +7923,7 @@ void kernel_dbi_table_update_V2(struct bitstream_buffer *ret_drm_data)
 	}
 }
 
-void kernel_dbi_table_update(struct bitstream_buffer *ret_drm_data)
+static void kernel_dbi_table_update(struct bitstream_buffer *ret_drm_data)
 {
 	struct mtk_drm_dbi_cfg_info *dbi_bin_struct = &g_oddmr_priv->dbi_cfg_info;
 	struct mtk_drm_dbi_cfg_info *dbi_bin_struct_tb1 = &g_oddmr_priv->dbi_cfg_info_tb1;
@@ -8958,7 +8960,7 @@ static __maybe_unused int mtk_oddmr_reg_tuning_enable(struct drm_device *dev, bo
 	return ret;
 }
 
-uint32_t mtk_oddmr_dbi_alpha_blend_int(uint32_t list_num, uint32_t *list_node,
+static uint32_t mtk_oddmr_dbi_alpha_blend_int(uint32_t list_num, uint32_t *list_node,
 	uint32_t *list_value, uint32_t target, uint32_t frac_bit)
 {
 	unsigned long num;

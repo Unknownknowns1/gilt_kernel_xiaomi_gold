@@ -509,7 +509,7 @@ static UINT16 crc16(const UINT8 *buffer, const UINT32 length)
 #endif
 
 
-VOID stp_dbg_pkt_log(INT32 type, INT32 txAck, INT32 seq, INT32 crc, INT32 dir, const PUINT8 pBuf,
+static VOID stp_dbg_pkt_log(INT32 type, INT32 txAck, INT32 seq, INT32 crc, INT32 dir, const PUINT8 pBuf,
 		     INT32 len)
 {
 

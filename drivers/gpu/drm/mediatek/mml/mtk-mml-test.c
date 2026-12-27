@@ -301,6 +301,7 @@ struct test_case_op {
 };
 
 #if !IS_ENABLED(CONFIG_MTK_MML_LEGACY)
+void *mml_test_get_mml(struct platform_device *pdev);
 void *mml_test_get_mml(struct platform_device *pdev)
 {
 	struct platform_device *mml_master_pdev = mml_get_plat_device(pdev);

@@ -347,6 +347,7 @@ static unsigned int mcupm_log_if_poll(struct file *file, poll_table *wait)
 	return ret;
 }
 
+void mcupm_log_if_wake(void);
 void mcupm_log_if_wake(void)
 {
 	wake_up(&logwait);
@@ -613,6 +614,7 @@ static ssize_t mcupm_alive_show(struct device *kobj,
 }
 DEVICE_ATTR_RO(mcupm_alive);
 
+int mcupm_plt_init(void);
 int __init mcupm_plt_init(void)
 {
 	int ret, i;
@@ -851,6 +853,7 @@ static int mcupm_device_probe(struct platform_device *pdev)
 
 #if MCUPM_ALIVE_THREAD
 static struct task_struct *mcupm_task;
+int mcupm_thread(void *data);
 int mcupm_thread(void *data)
 {
 	struct  mcupm_ipi_data_s ipi_data;

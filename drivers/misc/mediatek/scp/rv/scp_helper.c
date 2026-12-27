@@ -715,7 +715,7 @@ void scp_schedule_logger_work(struct scp_work_struct *scp_ws)
 }
 #endif
 
-void scp_schedule_thermal_work(struct scp_work_struct *scp_ws)
+static void scp_schedule_thermal_work(struct scp_work_struct *scp_ws)
 {
 	queue_work(scp_thermal_workqueue, &scp_ws->work);
 }

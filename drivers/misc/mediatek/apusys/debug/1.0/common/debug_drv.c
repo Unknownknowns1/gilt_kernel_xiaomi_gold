@@ -110,6 +110,7 @@ static void set_dbg_sel(int val, int offset, int shift, int mask)
 	tmp = ioread32(target);
 }
 
+u32 dbg_read(struct dbg_mux_sel_value sel);
 u32 dbg_read(struct dbg_mux_sel_value sel)
 {
 	int i;
@@ -140,7 +141,7 @@ u32 dbg_read(struct dbg_mux_sel_value sel)
 	return ioread32(addr);
 }
 
-void dump_gals_reg(bool dump_vpu)
+static void dump_gals_reg(bool dump_vpu)
 {
 	int i;
 	struct dbg_hw_info *hw_info;

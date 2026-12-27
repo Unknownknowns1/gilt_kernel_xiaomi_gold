@@ -67,6 +67,7 @@ bool fgGps_fw_log_ON;
 /*---------------------------------------------------------------------------*/
 static void log_event_cb(void);
 
+long fw_log_gps_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long fw_log_gps_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	long retval = 0;
@@ -91,6 +92,7 @@ long fw_log_gps_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned lon
 	return retval;
 }
 
+long fw_log_gps_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long fw_log_gps_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	return fw_log_gps_unlocked_ioctl(filp, cmd, arg);

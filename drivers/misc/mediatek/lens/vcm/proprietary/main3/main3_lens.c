@@ -191,6 +191,7 @@ static void camaf_power_off(void)
 	}
 }
 
+void MAIN3AF_PowerDown(void);
 void MAIN3AF_PowerDown(void)
 {
 

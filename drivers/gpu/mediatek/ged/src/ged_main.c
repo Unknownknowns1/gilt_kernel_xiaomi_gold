@@ -555,7 +555,7 @@ unsigned int ged_is_fdvfs_support(void)
 EXPORT_SYMBOL(ged_is_fdvfs_support);
 
 
-GED_ERROR check_eb_config(void)
+static GED_ERROR check_eb_config(void)
 {
 	struct device_node *gpueb_node, *fdvfs_node;
 	int ret = GED_OK, ret_temp;
@@ -596,6 +596,7 @@ GED_ERROR check_eb_config(void)
 }
 
 #if IS_ENABLED(CONFIG_MTK_GPU_APO_SUPPORT)
+GED_ERROR check_apo_policy(void);
 GED_ERROR check_apo_policy(void)
 {
 	struct device_node *app_node;
@@ -620,7 +621,7 @@ GED_ERROR check_apo_policy(void)
 }
 #endif /* CONFIG_MTK_GPU_APO_SUPPORT */
 
-GED_ERROR check_frame_base_optimize(void)
+static GED_ERROR check_frame_base_optimize(void)
 {
 	struct device_node *app_node;
 	int ret = GED_OK, ret_temp;

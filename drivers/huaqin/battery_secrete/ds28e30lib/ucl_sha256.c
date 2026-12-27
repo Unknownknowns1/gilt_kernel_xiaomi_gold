@@ -66,6 +66,7 @@ static void _wsb_w2b(u8 *dst, u32 src)
     dst[0] = src & 0xFF;
 }
 
+void swapcpy_b2w(u32 *dst, const u8 *src, u32 wordlen);
 void swapcpy_b2w(u32 *dst, const u8 *src, u32 wordlen)
 {
     int i;
@@ -78,6 +79,7 @@ void swapcpy_b2w(u32 *dst, const u8 *src, u32 wordlen)
 }
 
 
+void swapcpy_w2b(u8 *dst, const u32 *src, u32 wordlen);
 void swapcpy_w2b(u8 *dst, const u32 *src, u32 wordlen)
 {
     int i;
@@ -89,6 +91,7 @@ void swapcpy_w2b(u8 *dst, const u32 *src, u32 wordlen)
     }
 }
 
+void swapcpy_b2b(u8 *dst, u8 *src, u32 wordlen);
 void swapcpy_b2b(u8 *dst, u8 *src, u32 wordlen)
 {
     u8 tmp;

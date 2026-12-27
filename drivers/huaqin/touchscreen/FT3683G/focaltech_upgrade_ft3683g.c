@@ -174,7 +174,7 @@ static int fts_ft5008_flash_write_buf(u32 saddr, u8 *buf, u32 len, u32 delay)
 }
 
 /* N17 code for HQ-329479 by huangshiquan at 2023/09/16 start */
-void fts_spidebug_recovery(void)
+static void fts_spidebug_recovery(void)
 {
 	u8 cmd_0[] = {0x70, 0x55, 0xaa};
 	u8 cmd_1[] = {0x70, 0x04, 0xfb, 0x80, 0x07, 0x00, 0x00};

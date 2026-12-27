@@ -650,6 +650,7 @@ int aw87xxx_dev_algo_auth_mode(struct aw_device *aw_dev, struct algo_auth_data *
 }
 
 #ifdef AW_ALGO_AUTH_DSP
+int aw87xxx_dev_algo_auth_dsp_mode(struct aw_device *aw_dev, struct algo_auth_data *algo_data);
 int aw87xxx_dev_algo_auth_dsp_mode(struct aw_device *aw_dev, struct algo_auth_data *algo_data)
 {
 	int ret = 0;

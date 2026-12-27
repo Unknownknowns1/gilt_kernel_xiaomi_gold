@@ -609,7 +609,7 @@ usb_aocfg:
 	return 0;
 }
 
-void mtu3_ao_rg_dump(void)
+static void mtu3_ao_rg_dump(void)
 {
 	u32 val = 0;
 

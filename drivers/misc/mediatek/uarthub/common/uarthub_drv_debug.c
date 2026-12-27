@@ -98,6 +98,7 @@ int uarthub_dbg_remove(void)
 	return 0;
 }
 
+ssize_t uarthub_dbg_write(struct file *filp, const char __user *buffer, size_t count, loff_t *f_pos);
 ssize_t uarthub_dbg_write(struct file *filp, const char __user *buffer, size_t count, loff_t *f_pos)
 {
 	size_t len = count;
@@ -368,6 +369,7 @@ int uarthub_dbg_intfhub_offset_reg_write(int par1, int par2, int par3, int par4,
 #endif /* UARTHUB_DBG_SUPPORT */
 
 #if UARTHUB_DBG_SUPPORT
+int uarthub_dbg_intfhub_offset_reg_write_with_mask(int par1, int par2, int par3, int par4, int par5);
 int uarthub_dbg_intfhub_offset_reg_write_with_mask(int par1, int par2, int par3, int par4, int par5)
 {
 	int value = 0x0;
@@ -455,6 +457,7 @@ int uarthub_dbg_uartip_offset_reg_write(int par1, int par2, int par3, int par4, 
 #endif /* UARTHUB_DBG_SUPPORT */
 
 #if UARTHUB_DBG_SUPPORT
+int uarthub_dbg_uartip_offset_reg_write_with_mask(int par1, int par2, int par3, int par4, int par5);
 int uarthub_dbg_uartip_offset_reg_write_with_mask(int par1, int par2, int par3, int par4, int par5)
 {
 	int value = 0x0;

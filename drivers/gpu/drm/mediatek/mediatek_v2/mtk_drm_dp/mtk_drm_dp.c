@@ -482,12 +482,12 @@ u8 pps_4k60[128] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
 
-u64 get_system_time(void)
+static u64 get_system_time(void)
 {
 	return ktime_get_mono_fast_ns();
 }
 
-u64 get_time_diff(u64 pre_time)
+static u64 get_time_diff(u64 pre_time)
 {
 	u64 post_time = get_system_time();
 
@@ -538,7 +538,7 @@ static int mtk_dp_create_switch_class(void)
 	return 0;
 }
 
-int mtk_dp_uevent_dev_register(struct notify_dev *sdev)
+static int mtk_dp_uevent_dev_register(struct notify_dev *sdev)
 {
 	int ret;
 
@@ -586,7 +586,7 @@ int mtk_dp_uevent_dev_register(struct notify_dev *sdev)
 	return ret;
 }
 
-int mtk_dp_notify_uevent_user(struct notify_dev *sdev, int state)
+static int mtk_dp_notify_uevent_user(struct notify_dev *sdev, int state)
 {
 	int ret;
 	char *envp[3];
@@ -619,6 +619,7 @@ int mtk_dp_notify_uevent_user(struct notify_dev *sdev, int state)
 	return 0;
 }
 
+unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para);
 unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para)
 {
 #ifndef CONFIG_FPGA_EARLY_PORTING
@@ -750,7 +751,7 @@ void mtk_dp_phy_write_byte(struct mtk_dp *mtk_dp,
 	mtk_dp_write(mtk_dp, DP_TX_TOP_APB_WSTRB, 0x00);
 }
 
-u8 dp_aux_read_bytes(struct mtk_dp *mtk_dp, u8 cmd,
+static u8 dp_aux_read_bytes(struct mtk_dp *mtk_dp, u8 cmd,
 		     u64  dpcd_addr, size_t length, u8 *rx_buf)
 {
 	bool vaild_cmd = false;
@@ -866,7 +867,7 @@ u8 dp_aux_read_bytes(struct mtk_dp *mtk_dp, u8 cmd,
 	return ret;
 }
 
-u8 dp_aux_write_bytes(struct mtk_dp *mtk_dp,
+static u8 dp_aux_write_bytes(struct mtk_dp *mtk_dp,
 		      u8 cmd, u64  dpcd_addr, size_t length, u8 *data)
 {
 	bool vaild_cmd = false;
@@ -966,7 +967,7 @@ u8 dp_aux_write_bytes(struct mtk_dp *mtk_dp,
 	return ret;
 }
 
-bool mtk_dp_aux_write_bytes(struct mtk_dp *mtk_dp, u8 cmd,
+static bool mtk_dp_aux_write_bytes(struct mtk_dp *mtk_dp, u8 cmd,
 			    u32  dpcd_addr, size_t length, u8 *data)
 {
 	u8 reply_status = false;
@@ -997,7 +998,7 @@ bool mtk_dp_aux_write_bytes(struct mtk_dp *mtk_dp, u8 cmd,
 	return false;
 }
 
-bool mtk_dp_aux_write_dpcd(struct mtk_dp *mtk_dp, u8 cmd,
+static bool mtk_dp_aux_write_dpcd(struct mtk_dp *mtk_dp, u8 cmd,
 			   u32 dpcd_addr, size_t length, u8 *data)
 {
 	bool ret = true;
@@ -1038,7 +1039,7 @@ bool mtk_dp_aux_write_dpcd(struct mtk_dp *mtk_dp, u8 cmd,
 	return ret;
 }
 
-bool mtk_dp_aux_read_bytes(struct mtk_dp *mtk_dp, u8 cmd,
+static bool mtk_dp_aux_read_bytes(struct mtk_dp *mtk_dp, u8 cmd,
 			   u32 dpcd_addr, size_t length, u8 *data)
 {
 	u8 reply_status = false;
@@ -1070,7 +1071,7 @@ bool mtk_dp_aux_read_bytes(struct mtk_dp *mtk_dp, u8 cmd,
 	return false;
 }
 
-bool mtk_dp_aux_read_dpcd(struct mtk_dp *mtk_dp, u8 cmd,
+static bool mtk_dp_aux_read_dpcd(struct mtk_dp *mtk_dp, u8 cmd,
 			  u32 dpcd_addr, size_t length, u8 *rx_buf)
 {
 	bool ret = true;
@@ -1186,7 +1187,7 @@ static void mtk_dp_aux_swap(struct mtk_dp *mtk_dp, bool enable)
 	}
 }
 
-void mtk_dp_aux_setting(struct mtk_dp *mtk_dp)
+static void mtk_dp_aux_setting(struct mtk_dp *mtk_dp)
 {
 	mtk_dp_aux_swap(mtk_dp, mtk_dp->swap_enable);
 
@@ -1234,7 +1235,7 @@ static void mtk_dp_aux_init(struct mtk_dp *mtk_dp)
 	mtk_dp->aux.transfer = mtk_dp_aux_transfer;
 }
 
-void mtk_dp_fec_init_setting(struct mtk_dp *mtk_dp)
+static void mtk_dp_fec_init_setting(struct mtk_dp *mtk_dp)
 {
 	WRITE_4BYTE_MASK(mtk_dp, REG_3540_DP_TRANS_P0,
 			 1 << FEC_CLOCK_EN_MODE_DP_TRANS_P0_FLDMASK_POS,
@@ -1254,7 +1255,7 @@ void mtk_dp_fec_enable(struct mtk_dp *mtk_dp, bool enable)
 		WRITE_BYTE_MASK(mtk_dp, REG_3540_DP_TRANS_P0, 0, BIT(0));
 }
 
-void mtk_dp_fec_ready(struct mtk_dp *mtk_dp, u8 err_cnt_sel)
+static void mtk_dp_fec_ready(struct mtk_dp *mtk_dp, u8 err_cnt_sel)
 {
 	u8 data[3] = {0};
 
@@ -1280,7 +1281,7 @@ void mtk_dp_fec_ready(struct mtk_dp *mtk_dp, u8 err_cnt_sel)
 	DP_MSG("SINK has_fec:%d\n", mtk_dp->has_fec);
 }
 
-void mtk_dp_msa_enable_bypass(struct mtk_dp *mtk_dp,
+static void mtk_dp_msa_enable_bypass(struct mtk_dp *mtk_dp,
 			      const enum dp_encoder_id encoder_id, bool enable)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1291,7 +1292,7 @@ void mtk_dp_msa_enable_bypass(struct mtk_dp *mtk_dp,
 		WRITE_2BYTE_MASK(mtk_dp, REG_3030_DP_ENCODER0_P0 + reg_offset, 0x03FF, 0x03FF);
 }
 
-void mtk_dp_msa_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_msa_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 	struct dp_timing_parameter *dp_timing = &mtk_dp->info[encoder_id].dp_output_timing;
@@ -1349,7 +1350,7 @@ void mtk_dp_msa_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 			dp_timing->hde, dp_timing->vde, dp_timing->frame_rate);
 }
 
-bool mtk_dp_mn_overwrite(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static bool mtk_dp_mn_overwrite(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			 bool enable, u64 video_m, u64 video_n)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1378,7 +1379,7 @@ bool mtk_dp_mn_overwrite(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 	return true;
 }
 
-void mtk_dp_mn_calculate(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_mn_calculate(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	int target_frame_rate = 60;
 	int target_pixel_clk = 148500000; /* default set FHD */
@@ -1398,7 +1399,7 @@ void mtk_dp_mn_calculate(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 		mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate = target_pixel_clk / 1000;
 }
 
-void mtk_dp_mvid_renew(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_mvid_renew(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 	u32 mvid, htt;
@@ -1414,7 +1415,7 @@ void mtk_dp_mvid_renew(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_i
 	}
 }
 
-void mtk_dp_mvid_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
+static void mtk_dp_mvid_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
@@ -1480,7 +1481,7 @@ u8 mtk_dp_color_get_bpp(u8 color_format, u8 color_depth)
 	return color_bpp;
 }
 
-void mtk_dp_color_set_format(struct mtk_dp *mtk_dp,
+static void mtk_dp_color_set_format(struct mtk_dp *mtk_dp,
 			     const enum dp_encoder_id encoder_id, u8 color_format)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1499,7 +1500,7 @@ void mtk_dp_color_set_format(struct mtk_dp *mtk_dp,
 				(BIT(5)), GENMASK(6, 4));
 }
 
-void mtk_dp_color_set_depth(struct mtk_dp *mtk_dp,
+static void mtk_dp_color_set_depth(struct mtk_dp *mtk_dp,
 			    const enum dp_encoder_id encoder_id, u8 color_depth)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1527,7 +1528,7 @@ void mtk_dp_color_set_depth(struct mtk_dp *mtk_dp,
 	}
 }
 
-void mtk_dp_pg_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
+static void mtk_dp_pg_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
@@ -1539,7 +1540,7 @@ void mtk_dp_pg_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id
 				REG_3038_DP_ENCODER0_P0 + 1 + reg_offset, 0, BIT(3));
 }
 
-void mtk_dp_pg_pure_color(struct mtk_dp *mtk_dp,
+static void mtk_dp_pg_pure_color(struct mtk_dp *mtk_dp,
 			  const enum dp_encoder_id encoder_id, u8 rgb, u32 color_depth)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1585,7 +1586,7 @@ void mtk_dp_pg_pure_color(struct mtk_dp *mtk_dp,
 	}
 }
 
-void mtk_dp_pg_vertical_ramping(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_pg_vertical_ramping(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 				u8 rgb, u32 color_depth, u8 location)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1644,7 +1645,7 @@ void mtk_dp_pg_vertical_ramping(struct mtk_dp *mtk_dp, const enum dp_encoder_id 
 	}
 }
 
-void mtk_dp_pg_horizontal_ramping(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_pg_horizontal_ramping(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 				  u8 rgb, u32 color_depth, u8 location)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1696,7 +1697,7 @@ void mtk_dp_pg_horizontal_ramping(struct mtk_dp *mtk_dp, const enum dp_encoder_i
 	}
 }
 
-void mtk_dp_pg_vertical_color_bar(struct mtk_dp *mtk_dp,
+static void mtk_dp_pg_vertical_color_bar(struct mtk_dp *mtk_dp,
 				  const enum dp_encoder_id encoder_id, u8 location)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1754,7 +1755,7 @@ void mtk_dp_pg_vertical_color_bar(struct mtk_dp *mtk_dp,
 	}
 }
 
-void mtk_dp_pg_horizontal_color_bar(struct mtk_dp *mtk_dp,
+static void mtk_dp_pg_horizontal_color_bar(struct mtk_dp *mtk_dp,
 				    const enum dp_encoder_id encoder_id, u8 location)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1788,7 +1789,7 @@ void mtk_dp_pg_horizontal_color_bar(struct mtk_dp *mtk_dp,
 	}
 }
 
-void mtk_dp_pg_chessboard(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 location,
+static void mtk_dp_pg_chessboard(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 location,
 			  u16 hde, u16 vde)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1817,7 +1818,7 @@ void mtk_dp_pg_chessboard(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 	}
 }
 
-void mtk_dp_pg_sub_pixel(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 location)
+static void mtk_dp_pg_sub_pixel(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 location)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
@@ -1838,7 +1839,7 @@ void mtk_dp_pg_sub_pixel(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 	}
 }
 
-void mtk_dp_pg_frame(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 location,
+static void mtk_dp_pg_frame(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 location,
 		     u16 hde, u16 vde)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1871,7 +1872,7 @@ void mtk_dp_pg_frame(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 	}
 }
 
-void mtk_dp_pg_type_sel(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_pg_type_sel(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			int pattern_type, u8 bgr, u32 color_depth, u8 location)
 {
 	u16 hde, vde;
@@ -1918,7 +1919,7 @@ void mtk_dp_pg_type_sel(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_
 	}
 }
 
-void mtk_dp_spkg_asp_hb32(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_spkg_asp_hb32(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			  u8 enable, u8 HB3, u8 HB2)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -1934,7 +1935,7 @@ void mtk_dp_spkg_asp_hb32(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 			ASP_HB3_DP_ENCODER0_P0_FLDMASK);
 }
 
-void mtk_dp_spkg_sdp(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_spkg_sdp(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 		     bool enable,
 			   u8 sdp_type,
 			   u8 *hb,
@@ -2286,7 +2287,7 @@ void mtk_dp_spkg_sdp(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 	}
 }
 
-void mtk_dp_spkg_vsc_ext_vesa(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_spkg_vsc_ext_vesa(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			      bool enable,
 				    u8 hdr_num,
 				    u8 *db)
@@ -2346,7 +2347,7 @@ void mtk_dp_spkg_vsc_ext_vesa(struct mtk_dp *mtk_dp, const enum dp_encoder_id en
 	WRITE_BYTE_MASK(mtk_dp, REG_328C_DP_ENCODER1_P0 + reg_offset, BIT(7), BIT(7));
 }
 
-void mtk_dp_spkg_vsc_ext_cea(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_spkg_vsc_ext_cea(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			     bool enable,
 				   u8 hdr_num,
 				   u8 *db)
@@ -2405,6 +2406,7 @@ void mtk_dp_spkg_vsc_ext_cea(struct mtk_dp *mtk_dp, const enum dp_encoder_id enc
 	WRITE_BYTE_MASK(mtk_dp, REG_32A0_DP_ENCODER1_P0  + reg_offset, BIT(7), BIT(7));
 }
 
+unsigned int mtk_dp_audio_get_caps(struct mtk_dp *mtk_dp);
 unsigned int mtk_dp_audio_get_caps(struct mtk_dp *mtk_dp)
 {
 	struct cea_sad *sads;
@@ -2443,7 +2445,7 @@ unsigned int mtk_dp_audio_get_caps(struct mtk_dp *mtk_dp)
 	return caps;
 }
 
-void mtk_dp_audio_sample_arrange(struct mtk_dp *mtk_dp,
+static void mtk_dp_audio_sample_arrange(struct mtk_dp *mtk_dp,
 				 const enum dp_encoder_id encoder_id, u8 enable)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -2767,7 +2769,7 @@ void mtk_dp_audio_mdiv_set(struct mtk_dp *mtk_dp,
 		AUDIO_M_CODE_MULT_DIV_SEL_DP_ENCODER0_P0_FLDMASK);
 }
 
-void mtk_dp_i2s_audio_set_m_div(struct mtk_dp *mtk_dp,
+static void mtk_dp_i2s_audio_set_m_div(struct mtk_dp *mtk_dp,
 				const enum dp_encoder_id encoder_id, u8 div)
 {
 	char table[7][5] = {"X2", "X4", "X8", "/2", "/4", "N/A", "/8"};
@@ -2776,7 +2778,7 @@ void mtk_dp_i2s_audio_set_m_div(struct mtk_dp *mtk_dp,
 	mtk_dp_audio_mdiv_set(mtk_dp, encoder_id, div);
 }
 
-void mtk_dp_i2s_audio_sdp_channel_setting(struct mtk_dp *mtk_dp,
+static void mtk_dp_i2s_audio_sdp_channel_setting(struct mtk_dp *mtk_dp,
 					  const enum dp_encoder_id encoder_id,
 					  u8 channel, u8 fs, u8 word_length)
 {
@@ -2801,7 +2803,7 @@ void mtk_dp_i2s_audio_sdp_channel_setting(struct mtk_dp *mtk_dp,
 	mtk_dp_spkg_sdp(mtk_dp, encoder_id, true, DP_SDP_PKG_AUI, sdp_hb, sdp_db);
 }
 
-void mtk_dp_i2s_audio_ch_status_set(struct mtk_dp *mtk_dp,
+static void mtk_dp_i2s_audio_ch_status_set(struct mtk_dp *mtk_dp,
 				    const enum dp_encoder_id encoder_id, u8 channel,
 				    u8 fs, u8 word_length)
 {
@@ -2887,7 +2889,7 @@ void mtk_dp_i2s_audio_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id enc
 	mtk_dp_i2s_audio_set_m_div(mtk_dp, encoder_id, 4);
 }
 
-void mtk_dp_dsc_get_capability(u8 *dsc_cap)
+static void mtk_dp_dsc_get_capability(u8 *dsc_cap)
 {
 	if (!g_mtk_dp) {
 		DP_ERR("%s, dp not initial\n", __func__);
@@ -2902,7 +2904,7 @@ void mtk_dp_dsc_get_capability(u8 *dsc_cap)
 	drm_dp_dpcd_read(&g_mtk_dp->aux, DPCD_00060, dsc_cap, 16);
 }
 
-void mtk_dp_dsc_support(struct mtk_dp *mtk_dp)
+static void mtk_dp_dsc_support(struct mtk_dp *mtk_dp)
 {
 #if DP_SUPPORT_DSC
 	u8 data[3];
@@ -2917,7 +2919,7 @@ void mtk_dp_dsc_support(struct mtk_dp *mtk_dp)
 #endif
 }
 
-void mtk_dp_dsc_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
+static void mtk_dp_dsc_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
@@ -2970,7 +2972,7 @@ void mtk_dp_dsc_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_i
 	}
 }
 
-void mtk_dp_set_chunk_size(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_set_chunk_size(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			   u8 slice_num, u16 chunk_num, u8 remainder,
 	u8 lane_count, u32 hde_last_num, u8 hde_num_even)
 {
@@ -2991,7 +2993,7 @@ void mtk_dp_set_chunk_size(struct mtk_dp *mtk_dp, const enum dp_encoder_id encod
 	WRITE_2BYTE(mtk_dp, REG_3064_DP_ENCODER0_P0 + reg_offset, hde_last_num);
 }
 
-void mtk_dp_dsc_set_param(struct mtk_dp *mtk_dp,
+static void mtk_dp_dsc_set_param(struct mtk_dp *mtk_dp,
 			  const enum dp_encoder_id encoder_id, u8 slice_num, u16 chunk_num)
 {
 	u8 r8, r16;
@@ -3023,7 +3025,7 @@ void mtk_dp_dsc_set_param(struct mtk_dp *mtk_dp,
 		hde_last_num, hde_num_even);
 }
 
-void mtk_dp_dsc_set_pps(struct mtk_dp *mtk_dp,
+static void mtk_dp_dsc_set_pps(struct mtk_dp *mtk_dp,
 			const enum dp_encoder_id encoder_id, u8 *PPS, bool enable)
 {
 	u8 HB[4] = {0x0, 0x10, 0x7F, 0x0};
@@ -3067,7 +3069,7 @@ void mtk_dp_dsc_pps_send(const enum dp_encoder_id encoder_id, u8 *PPS_128)
 	mtk_dp_dsc_set_param(g_mtk_dp, encoder_id, slice_num, chunk_size);
 }
 
-void mtk_dp_phy_set_rate_param(struct mtk_dp *mtk_dp, enum dp_link_rate val)
+static void mtk_dp_phy_set_rate_param(struct mtk_dp *mtk_dp, enum dp_link_rate val)
 {
 	switch (val) {
 	case DP_LINK_RATE_RBR:
@@ -3094,6 +3096,7 @@ void mtk_dp_phy_set_rate_param(struct mtk_dp *mtk_dp, enum dp_link_rate val)
 	}
 }
 
+void mtk_dp_set_rate(struct mtk_dp *mtk_dp, int value);
 void mtk_dp_set_rate(struct mtk_dp *mtk_dp, int value)
 {
 	/* power off TPLL and Lane */
@@ -3113,7 +3116,7 @@ static void mtk_dp_phy_set_link_rate(struct mtk_dp *mtk_dp, enum dp_link_rate va
 	mtk_dp_phy_set_rate_param(mtk_dp, val);
 }
 
-void mtk_dp_phy_set_lane_pwr(struct mtk_dp *mtk_dp, enum dp_lane_count lane_count)
+static void mtk_dp_phy_set_lane_pwr(struct mtk_dp *mtk_dp, enum dp_lane_count lane_count)
 {
 	/* ***===power ON flow===***
 	 * for 4Lane: -> 0x8 -> 0xC -> 0xE -> 0xF
@@ -3157,7 +3160,7 @@ static void mtk_dp_phy_clear_lane_pwr(struct mtk_dp *mtk_dp)
 	} while (power_bmp > 0);
 }
 
-void mtk_dp_phy_power_on(struct mtk_dp *mtk_dp)
+static void mtk_dp_phy_power_on(struct mtk_dp *mtk_dp)
 {
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
 			    0x1 << FORCE_PWR_STATE_EN_FLDMASK_POS, FORCE_PWR_STATE_EN_FLDMASK);
@@ -3184,6 +3187,7 @@ static void mtk_dp_phy_power_down(struct mtk_dp *mtk_dp)
 	DP_MSG("DPTX PHYD power down\n");
 }
 
+void mtk_dp_phyd_power_off(struct mtk_dp *mtk_dp);
 void mtk_dp_phyd_power_off(struct mtk_dp *mtk_dp)
 {
 	mtk_dp_phy_power_down(mtk_dp);
@@ -3259,6 +3263,7 @@ static void mtk_dp_phy_ssc_enable(struct mtk_dp *mtk_dp, const u8 enable, const 
 	DP_MSG("Phy SSC enable = %d\n", enable);
 }
 
+void mtk_dp_phy_param_init(struct mtk_dp *mtk_dp, u32 *buffer, u32 size);
 void mtk_dp_phy_param_init(struct mtk_dp *mtk_dp, u32 *buffer, u32 size)
 {
 	u32 i = 0;
@@ -3276,7 +3281,7 @@ void mtk_dp_phy_param_init(struct mtk_dp *mtk_dp, u32 *buffer, u32 size)
 	}
 }
 
-void mtk_dp_phy_4lane_enable(struct mtk_dp *mtk_dp, u8 enable)
+static void mtk_dp_phy_4lane_enable(struct mtk_dp *mtk_dp, u8 enable)
 {
 	u8 i;
 	u8 lane_count;
@@ -3313,7 +3318,7 @@ void mtk_dp_phy_4lane_enable(struct mtk_dp *mtk_dp, u8 enable)
 		PHY_WRITE_2BYTE_MASK(mtk_dp, 0x0100 * i, value, (BIT(12) | BIT(13)));
 }
 
-void mtk_dp_phy_flip_enable(struct mtk_dp *mtk_dp, const u8 flip_enable)
+static void mtk_dp_phy_flip_enable(struct mtk_dp *mtk_dp, const u8 flip_enable)
 {
 	void *reg;
 	u32 tmp;
@@ -3348,7 +3353,7 @@ void mtk_dp_phy_flip_enable(struct mtk_dp *mtk_dp, const u8 flip_enable)
 	DP_MSG("Swap %s\n", flip_enable ? "enable" : "disable");
 }
 
-void mtk_dp_phy_set_param(struct mtk_dp *mtk_dp)
+static void mtk_dp_phy_set_param(struct mtk_dp *mtk_dp)
 {
 	u8 i;
 
@@ -3372,7 +3377,7 @@ void mtk_dp_phy_set_param(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mtk_dp_phy_setting(struct mtk_dp *mtk_dp)
+static void mtk_dp_phy_setting(struct mtk_dp *mtk_dp)
 {
 	/* step1: phy init */
 	mtk_dp_phy_4lane_enable(mtk_dp, mtk_dp->training_info.max_link_lane_count == DP_4LANE);
@@ -3383,7 +3388,7 @@ void mtk_dp_phy_setting(struct mtk_dp *mtk_dp)
 	mtk_dp_phy_power_on(mtk_dp);
 }
 
-void mtk_dp_phy_training_config(struct mtk_dp *mtk_dp, const u8 link_rate,
+static void mtk_dp_phy_training_config(struct mtk_dp *mtk_dp, const u8 link_rate,
 				const u8 lane_count, const u8 ssc_enable)
 {
 	const u8 ssc_delta = mtk_dp->training_info.ssc_delta;
@@ -3402,7 +3407,7 @@ void mtk_dp_phy_training_config(struct mtk_dp *mtk_dp, const u8 link_rate,
 	mtk_dp_phy_set_lane_pwr(mtk_dp, lane_count);
 }
 
-void mtk_dp_phy_set_idle_pattern(struct mtk_dp *mtk_dp, bool enable)
+static void mtk_dp_phy_set_idle_pattern(struct mtk_dp *mtk_dp, bool enable)
 {
 	DP_DBG("Idle pattern enable:%d\n", enable);
 	if (enable)
@@ -3411,6 +3416,7 @@ void mtk_dp_phy_set_idle_pattern(struct mtk_dp *mtk_dp, bool enable)
 		WRITE_BYTE_MASK(mtk_dp, REG_3580_DP_TRANS_P0 + 1, 0x0, 0x0F);
 }
 
+void mtk_dp_ssc_on_off_setting(struct mtk_dp *mtk_dp, bool enable);
 void mtk_dp_ssc_on_off_setting(struct mtk_dp *mtk_dp, bool enable)
 {
 	DP_MSG("SSC_enable:%d\n", enable);
@@ -3455,7 +3461,7 @@ void mtk_dp_ssc_on_off_setting(struct mtk_dp *mtk_dp, bool enable)
 	usleep_range(50, 51);
 }
 
-void mtk_dp_ssc_set_param(struct mtk_dp *mtk_dp, u8 ssc_delta)
+static void mtk_dp_ssc_set_param(struct mtk_dp *mtk_dp, u8 ssc_delta)
 {
 #ifdef SSC_DELTA_PATCH
 	/* 0: 0.25%, 1: 0.45% */
@@ -3492,6 +3498,7 @@ void mtk_dp_ssc_set_param(struct mtk_dp *mtk_dp, u8 ssc_delta)
 #endif
 }
 
+void mtk_dp_ssc_enable(struct mtk_dp *mtk_dp, u8 enable, u8 ssc_delta);
 void mtk_dp_ssc_enable(struct mtk_dp *mtk_dp, u8 enable, u8 ssc_delta)
 {
 	DP_MSG("SSC enable:%d\n", enable);
@@ -3517,7 +3524,7 @@ void mtk_dp_ssc_enable(struct mtk_dp *mtk_dp, u8 enable, u8 ssc_delta)
 	usleep_range(100, 101);
 }
 
-bool mtk_dp_ssc_check(struct mtk_dp *mtk_dp, u8 *p_enable)
+static bool mtk_dp_ssc_check(struct mtk_dp *mtk_dp, u8 *p_enable)
 {
 	u8 status;
 	u8 ret = 0;
@@ -3582,7 +3589,7 @@ void mtk_dp_video_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_i
 	WRITE_BYTE_MASK(mtk_dp, 0x402C, 1, BIT(4));
 }
 
-void mtk_dp_video_mute_sw(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
+static void mtk_dp_video_mute_sw(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
@@ -3638,7 +3645,7 @@ void mtk_dp_audio_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_i
 	}
 }
 
-void mtk_dp_sdp_set_asp_count_init(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_sdp_set_asp_count_init(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u16 down_asp = 0x0000;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -3668,7 +3675,7 @@ void mtk_dp_sdp_set_asp_count_init(struct mtk_dp *mtk_dp, const enum dp_encoder_
 		SDP_DOWN_ASP_CNT_INIT_DP_ENCODER1_P0_FLDMASK);
 }
 
-void mtk_dp_sdp_set_down_cnt_init(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+static void mtk_dp_sdp_set_down_cnt_init(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 				  u16 sram_read_start)
 {
 	u32 sdp_down_cnt = 0;
@@ -3707,7 +3714,7 @@ void mtk_dp_sdp_set_down_cnt_init(struct mtk_dp *mtk_dp, const enum dp_encoder_i
 	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset, sdp_down_cnt, 0x0FFF);
 }
 
-void mtk_dp_sdp_set_down_cnt_init_in_hblanking(struct mtk_dp *mtk_dp,
+static void mtk_dp_sdp_set_down_cnt_init_in_hblanking(struct mtk_dp *mtk_dp,
 					       const enum dp_encoder_id encoder_id)
 {
 	u32 sdp_down_cnt;
@@ -3751,7 +3758,7 @@ void mtk_dp_sdp_set_down_cnt_init_in_hblanking(struct mtk_dp *mtk_dp,
 	WRITE_2BYTE_MASK(mtk_dp, REG_3364_DP_ENCODER1_P0 + reg_offset, sdp_down_cnt, 0x0FFF);
 }
 
-void mtk_dp_tu_set_sram_rd_start(struct mtk_dp *mtk_dp,
+static void mtk_dp_tu_set_sram_rd_start(struct mtk_dp *mtk_dp,
 				 const enum dp_encoder_id encoder_id, u16 val)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -3760,7 +3767,7 @@ void mtk_dp_tu_set_sram_rd_start(struct mtk_dp *mtk_dp,
 	WRITE_BYTE_MASK(mtk_dp, REG_303C_DP_ENCODER0_P0 + reg_offset, val, 0x3F);
 }
 
-void mtk_dp_tu_set_encoder(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_tu_set_encoder(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
@@ -3771,7 +3778,7 @@ void mtk_dp_tu_set_encoder(struct mtk_dp *mtk_dp, const enum dp_encoder_id encod
 	WRITE_BYTE_MASK(mtk_dp, REG_3364_DP_ENCODER1_P0 + 1 + reg_offset, 0x40, 0x70);
 }
 
-void mtk_dp_tu_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_tu_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	int tu_size = 0;
 	int n_value = 0;
@@ -3807,7 +3814,7 @@ void mtk_dp_tu_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 	mtk_dp_sdp_set_asp_count_init(mtk_dp, encoder_id);
 }
 
-bool mtk_dp_swingt_set_pre_emphasis(struct mtk_dp *mtk_dp,
+static bool mtk_dp_swingt_set_pre_emphasis(struct mtk_dp *mtk_dp,
 				    enum dp_lane_num lane_num,
 	enum dp_swing_num swing_level,
 	enum dp_preemphasis_num pre_emphasis_level)
@@ -3860,6 +3867,7 @@ bool mtk_dp_swingt_set_pre_emphasis(struct mtk_dp *mtk_dp,
 	return true;
 }
 
+bool mtk_dp_swingt_reset_pre_emphasis(struct mtk_dp *mtk_dp);
 bool mtk_dp_swingt_reset_pre_emphasis(struct mtk_dp *mtk_dp)
 {
 	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
@@ -3915,7 +3923,7 @@ bool mtk_dp_swingt_reset_pre_emphasis(struct mtk_dp *mtk_dp)
 	return true;
 }
 
-void mtk_dp_set_efuse_value(struct mtk_dp *mtk_dp)
+static void mtk_dp_set_efuse_value(struct mtk_dp *mtk_dp)
 {
 	u32 efuse = 0;
 	/* get_devinfo_with_index(114); */
@@ -3933,7 +3941,7 @@ void mtk_dp_set_efuse_value(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mtk_dp_set_video_interlance(struct mtk_dp *mtk_dp,
+static void mtk_dp_set_video_interlance(struct mtk_dp *mtk_dp,
 				 const enum dp_encoder_id encoder_id, bool enable)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -3949,7 +3957,7 @@ void mtk_dp_set_video_interlance(struct mtk_dp *mtk_dp,
 	}
 }
 
-void mtk_dp_set_lane_count(struct mtk_dp *mtk_dp, const enum dp_lane_count lane_count)
+static void mtk_dp_set_lane_count(struct mtk_dp *mtk_dp, const enum dp_lane_count lane_count)
 {
 	const u8 value = lane_count >> 1;
 	enum dp_encoder_id encoder_id;
@@ -3977,7 +3985,7 @@ void mtk_dp_set_lane_count(struct mtk_dp *mtk_dp, const enum dp_lane_count lane_
 		LANE_NUM_DP_TRANS_P0_FLDMASK);
 }
 
-void mtk_dp_set_training_pattern(struct mtk_dp *mtk_dp, int value)
+static void mtk_dp_set_training_pattern(struct mtk_dp *mtk_dp, int value)
 {
 	DP_MSG("Set Train Pattern:0x%x\n", value);
 
@@ -3990,7 +3998,7 @@ void mtk_dp_set_training_pattern(struct mtk_dp *mtk_dp, int value)
 	mdelay(20);
 }
 
-void mtk_dp_set_enhanced_frame_mode(struct mtk_dp *mtk_dp, bool enable)
+static void mtk_dp_set_enhanced_frame_mode(struct mtk_dp *mtk_dp, bool enable)
 {
 	enum dp_encoder_id encoder_id;
 	u32 reg_offset;
@@ -4008,7 +4016,7 @@ void mtk_dp_set_enhanced_frame_mode(struct mtk_dp *mtk_dp, bool enable)
 	}
 }
 
-void mtk_dp_set_scramble(struct mtk_dp *mtk_dp, bool  enable)
+static void mtk_dp_set_scramble(struct mtk_dp *mtk_dp, bool  enable)
 {
 	if (enable)
 		WRITE_BYTE_MASK(mtk_dp, REG_3404_DP_TRANS_P0, BIT(0), BIT(0));
@@ -4016,7 +4024,7 @@ void mtk_dp_set_scramble(struct mtk_dp *mtk_dp, bool  enable)
 		WRITE_BYTE_MASK(mtk_dp, REG_3404_DP_TRANS_P0, 0, BIT(0));
 }
 
-void mtk_dp_set_misc(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_set_misc(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u8 format, depth;
 	union dp_misc DP_MISC;
@@ -4076,7 +4084,7 @@ void mtk_dp_set_misc(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 			DP_MISC.misc_raw[1], 0xFF);
 }
 
-void mtk_dp_set_output_timing(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_set_output_timing(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	if (mtk_dp->info[encoder_id].dp_output_timing.video_ip_mode == DP_VIDEO_INTERLACE)
 		mtk_dp_set_video_interlance(mtk_dp, encoder_id, true);
@@ -4086,7 +4094,7 @@ void mtk_dp_set_output_timing(struct mtk_dp *mtk_dp, const enum dp_encoder_id en
 	mtk_dp_msa_set(mtk_dp, encoder_id);
 }
 
-void mtk_dp_set_dp_out(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_set_dp_out(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	mtk_dp_msa_enable_bypass(mtk_dp, encoder_id, false);
 	mtk_dp_set_output_timing(mtk_dp, encoder_id);
@@ -4113,7 +4121,7 @@ void mtk_dp_set_dp_out(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_i
 	mtk_dp_tu_set(mtk_dp, encoder_id);
 }
 
-void mtk_dp_verify_clock(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_verify_clock(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u64 m, n, ls_clk, pix_clk;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
@@ -4236,7 +4244,7 @@ void mtk_dp_video_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 	}
 }
 
-void mtk_dp_deinit(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_deinit(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	mtk_dp_video_mute(mtk_dp, encoder_id, true);
 	mtk_dp_audio_mute(mtk_dp, encoder_id, true);
@@ -4255,7 +4263,7 @@ void mtk_dp_deinit(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 	mtk_dp->edid = NULL;
 }
 
-void mtk_dp_stop_sent_sdp(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_stop_sent_sdp(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u8 pkg_type;
 
@@ -4280,7 +4288,7 @@ u8 mtk_dp_get_sink_count(struct mtk_dp *mtk_dp)
 	return DP_GET_SINK_COUNT(tmp);
 }
 
-bool mtk_dp_check_sink_lock(struct mtk_dp *mtk_dp, u8 *dpcd_20x, u8 *dpcd_200c)
+static bool mtk_dp_check_sink_lock(struct mtk_dp *mtk_dp, u8 *dpcd_20x, u8 *dpcd_200c)
 {
 	bool locked = true;
 
@@ -4346,7 +4354,7 @@ bool mtk_dp_check_sink_lock(struct mtk_dp *mtk_dp, u8 *dpcd_20x, u8 *dpcd_200c)
 	return locked;
 }
 
-void mtk_dp_check_sink_esi(struct mtk_dp *mtk_dp,
+static void mtk_dp_check_sink_esi(struct mtk_dp *mtk_dp,
 			   const enum dp_encoder_id encoder_id, u8 *dpcd_20x, u8 *dpcd_2002)
 {
 	u8 tmp;
@@ -4403,7 +4411,7 @@ void mtk_dp_check_sink_esi(struct mtk_dp *mtk_dp,
 #endif
 }
 
-bool mtk_dp_hpd_get_pin_level(struct mtk_dp *mtk_dp)
+static bool mtk_dp_hpd_get_pin_level(struct mtk_dp *mtk_dp)
 {
 	u8 ret = ((READ_2BYTE(mtk_dp, REG_364C_AUX_TX_P0) &
 		HPD_STATUS_AUX_TX_P0_FLDMASK) >>
@@ -4412,7 +4420,7 @@ bool mtk_dp_hpd_get_pin_level(struct mtk_dp *mtk_dp)
 	return ret;
 }
 
-bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
+static bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 {
 	u8 tmp[0x10];
 
@@ -4533,12 +4541,12 @@ void mtk_dp_hotplug_uevent(unsigned int event)
 				      event > 0 ? true : false);
 }
 
-u16 mtk_dp_hpd_get_irq_status(struct mtk_dp *mtk_dp)
+static u16 mtk_dp_hpd_get_irq_status(struct mtk_dp *mtk_dp)
 {
 	return 0xffff & READ_2BYTE(mtk_dp, REG_3608_AUX_TX_P0);
 }
 
-void mtk_dp_hpd_interrupt_clr(struct mtk_dp *mtk_dp, u16 status)
+static void mtk_dp_hpd_interrupt_clr(struct mtk_dp *mtk_dp, u16 status)
 {
 	DP_FUNC();
 
@@ -4548,7 +4556,7 @@ void mtk_dp_hpd_interrupt_clr(struct mtk_dp *mtk_dp, u16 status)
 	DP_MSG("HPD ISR status:0x%x\n", mtk_dp_hpd_get_irq_status(mtk_dp));
 }
 
-void mtk_dp_hpd_interrupt_enable(struct mtk_dp *mtk_dp, bool enable)
+static void mtk_dp_hpd_interrupt_enable(struct mtk_dp *mtk_dp, bool enable)
 {
 	DP_FUNC();
 
@@ -4566,7 +4574,7 @@ void mtk_dp_hpd_interrupt_enable(struct mtk_dp *mtk_dp, bool enable)
 			DP_TX_INT_MASK_AUX_TX_P0_FLDMASK);
 }
 
-void mtk_dp_hpd_detect_setting(struct mtk_dp *mtk_dp)
+static void mtk_dp_hpd_detect_setting(struct mtk_dp *mtk_dp)
 {
 	/* Crystal frequency value for 1us timing normalization */
 	/* [7:2]: Integer value */
@@ -4654,7 +4662,7 @@ void mtk_dp_hpd_check_sink_event(struct mtk_dp *mtk_dp)
 	mtk_dp_check_sink_esi(mtk_dp, DP_ENCODER_ID_0, dpcd_20x, dpcd_2002); /* todo */
 }
 
-void mtk_dp_hpd_handle_in_isr(struct mtk_dp *mtk_dp)
+static void mtk_dp_hpd_handle_in_isr(struct mtk_dp *mtk_dp)
 {
 	bool current_hpd = mtk_dp_hpd_get_pin_level(mtk_dp);
 
@@ -4709,7 +4717,7 @@ void mtk_dp_hpd_handle_in_isr(struct mtk_dp *mtk_dp)
 		DP_MSG("****** [DPTX] HPD_INT ****** \r\n\n");
 }
 
-void mtk_dp_hpd_isr_event(struct mtk_dp *mtk_dp)
+static void mtk_dp_hpd_isr_event(struct mtk_dp *mtk_dp)
 {
 	u16 hw_status = mtk_dp_hpd_get_irq_status(mtk_dp);
 
@@ -4734,6 +4742,7 @@ void mtk_dp_hpd_isr_event(struct mtk_dp *mtk_dp)
 	}
 }
 
+irqreturn_t mtk_dp_hpd_event(int hpd, void *dev);
 irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
@@ -4760,7 +4769,7 @@ irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 	return IRQ_HANDLED;
 }
 
-void mtk_dp_usbc_hpd(struct mtk_dp *mtk_dp, bool conn)
+static void mtk_dp_usbc_hpd(struct mtk_dp *mtk_dp, bool conn)
 {
 	WRITE_BYTE_MASK(mtk_dp, REG_3414_DP_TRANS_P0, HPD_OVR_EN_DP_TRANS_P0_FLDMASK,
 			HPD_OVR_EN_DP_TRANS_P0_FLDMASK);
@@ -4775,7 +4784,7 @@ void mtk_dp_usbc_hpd(struct mtk_dp *mtk_dp, bool conn)
 	DP_FUNC("REG3414:0x%x\n", READ_BYTE(mtk_dp, REG_3414_DP_TRANS_P0));
 }
 
-void mtk_dp_usbc_hpd_event(struct mtk_dp *mtk_dp, u16 status)
+static void mtk_dp_usbc_hpd_event(struct mtk_dp *mtk_dp, u16 status)
 {
 	mtk_dp->training_info.phy_status |= status;
 	DP_MSG("status:0x%x, phy status:0x%x\n", status, mtk_dp->training_info.phy_status);
@@ -4786,7 +4795,7 @@ void mtk_dp_usbc_hpd_event(struct mtk_dp *mtk_dp, u16 status)
 		queue_work(mtk_dp->dp_wq, &mtk_dp->dp_work);
 }
 
-void mtk_dp_hpd_interrupt_set(int status)
+static void mtk_dp_hpd_interrupt_set(int status)
 {
 	if (!g_mtk_dp) {
 		DP_ERR("%s, dp not initial\n", __func__);
@@ -4837,7 +4846,7 @@ struct edid *mtk_dp_handle_edid(struct mtk_dp *mtk_dp, struct drm_connector *con
 	return drm_get_edid(connector, &mtk_dp->aux.ddc);
 }
 
-void mtk_dp_init_variable(struct mtk_dp *mtk_dp)
+static void mtk_dp_init_variable(struct mtk_dp *mtk_dp)
 {
 	enum dp_encoder_id encoder_id;
 
@@ -4876,7 +4885,7 @@ void mtk_dp_init_variable(struct mtk_dp *mtk_dp)
 	mtk_dp->dsc_enable = false;
 }
 
-void mtk_dp_initial_setting(struct mtk_dp *mtk_dp)
+static void mtk_dp_initial_setting(struct mtk_dp *mtk_dp)
 {
 	enum dp_encoder_id encoder_id;
 	u32 reg_offset;
@@ -4925,7 +4934,7 @@ void mtk_dp_encoder_reset(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 			DP_TX_ENCODER_4P_RESET_SW_DP_ENCODER0_P0_FLDMASK);
 }
 
-void mtk_dp_digital_setting(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+static void mtk_dp_digital_setting(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
@@ -4955,14 +4964,14 @@ void mtk_dp_digital_setting(struct mtk_dp *mtk_dp, const enum dp_encoder_id enco
 	mtk_dp_encoder_reset(mtk_dp, encoder_id);
 }
 
-void mtk_dp_digital_sw_reset(struct mtk_dp *mtk_dp)
+static void mtk_dp_digital_sw_reset(struct mtk_dp *mtk_dp)
 {
 	WRITE_BYTE_MASK(mtk_dp, REG_340C_DP_TRANS_P0 + 1, BIT(5), BIT(5));
 	mdelay(1);
 	WRITE_BYTE_MASK(mtk_dp, REG_340C_DP_TRANS_P0 + 1, 0, BIT(5));
 }
 
-void mtk_dp_analog_power_on_off(struct mtk_dp *mtk_dp, bool enable)
+static void mtk_dp_analog_power_on_off(struct mtk_dp *mtk_dp, bool enable)
 {
 	if (enable) {
 		WRITE_BYTE_MASK(mtk_dp, DP_TX_TOP_RESET_AND_PROBE, 0, BIT(4));
@@ -4977,7 +4986,7 @@ void mtk_dp_analog_power_on_off(struct mtk_dp *mtk_dp, bool enable)
 	}
 }
 
-void mtk_dp_init_port(struct mtk_dp *mtk_dp)
+static void mtk_dp_init_port(struct mtk_dp *mtk_dp)
 {
 	enum dp_encoder_id encoder_id;
 
@@ -5065,7 +5074,7 @@ static int mtk_dp_vsvoter_parse(struct mtk_dp *mtk_dp, struct device_node *node)
 	return PTR_ERR_OR_ZERO(mtk_dp->vsv);
 }
 
-void mtk_dp_disconnect_release(struct mtk_dp *mtk_dp)
+static void mtk_dp_disconnect_release(struct mtk_dp *mtk_dp)
 {
 	int i;
 	enum dp_encoder_id encoder_id;
@@ -5553,6 +5562,7 @@ struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr *mgr,
 	return &mtk_connector->connector;
 }
 
+void mtk_dp_connect_attach_encoder(struct mtk_dp *mtk_dp);
 void mtk_dp_connect_attach_encoder(struct mtk_dp *mtk_dp)
 {
 	struct mtk_dp_connector *mtk_connector;
@@ -5654,6 +5664,7 @@ void mtk_dp_connect_attach_encoder(struct mtk_dp *mtk_dp)
 }
 
 #ifdef DP_PATCH_NIO
+struct mtk_dp_connector *mtk_dp_create_connector(struct mtk_dp *mtk_dp, enum dp_out_mode out_mode);
 struct mtk_dp_connector *mtk_dp_create_connector(struct mtk_dp *mtk_dp, enum dp_out_mode out_mode)
 {
 	u32 i;
@@ -5913,7 +5924,7 @@ static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
 	.attach = mtk_dp_bridge_attach,
 };
 
-int mtk_dp_hpd_handle_in_thread(struct mtk_dp *mtk_dp)
+static int mtk_dp_hpd_handle_in_thread(struct mtk_dp *mtk_dp)
 {
 	int ret = DP_RET_NOERR;
 	enum dp_encoder_id encoder_id;
@@ -6078,7 +6089,7 @@ void mtk_dp_training_check_swing_pre(struct mtk_dp *mtk_dp,
 	mdelay(1);
 }
 
-void mtk_dp_print_training_state(u8 state)
+static void mtk_dp_print_training_state(u8 state)
 {
 	switch (state) {
 	case DP_TRAINING_STATE_STARTUP:
@@ -6111,7 +6122,7 @@ void mtk_dp_print_training_state(u8 state)
 	}
 }
 
-void mtk_dp_check_and_set_power_state(struct mtk_dp *mtk_dp)
+static void mtk_dp_check_and_set_power_state(struct mtk_dp *mtk_dp)
 {
 	u8 temp[0x1];
 
@@ -6123,7 +6134,7 @@ void mtk_dp_check_and_set_power_state(struct mtk_dp *mtk_dp)
 	}
 }
 
-u8 mtk_dp_training_pre_check(struct mtk_dp *mtk_dp)
+static u8 mtk_dp_training_pre_check(struct mtk_dp *mtk_dp)
 {
 	if (!mtk_dp->training_info.cable_plug_in ||
 	    ((mtk_dp->training_info.phy_status & HPD_DISCONNECT) != 0x0)) {
@@ -6142,7 +6153,7 @@ u8 mtk_dp_training_pre_check(struct mtk_dp *mtk_dp)
 	return true;
 }
 
-enum dp_train_stage mtk_dp_check_training_res(struct mtk_dp *mtk_dp, u8 dpcd_202)
+static enum dp_train_stage mtk_dp_check_training_res(struct mtk_dp *mtk_dp, u8 dpcd_202)
 {
 	enum dp_train_stage res = DP_LT_PASS;
 
@@ -6165,7 +6176,7 @@ enum dp_train_stage mtk_dp_check_training_res(struct mtk_dp *mtk_dp, u8 dpcd_202
 	return res;
 }
 
-enum dp_train_stage mtk_dp_training_flow(struct mtk_dp *mtk_dp, u8 link_rate, u8 lane_count)
+static enum dp_train_stage mtk_dp_training_flow(struct mtk_dp *mtk_dp, u8 link_rate, u8 lane_count)
 {
 	u8 dpcd_buffer[0x4], dpcd_202[0x6], temp[0x6], dpcd_200c[0x3];
 	u8 dpcd_206 = 0xFF;
@@ -6338,7 +6349,7 @@ enum dp_train_stage mtk_dp_training_flow(struct mtk_dp *mtk_dp, u8 link_rate, u8
 	return res;
 }
 
-int mtk_dp_set_training_start(struct mtk_dp *mtk_dp)
+static int mtk_dp_set_training_start(struct mtk_dp *mtk_dp)
 {
 	enum dp_link_rate max_link_rate = mtk_dp->training_info.max_link_rate;
 	enum dp_lane_count max_lane_count = mtk_dp->training_info.max_link_lane_count;
@@ -6458,7 +6469,7 @@ int mtk_dp_set_training_start(struct mtk_dp *mtk_dp)
 	return DP_RET_TRANING_FAIL;
 }
 
-int mtk_dp_training_handler(struct mtk_dp *mtk_dp)
+static int mtk_dp_training_handler(struct mtk_dp *mtk_dp)
 {
 	int ret = DP_RET_NOERR;
 	enum dp_encoder_id encoder_id = 0;
@@ -6562,7 +6573,7 @@ int mtk_dp_training_handler(struct mtk_dp *mtk_dp)
 	return ret;
 }
 
-int mtk_dp_handle(struct mtk_dp *mtk_dp)
+static int mtk_dp_handle(struct mtk_dp *mtk_dp)
 {
 	int ret = DP_RET_NOERR;
 	enum dp_encoder_id encoder_id = 0;
@@ -6646,7 +6657,7 @@ int mtk_dp_handle(struct mtk_dp *mtk_dp)
 	return ret;
 }
 
-bool mtk_dp_done(struct mtk_dp *mtk_dp)
+static bool mtk_dp_done(struct mtk_dp *mtk_dp)
 {
 	if (mtk_dp->state != DP_STATE_NORMAL)
 		return false;
@@ -7222,6 +7233,7 @@ static int mtk_dp_resume(struct device *dev)
 	return 0;
 }
 
+void mtk_drm_dp_suspend(void);
 void mtk_drm_dp_suspend(void)
 {
 	struct mtk_dp *mtk_dp = g_mtk_dp;
@@ -7238,6 +7250,7 @@ void mtk_drm_dp_suspend(void)
 	DP_FUNC("-\n");
 }
 
+void mtk_drm_dp_resume(void);
 void mtk_drm_dp_resume(void)
 {
 	struct mtk_dp *mtk_dp = g_mtk_dp;

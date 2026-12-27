@@ -251,6 +251,7 @@ static unsigned int protm_cnt;
 static unsigned int protm_status;
 static unsigned int protm_enable;
 
+void ged_dvfs_last_and_target_cb(int t_gpu_target, int boost_accum_gpu);
 void ged_dvfs_last_and_target_cb(int t_gpu_target, int boost_accum_gpu)
 {
 	g_ui32TargetPeriod_us = t_gpu_target;
@@ -1204,7 +1205,7 @@ int ged_dvfs_update_step_size(int low_step, int med_step, int high_step)
 }
 EXPORT_SYMBOL(ged_dvfs_update_step_size);
 
-bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
+static bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
 	unsigned long ui32NewFreq, GED_DVFS_COMMIT_TYPE eCommitType)
 {
 	int bCommited = false;
@@ -1341,7 +1342,7 @@ bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
 	return bCommited;
 }
 
-bool ged_dvfs_gpu_freq_dual_commit(unsigned long stackNewFreqID,
+static bool ged_dvfs_gpu_freq_dual_commit(unsigned long stackNewFreqID,
 	unsigned long ui32NewFreq, GED_DVFS_COMMIT_TYPE eCommitType,
 	unsigned long topNewFreqID)
 {
@@ -1562,7 +1563,7 @@ static void ged_fastdvfs_update_dcs(void)
 	}
 }
 
-unsigned long get_ns_period_from_fps(unsigned int ui32Fps)
+static unsigned long get_ns_period_from_fps(unsigned int ui32Fps)
 {
 	return 1000000/ui32Fps;
 }
@@ -1572,6 +1573,7 @@ void ged_dvfs_set_tuning_mode(GED_DVFS_TUNING_MODE eMode)
 	g_eTuningMode = eMode;
 }
 
+void ged_dvfs_set_tuning_mode_wrap(int eMode);
 void ged_dvfs_set_tuning_mode_wrap(int eMode)
 {
 	ged_dvfs_set_tuning_mode((GED_DVFS_TUNING_MODE)eMode);
@@ -3632,7 +3634,7 @@ static void ged_get_fastdvfs_mode(void *ipi_data)
 }
 
 /* Need spinlocked */
-void ged_dvfs_save_loading_page(void)
+static void ged_dvfs_save_loading_page(void)
 {
 	gL_ulCalResetTS_us = g_ulCalResetTS_us;
 	gL_ulPreCalResetTS_us = g_ulPreCalResetTS_us;
@@ -3764,6 +3766,7 @@ void ged_dvfs_sw_vsync_query_data(struct GED_DVFS_UM_QUERY_PACK *psQueryData)
 	psQueryData->ui32BoostValue = g_ui32BoostValue;
 }
 
+void ged_dvfs_track_latest_record(enum MTK_GPU_DVFS_TYPE *peType, unsigned long *pulFreq);
 void ged_dvfs_track_latest_record(enum MTK_GPU_DVFS_TYPE *peType,
 	unsigned long *pulFreq)
 {
@@ -3771,11 +3774,13 @@ void ged_dvfs_track_latest_record(enum MTK_GPU_DVFS_TYPE *peType,
 	*pulFreq = g_ulCommitFreq;
 }
 
+unsigned long ged_dvfs_get_gpu_commit_freq(void);
 unsigned long ged_dvfs_get_gpu_commit_freq(void)
 {
 	return ged_commit_freq;
 }
 
+unsigned long ged_dvfs_get_gpu_commit_opp_freq(void);
 unsigned long ged_dvfs_get_gpu_commit_opp_freq(void)
 {
 	return ged_commit_opp_freq;
@@ -3812,6 +3817,7 @@ void ged_dvfs_get_gpu_pre_freq(struct GED_DVFS_FREQ_DATA *psData)
 	psData->ulFreq = ged_get_freq_by_idx(g_ui32PreFreqID);
 }
 
+void ged_get_gpu_dvfs_cal_freq(unsigned long *p_policy_tar_freq, int *pmode);
 void ged_get_gpu_dvfs_cal_freq(unsigned long *p_policy_tar_freq, int *pmode)
 {
 	*p_policy_tar_freq = g_policy_tar_freq;
@@ -3849,6 +3855,7 @@ GED_ERROR ged_dvfs_probe_signal(int signo)
 	}
 }
 
+void set_target_fps(int i32FPS);
 void set_target_fps(int i32FPS)
 {
 	g_ulvsync_period = get_ns_period_from_fps(i32FPS);

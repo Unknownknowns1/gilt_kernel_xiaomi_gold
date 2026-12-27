@@ -1442,6 +1442,7 @@ static const struct proc_ops fastdvfs_proc_fops = {
 	.proc_write = fastdvfs_proc_write,
 };
 
+void ged_fastdvfs_systrace(void);
 void ged_fastdvfs_systrace(void)
 {
 /*
@@ -1484,6 +1485,7 @@ void ged_fastdvfs_systrace(void)
 */
 }
 
+enum hrtimer_restart ged_fdvfs_debug_cb(struct hrtimer *timer);
 enum hrtimer_restart ged_fdvfs_debug_cb(struct hrtimer *timer)
 {
 	if (g_is_fulltrace_enable == 1) {

@@ -328,7 +328,7 @@ static void cmdq_test_mbox_cpr(struct cmdq_test *test)
 
 }
 
-u32 *cmdq_test_mbox_polling_timeout_unit(struct cmdq_pkt *pkt,
+static u32 *cmdq_test_mbox_polling_timeout_unit(struct cmdq_pkt *pkt,
 	const unsigned long pa, const u32 pttn, const u32 mask, const bool aee)
 {
 	struct cmdq_pkt_buffer	*buf;
@@ -350,7 +350,7 @@ u32 *cmdq_test_mbox_polling_timeout_unit(struct cmdq_pkt *pkt,
 	return out_va;
 }
 
-void cmdq_test_mbox_polling(
+static void cmdq_test_mbox_polling(
 	struct cmdq_test *test, const bool secure, enum CMDQ_POLL_TYPE timeout,
 	const bool aee)
 {
@@ -710,7 +710,7 @@ static void cmdq_test_mbox_sync_token_flush(struct timer_list *t)
 	clk_disable_unprepare(test->gce.clk);
 }
 
-void cmdq_test_mbox_flush(
+static void cmdq_test_mbox_flush(
 	struct cmdq_test *test, const s32 secure, const bool threaded)
 {
 	struct cmdq_client		*clt = secure ? test->sec : test->clt;

@@ -85,12 +85,14 @@ struct md_info g_pinfo_list[6] = { {"TXPWR_MD1", -127, "db", -127, 0},
 {"RFTEMP_3G_MD2", -127000, "mC", -127000, 5}
 };
 
+int mtk_mdm_get_tx_power(void);
 int mtk_mdm_get_tx_power(void)
 {
 	return 0;
 }
 EXPORT_SYMBOL(mtk_mdm_get_tx_power);
 
+int mtk_mdm_get_rf_temp(void);
 int mtk_mdm_get_rf_temp(void)
 {
 	return 0;
@@ -110,6 +112,7 @@ int mtk_mdm_get_md_info(struct md_info **p_inf, int *size)
 }
 EXPORT_SYMBOL(mtk_mdm_get_md_info);
 
+int mtk_mdm_get_mdinfoex(int opcode, int *value);
 int mtk_mdm_get_mdinfoex(int opcode, int *value)
 {
 	mtk_mdm_dprintk("%s\n", __func__);
@@ -127,6 +130,7 @@ int mtk_mdm_get_mdinfoex(int opcode, int *value)
 }
 EXPORT_SYMBOL(mtk_mdm_get_mdinfoex);
 
+int mtk_mdm_set_mdinfoex_threshold(int opcode, int threshold);
 int mtk_mdm_set_mdinfoex_threshold(int opcode, int threshold)
 {
 	mtk_mdm_dprintk("%s\n", __func__);

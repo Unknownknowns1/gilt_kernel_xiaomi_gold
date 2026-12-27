@@ -74,6 +74,7 @@ static unsigned int mcupm_freq_enable;
 
 static int emi_last_bw_idx = 0xFFFF;
 
+u64 get_cpu_stall(int cpu, u32 offset);
 u64 get_cpu_stall(int cpu, u32 offset)
 {
 	u64 count = 0;
@@ -159,13 +160,14 @@ static unsigned int cpudvfs_get_cur_freq_perCore(int core_id, bool is_mcupm)
 	return val;
 }
 
-unsigned int base_offset_read(void __iomem *base, unsigned int offs)
+static unsigned int base_offset_read(void __iomem *base, unsigned int offs)
 {
 	if (IS_ERR_OR_NULL((void *)base))
 		return 0;
 	return __raw_readl(base + (offs));
 }
 
+int perf_tracker_enable(int on);
 int perf_tracker_enable(int on)
 {
 	mutex_lock(&perf_ctl_mutex);

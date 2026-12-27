@@ -17,6 +17,7 @@
 
 static struct drm_device *drm_dev;
 
+bool mtk_drm_crtc_layer_need_swap(struct mtk_drm_crtc *mtk_crtc);
 bool mtk_drm_crtc_layer_need_swap(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct mtk_ddp_comp *output_comp;
@@ -132,6 +133,7 @@ static void set_value_to_regs_field(u16 in_value, void __iomem *base_addr, int f
 	writel(val, base_addr);
 }
 
+void store_timing_to_dummy(struct drm_display_mode *timing, void __iomem *regs_base, enum mtk_ddp_comp_id id);
 void store_timing_to_dummy(struct drm_display_mode *timing,
 	void __iomem *regs_base, enum mtk_ddp_comp_id id)
 {
@@ -291,6 +293,7 @@ static void mtk_drm_crtc_layer_off(struct mtk_drm_crtc *mtk_crtc,
 	}
 }
 
+void mtk_drm_crtc_vhost_layer_off(void);
 void mtk_drm_crtc_vhost_layer_off(void)
 {
 	u32 i;

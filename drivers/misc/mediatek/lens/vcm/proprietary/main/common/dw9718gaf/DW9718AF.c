@@ -176,6 +176,7 @@ static inline int setAFMacro(unsigned long a_u4Position)
 }
 
 /* ////////////////////////////////////////////////////////////// */
+long DW9718GAF_Ioctl(struct file *a_pstFile, unsigned int a_u4Command, unsigned long a_u4Param);
 long DW9718GAF_Ioctl(struct file *a_pstFile, unsigned int a_u4Command,
 		    unsigned long a_u4Param)
 {
@@ -213,6 +214,7 @@ long DW9718GAF_Ioctl(struct file *a_pstFile, unsigned int a_u4Command,
 /* 2.Shut down the device on last close. */
 /* 3.Only called once on last time. */
 /* Q1 : Try release multiple times. */
+int DW9718GAF_Release(struct inode *a_pstInode, struct file *a_pstFile);
 int DW9718GAF_Release(struct inode *a_pstInode, struct file *a_pstFile)
 {
 	LOG_INF("Start\n");
@@ -240,6 +242,7 @@ int DW9718GAF_Release(struct inode *a_pstInode, struct file *a_pstFile)
 	return 0;
 }
 
+int DW9718GAF_SetI2Cclient(struct i2c_client *pstAF_I2Cclient, spinlock_t *pAF_SpinLock, int *pAF_Opened);
 int DW9718GAF_SetI2Cclient(struct i2c_client *pstAF_I2Cclient,
 			  spinlock_t *pAF_SpinLock, int *pAF_Opened)
 {
@@ -253,6 +256,7 @@ int DW9718GAF_SetI2Cclient(struct i2c_client *pstAF_I2Cclient,
 	return 1;
 }
 
+int DW9718GAF_GetFileName(unsigned char *pFileName);
 int DW9718GAF_GetFileName(unsigned char *pFileName)
 {
 	#if SUPPORT_GETTING_LENS_FOLDER_NAME

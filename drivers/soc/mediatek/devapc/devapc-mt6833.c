@@ -233,7 +233,7 @@ static const char *mt6833_bus_id_to_master(uint32_t bus_id, uint32_t vio_addr,
 }
 
 /* violation index corresponds to subsys */
-const char *index_to_subsys(int slave_type, uint32_t vio_index,
+static const char *index_to_subsys(int slave_type, uint32_t vio_index,
 		uint32_t vio_addr)
 {
 	int i;

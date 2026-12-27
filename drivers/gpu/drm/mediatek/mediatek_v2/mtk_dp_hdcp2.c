@@ -82,6 +82,7 @@ struct HDCP2_HANDLER g_stHdcpHandler;
 struct HDCP2_PAIRING_INFO g_stStoredPairingInfo;
 static DWORD g_u32PreTime;
 
+void HDCPTx_cmmDumpHex(const char *pName, const unsigned char *data, int len);
 void HDCPTx_cmmDumpHex(const char *pName, const unsigned char *data, int len)
 {
 	int pos = 0;
@@ -100,12 +101,14 @@ void HDCPTx_cmmDumpHex(const char *pName, const unsigned char *data, int len)
 }
 
 
+void HDCPTx_Hdcp2SetState(BYTE u8MainState, BYTE u8SubState);
 void HDCPTx_Hdcp2SetState(BYTE u8MainState, BYTE u8SubState)
 {
 	g_stHdcpHandler.u8MainState = u8MainState;
 	g_stHdcpHandler.u8SubState = u8SubState;
 }
 
+void HDCPTx_Hdcp2xSetAuthPass(struct mtk_dp *mtk_dp, bool bEnable);
 void HDCPTx_Hdcp2xSetAuthPass(struct mtk_dp *mtk_dp, bool bEnable)
 {
 	if (bEnable) {
@@ -117,6 +120,7 @@ void HDCPTx_Hdcp2xSetAuthPass(struct mtk_dp *mtk_dp, bool bEnable)
 	}
 }
 
+void HDCPTx_Hdcp2EnableAuth(struct mtk_dp *mtk_dp, bool bEnable);
 void HDCPTx_Hdcp2EnableAuth(struct mtk_dp *mtk_dp, bool bEnable)
 {
 	DPTXFUNC();
@@ -134,6 +138,7 @@ void HDCPTx_Hdcp2EnableAuth(struct mtk_dp *mtk_dp, bool bEnable)
 		tee_hdcp_enableEncrypt(bEnable, HDCP_NONE);
 }
 
+int HDCPTx_Hdcp2Init(struct mtk_dp *mtk_dp);
 int HDCPTx_Hdcp2Init(struct mtk_dp *mtk_dp)
 {
 	int enErrCode = HDCP_ERR_NONE;
@@ -156,6 +161,7 @@ int HDCPTx_Hdcp2Init(struct mtk_dp *mtk_dp)
 	return enErrCode;
 }
 
+void mdrv_DPTx_HDCP2_RestVariable(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_HDCP2_RestVariable(struct mtk_dp *mtk_dp)
 {
 	mtk_dp->info.hdcp2_info.bReadcertrx = false;
@@ -166,11 +172,13 @@ void mdrv_DPTx_HDCP2_RestVariable(struct mtk_dp *mtk_dp)
 	mtk_dp->info.hdcp2_info.bReadVprime = false;
 }
 
+void mhal_DPTx_HDCP2_FillStreamType(struct mtk_dp *mtk_dp, BYTE ucType);
 void mhal_DPTx_HDCP2_FillStreamType(struct mtk_dp *mtk_dp, BYTE ucType)
 {
 	msWriteByte(mtk_dp, REG_34D0_DP_TRANS_P0, ucType);
 }
 
+bool HDCPTx_Hdcp2xIncSeqNumM(void);
 bool HDCPTx_Hdcp2xIncSeqNumM(void)
 {
 	BYTE i = 0;
@@ -190,6 +198,7 @@ bool HDCPTx_Hdcp2xIncSeqNumM(void)
 	return true;
 }
 
+bool HDCPTx_Hdcp2ProcessRepAuthStreamManage(struct mtk_dp *mtk_dp);
 bool HDCPTx_Hdcp2ProcessRepAuthStreamManage(struct mtk_dp *mtk_dp)
 {
 	bool ret = false;
@@ -206,6 +215,7 @@ bool HDCPTx_Hdcp2ProcessRepAuthStreamManage(struct mtk_dp *mtk_dp)
 }
 
 
+bool HDCPTx_Hdcp2RecvRepAuthSendRecvIDList(struct mtk_dp *mtk_dp);
 bool HDCPTx_Hdcp2RecvRepAuthSendRecvIDList(struct mtk_dp *mtk_dp)
 {
 	bool ret = false;
@@ -237,6 +247,7 @@ bool HDCPTx_Hdcp2RecvRepAuthSendRecvIDList(struct mtk_dp *mtk_dp)
 	return ret;
 }
 
+bool HDCPTx_Hdcp2RecvRepAuthStreamReady(struct mtk_dp *mtk_dp);
 bool HDCPTx_Hdcp2RecvRepAuthStreamReady(struct mtk_dp *mtk_dp)
 {
 	bool ret = false;
@@ -266,6 +277,7 @@ bool HDCPTx_Hdcp2RecvRepAuthStreamReady(struct mtk_dp *mtk_dp)
 }
 
 
+bool HDCPTx_Hdcp2CheckSeqNumV(struct mtk_dp *mtk_dp);
 bool HDCPTx_Hdcp2CheckSeqNumV(struct mtk_dp *mtk_dp)
 {
 	if (((rhdcp_rx.u8SeqNumV[0] == 0x00)
@@ -290,6 +302,7 @@ bool HDCPTx_Hdcp2CheckSeqNumV(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+void HDCPTx_ERRHandle(int errMsg, int line);
 void HDCPTx_ERRHandle(int errMsg, int line)
 {
 	DPTXERR("MainState:%d; SubState:%d;\n", g_stHdcpHandler.u8MainState,
@@ -321,6 +334,7 @@ void HDCPTx_ERRHandle(int errMsg, int line)
 	}
 }
 
+bool HDCPTx_ReadMsg(struct mtk_dp *mtk_dp, BYTE u8CmdID);
 bool HDCPTx_ReadMsg(struct mtk_dp *mtk_dp, BYTE u8CmdID)
 {
 	bool bRet = false;
@@ -417,6 +431,7 @@ bool HDCPTx_ReadMsg(struct mtk_dp *mtk_dp, BYTE u8CmdID)
 	return bRet;
 }
 
+bool HDCPTx_WriteMsg(struct mtk_dp *mtk_dp, BYTE u8CmdID);
 bool HDCPTx_WriteMsg(struct mtk_dp *mtk_dp, BYTE u8CmdID)
 {
 	bool bRet = false;

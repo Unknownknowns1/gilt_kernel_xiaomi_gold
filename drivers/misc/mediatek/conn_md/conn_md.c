@@ -191,7 +191,7 @@ int conn_md_del_user(uint32 u_id)
 	return i_ret;
 }
 
-int conn_md_dmp_msg(struct conn_md_queue *p_msg_list, uint32 src_id,
+static int conn_md_dmp_msg(struct conn_md_queue *p_msg_list, uint32 src_id,
 		uint32 dst_id)
 {
 #define MAX_LENGTH_PER_PACKAGE 8

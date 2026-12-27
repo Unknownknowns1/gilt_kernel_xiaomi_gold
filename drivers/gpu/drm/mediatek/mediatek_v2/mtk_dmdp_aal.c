@@ -271,7 +271,7 @@ static void disp_mdp_aal_init_primary_data(struct mtk_ddp_comp *comp)
 	aal_data->primary_data->relay_state = 0x0 << PQ_FEATURE_DEFAULT;
 }
 
-void disp_mdp_aal_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_mdp_aal_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	DDPINFO("%s\n", __func__);
@@ -284,7 +284,7 @@ static void disp_mdp_aal_prepare(struct mtk_ddp_comp *comp)
 	mtk_ddp_comp_clk_prepare(comp);
 }
 
-int disp_mdp_aal_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int disp_mdp_aal_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	      enum mtk_ddp_io_cmd cmd, void *params)
 {
 	switch (cmd) {

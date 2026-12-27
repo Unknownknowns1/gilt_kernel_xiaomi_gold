@@ -103,6 +103,7 @@ void bt_state_notify(UINT32 on_off)
 	}
 }
 
+long fw_log_bt_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long fw_log_bt_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	long retval = 0;
@@ -152,6 +153,7 @@ long fw_log_bt_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long
 	return retval;
 }
 
+long fw_log_bt_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long fw_log_bt_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	return fw_log_bt_unlocked_ioctl(filp, cmd, arg);

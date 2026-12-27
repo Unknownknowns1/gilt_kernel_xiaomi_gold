@@ -728,6 +728,7 @@ static inline unsigned int MFB_JiffiesToMs(unsigned int Jiffies)
 }
 
 #ifdef MFB_PMQOS
+void MFBQOS_Update(bool start, unsigned int scen, unsigned long bw);
 void MFBQOS_Update(bool start, unsigned int scen, unsigned long bw)
 {
 	int volt, ret, i;
@@ -1006,7 +1007,7 @@ EXIT:
 #endif
 }
 
-signed int CmdqMSSHW(struct frame *frame)
+static signed int CmdqMSSHW(struct frame *frame)
 {
 #ifdef CMDQ_COMMON
 	struct MFB_MSSConfig *pMssConfig;
@@ -1064,7 +1065,7 @@ signed int CmdqMSSHW(struct frame *frame)
 	return 0;
 }
 
-signed int mss_enque_cb(struct frame *frames, void *req)
+static signed int mss_enque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
 	struct MFB_MSSRequest *_req;
@@ -1087,7 +1088,7 @@ signed int mss_enque_cb(struct frame *frames, void *req)
 	return 0;
 }
 
-signed int mss_deque_cb(struct frame *frames, void *req)
+static signed int mss_deque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
 	struct MFB_MSSRequest *_req;
@@ -1166,7 +1167,7 @@ EXIT:
 #endif
 }
 
-signed int vCmdqMSSHW(struct frame *frame)
+static signed int vCmdqMSSHW(struct frame *frame)
 {
 #ifdef CMDQ_COMMON
 	struct MFB_MSSConfig *pMssConfig;
@@ -1317,7 +1318,7 @@ EXIT:
 #endif
 }
 
-signed int CmdqMSFHW(struct frame *frame)
+static signed int CmdqMSFHW(struct frame *frame)
 {
 #ifdef CMDQ_COMMON
 	struct MFB_MSFConfig *pMsfConfig;
@@ -1372,7 +1373,7 @@ signed int CmdqMSFHW(struct frame *frame)
 	return 0;
 }
 
-signed int msf_enque_cb(struct frame *frames, void *req)
+static signed int msf_enque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
 	struct MFB_MSFRequest *_req;
@@ -1393,7 +1394,7 @@ signed int msf_enque_cb(struct frame *frames, void *req)
 	return 0;
 }
 
-signed int msf_deque_cb(struct frame *frames, void *req)
+static signed int msf_deque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
 	struct MFB_MSFRequest *_req;
@@ -1472,7 +1473,7 @@ EXIT:
 #endif
 }
 
-signed int vCmdqMSFHW(struct frame *frame)
+static signed int vCmdqMSFHW(struct frame *frame)
 {
 #ifdef CMDQ_COMMON
 	struct MFB_MSFConfig *pMsfConfig;
@@ -3316,6 +3317,7 @@ EXIT:
 }
 
 #ifdef CONFIG_COMPAT
+signed int MSS_Enque_Func_32B(struct MFB_MSSRequest *mfb_MssReq, struct MFB_USER_INFO_STRUCT *pUserInfo);
 signed int MSS_Enque_Func_32B(struct MFB_MSSRequest *mfb_MssReq, struct MFB_USER_INFO_STRUCT *pUserInfo)
 {
 	struct engine_requests *reqs = NULL;
@@ -3391,6 +3393,7 @@ signed int MSS_Enque_Func_32B(struct MFB_MSSRequest *mfb_MssReq, struct MFB_USER
 	return Ret;
 }
 
+signed int MSS_Deque_Func_32B(struct MFB_MSSRequest *mfb_MssReq, struct MFB_USER_INFO_STRUCT *pUserInfo);
 signed int MSS_Deque_Func_32B(struct MFB_MSSRequest *mfb_MssReq, struct MFB_USER_INFO_STRUCT *pUserInfo)
 {
 	struct engine_requests *reqs = NULL;
@@ -3438,6 +3441,7 @@ signed int MSS_Deque_Func_32B(struct MFB_MSSRequest *mfb_MssReq, struct MFB_USER
 	return Ret;
 }
 
+signed int MSF_Enque_Func_32B(struct MFB_MSFRequest *mfb_MsfReq, struct MFB_USER_INFO_STRUCT *pUserInfo);
 signed int MSF_Enque_Func_32B(struct MFB_MSFRequest *mfb_MsfReq, struct MFB_USER_INFO_STRUCT *pUserInfo)
 {
 	struct engine_requests *reqs = NULL;
@@ -3505,6 +3509,7 @@ signed int MSF_Enque_Func_32B(struct MFB_MSFRequest *mfb_MsfReq, struct MFB_USER
 	return Ret;
 }
 
+signed int MSF_Deque_Func_32B(struct MFB_MSFRequest *mfb_MsfReq, struct MFB_USER_INFO_STRUCT *pUserInfo);
 signed int MSF_Deque_Func_32B(struct MFB_MSFRequest *mfb_MsfReq, struct MFB_USER_INFO_STRUCT *pUserInfo)
 {
 	struct engine_requests *reqs = NULL;
@@ -4737,6 +4742,7 @@ static int mfb_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
+int MFB_pm_suspend(struct device *device);
 int MFB_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -4748,6 +4754,7 @@ int MFB_pm_suspend(struct device *device)
 	return MFB_suspend(pdev, PMSG_SUSPEND);
 }
 
+int MFB_pm_resume(struct device *device);
 int MFB_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -4762,6 +4769,7 @@ int MFB_pm_resume(struct device *device)
 /* extern void mt_irq_set_sens(unsigned int irq, unsigned int sens); */
 /* extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity); */
 #endif
+int MFB_pm_restore_noirq(struct device *device);
 int MFB_pm_restore_noirq(struct device *device)
 {
 	pr_debug("calling %s()\n", __func__);
@@ -4838,7 +4846,7 @@ static struct notifier_block mfb_suspend_pm_notifier_func = {
  *
  ******************************************************************************/
 
-int32_t MFB_ClockOnCallback(uint64_t engineFlag)
+static int32_t MFB_ClockOnCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("MFB_ClockOnCallback"); */
 	/* LOG_DBG("+CmdqEn:%d", g_u4EnableClockCount); */
@@ -4847,7 +4855,7 @@ int32_t MFB_ClockOnCallback(uint64_t engineFlag)
 	return 0;
 }
 
-int32_t MFB_DumpCallback(uint64_t engineFlag, int level)
+static int32_t MFB_DumpCallback(uint64_t engineFlag, int level)
 {
 	LOG_DBG("MFB_DumpCallback");
 	MSS_DumpReg();
@@ -4856,6 +4864,7 @@ int32_t MFB_DumpCallback(uint64_t engineFlag, int level)
 	return 0;
 }
 
+int32_t MFB_ResetCallback(uint64_t engineFlag);
 int32_t MFB_ResetCallback(uint64_t engineFlag)
 {
 	LOG_DBG("MSS_ResetCallback");
@@ -4865,7 +4874,7 @@ int32_t MFB_ResetCallback(uint64_t engineFlag)
 	return 0;
 }
 
-int32_t MFB_ClockOffCallback(uint64_t engineFlag)
+static int32_t MFB_ClockOffCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("MFB_ClockOffCallback"); */
 	/* MFB_EnableClock(MFALSE); */

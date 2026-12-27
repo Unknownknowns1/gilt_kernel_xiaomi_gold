@@ -134,7 +134,7 @@ int vpu_debug_state_seq(struct seq_file *s, uint32_t vs, uint32_t ds, int b)
 }
 
 static inline
-int vpu_debug_state_dev(struct seq_file *s, struct vpu_device *vd)
+static int vpu_debug_state_dev(struct seq_file *s, struct vpu_device *vd)
 {
 	return vpu_debug_state_seq(s, vd->state, vd->dev_state,
 		atomic_read(&vd->pw_boost));
@@ -200,7 +200,7 @@ int vpu_debug_cmd_seq(struct seq_file *s, struct vpu_device *vd, int prio,
 }
 
 static inline
-int vpu_debug_cmd_dev(struct seq_file *s, struct vpu_device *vd)
+static int vpu_debug_cmd_dev(struct seq_file *s, struct vpu_device *vd)
 {
 	return vpu_debug_cmd_seq(s, vd, atomic_read(&vd->cmd_prio),
 		vd->cmd_prio_max, atomic_read(&vd->cmd_active),

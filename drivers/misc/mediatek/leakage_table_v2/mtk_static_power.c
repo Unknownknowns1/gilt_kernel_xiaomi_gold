@@ -51,6 +51,7 @@ int interpolate(int x1, int x2, int x3, int y1, int y2)
 #endif
 }
 
+int interpolate_2d(struct sptab_s *tab, int v1, int v2, int t1, int t2, int voltage, int degree);
 int interpolate_2d(struct sptab_s *tab, int v1, int v2, int t1, int t2,
 			int voltage, int degree)
 {
@@ -81,6 +82,7 @@ int interpolate_2d(struct sptab_s *tab, int v1, int v2, int t1, int t2,
 	return p;
 }
 
+void interpolate_table(struct sptab_s *spt, int c1, int c2, int c3, struct sptab_s *tab1, struct sptab_s *tab2);
 void interpolate_table(struct sptab_s *spt, int c1, int c2, int c3,
 			struct sptab_s *tab1, struct sptab_s *tab2)
 {
@@ -111,6 +113,7 @@ void interpolate_table(struct sptab_s *spt, int c1, int c2, int c3,
 }
 
 
+int sptab_lookup(struct sptab_s *tab, int voltage, int degree);
 int sptab_lookup(struct sptab_s *tab, int voltage, int degree)
 {
 	int x1, x2, y1, y2, i;
@@ -165,6 +168,7 @@ int sptab_lookup(struct sptab_s *tab, int voltage, int degree)
 	return mamper;
 }
 
+int mtk_spower_make_table(struct sptab_s *spt, int voltage, int degree, unsigned int id, struct sptab_list *all_tab[]);
 int mtk_spower_make_table(struct sptab_s *spt, int voltage, int degree,
 			unsigned int id, struct sptab_list *all_tab[])
 {
@@ -279,6 +283,7 @@ int mtk_spower_make_table(struct sptab_s *spt, int voltage, int degree,
 }
 
 #if defined(MTK_SPOWER_UT)
+void mtk_spower_ut(void);
 void mtk_spower_ut(void)
 {
 	int v, t, p, i;
@@ -436,6 +441,7 @@ static int spower_test_proc_show(struct seq_file *m, void *v)
 }
 PROC_FOPS_RO(spower_test);
 
+int spower_procfs_init(void);
 int spower_procfs_init(void)
 {
 	struct proc_dir_entry *dir = NULL;

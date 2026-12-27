@@ -146,7 +146,7 @@ int bignum_cmp(u32 *a,u32 *b,u32 s)
   return(0);
 }
 
-void bignum_scalarmult(u32 *c,u32 a,u32 b)
+static void bignum_scalarmult(u32 *c,u32 a,u32 b)
 {
   union u
   {
@@ -159,7 +159,7 @@ void bignum_scalarmult(u32 *c,u32 a,u32 b)
   c[1]=n.t[1];
 }
 
-void bignum_scalardiv(u32 *a, u32 b[2], u32 c)
+static void bignum_scalardiv(u32 *a, u32 b[2], u32 c)
 {
   DOUBLE_DIGIT t;
   t =(((DOUBLE_DIGIT)b[1]) << DIGIT_BITS) ^((DOUBLE_DIGIT)b[0]);
@@ -202,6 +202,7 @@ u32 bignum_add(u32 *w,u32 *x,u32 *y,u32 digits)
   return(carry);
 }
 
+void scalarmult(u32 *r0, u32 *r1, u32 *r2,u32 a, u32 b);
 void scalarmult(u32 *r0, u32 *r1, u32 *r2,u32 a, u32 b)
 {
   DOUBLE_DIGIT p = (DOUBLE_DIGIT)a * b;
@@ -212,7 +213,7 @@ void scalarmult(u32 *r0, u32 *r1, u32 *r2,u32 a, u32 b)
   *r0 = (u32)r01;
 }
 
-void bignum_mult_scfo(u32 *t, u32 *a, u32 *b, u32 n)
+static void bignum_mult_scfo(u32 *t, u32 *a, u32 *b, u32 n)
 {
   u32 r0 = 0;
   u32 r1 = 0;
@@ -265,7 +266,7 @@ void bignum_multscalar(u32 *t,u32 a,u32 *b,u32 n)
     }
 }
 
-void bignum_square_opt(u32 *a,u32 *b,u32 digits)
+static void bignum_square_opt(u32 *a,u32 *b,u32 digits)
 {
   u32 t[2*MAX_DIGITS],tmp[2],carry,carrynext,carryover;
   u32 bDigits,c0,c1;
@@ -341,7 +342,7 @@ void bignum_square(u32 *a,u32 *b,u32 digits)
   bignum_square_opt(a,b,digits);
 }
 
-u32 bignum_subscalarmult(u32 *a,u32 *b,u32 c,u32 *d,u32 digits)
+static u32 bignum_subscalarmult(u32 *a,u32 *b,u32 c,u32 *d,u32 digits)
 {
   u32 borrow=0,di,ai,bi,t[2],val;
   int i;
@@ -456,7 +457,7 @@ u32 bignum_rightshift(u32 *a,u32 *b,u32 c,u32 digits)
   return(borrow);
 }
 
-void bignum_divide(u32 *a,u32 *b,u32 *c,u32 cDigits,u32 *d,u32 dDigits)
+static void bignum_divide(u32 *a,u32 *b,u32 *c,u32 cDigits,u32 *d,u32 dDigits)
 {
   u32 ai, cc[2*MAX_DIGITS+1], dd[MAX_DIGITS], t;
   int i;

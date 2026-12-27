@@ -209,7 +209,7 @@ enum UT_RET_STATE mem_alloc_simple_test(enum TRUSTED_MEM_TYPE mem_type,
 	return UT_STATE_PASS;
 }
 
-int ut_multi_thread(void *from)
+static int ut_multi_thread(void *from)
 {
 	struct page *page = NULL, *tmpage = NULL;
 	struct order_t *order_i = (struct order_t *)from;
@@ -260,7 +260,7 @@ out:
 	return 0;
 }
 
-int ut_multi_thread_memory_order_free_UT(void)
+static int ut_multi_thread_memory_order_free_UT(void)
 {
 	unsigned long long count = 0;
 	struct page *page, *tmpage;
@@ -282,7 +282,7 @@ int ut_multi_thread_memory_order_free_UT(void)
 	return 0;
 }
 
-int ut_multi_thread_memory_fragment_UT(void)
+static int ut_multi_thread_memory_fragment_UT(void)
 {
 	int i, loop_count;
 	uint32_t ut_loop;
@@ -309,7 +309,7 @@ int ut_multi_thread_memory_fragment_UT(void)
 	return 0;
 }
 
-int mtk_mem_frag_ut_init(void)
+static int mtk_mem_frag_ut_init(void)
 {
 	int i, size;
 
@@ -348,7 +348,7 @@ enum UT_RET_STATE mem_fragmentation_test(void)
 	return UT_STATE_PASS;
 }
 
-int ut_multi_thread_mtkSecHeap(void *from)
+static int ut_multi_thread_mtkSecHeap(void *from)
 {
 	struct dma_heap *dma_heap;
 	struct dma_buf *ut_dmabuf;

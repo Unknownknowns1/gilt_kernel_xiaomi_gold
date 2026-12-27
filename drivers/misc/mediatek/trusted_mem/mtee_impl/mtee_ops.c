@@ -163,6 +163,7 @@ static void pkvm_smmu_region_mapping(u64 region_start, u32 region_size,
 #endif
 }
 
+void flush_region_mem(u64 pa, u32 size);
 void flush_region_mem(u64 pa, u32 size)
 {
 	struct sg_table table;

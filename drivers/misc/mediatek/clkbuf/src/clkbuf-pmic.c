@@ -156,7 +156,7 @@ static int pmic_init_lv1(struct clkbuf_dts *array, struct match_pmic *match)
 	return 0;
 }
 
-int set_xo_desense(void *data, int xo_id, u32 des)
+static int set_xo_desense(void *data, int xo_id, u32 des)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -180,7 +180,7 @@ int set_xo_desense(void *data, int xo_id, u32 des)
 	return ret;
 }
 
-int set_xo_desense_lv1(void *data, int xo_id, u32 des)
+static int set_xo_desense_lv1(void *data, int xo_id, u32 des)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -211,7 +211,7 @@ int set_xo_desense_lv1(void *data, int xo_id, u32 des)
 	return ret;
 }
 
-int get_xo_desense(void *data, int xo_id, u32 *out)
+static int get_xo_desense(void *data, int xo_id, u32 *out)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -229,7 +229,7 @@ int get_xo_desense(void *data, int xo_id, u32 *out)
 	return ret;
 }
 
-int set_xo_impedance(void *data, int xo_id, u32 imp)
+static int set_xo_impedance(void *data, int xo_id, u32 imp)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -253,7 +253,7 @@ int set_xo_impedance(void *data, int xo_id, u32 imp)
 	return ret;
 }
 
-int get_xo_impedance(void *data, int xo_id, u32 *out)
+static int get_xo_impedance(void *data, int xo_id, u32 *out)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -271,7 +271,7 @@ int get_xo_impedance(void *data, int xo_id, u32 *out)
 	return ret;
 }
 
-int get_xo_mode(void *data, int xo_id, u32 *out)
+static int get_xo_mode(void *data, int xo_id, u32 *out)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -289,7 +289,7 @@ int get_xo_mode(void *data, int xo_id, u32 *out)
 	return ret;
 }
 
-int get_xo_en_m(void *data, int xo_id, u32 *out)
+static int get_xo_en_m(void *data, int xo_id, u32 *out)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -307,7 +307,7 @@ int get_xo_en_m(void *data, int xo_id, u32 *out)
 	return ret;
 }
 
-int set_xo_mode(void *data, int xo_id, u32 mode)
+static int set_xo_mode(void *data, int xo_id, u32 mode)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -346,7 +346,7 @@ int set_xo_mode(void *data, int xo_id, u32 mode)
 	return ret;
 }
 
-int set_xo_mode_lv1(void *data, int xo_id, u32 mode)
+static int set_xo_mode_lv1(void *data, int xo_id, u32 mode)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -391,7 +391,7 @@ int set_xo_mode_lv1(void *data, int xo_id, u32 mode)
 	return ret;
 }
 
-int set_xo_en_m(void *data, int xo_id, int onoff)
+static int set_xo_en_m(void *data, int xo_id, int onoff)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -423,7 +423,7 @@ int set_xo_en_m(void *data, int xo_id, int onoff)
 	return ret;
 }
 
-int set_xo_en_m_lv1(void *data, int xo_id, int onoff)
+static int set_xo_en_m_lv1(void *data, int xo_id, int onoff)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;
@@ -462,6 +462,7 @@ int set_xo_en_m_lv1(void *data, int xo_id, int onoff)
 }
 
 
+int get_xo_auxout(void *data, int xo_id, u32 *out, char *reg_name);
 int get_xo_auxout(void *data, int xo_id, u32 *out, char *reg_name)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
@@ -715,7 +716,7 @@ static int get_heater(void *data, u32 *on)
 	return ret;
 }
 
-int get_xo_auxout_lv1(void *data, int xo_id, u32 *out, char *reg_name)
+static int get_xo_auxout_lv1(void *data, int xo_id, u32 *out, char *reg_name)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct xo_buf_t xo_buf;
@@ -772,7 +773,7 @@ int get_xo_auxout_lv1(void *data, int xo_id, u32 *out, char *reg_name)
 	return ret;
 }
 
-int __get_pmrcen(void *data, u32 *out)
+static int __get_pmrcen(void *data, u32 *out)
 {
 	int ret = 0, tmp = 0;
 	struct plat_xodata *pd;
@@ -809,13 +810,13 @@ int __get_pmrcen(void *data, u32 *out)
 	return ret;
 }
 
-int __get_pmrcen_lv1(void *data, u32 *out)
+static int __get_pmrcen_lv1(void *data, u32 *out)
 {
 	int ret = 0;
 	return ret;
 }
 
-int get_xo_voter(void *data, int xo_id, u32 *out)
+static int get_xo_voter(void *data, int xo_id, u32 *out)
 {
 	u32 tmp = 0;
 	int ret = 0;
@@ -858,7 +859,7 @@ FAIL2:
 	return ret;
 }
 
-int set_xo_voter(void *data, int xo_id, u32 vote)
+static int set_xo_voter(void *data, int xo_id, u32 vote)
 {
 	u32 spmi_mask = 0;
 	int ret = 0;
@@ -1137,7 +1138,7 @@ WRITE_FAIL:
 	return cmd & perms;
 }
 
-int __dump_pmic_debug_regs(void *data, char *buf, int len)
+static int __dump_pmic_debug_regs(void *data, char *buf, int len)
 {
 	struct plat_xodata *pd = (struct plat_xodata *)data;
 	struct clkbuf_hw hw = pd->hw;

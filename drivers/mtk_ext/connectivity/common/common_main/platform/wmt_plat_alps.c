@@ -296,7 +296,7 @@ static VOID wmt_plat_bgf_eirq_cb(VOID)
 }
 #endif
 
-irqreturn_t wmt_plat_bgf_irq_isr(INT32 irq, PVOID arg)
+static irqreturn_t wmt_plat_bgf_irq_isr(INT32 irq, PVOID arg)
 {
 #if CFG_WMT_PS_SUPPORT
 	mtk_wcn_consys_wakeup_btif_irq_pull_low();
@@ -418,6 +418,7 @@ INT32 wmt_plat_sdio_ctrl(WMT_SDIO_SLOT_NUM sdioPortType, ENUM_FUNC_STATE on)
 	return board_sdio_ctrl(sdioPortType, (on == FUNC_OFF) ? 0 : 1);
 }
 
+INT32 wmt_plat_irq_ctrl(ENUM_FUNC_STATE state);
 INT32 wmt_plat_irq_ctrl(ENUM_FUNC_STATE state)
 {
 	return -1;
@@ -592,6 +593,7 @@ INT32 wmt_plat_pwr_ctrl(ENUM_FUNC_STATE state)
 	return ret;
 }
 
+INT32 wmt_plat_ps_ctrl(ENUM_FUNC_STATE state);
 INT32 wmt_plat_ps_ctrl(ENUM_FUNC_STATE state)
 {
 	return -1;
@@ -1641,6 +1643,7 @@ INT32 wmt_plat_soc_paldo_ctrl(ENUM_PALDO_TYPE ePt, ENUM_PALDO_OP ePo)
 }
 
 #if CONSYS_WMT_REG_SUSPEND_CB_ENABLE
+UINT32 wmt_plat_soc_osc_en_ctrl(UINT32 en);
 UINT32 wmt_plat_soc_osc_en_ctrl(UINT32 en)
 {
 	return mtk_wcn_consys_hw_osc_en_ctrl(en);

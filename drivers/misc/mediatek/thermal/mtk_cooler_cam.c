@@ -92,7 +92,7 @@ EXPORT_SYMBOL(cl_get_apu_status);
 
 #endif
 
-int cl_cam_dualcam_off(void)
+static int cl_cam_dualcam_off(void)
 {
 
 	int tj_headroom = 0;

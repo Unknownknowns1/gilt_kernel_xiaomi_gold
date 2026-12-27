@@ -193,6 +193,7 @@ out:
 }
 
 
+int apummu_set_init_info(struct mtk_apu *apu);
 int apummu_set_init_info(struct mtk_apu *apu)
 {
 	struct apummu_dev_info *adv;

@@ -3289,6 +3289,7 @@ static irqreturn_t eem_isr(int irq, void *dev_id)
 	return IRQ_HANDLED;
 }
 
+void eem_init02(const char *str);
 void eem_init02(const char *str)
 {
 	struct eem_det *det;
@@ -3437,6 +3438,7 @@ det->ops->get_volt(det));
 
 }
 #endif
+void eem_init01(void);
 void eem_init01(void)
 {
 	struct eem_det *det;
@@ -3933,6 +3935,7 @@ static struct platform_driver eem_driver = {
 };
 
 #if IS_ENABLED(CONFIG_PROC_FS)
+int mt_eem_opp_num(enum eem_det_id id);
 int mt_eem_opp_num(enum eem_det_id id)
 {
 	struct eem_det *det = id_to_eem_det(id);
@@ -3947,6 +3950,7 @@ int mt_eem_opp_num(enum eem_det_id id)
 }
 EXPORT_SYMBOL(mt_eem_opp_num);
 
+void mt_eem_opp_freq(enum eem_det_id id, unsigned int *freq);
 void mt_eem_opp_freq(enum eem_det_id id, unsigned int *freq)
 {
 	struct eem_det *det = id_to_eem_det(id);
@@ -3964,6 +3968,7 @@ void mt_eem_opp_freq(enum eem_det_id id, unsigned int *freq)
 }
 EXPORT_SYMBOL(mt_eem_opp_freq);
 
+void mt_eem_opp_status(enum eem_det_id id, unsigned int *temp, unsigned int *volt);
 void mt_eem_opp_status(enum eem_det_id id, unsigned int *temp,
 	unsigned int *volt)
 {
@@ -4228,6 +4233,7 @@ out:
 /*
  * show current EEM data
  */
+void eem_dump_reg_by_det(struct eem_det *det, struct seq_file *m);
 void eem_dump_reg_by_det(struct eem_det *det, struct seq_file *m)
 {
 	unsigned int i, k;

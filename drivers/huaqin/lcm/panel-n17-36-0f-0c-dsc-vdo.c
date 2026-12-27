@@ -1021,6 +1021,7 @@ err:
 	return ret;
 }
 
+int panel_get_doze_brightness(struct drm_panel *panel, u32 *brightness);
 int panel_get_doze_brightness(struct drm_panel *panel, u32 *brightness) {
 	struct panel *ctx = NULL;
 	if (!panel) {

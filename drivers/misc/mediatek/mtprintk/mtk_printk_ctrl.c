@@ -127,6 +127,7 @@ static u32 log_count;
 static bool detect_count_after_effect_flag;
 static int detect_count_after;
 DECLARE_WAIT_QUEUE_HEAD(logmuch_thread_exit);
+void mt_print_much_log(void);
 void mt_print_much_log(void)
 {
 	unsigned long long t1 = 0;

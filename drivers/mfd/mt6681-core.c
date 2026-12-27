@@ -84,7 +84,7 @@ static int mt6681_codec_gpio_select(struct mt6681_pmic_info *mpi,
 	return ret;
 }
 
-int mt6681_codec_gpio_init(struct mt6681_pmic_info *mpi)
+static int mt6681_codec_gpio_init(struct mt6681_pmic_info *mpi)
 {
 	int ret;
 	int i = 0;
@@ -240,7 +240,7 @@ static int mt6681_check_id(struct mt6681_pmic_info *mpi)
 	return 0;
 }
 
-void mt6681_Keyunlock(struct mt6681_pmic_info *mpi)
+static void mt6681_Keyunlock(struct mt6681_pmic_info *mpi)
 {
 	regmap_write(mpi->regmap, MT6681_TOP_DIG_WPK, 0x81);
 	regmap_write(mpi->regmap, MT6681_TOP_DIG_WPK_H, 0x66);
@@ -252,6 +252,7 @@ void mt6681_Keyunlock(struct mt6681_pmic_info *mpi)
 	regmap_write(mpi->regmap, MT6681_HK_TOP_WKEY_H, 0x66);
 }
 
+void mt6681_Keylock(struct mt6681_pmic_info *mpi);
 void mt6681_Keylock(struct mt6681_pmic_info *mpi)
 {
 	regmap_write(mpi->regmap, MT6681_TOP_DIG_WPK, 0x0);
@@ -263,7 +264,7 @@ void mt6681_Keylock(struct mt6681_pmic_info *mpi)
 	regmap_write(mpi->regmap, MT6681_HK_TOP_WKEY_L, 0x0);
 	regmap_write(mpi->regmap, MT6681_HK_TOP_WKEY_H, 0x0);
 }
-void mt6681_LP_Setting(struct mt6681_pmic_info *mpi)
+static void mt6681_LP_Setting(struct mt6681_pmic_info *mpi)
 {
 #ifdef LP_SETTING
 	/*---Turn ON hardware clock DCM mode to save more power---*/
@@ -302,7 +303,7 @@ void mt6681_LP_Setting(struct mt6681_pmic_info *mpi)
 #endif
 }
 
-void mt6681_Suspend_Setting(struct mt6681_pmic_info *mpi)
+static void mt6681_Suspend_Setting(struct mt6681_pmic_info *mpi)
 {
 	regmap_write(mpi->regmap, MT6681_MTC_CTL0, 0x10);
 	regmap_write(mpi->regmap, MT6681_MTC_CTL0, 0x11);
@@ -319,7 +320,7 @@ void mt6681_Suspend_Setting(struct mt6681_pmic_info *mpi)
 	regmap_write(mpi->regmap, MT6681_DA_INTF_STTING1, 0x76);
 }
 
-void mt6681_InitSetting(struct mt6681_pmic_info *mpi)
+static void mt6681_InitSetting(struct mt6681_pmic_info *mpi)
 {
 
 	regmap_write(mpi->regmap, MT6681_TOP_CON, 0x7);

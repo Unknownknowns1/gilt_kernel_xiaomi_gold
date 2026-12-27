@@ -550,6 +550,7 @@ int hal_btif_dma_rx_cb_reg(struct _MTK_DMA_INFO_STR_ *p_dma_info,
 
 #define BTIF_STOP_DMA_TIME (HZ/100) /* 10ms */
 
+int btif_tx_dma_ctrl(struct _MTK_DMA_INFO_STR_ *p_dma_info, enum _ENUM_DMA_CTRL_ ctrl_id);
 int btif_tx_dma_ctrl(struct _MTK_DMA_INFO_STR_ *p_dma_info,
 		     enum _ENUM_DMA_CTRL_  ctrl_id)
 {
@@ -591,6 +592,7 @@ int btif_tx_dma_ctrl(struct _MTK_DMA_INFO_STR_ *p_dma_info,
 	return i_ret;
 }
 
+int btif_rx_dma_ctrl(struct _MTK_DMA_INFO_STR_ *p_dma_info, enum _ENUM_DMA_CTRL_ ctrl_id);
 int btif_rx_dma_ctrl(struct _MTK_DMA_INFO_STR_ *p_dma_info,
 		     enum _ENUM_DMA_CTRL_  ctrl_id)
 {
@@ -671,7 +673,7 @@ int hal_btif_vfifo_reset(struct _MTK_DMA_INFO_STR_ *p_dma_info)
  * RETURNS
  *  0 means success, negative means fail
  *****************************************************************************/
-int hal_btif_dma_ier_ctrl(struct _MTK_DMA_INFO_STR_ *p_dma_info, bool en)
+static int hal_btif_dma_ier_ctrl(struct _MTK_DMA_INFO_STR_ *p_dma_info, bool en)
 {
 	unsigned int i_ret = -1;
 	enum _ENUM_DMA_DIR_ dir = p_dma_info->dir;
@@ -1416,6 +1418,7 @@ int hal_dma_pm_ops(struct _MTK_DMA_INFO_STR_ *p_dma_info,
  *  positive means data is available, 0 means no data available
  *****************************************************************************/
 #ifndef MTK_BTIF_MARK_UNUSED_API
+int hal_dma_receive_data(struct _MTK_DMA_INFO_STR_ *p_dma_info, unsigned char *p_buf, const unsigned int max_len);
 int hal_dma_receive_data(struct _MTK_DMA_INFO_STR_ *p_dma_info,
 			 unsigned char *p_buf, const unsigned int max_len)
 {

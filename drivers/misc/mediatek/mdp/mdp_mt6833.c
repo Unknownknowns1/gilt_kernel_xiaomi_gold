@@ -211,21 +211,25 @@ static const uint64_t gCmdqEngineGroupBits[CMDQ_MAX_GROUP_COUNT] = {
 };
 
 
+long cmdq_mdp_get_module_base_VA_MDP_RDMA0(void);
 long cmdq_mdp_get_module_base_VA_MDP_RDMA0(void)
 {
 	return gCmdqMdpModuleBaseVA.MDP_RDMA0;
 }
 
+long cmdq_mdp_get_module_base_VA_MDP_RSZ0(void);
 long cmdq_mdp_get_module_base_VA_MDP_RSZ0(void)
 {
 	return gCmdqMdpModuleBaseVA.MDP_RSZ0;
 }
 
+long cmdq_mdp_get_module_base_VA_MDP_RSZ1(void);
 long cmdq_mdp_get_module_base_VA_MDP_RSZ1(void)
 {
 	return gCmdqMdpModuleBaseVA.MDP_RSZ1;
 }
 
+long cmdq_mdp_get_module_base_VA_MDP_TDSHP0(void);
 long cmdq_mdp_get_module_base_VA_MDP_TDSHP0(void)
 {
 	return gCmdqMdpModuleBaseVA.MDP_TDSHP0;
@@ -236,26 +240,31 @@ long cmdq_mdp_get_module_base_VA_MDP_WROT0(void)
 	return gCmdqMdpModuleBaseVA.MDP_WROT0;
 }
 
+long cmdq_mdp_get_module_base_VA_MDP_WROT1(void);
 long cmdq_mdp_get_module_base_VA_MDP_WROT1(void)
 {
 	return gCmdqMdpModuleBaseVA.MDP_WROT1;
 }
 
+long cmdq_mdp_get_module_base_VA_MDP_AAL0(void);
 long cmdq_mdp_get_module_base_VA_MDP_AAL0(void)
 {
 	return gCmdqMdpModuleBaseVA.MDP_AAL0;
 }
 
+long cmdq_mdp_get_module_base_VA_MDP_HDR0(void);
 long cmdq_mdp_get_module_base_VA_MDP_HDR0(void)
 {
 	return gCmdqMdpModuleBaseVA.MDP_HDR0;
 }
 
+long cmdq_mdp_get_module_base_VA_VENC(void);
 long cmdq_mdp_get_module_base_VA_VENC(void)
 {
 	return gCmdqMdpModuleBaseVA.VENC;
 }
 
+long cmdq_mdp_get_module_base_VA_MM_MUTEX(void);
 long cmdq_mdp_get_module_base_VA_MM_MUTEX(void)
 {
 	return gCmdqMdpModuleBaseVA.MM_MUTEX;
@@ -278,6 +287,7 @@ struct RegDef {
 	const char *name;
 };
 
+void cmdq_mdp_dump_mmsys_config(const struct cmdqRecStruct *handle);
 void cmdq_mdp_dump_mmsys_config(const struct cmdqRecStruct *handle)
 {
 	int i = 0;
@@ -386,6 +396,7 @@ void cmdq_mdp_dump_mmsys_config(const struct cmdqRecStruct *handle)
 	CMDQ_ERR("%s: 0x%08x\n", "MDP_MUTEX4_MOD1", value);
 }
 
+int32_t cmdq_mdp_reset_with_mmsys(const uint64_t engineToResetAgain);
 int32_t cmdq_mdp_reset_with_mmsys(const uint64_t engineToResetAgain)
 {
 	long MMSYS_SW0_RST_B_REG = MMSYS_CONFIG_BASE + (0x700);
@@ -484,6 +495,7 @@ int32_t cmdq_mdp_reset_with_mmsys(const uint64_t engineToResetAgain)
 }
 
 #if IS_ENABLED(CONFIG_MTK_IOMMU_V2)
+enum mtk_iommu_callback_ret_t cmdq_TranslationFault_callback( int port, unsigned long mva, void *data);
 enum mtk_iommu_callback_ret_t cmdq_TranslationFault_callback(
 	int port, unsigned long mva, void *data)
 {
@@ -521,6 +533,7 @@ enum mtk_iommu_callback_ret_t cmdq_TranslationFault_callback(
 	return MTK_IOMMU_CALLBACK_HANDLED;
 }
 #elif defined(COFNIG_MTK_IOMMU)
+mtk_iommu_callback_ret_t cmdq_TranslationFault_callback( int port, unsigned int mva, void *data);
 mtk_iommu_callback_ret_t cmdq_TranslationFault_callback(
 	int port, unsigned int mva, void *data)
 {
@@ -558,6 +571,7 @@ mtk_iommu_callback_ret_t cmdq_TranslationFault_callback(
 	return MTK_IOMMU_CALLBACK_HANDLED;
 }
 #elif defined(CONFIG_MTK_M4U)
+enum m4u_callback_ret_t cmdq_TranslationFault_callback( int port, unsigned int mva, void *data);
 enum m4u_callback_ret_t cmdq_TranslationFault_callback(
 	int port, unsigned int mva, void *data)
 {
@@ -597,6 +611,7 @@ enum m4u_callback_ret_t cmdq_TranslationFault_callback(
 }
 #endif
 
+void cmdq_mdp_init_module_base_VA(void);
 void cmdq_mdp_init_module_base_VA(void)
 {
 	memset(&gCmdqMdpModuleBaseVA, 0, sizeof(struct CmdqMdpModuleBaseVA));
@@ -625,6 +640,7 @@ void cmdq_mdp_init_module_base_VA(void)
 		cmdq_dev_alloc_reference_VA_by_name("mm-mutex");
 }
 
+void cmdq_mdp_deinit_module_base_VA(void);
 void cmdq_mdp_deinit_module_base_VA(void)
 {
 	cmdq_dev_free_module_base_VA(cmdq_mdp_get_module_base_VA_MDP_RDMA0());
@@ -640,6 +656,7 @@ void cmdq_mdp_deinit_module_base_VA(void)
 	memset(&gCmdqMdpModuleBaseVA, 0, sizeof(struct CmdqMdpModuleBaseVA));
 }
 
+bool cmdq_mdp_clock_is_on(u32 engine);
 bool cmdq_mdp_clock_is_on(u32 engine)
 {
 	switch (engine) {
@@ -701,6 +718,7 @@ static void config_port_34bit(enum CMDQ_ENG_ENUM engine)
 
 }
 
+void cmdq_mdp_enable_clock(bool enable, u32 engine);
 void cmdq_mdp_enable_clock(bool enable, u32 engine)
 {
 	switch (engine) {
@@ -751,6 +769,7 @@ void cmdq_mdp_enable_clock(bool enable, u32 engine)
 }
 
 /* Common Clock Framework */
+void cmdq_mdp_init_module_clk(void);
 void cmdq_mdp_init_module_clk(void)
 {
 	cmdq_dev_get_module_clock_by_name("mmsys-config", "MDP_APB_BUS",
@@ -786,6 +805,7 @@ void cmdq_mdp_init_module_clk(void)
 
 }
 /* MDP engine dump */
+void cmdq_mdp_dump_rsz(const unsigned long base, const char *label);
 void cmdq_mdp_dump_rsz(const unsigned long base, const char *label)
 {
 	uint32_t value[38] = { 0 };
@@ -909,6 +929,7 @@ void cmdq_mdp_dump_rsz(const unsigned long base, const char *label)
 		request[3], request[2], request[1], request[0],
 		cmdq_mdp_get_rsz_state(state));
 }
+void cmdq_mdp_dump_tdshp(const unsigned long base, const char *label);
 void cmdq_mdp_dump_tdshp(const unsigned long base, const char *label)
 {
 	uint32_t value[10] = { 0 };
@@ -935,6 +956,7 @@ void cmdq_mdp_dump_tdshp(const unsigned long base, const char *label)
 	CMDQ_ERR("TDSHP OUTPUT_OFFSET: 0x%08x, BLANK_WIDTH: 0x%08x\n",
 		value[7], value[9]);
 }
+void cmdq_mdp_dump_aal(const unsigned long base, const char *label);
 void cmdq_mdp_dump_aal(const unsigned long base, const char *label)
 {
 	uint32_t value[9] = { 0 };
@@ -970,6 +992,7 @@ void cmdq_mdp_dump_aal(const unsigned long base, const char *label)
 		"MDP_AAL_SRAM_CFG:%#x MDP_AAL_SRAM_RW_IF_2:%#x MDP_AAL_SRAM_STATUS:%#x\n",
 		sram_cfg, sram_addr, sram_status);
 }
+void cmdq_mdp_dump_hdr(const unsigned long base, const char *label);
 void cmdq_mdp_dump_hdr(const unsigned long base, const char *label)
 {
 	uint32_t value[15] = { 0 };
@@ -1401,6 +1424,7 @@ static bool mdp_is_isp_camin(struct cmdqRecStruct *handle)
 		((1LL << CMDQ_ENG_MDP_CAMIN) | CMDQ_ENG_ISP_GROUP_BITS));
 }
 
+struct device *mdp_init_larb(struct platform_device *pdev, u8 idx);
 struct device *mdp_init_larb(struct platform_device *pdev, u8 idx)
 {
 	struct device_node *node;
@@ -1428,6 +1452,7 @@ struct device *mdp_init_larb(struct platform_device *pdev, u8 idx)
 	return &larb_pdev->dev;
 }
 
+void cmdqMdpInitialSetting(struct platform_device *pdev);
 void cmdqMdpInitialSetting(struct platform_device *pdev)
 {
 #if IS_ENABLED(CONFIG_MTK_IOMMU_V2)
@@ -1486,6 +1511,7 @@ uint32_t cmdq_mdp_wdma_get_reg_offset_dst_addr(void)
 	return 0xF00;
 }
 
+const char *cmdq_mdp_parse_error_module(const struct cmdqRecStruct *task);
 const char *cmdq_mdp_parse_error_module(const struct cmdqRecStruct *task)
 {
 	const char *module = NULL;
@@ -1542,16 +1568,19 @@ const char *cmdq_mdp_parse_error_module(const struct cmdqRecStruct *task)
 	return module;
 }
 
+u64 cmdq_mdp_get_engine_group_bits(u32 engine_group);
 u64 cmdq_mdp_get_engine_group_bits(u32 engine_group)
 {
 	return gCmdqEngineGroupBits[engine_group];
 }
 
+u64 cmdq_mdp_get_eng_larb(void);
 u64 cmdq_mdp_get_eng_larb(void)
 {
 	return MDP_ENG_LARB2;
 }
 
+struct device *cmdq_mdp_get_larb_device(void);
 struct device *cmdq_mdp_get_larb_device(void)
 {
 	return larb2;
@@ -1611,6 +1640,7 @@ static void cmdq_mdp_check_hw_status(struct cmdqRecStruct *handle)
 			(eng_flags_sec) |= (1LL << CMDQ_SEC_##ENGINE); \
 	} while (0)
 
+u64 cmdq_mdp_get_secure_engine(u64 engine_flags);
 u64 cmdq_mdp_get_secure_engine(u64 engine_flags)
 {
 	u64 sec_eng_flag = 0;
@@ -1967,6 +1997,7 @@ static void mdp_readback_hdr_by_engine(struct cmdqRecStruct *handle,
 	cmdq_mdp_get_func()->mdpReadbackHdr(handle, engine, base, pa, param, pipe);
 }
 
+void cmdq_mdp_compose_readback(struct cmdqRecStruct *handle, u16 engine, dma_addr_t addr, u32 param);
 void cmdq_mdp_compose_readback(struct cmdqRecStruct *handle,
 	u16 engine, dma_addr_t addr, u32 param)
 {
@@ -1999,6 +2030,7 @@ static s32 mdp_get_rdma_idx(u32 eng_base)
 	return rdma_idx;
 }
 
+bool mdp_eng_support_readback(u16 engine);
 bool mdp_eng_support_readback(u16 engine)
 {
 	return ((1ll << engine) & CMDQ_ENG_SUPPORT_READBACK_GROUP_BITS);

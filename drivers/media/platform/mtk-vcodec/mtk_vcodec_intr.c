@@ -13,6 +13,7 @@
 
 int g_dec_irq[MTK_VDEC_IRQ_NUM] = { 0 };
 
+enum mtk_vdec_hw_id mtk_vdec_map_irq_to_hwid(int irq);
 enum mtk_vdec_hw_id mtk_vdec_map_irq_to_hwid(int irq)
 {
 	enum mtk_vdec_hw_id core_id = MTK_VDEC_IRQ_NUM;
@@ -161,6 +162,7 @@ irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_dec_irq_handler);
 
+irqreturn_t mtk_vcodec_lat_dec_irq_handler(int irq, void *priv);
 irqreturn_t mtk_vcodec_lat_dec_irq_handler(int irq, void *priv)
 {
 #ifndef FPGA_INTERRUPT_API_DISABLE
@@ -260,6 +262,7 @@ irqreturn_t mtk_vcodec_lat_dec_irq_handler(int irq, void *priv)
 	return IRQ_HANDLED;
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_lat_dec_irq_handler);
+irqreturn_t mtk_vcodec_line_count_irq_handler(int irq, void *priv);
 irqreturn_t mtk_vcodec_line_count_irq_handler(int irq,
 	void *priv)
 {
@@ -307,6 +310,7 @@ irqreturn_t mtk_vcodec_line_count_irq_handler(int irq,
 }
 EXPORT_SYMBOL(mtk_vcodec_line_count_irq_handler);
 
+void clean_irq_status(unsigned int irq_status, void __iomem *addr);
 void clean_irq_status(unsigned int irq_status, void __iomem *addr)
 {
 	if (irq_status & MTK_VENC_IRQ_STATUS_PAUSE)
@@ -373,6 +377,7 @@ irqreturn_t mtk_vcodec_enc_irq_handler(int irq, void *priv)
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_enc_irq_handler);
 
+irqreturn_t mtk_vcodec_c1_enc_irq_handler(int irq, void *priv);
 irqreturn_t mtk_vcodec_c1_enc_irq_handler(int irq, void *priv)
 {
 #ifndef FPGA_INTERRUPT_API_DISABLE

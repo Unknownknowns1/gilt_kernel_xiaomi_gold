@@ -128,6 +128,7 @@ static int32_t _clk_count;
 /* CCU Driver: pm operations                                                 */
 /*---------------------------------------------------------------------------*/
 #if IS_ENABLED(CONFIG_PM)
+int ccu_pm_suspend(struct device *device);
 int ccu_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -137,6 +138,7 @@ int ccu_pm_suspend(struct device *device)
 	return ccu_suspend(pdev, PMSG_SUSPEND);
 }
 
+int ccu_pm_resume(struct device *device);
 int ccu_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -148,6 +150,7 @@ int ccu_pm_resume(struct device *device)
 
 /* extern void mt_irq_set_sens(unsigned int irq, unsigned int sens); */
 /* extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity); */
+int ccu_pm_restore_noirq(struct device *device);
 int ccu_pm_restore_noirq(struct device *device)
 {
 #if !IS_ENABLED(CONFIG_OF)
@@ -399,6 +402,7 @@ int ccu_unlock_user_mutex(void)
 /*---------------------------------------------------------------------------*/
 /* IOCTL: implementation                                                     */
 /*---------------------------------------------------------------------------*/
+int ccu_set_power(struct ccu_power_s *power);
 int ccu_set_power(struct ccu_power_s *power)
 {
 	return ccu_power(power);

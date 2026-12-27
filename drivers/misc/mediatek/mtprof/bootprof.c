@@ -207,7 +207,7 @@ static void bootprof_bootloader(void)
 	}
 }
 
-void bootprof_initcall(initcall_t fn, unsigned long long ts)
+static void bootprof_initcall(initcall_t fn, unsigned long long ts)
 {
 	/* log more than threshold initcalls */
 	unsigned long msec_rem;
@@ -229,6 +229,7 @@ void bootprof_initcall(initcall_t fn, unsigned long long ts)
 
 #ifndef MODULE
 /*Build-in*/
+void bootprof_probe(unsigned long long ts, struct device *dev, struct device_driver *drv, unsigned long probe);
 void bootprof_probe(unsigned long long ts, struct device *dev,
 			   struct device_driver *drv, unsigned long probe)
 {
@@ -267,6 +268,7 @@ void bootprof_probe(unsigned long long ts, struct device *dev,
 }
 EXPORT_SYMBOL_GPL(bootprof_probe);
 
+void bootprof_pdev_register(unsigned long long ts, struct platform_device *pdev);
 void bootprof_pdev_register(unsigned long long ts, struct platform_device *pdev)
 {
 	/* log more than threshold register*/

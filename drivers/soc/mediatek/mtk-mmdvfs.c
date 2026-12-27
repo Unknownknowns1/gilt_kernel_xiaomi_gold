@@ -424,6 +424,7 @@ static struct kernel_param_ops lp_mode_ops = {
 module_param_cb(lp_mode, &lp_mode_ops, NULL, 0644);
 MODULE_PARM_DESC(lp_mode, "set low power mode");
 
+int mmdvfs_dbg_clk_set(int step, bool is_force);
 int mmdvfs_dbg_clk_set(int step, bool is_force)
 {
 	struct mmdvfs_drv_data *drv_data;
@@ -559,6 +560,7 @@ MODULE_PARM_DESC(log_level, "mmdvfs log level");
 
 #define MAX_DUMP (PAGE_SIZE - 1)
 struct mmdvfs_drv_data *drv_data;
+int dump_setting(char *buf, const struct kernel_param *kp);
 int dump_setting(char *buf, const struct kernel_param *kp)
 {
 	u32 i, j;

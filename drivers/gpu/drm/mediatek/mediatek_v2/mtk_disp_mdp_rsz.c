@@ -556,7 +556,7 @@ static void mtk_rsz_fw(struct rsz_fw_in *in, struct rsz_fw_out *out,
 	out->vert_step &= 0x007fffff;
 }
 
-int mtk_mdp_rsz_calc_tile_params(struct mtk_ddp_comp *comp, u32 frm_in_len, u32 frm_out_len, bool tile_mode,
+static int mtk_mdp_rsz_calc_tile_params(struct mtk_ddp_comp *comp, u32 frm_in_len, u32 frm_out_len, bool tile_mode,
 			     struct rsz_tile_params t[], bool is_hor)
 {
 	u32 out_tile_loss[2] = {OUT_TILE_LOSS, OUT_TILE_LOSS};

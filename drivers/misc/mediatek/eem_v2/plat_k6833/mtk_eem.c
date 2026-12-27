@@ -903,6 +903,7 @@ static struct platform_driver eem_driver = {
 };
 
 #if IS_ENABLED(CONFIG_PROC_FS)
+int mt_eem_opp_num(enum eemsn_det_id id);
 int mt_eem_opp_num(enum eemsn_det_id id)
 {
 	struct eemsn_det *det = id_to_eem_det(id);
@@ -917,6 +918,7 @@ int mt_eem_opp_num(enum eemsn_det_id id)
 }
 EXPORT_SYMBOL(mt_eem_opp_num);
 
+void mt_eem_opp_freq(enum eemsn_det_id id, unsigned int *freq);
 void mt_eem_opp_freq(enum eemsn_det_id id, unsigned int *freq)
 {
 	struct eemsn_det *det = id_to_eem_det(id);

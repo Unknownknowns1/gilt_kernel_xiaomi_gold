@@ -113,6 +113,7 @@ static ssize_t xlogchar_write(struct file *file, const char __user *buf,
 	return count;
 }
 
+ssize_t xlogchar_kwrite(const char *buf, size_t count);
 ssize_t xlogchar_kwrite(const char *buf, size_t count)
 {
 	size_t copy_bytes;

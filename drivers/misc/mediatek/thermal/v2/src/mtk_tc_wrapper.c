@@ -78,6 +78,7 @@ void set_tscpu_init_done(int complete)
 	tscpu_init_done = complete;
 }
 
+int get_immediate_none_wrap(void);
 int get_immediate_none_wrap(void)
 {
 	return -127000;
@@ -101,6 +102,7 @@ int get_immediate_cpuL_wrap(void)
 }
 EXPORT_SYMBOL(get_immediate_cpuL_wrap);
 
+int get_immediate_cpuB_LVTS1_wrap(void);
 int get_immediate_cpuB_LVTS1_wrap(void)
 {
 	int curr_temp;
@@ -141,6 +143,7 @@ int get_immediate_gpu_wrap(void)
 }
 EXPORT_SYMBOL(get_immediate_gpu_wrap);
 
+int get_immediate_infa_wrap(void);
 int get_immediate_infa_wrap(void)
 {
 	int curr_temp;
@@ -152,6 +155,7 @@ int get_immediate_infa_wrap(void)
 	return curr_temp;
 }
 
+int get_immediate_camsys_wrap(void);
 int get_immediate_camsys_wrap(void)
 {
 	int curr_temp;
@@ -793,6 +797,7 @@ static void check_lvts_error(enum thermal_sensor mcu_index,
 		g_lvts_e_data.f_count = -1;
 	}
 }
+void dump_lvts_error_data_info(void);
 void dump_lvts_error_data_info(void)
 {
 	char buffer[512];

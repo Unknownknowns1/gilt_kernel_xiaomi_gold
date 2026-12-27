@@ -86,7 +86,7 @@ static int testnr = 0;
 module_param(testnr, int, 0);
 MODULE_PARM_DESC(testnr, "Index of the test to run");
 
-void stickapitest_doTest_st1wire(void)
+static void stickapitest_doTest_st1wire(void)
 {
     struct stick_device *sd;
     int ret = 0;
@@ -131,7 +131,7 @@ void stickapitest_doTest_st1wire(void)
     pr_info("%s : Test ST1Wire successful~\n", __func__);
 }
 
-uint8_t rng_generate_random_number(void)
+static uint8_t rng_generate_random_number(void)
 {
     uint8_t r;
     get_random_bytes(&r, sizeof(r));
@@ -150,7 +150,7 @@ const uint8_t password[16] = {0x0B, 0x52, 0x9E, 0x8C, 0xA7, 0x72, 0x62, 0x8C, 0x
 // Call the following if it is OK to discard session data (i.e. using regen STICK)
 extern void stickapi_allow_sessions(void);
 
-void stickapitest_doTest_echo(int loops)
+static void stickapitest_doTest_echo(int loops)
 {
     stick_Handler_t *stick_handler;
     stick_ReturnCode_t stick_ret;
@@ -237,7 +237,7 @@ void stickapitest_doTest_echo(int loops)
     kfree(stick_handler);
 }
 
-void stickapitest_doTest_traceability(void) {
+static void stickapitest_doTest_traceability(void) {
     stick_Handler_t *stick_handler;
     stick_traceability_data_t traceability = {
       .product_type = { 0xCA, 0xFE, 0xCA, 0xFE, 0xCA, 0xFE, 0xCA, 0xFE },
@@ -282,7 +282,7 @@ void stickapitest_doTest_traceability(void) {
     kfree(stick_handler);
 }
 
-void stickapitest_doTest_api(void)
+static void stickapitest_doTest_api(void)
 {
     stick_Handler_t *stick_handler;
     stick_ReturnCode_t stick_ret;
@@ -617,7 +617,7 @@ void stickapitest_doTest_api(void)
     pr_info("%s : All loops PASSED !\n", __func__);
 }
 
-int stickapitest_doTest_EDDSA_onetime(void)
+static int stickapitest_doTest_EDDSA_onetime(void)
 {
     stick_Handler_t *stick_handler;
     stick_ReturnCode_t stick_ret;
@@ -668,7 +668,7 @@ int stickapitest_doTest_EDDSA_onetime(void)
     return stick_ret;
 }
 
-void stickapitest_doTest_EDDSA(void)
+static void stickapitest_doTest_EDDSA(void)
 {
     stick_Handler_t *stick_handler;
     stick_ReturnCode_t stick_ret;
@@ -942,6 +942,7 @@ void stickapitest_doTest_sequence(void)
 }
 
 /* module load/unload record keeping */
+int stickapitest_init(int testnr);
 int stickapitest_init(int testnr)
 {
    // struct timespec64 tv1, tv2;

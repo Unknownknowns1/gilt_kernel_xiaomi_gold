@@ -216,6 +216,7 @@ err_pdev:
 	return ret;
 }
 
+void goodix_i2c_remove(struct i2c_client *client);
 void goodix_i2c_remove(struct i2c_client *client)
 {
 	platform_device_unregister(goodix_pdev);

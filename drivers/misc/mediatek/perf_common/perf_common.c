@@ -145,7 +145,7 @@ alloc_table_oom:
 	return ret;
 }
 
-void exit_cpufreq_table(void)
+static void exit_cpufreq_table(void)
 {
 	int i;
 
@@ -173,6 +173,7 @@ static inline bool perf_do_check(u64 wallclock)
 	return do_check;
 }
 
+bool hit_long_check(void);
 bool hit_long_check(void)
 {
 	bool do_check = false;
@@ -260,7 +261,7 @@ static void cleanup_perf_common_sysfs(void)
 	}
 }
 
-enum hrtimer_restart perf_timer_handler(struct hrtimer *timer)
+static enum hrtimer_restart perf_timer_handler(struct hrtimer *timer)
 {
 	u64 wallclock;
 

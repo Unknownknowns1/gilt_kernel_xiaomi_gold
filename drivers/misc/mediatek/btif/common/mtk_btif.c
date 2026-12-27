@@ -545,6 +545,7 @@ static int btif_chrdev_init(void)
 	return 0;
 }
 
+void btif_rx_notify_cb(void);
 void btif_rx_notify_cb(void)
 {
 	BTIF_DBG_FUNC("++\n");
@@ -648,12 +649,14 @@ static ssize_t btif_file_read(struct file *pfile,
 	return 0;
 }
 
+ssize_t btif_file_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos);
 ssize_t btif_file_write(struct file *filp,
 			const char __user *buf, size_t count, loff_t *f_pos)
 {
 	return 0;
 }
 #ifdef CONFIG_COMPAT
+long btif_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long btif_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	long ret;
@@ -663,6 +666,7 @@ long btif_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	return ret;
 }
 #endif
+long btif_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long btif_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 #define BTIF_IOC_MAGIC        0xb0
@@ -900,7 +904,7 @@ static DRIVER_ATTR(flag, 0644, driver_flag_read, driver_flag_set);
 
 /*-----------------------platform driver ----------------*/
 
-int _btif_irq_reg(struct _MTK_BTIF_IRQ_STR_ *p_irq,
+static int _btif_irq_reg(struct _MTK_BTIF_IRQ_STR_ *p_irq,
 		  irq_handler_t irq_handler, void *data)
 {
 	int i_ret = -1;
@@ -1091,7 +1095,7 @@ irqreturn_t btif_rx_dma_irq_handler(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
-unsigned int btif_dma_rx_data_receiver(struct _MTK_DMA_INFO_STR_ *p_dma_info,
+static unsigned int btif_dma_rx_data_receiver(struct _MTK_DMA_INFO_STR_ *p_dma_info,
 				       unsigned char *p_buf,
 				       unsigned int buf_len)
 {
@@ -1112,7 +1116,7 @@ unsigned int btif_dma_rx_data_receiver(struct _MTK_DMA_INFO_STR_ *p_dma_info,
 	return 0;
 }
 
-unsigned int btif_pio_rx_data_receiver(struct _MTK_BTIF_INFO_STR_ *p_btif_info,
+static unsigned int btif_pio_rx_data_receiver(struct _MTK_BTIF_INFO_STR_ *p_btif_info,
 				       unsigned char *p_buf,
 				       unsigned int buf_len)
 {
@@ -1811,7 +1815,7 @@ int _btif_enter_dpidle_from_on(struct _mtk_btif_ *p_btif)
 	return i_ret;
 }
 
-int _btif_dpidle_notify_ctrl(struct _mtk_btif_ *p_btif,
+static int _btif_dpidle_notify_ctrl(struct _mtk_btif_ *p_btif,
 			     enum _ENUM_BTIF_DPIDLE_ en_flag)
 {
 /*call WCP's API to control deepidle's enable/disable*/
@@ -2662,13 +2666,14 @@ static int _btif_rx_btm_deinit(struct _mtk_btif_ *p_btif)
 }
 
 
-void btif_dump_bbs_str(unsigned char *p_str, struct _btif_buf_str_ *p_bbs)
+static void btif_dump_bbs_str(unsigned char *p_str, struct _btif_buf_str_ *p_bbs)
 {
 	BTIF_INFO_FUNC
 	    ("%s UBS:%p\n  Size:%d\n  read:0x%08x\n  write:0x%08x\n",
 	     p_str, p_bbs, p_bbs->size, p_bbs->rd_idx, p_bbs->wr_idx);
 }
 
+unsigned int btif_bbs_write(struct _btif_buf_str_ *p_bbs, unsigned char *p_buf, unsigned int buf_len);
 unsigned int btif_bbs_write(struct _btif_buf_str_ *p_bbs,
 			    unsigned char *p_buf, unsigned int buf_len)
 {
@@ -2729,6 +2734,7 @@ unsigned int btif_bbs_write(struct _btif_buf_str_ *p_bbs,
 	return wr_len;
 }
 
+unsigned int btif_bbs_wr_direct(struct _btif_buf_str_ *p_bbs, unsigned char *p_buf, unsigned int buf_len);
 unsigned int btif_bbs_wr_direct(struct _btif_buf_str_ *p_bbs,
 				unsigned char *p_buf, unsigned int buf_len)
 {
@@ -2753,7 +2759,7 @@ unsigned int btif_bbs_wr_direct(struct _btif_buf_str_ *p_bbs,
 	return buf_len;
 }
 
-int _btif_dma_write(struct _mtk_btif_ *p_btif,
+static int _btif_dma_write(struct _mtk_btif_ *p_btif,
 		    const unsigned char *p_buf, unsigned int buf_len)
 {
 	unsigned int i_ret = 0;
@@ -2786,7 +2792,7 @@ int _btif_dma_write(struct _mtk_btif_ *p_btif,
 	return i_ret;
 }
 
-int _btif_pio_write(struct _mtk_btif_ *p_btif,
+static int _btif_pio_write(struct _mtk_btif_ *p_btif,
 		    const unsigned char *p_buf, unsigned int buf_len)
 {
 	unsigned int i_ret = 0;
@@ -2816,7 +2822,7 @@ int _btif_pio_write(struct _mtk_btif_ *p_btif,
 	return i_ret;
 }
 
-int _btif_dump_memory(char *str, unsigned char *p_buf, unsigned int buf_len)
+static int _btif_dump_memory(char *str, unsigned char *p_buf, unsigned int buf_len)
 {
 	unsigned int idx = 0;
 
@@ -2860,6 +2866,7 @@ int btif_send_data(struct _mtk_btif_ *p_btif,
 	return i_ret;
 }
 
+int _btif_send_data(struct _mtk_btif_ *p_btif, const unsigned char *p_buf, unsigned int buf_len);
 int _btif_send_data(struct _mtk_btif_ *p_btif,
 		    const unsigned char *p_buf, unsigned int buf_len)
 {

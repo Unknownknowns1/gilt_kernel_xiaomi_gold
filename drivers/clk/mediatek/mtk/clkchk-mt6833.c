@@ -322,6 +322,7 @@ static u32 pwr_ofs[STA_NUM] = {
 
 static u32 pwr_sta[STA_NUM];
 
+u32 *get_spm_pwr_status_array(void);
 u32 *get_spm_pwr_status_array(void)
 {
 	static void __iomem *pwr_addr[STA_NUM];

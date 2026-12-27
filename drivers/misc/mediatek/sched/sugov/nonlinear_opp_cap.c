@@ -99,6 +99,7 @@ static int legacy_pd_enable;
 /* group aware dvfs */
 int grp_dvfs_support_mode;
 int grp_dvfs_ctrl_mode;
+void init_grp_dvfs(void);
 void init_grp_dvfs(void)
 {
 	if (grp_dvfs_support_mode)
@@ -120,6 +121,7 @@ EXPORT_SYMBOL_GPL(set_grp_dvfs_ctrl);
 /* adaptive margin */
 int am_support;
 int am_ctrl; /* 0: disable, 1: calculate adaptive ratio, 2: adaptive margin */
+void init_adaptive_margin(void);
 void init_adaptive_margin(void)
 {
 	if (am_support) {
@@ -161,6 +163,7 @@ struct cpufreq_mtk {
 	long sb_ch;
 };
 static struct cpu_dsu_freq_state freq_state;
+void init_eas_dsu_ctrl(void);
 void init_eas_dsu_ctrl(void)
 {
 	unsigned int i;
@@ -232,6 +235,7 @@ EXPORT_SYMBOL_GPL(get_dsu_freq_state);
 int (*mtk_dsu_freq_agg_hook)(int cpu, int max_freq_in_gear, int quant,
 		int wl, int *dsu_target_freq);
 EXPORT_SYMBOL(mtk_dsu_freq_agg_hook);
+int dsu_freq_agg(int cpu, int max_freq_in_gear, int quant, int wl, int *dsu_target_freq);
 int dsu_freq_agg(int cpu, int max_freq_in_gear, int quant, int wl, int *dsu_target_freq)
 {
 	int dsu_freq;
@@ -248,6 +252,7 @@ int dsu_freq_agg(int cpu, int max_freq_in_gear, int quant, int wl, int *dsu_targ
 }
 EXPORT_SYMBOL_GPL(dsu_freq_agg);
 
+void set_dsu_target_freq(struct cpufreq_policy *policy);
 void set_dsu_target_freq(struct cpufreq_policy *policy)
 {
 #if IS_ENABLED(CONFIG_MTK_GEARLESS_SUPPORT)
@@ -332,6 +337,7 @@ int mtk_uclamp_involve(unsigned long uclamp_min, unsigned long uclamp_max, int i
 }
 EXPORT_SYMBOL_GPL(mtk_uclamp_involve);
 
+void init_uclamp_involve(void);
 void init_uclamp_involve(void)
 {
 	unsigned int gear_idx = 0;
@@ -480,6 +486,7 @@ static unsigned long mtk_scale_rt_capacity(int cpu)
 }
 
 /* modified from k66 update_cpu_capacity() */
+void mtk_update_cpu_capacity(int cpu, unsigned long cap_orig, int wl, int caller);
 void mtk_update_cpu_capacity(int cpu, unsigned long cap_orig, int wl, int caller)
 {
 	unsigned long capacity = mtk_scale_rt_capacity(cpu);
@@ -511,6 +518,7 @@ void hook_update_cpu_capacity(void *data, int cpu, unsigned long *capacity)
 #if IS_ENABLED(CONFIG_MTK_GEARLESS_SUPPORT)
 #define WL_CPU -1
 #define WL_DSU -2
+void update_wl_cpu_dsu_separately(int wl_tcm, int type, int is_manual, int *wl_curr, int wl_manual, int *last_wl, int *wl_delay, int *wl_delay_cnt, int *wl_delay_ch_cnt);
 void update_wl_cpu_dsu_separately(int wl_tcm, int type, int is_manual, int *wl_curr, int wl_manual,
 	int *last_wl, int *wl_delay, int *wl_delay_cnt, int *wl_delay_ch_cnt)
 {
@@ -631,6 +639,7 @@ void (*set_v_driver_hook)(int v);
 EXPORT_SYMBOL(set_v_driver_hook);
 
 bool __dpt_init_done;
+void init_curr_collab_struct(void);
 void init_curr_collab_struct(void)
 {
 	int collab_type = 0;
@@ -669,6 +678,7 @@ int get_sys_max_cap_cluster(void)
 }
 EXPORT_SYMBOL_GPL(get_sys_max_cap_cluster);
 
+void init_sys_max_cap_cpu(void);
 void init_sys_max_cap_cpu(void)
 {
 	unsigned int cpu, sys_max_cap = 0;
@@ -748,6 +758,7 @@ void update_curr_collab_state(bool *is_cpu_to_update_thermal)
 EXPORT_SYMBOL_GPL(update_curr_collab_state);
 /* End of DPT */
 
+void init_sbb_cpu_data(void);
 void init_sbb_cpu_data(void)
 {
 	int cpu;
@@ -760,12 +771,14 @@ void init_sbb_cpu_data(void)
 }
 EXPORT_SYMBOL_GPL(init_sbb_cpu_data);
 
+void set_system_sbb(bool set);
 void set_system_sbb(bool set)
 {
 	busy_tick_boost_all = set;
 }
 EXPORT_SYMBOL_GPL(set_system_sbb);
 
+bool get_system_sbb(void);
 bool get_system_sbb(void)
 {
 	return busy_tick_boost_all;
@@ -1004,6 +1017,7 @@ static unsigned long get_freq_based_cost(int j, unsigned long cost, struct em_pe
 }
 
 
+int init_legacy_capacity_table(void);
 int init_legacy_capacity_table(void)
 {
 	int ret;
@@ -1110,6 +1124,7 @@ err:
 }
 
 /* em */
+int em_opp2freq(int cpu, int opp);
 int em_opp2freq(int cpu, int opp)
 {
 	struct em_perf_domain *pd;
@@ -1126,6 +1141,7 @@ int em_opp2freq(int cpu, int opp)
 		return pd->em_table->state[pd->nr_perf_states - 1 - opp].frequency;
 }
 
+int em_opp2cap(int cpu, int opp);
 int em_opp2cap(int cpu, int opp)
 {
 	struct em_perf_domain *pd;
@@ -1168,6 +1184,7 @@ int em_opp2cap(int cpu, int opp)
 	return cap;
 }
 
+int em_opp2pwr_eff(int cpu, int opp);
 int em_opp2pwr_eff(int cpu, int opp)
 {
 	struct em_perf_domain *pd;
@@ -1184,6 +1201,7 @@ int em_opp2pwr_eff(int cpu, int opp)
 		return pd->em_table->state[pd->nr_perf_states - 1 - opp].cost;
 }
 
+int em_freq2opp(int cpu, int freq);
 int em_freq2opp(int cpu, int freq)
 {
 	struct em_perf_domain *pd;
@@ -1200,6 +1218,7 @@ int em_freq2opp(int cpu, int freq)
 	return 0;
 }
 
+int em_util2opp(int cpu, int util);
 int em_util2opp(int cpu, int util)
 {
 	struct em_perf_domain *pd;
@@ -1246,6 +1265,7 @@ EXPORT_SYMBOL_GPL(get_eas_hook);
 
 int (*mtk_data_hook)(int *data);
 EXPORT_SYMBOL(mtk_data_hook);
+int mtk_data_get(int *data);
 int mtk_data_get(int *data)
 {
 	if (mtk_data_hook)
@@ -1605,12 +1625,14 @@ unsigned long pd_get_opp_freq_legacy(unsigned int cpu, int opp)
 }
 EXPORT_SYMBOL_GPL(pd_get_opp_freq_legacy);
 
+unsigned long pd_get_opp_pwr_eff(unsigned int cpu, int opp);
 unsigned long pd_get_opp_pwr_eff(unsigned int cpu, int opp)
 {
 	return pd_opp2pwr_eff(cpu, opp, false, -1, NULL, false, DPT_CALL_PD_GET_OPP_PWR_EFF);
 }
 EXPORT_SYMBOL_GPL(pd_get_opp_pwr_eff);
 
+unsigned long pd_get_opp_to(int cpu, unsigned long input, enum sugov_type out_type, bool quant);
 unsigned long pd_get_opp_to(int cpu, unsigned long input, enum sugov_type out_type, bool quant)
 {
 	switch (out_type) {
@@ -1626,6 +1648,7 @@ unsigned long pd_get_opp_to(int cpu, unsigned long input, enum sugov_type out_ty
 	}
 }
 
+unsigned long pd_get_util_to(int cpu, unsigned long input, enum sugov_type out_type, bool quant, int caller);
 unsigned long pd_get_util_to(int cpu, unsigned long input, enum sugov_type out_type, bool quant, int caller)
 {
 	switch (out_type) {
@@ -1640,6 +1663,7 @@ unsigned long pd_get_util_to(int cpu, unsigned long input, enum sugov_type out_t
 	}
 }
 
+unsigned long pd_get_freq_to(int cpu, unsigned long input, enum sugov_type out_type, bool quant);
 unsigned long pd_get_freq_to(int cpu, unsigned long input, enum sugov_type out_type, bool quant)
 {
 	switch (out_type) {
@@ -1676,6 +1700,7 @@ unsigned int pd_get_cpu_opp(unsigned int cpu)
 }
 EXPORT_SYMBOL_GPL(pd_get_cpu_opp);
 
+void Adaptive_module_bypass(int fpsgo_flag);
 void Adaptive_module_bypass(int fpsgo_flag)
 {
 	fpsgo_boosting = fpsgo_flag;
@@ -1825,6 +1850,7 @@ void set_gear_uclamp_max(int gearid, int val)
 EXPORT_SYMBOL_GPL(set_gear_uclamp_max);
 #endif
 
+int init_pd_topology(void);
 int init_pd_topology(void)
 {
 	int i, cpu, nr_cpu = 0;
@@ -1884,6 +1910,7 @@ void *get_dpt_sram_base(void)
 }
 EXPORT_SYMBOL(get_dpt_sram_base);
 
+int init_dpt_io(void);
 int init_dpt_io(void)
 {
 	struct device_node *dev_node;
@@ -2293,12 +2320,14 @@ int set_target_margin_low(int cpu, int margin)
 }
 EXPORT_SYMBOL_GPL(set_target_margin_low);
 
+int get_target_margin(int cpu);
 int get_target_margin(int cpu)
 {
 	return (100 - (SCHED_CAPACITY_SCALE * 100) / target_margin[cpu]);
 }
 EXPORT_SYMBOL_GPL(get_target_margin);
 
+int get_target_margin_low(int cpu);
 int get_target_margin_low(int cpu)
 {
 	return (100 - (SCHED_CAPACITY_SCALE * 100) / target_margin_low[cpu]);
@@ -2411,6 +2440,7 @@ void set_target_active_ratio_pct(int gear_id, int val)
 }
 EXPORT_SYMBOL_GPL(set_target_active_ratio_pct);
 
+void set_target_active_ratio_cap(int gear_id, int val);
 void set_target_active_ratio_cap(int gear_id, int val)
 {
 	int cpu;
@@ -2455,6 +2485,7 @@ EXPORT_SYMBOL(get_group_hint_hook);
 #endif
 
 #if IS_ENABLED(CONFIG_MTK_SCHED_GROUP_AWARE)
+int group_aware_dvfs_util(struct cpumask *cpumask);
 int group_aware_dvfs_util(struct cpumask *cpumask)
 {
 	unsigned long cpu_util = 0;
@@ -2509,6 +2540,7 @@ inline int update_cpu_active_ratio(int cpu_idx)
 	return div_u64((active_duration << SCHED_CAPACITY_SHIFT), duration);
 }
 
+void update_active_ratio_policy(struct cpumask *cpumask);
 void update_active_ratio_policy(struct cpumask *cpumask)
 {
 	unsigned int cpu_idx, cpu_id, first_cpu = cpumask_first(cpumask);

@@ -65,6 +65,7 @@ static int ut_battery_level;
 static int ut_max_temp = 100;
 static int ut_recovery_temp = 60;
 
+ssize_t conn_pwr_dev_write(struct file *filp, const char __user *buffer, size_t count, loff_t *f_pos);
 ssize_t conn_pwr_dev_write(struct file *filp, const char __user *buffer, size_t count,
 					loff_t *f_pos)
 {

@@ -254,6 +254,7 @@ err_pdev:
 	return ret;
 }
 
+void goodix_spi_remove(struct spi_device *spi);
 void goodix_spi_remove(struct spi_device *spi)
 {
 	platform_device_unregister(goodix_pdev);

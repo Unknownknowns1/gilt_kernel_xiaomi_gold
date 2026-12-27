@@ -219,6 +219,7 @@ static int sia91xx_show_all_reg(struct sipa_dev_s *si_pa)
 /********************************************************************
  * si_pa GPIO option
  ********************************************************************/
+void distinguish_chip_type(sipa_dev_t *si_pa);
 void distinguish_chip_type(sipa_dev_t *si_pa)
 {
 #ifdef DISTINGUISH_CHIP_TYPE
@@ -1954,6 +1955,7 @@ static const struct sipa_chip_compat sipa_compat_table[] = {
 	}
 };
 
+unsigned int get_one_available_chip_type(unsigned int chip_type);
 unsigned int get_one_available_chip_type(unsigned int chip_type)
 {
 	int i = 0;
@@ -2003,6 +2005,7 @@ static int check_sipa_status(sipa_dev_t *si_pa)
 }
 #endif
 
+void sipa_compatible_chips_adapt( sipa_dev_t *si_pa);
 void sipa_compatible_chips_adapt(
 	sipa_dev_t *si_pa)
 {
@@ -2043,6 +2046,7 @@ void sipa_compatible_chips_adapt(
 /********************************************************************
  * i2c bus driver
  ********************************************************************/
+int sipa_pending_actions(sipa_dev_t *si_pa);
 int sipa_pending_actions(sipa_dev_t *si_pa)
 {
 	SIPA_CHIP_CFG chip_cfg;

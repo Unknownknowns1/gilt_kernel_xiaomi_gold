@@ -209,7 +209,7 @@ EXPORT_SYMBOL(mtk_drm_disp_sec_cb_init);
 struct mtk_drm_disp_mtee_cb disp_mtee_cb;
 EXPORT_SYMBOL(disp_mtee_cb);
 
-void mtk_drm_svp_init(struct drm_device *dev)
+static void mtk_drm_svp_init(struct drm_device *dev)
 {
 	if (IS_ERR_OR_NULL(dev))
 		DDPMSG("%s, disp debug init with invalid dev\n", __func__);
@@ -239,7 +239,7 @@ void mtk_aod_scp_ipi_init(struct mtk_aod_scp_cb *cb)
 EXPORT_SYMBOL(mtk_aod_scp_ipi_init);
 
 static ssize_t read_disp_plat_dbg_buf(struct file *filp, struct kobject *kobj,
-	struct bin_attribute *bin_attr, char *buff, loff_t pos, size_t count)
+	const struct bin_attribute *bin_attr, char *buff, loff_t pos, size_t count)
 {
 	ssize_t bytes = 0, ret;
 
@@ -275,7 +275,7 @@ int scmi_set(void *buffer)
 #endif
 	return ret;
 }
-void disp_plat_dbg_init(void)
+static void disp_plat_dbg_init(void)
 {
 	int err;
 	struct disp_plat_dbg_scmi_data scmi_data;
@@ -315,7 +315,7 @@ void disp_plat_dbg_init(void)
 	DDPMSG("%s++\n", __func__);
 }
 
-int mtk_atoi(const char *str)
+static int mtk_atoi(const char *str)
 {
 	int len = strlen(str);
 	int num = 0, i = 0;
@@ -338,6 +338,7 @@ int mtk_atoi(const char *str)
 	return num * sign;
 }
 
+void disp_drm_debug(const char *opt);
 void disp_drm_debug(const char *opt)
 {
 	pr_notice("[debug] opt=%s\n", opt);

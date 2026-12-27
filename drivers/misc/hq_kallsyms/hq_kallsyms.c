@@ -11,6 +11,7 @@
 
 static unsigned long (*g_kallsyms_lookup_name)(const char *name);
 
+unsigned long __nocfi hq_kallsyms_lookup_name(const char *name);
 unsigned long __nocfi hq_kallsyms_lookup_name(const char *name)
 {
 	pr_info("%s: %s\n", __func__, name);

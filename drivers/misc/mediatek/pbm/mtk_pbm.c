@@ -134,7 +134,7 @@ static unsigned long hpf_get_power_gpu(void)
 		return 0;
 }
 
-unsigned long hpf_get_power_flash(void)
+static unsigned long hpf_get_power_flash(void)
 {
 	struct hpf *hpfmgr = &hpf_ctrl;
 
@@ -462,7 +462,7 @@ static void pbm_timer_add(int enable)
 }
 
 
-void pbm_check_and_run_polling(int uisoc, int pbm_stop)
+static void pbm_check_and_run_polling(int uisoc, int pbm_stop)
 {
 	bool pbm_enable = false;
 
@@ -485,7 +485,7 @@ void pbm_check_and_run_polling(int uisoc, int pbm_stop)
 	}
 }
 
-int pbm_psy_event(struct notifier_block *nb, unsigned long event, void *v)
+static int pbm_psy_event(struct notifier_block *nb, unsigned long event, void *v)
 {
 	struct power_supply *psy = v;
 	union power_supply_propval val;
@@ -504,6 +504,7 @@ int pbm_psy_event(struct notifier_block *nb, unsigned long event, void *v)
 	return NOTIFY_DONE;
 }
 
+void kicker_pbm_by_dlpt(int i_max);
 void kicker_pbm_by_dlpt(int i_max)
 {
 	struct mrp mrpmgr = {0};

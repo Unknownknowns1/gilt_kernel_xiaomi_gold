@@ -461,7 +461,7 @@ static void disp_aal_set_interrupt(struct mtk_ddp_comp *comp,
 	}
 }
 
-void disp_aal_refresh_by_kernel(struct mtk_disp_aal *aal_data, int need_lock)
+static void disp_aal_refresh_by_kernel(struct mtk_disp_aal *aal_data, int need_lock)
 {
 	struct mtk_ddp_comp *comp = &aal_data->ddp_comp;
 	bool delay_trig = atomic_read(&aal_data->primary_data->force_delay_check_trig);
@@ -565,6 +565,7 @@ void disp_aal_notify_backlight_changed(struct mtk_ddp_comp *comp,
 }
 
 #ifdef CONFIG_LEDS_BRIGHTNESS_CHANGED
+int led_brightness_changed_event_to_aal(struct notifier_block *nb, unsigned long event, void *v);
 int led_brightness_changed_event_to_aal(struct notifier_block *nb, unsigned long event,
 	void *v)
 {
@@ -711,7 +712,7 @@ static void disp_aal_dump_ghist(struct mtk_ddp_comp *comp, struct DISP_AAL_HIST 
 			data->dre_enable);
 }
 
-void disp_aal_dump_ess_voltage_info(struct DISP_PANEL_BASE_VOLTAGE *data)
+static void disp_aal_dump_ess_voltage_info(struct DISP_PANEL_BASE_VOLTAGE *data)
 {
 	int i = 0;
 
@@ -728,7 +729,7 @@ void disp_aal_dump_ess_voltage_info(struct DISP_PANEL_BASE_VOLTAGE *data)
 }
 
 #define PRINT_INIT_REG(x1) pr_notice("[INIT]%s=0x%x\n", #x1, data->x1)
-void disp_aal_dump_init_reg(struct DISP_AAL_INITREG *data)
+static void disp_aal_dump_init_reg(struct DISP_AAL_INITREG *data)
 {
 	PRINT_INIT_REG(dre_s_lower);
 	PRINT_INIT_REG(dre_s_upper);
@@ -776,7 +777,7 @@ void disp_aal_dump_init_reg(struct DISP_AAL_INITREG *data)
 	PRINT_INIT_REG(dre1_act_win_x_end);
 }
 
-void disp_aal_dump_param(const struct DISP_AAL_PARAM *param)
+static void disp_aal_dump_param(const struct DISP_AAL_PARAM *param)
 {
 	print_uint_array("DREGainFltStatus", param->DREGainFltStatus, sizeof(param->DREGainFltStatus) / 4, 10);
 	print_uint_array("cabc_gainlmt", param->cabc_gainlmt, sizeof(param->cabc_gainlmt) / 4, 11);
@@ -1327,7 +1328,7 @@ static void disp_aal_init_dre3_curve(struct mtk_ddp_comp *comp)
 	mutex_unlock(&aal_data->primary_data->config_lock);
 }
 
-void disp_aal_flip_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static void disp_aal_flip_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	const char *caller)
 {
 	u32 hist_apb = 0, hist_int = 0, sram_cfg = 0, sram_mask = 0;
@@ -1391,7 +1392,7 @@ void disp_aal_flip_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 		dre3_pa + DMDP_AAL_SRAM_CFG, sram_cfg, sram_mask);
 }
 
-void disp_aal_flip_curve_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static void disp_aal_flip_curve_sram(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	const char *caller)
 {
 	u32 sram_cfg = 0, sram_mask = 0;
@@ -1581,7 +1582,7 @@ static unsigned int disp_aal_read_clear_irq(struct mtk_ddp_comp *comp)
 	return intsta;
 }
 
-void disp_aal_on_end_of_frame(struct mtk_ddp_comp *comp, unsigned int status)
+static void disp_aal_on_end_of_frame(struct mtk_ddp_comp *comp, unsigned int status)
 {
 	struct mtk_disp_aal *aal_data = comp_to_aal(comp);
 
@@ -2034,7 +2035,7 @@ static int disp_aal_set_dre3_curve(struct mtk_ddp_comp *comp,
 	return 0;
 }
 
-int disp_aal_set_param(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int disp_aal_set_param(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 		struct DISP_AAL_PARAM *param)
 {
 	int ret = 0;
@@ -2575,7 +2576,7 @@ static int disp_aal_copy_hist_to_user(struct mtk_ddp_comp *comp,
 	return ret;
 }
 
-int disp_aal_act_get_hist(struct mtk_ddp_comp *comp, void *data)
+static int disp_aal_act_get_hist(struct mtk_ddp_comp *comp, void *data)
 {
 	disp_aal_wait_hist(comp);
 	if (disp_aal_copy_hist_to_user(comp, (struct DISP_AAL_HIST *) data) < 0)
@@ -2586,7 +2587,7 @@ int disp_aal_act_get_hist(struct mtk_ddp_comp *comp, void *data)
 	return 0;
 }
 
-int disp_aal_act_set_ess20_spect_param(struct mtk_ddp_comp *comp, void *data)
+static int disp_aal_act_set_ess20_spect_param(struct mtk_ddp_comp *comp, void *data)
 {
 	int ret = 0;
 	struct DISP_AAL_ESS20_SPECT_PARAM *param = (struct DISP_AAL_ESS20_SPECT_PARAM *) data;
@@ -2600,7 +2601,7 @@ int disp_aal_act_set_ess20_spect_param(struct mtk_ddp_comp *comp, void *data)
 	return ret;
 }
 
-int disp_aal_act_init_dre30(struct mtk_ddp_comp *comp, void *data)
+static int disp_aal_act_init_dre30(struct mtk_ddp_comp *comp, void *data)
 {
 	struct mtk_disp_aal *aal_data = comp_to_aal(comp);
 	__maybe_unused struct DISP_DRE30_INIT *init_dre3;
@@ -2631,7 +2632,7 @@ static int disp_aal_wait_size(struct mtk_disp_aal *aal_data, unsigned long timeo
 	return ret;
 }
 
-int disp_aal_act_get_size(struct mtk_ddp_comp *comp, void *data)
+static int disp_aal_act_get_size(struct mtk_ddp_comp *comp, void *data)
 {
 	struct DISP_AAL_DISPLAY_SIZE *dst =
 		(struct DISP_AAL_DISPLAY_SIZE *)data;
@@ -2654,7 +2655,7 @@ int disp_aal_act_get_size(struct mtk_ddp_comp *comp, void *data)
 	return 0;
 }
 
-int disp_aal_act_set_trigger_state(struct mtk_ddp_comp *comp, void *data)
+static int disp_aal_act_set_trigger_state(struct mtk_ddp_comp *comp, void *data)
 {
 	unsigned long flags;
 	unsigned int dre3EnState;
@@ -2714,7 +2715,7 @@ int disp_aal_act_set_trigger_state(struct mtk_ddp_comp *comp, void *data)
 	return 0;
 }
 
-int disp_aal_act_get_base_voltage(struct mtk_ddp_comp *comp, void *data)
+static int disp_aal_act_get_base_voltage(struct mtk_ddp_comp *comp, void *data)
 {
 	int ret = 0;
 	struct DISP_PANEL_BASE_VOLTAGE *dst_baseVoltage = (struct DISP_PANEL_BASE_VOLTAGE *)data;
@@ -2800,7 +2801,7 @@ static int disp_aal_cfg_clarity_set_reg(struct mtk_ddp_comp *comp,
 }
 
 
-int disp_gamma_set_silky_brightness_gain(struct mtk_drm_crtc *mtk_crtc,
+static int disp_gamma_set_silky_brightness_gain(struct mtk_drm_crtc *mtk_crtc,
 	struct cmdq_pkt *handle, struct DISP_AAL_PARAM *aal_param, unsigned int bl, void *param)
 {
 	struct DISP_AAL_ESS20_SPECT_PARAM *ess20_spect_param = param;
@@ -3213,7 +3214,7 @@ static int disp_aal_user_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	return 0;
 }
 
-int disp_aal_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int disp_aal_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	      enum mtk_ddp_io_cmd cmd, void *params)
 {
 	uint32_t force_delay_trigger;
@@ -3571,7 +3572,7 @@ static void disp_aal_config(struct mtk_ddp_comp *comp,
 
 }
 
-void disp_aal_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_aal_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	struct drm_display_mode *mode;

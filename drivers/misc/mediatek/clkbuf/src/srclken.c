@@ -212,7 +212,7 @@ static int srclken_init_v1(struct clkbuf_dts *array,
 	return 0;
 }
 
-int __get_rc_MXX_cfg(void *data, int sub_id, char *buf)
+static int __get_rc_MXX_cfg(void *data, int sub_id, char *buf)
 {
 	struct plat_rcdata *pd = (struct plat_rcdata *)data;
 	struct clkbuf_hw hw;
@@ -254,7 +254,7 @@ int __get_rc_MXX_cfg(void *data, int sub_id, char *buf)
 	return len;
 }
 
-int __get_rc_MXX_req_sta(void *data, int sub_id, char *buf)
+static int __get_rc_MXX_req_sta(void *data, int sub_id, char *buf)
 {
 	struct plat_rcdata *pd = (struct plat_rcdata *)data;
 	struct clkbuf_hw hw;
@@ -303,7 +303,7 @@ int __get_rc_MXX_req_sta(void *data, int sub_id, char *buf)
 	return len;
 }
 
-int __srclken_subsys_ctrl(void *data, int cmd, int sub_id, int perms)
+static int __srclken_subsys_ctrl(void *data, int cmd, int sub_id, int perms)
 {
 	struct plat_rcdata *pd = (struct plat_rcdata *)data;
 	struct clkbuf_hw hw;
@@ -389,7 +389,7 @@ REQ_FAIL:
 	return ret;
 }
 
-ssize_t __dump_srclken_status(void *data, char *buf)
+static ssize_t __dump_srclken_status(void *data, char *buf)
 {
 	struct plat_rcdata *pd = (struct plat_rcdata *)data;
 	struct clkbuf_hw hw;
@@ -470,7 +470,7 @@ DUMP_FAIL:
 	return len;
 }
 
-ssize_t __dump_srclken_trace(void *data, char *buf, int is_dump_max)
+static ssize_t __dump_srclken_trace(void *data, char *buf, int is_dump_max)
 {
 	struct plat_rcdata *pd = (struct plat_rcdata *)data;
 	struct clkbuf_hw hw;
@@ -571,7 +571,7 @@ DUMP_FAIL:
 }
 
 /* dump with RC array format for non-continuous debug reg address*/
-ssize_t __dump_srclken_trace_v2(void *data, char *buf, int is_dump_max)
+static ssize_t __dump_srclken_trace_v2(void *data, char *buf, int is_dump_max)
 {
 	struct plat_rcdata *pd = (struct plat_rcdata *)data;
 	struct clkbuf_hw hw;

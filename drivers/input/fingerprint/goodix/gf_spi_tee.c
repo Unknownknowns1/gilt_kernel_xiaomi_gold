@@ -372,7 +372,7 @@ static int gf_get_sensor_dts_info(void)
 
 
 
-int gf_hw_power_enable(struct gf_device *gf_dev)
+static int gf_hw_power_enable(struct gf_device *gf_dev)
 {
 	int rc = 0;
 	int voltage, enabled;
@@ -404,7 +404,7 @@ int gf_hw_power_enable(struct gf_device *gf_dev)
 
 
 
-int gf_hw_power_disable(struct gf_device *gf_dev)
+static int gf_hw_power_disable(struct gf_device *gf_dev)
 {
 	int rc = 0;
 	int voltage, enabled;
@@ -1993,7 +1993,7 @@ static const struct file_operations gf_fops = {
 
 /*-------------------------------------------------------------------------*/
 
-int gf_spi_read_bytes(struct gf_device *gf_dev, u16 addr, u32 data_len,
+static int gf_spi_read_bytes(struct gf_device *gf_dev, u16 addr, u32 data_len,
 		      u8 *rx_buf)
 {
 	struct spi_message msg;

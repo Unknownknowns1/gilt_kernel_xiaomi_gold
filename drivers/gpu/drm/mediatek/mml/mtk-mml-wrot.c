@@ -2540,7 +2540,7 @@ static void wrot_init_frame_done_event(struct mml_comp *comp, u32 event)
 		wrot->event_eof = event;
 }
 
-u32 wrot_datasize_get(struct mml_task *task, struct mml_comp_config *ccfg)
+static u32 wrot_datasize_get(struct mml_task *task, struct mml_comp_config *ccfg)
 {
 	return wrot_frm_data(ccfg)->datasize;
 }
@@ -2608,7 +2608,7 @@ done:
 	return 0;
 }
 
-u32 wrot_format_get(struct mml_task *task, struct mml_comp_config *ccfg)
+static u32 wrot_format_get(struct mml_task *task, struct mml_comp_config *ccfg)
 {
 	return task->config->info.dest[ccfg->node->out_idx].data.format;
 }

@@ -347,7 +347,7 @@ static int dvfsrc_query_debug_info(u32 id)
 
 static DEFINE_MUTEX(ddr_ceil_mutex);
 static bool dvfsrc_ddr_force_en;
-int mtk_dvfsrc_ceiling_opp(u8 user, u8 ddr_opp)
+static int mtk_dvfsrc_ceiling_opp(u8 user, u8 ddr_opp)
 {
 	int i;
 	u8 max_freq_opp = 0, max_freq_gear, force_opp;
@@ -623,6 +623,7 @@ static void mtk_dvfsrc_get_perf_bw(struct mtk_dvfsrc *dvfsrc,
 	}
 }
 
+int mtk_dvfsrc_set_vcore_avs(int enable);
 int mtk_dvfsrc_set_vcore_avs(int enable)
 {
 	struct mtk_dvfsrc *dvfsrc = dvfsrc_drv;

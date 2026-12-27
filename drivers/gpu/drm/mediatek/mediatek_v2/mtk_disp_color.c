@@ -315,7 +315,7 @@ static void disp_color_set_window(struct mtk_ddp_comp *comp,
 		comp->regs_pa + DISP_COLOR_WIN_Y_MAIN, split_window_y, ~0);
 }
 
-void disp_color_on_init(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
+static void disp_color_on_init(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
 	unsigned int split_window_x, split_window_y;
 	struct mtk_disp_color *color = comp_to_color(comp);
@@ -916,7 +916,7 @@ static void disp_color_config(struct mtk_ddp_comp *comp,
 #endif
 }
 
-int disp_color_act_set_pqindex(struct mtk_ddp_comp *comp, void *data)
+static int disp_color_act_set_pqindex(struct mtk_ddp_comp *comp, void *data)
 {
 	int ret = 0;
 	struct mtk_disp_color_primary *primary_data =
@@ -931,7 +931,7 @@ int disp_color_act_set_pqindex(struct mtk_ddp_comp *comp, void *data)
 	return ret;
 }
 
-int disp_color_cfg_set_color_reg(struct mtk_ddp_comp *comp,
+static int disp_color_cfg_set_color_reg(struct mtk_ddp_comp *comp,
 	struct cmdq_pkt *handle, void *data, unsigned int data_size)
 {
 	int ret = 0;
@@ -966,7 +966,7 @@ int disp_color_cfg_set_color_reg(struct mtk_ddp_comp *comp,
 	return ret;
 }
 
-int disp_color_act_mutex_control(struct mtk_ddp_comp *comp, void *data)
+static int disp_color_act_mutex_control(struct mtk_ddp_comp *comp, void *data)
 {
 	int ret = 0;
 	unsigned int *value = data;
@@ -1040,7 +1040,7 @@ void disp_color_bypass(struct mtk_ddp_comp *comp, int bypass, int caller,
 	mutex_unlock(&primary_data->data_lock);
 }
 
-int disp_color_act_set_window(struct mtk_ddp_comp *comp, void *data)
+static int disp_color_act_set_window(struct mtk_ddp_comp *comp, void *data)
 {
 	int ret = 0;
 	struct mtk_drm_crtc *mtk_crtc = comp->mtk_crtc;
@@ -1293,7 +1293,7 @@ static void disp_color_unprepare(struct mtk_ddp_comp *comp)
 	mtk_ddp_comp_clk_unprepare(comp);
 }
 
-void disp_color_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_color_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	disp_color_config(comp, cfg, handle);

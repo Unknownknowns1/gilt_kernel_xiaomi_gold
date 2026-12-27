@@ -249,12 +249,14 @@ void mt_thermalsampler_registerCB(met_thermalsampler_funcMET pCB)
 EXPORT_SYMBOL(mt_thermalsampler_registerCB);
 
 static DEFINE_SPINLOCK(tscpu_met_spinlock);
+void tscpu_met_lock(unsigned long *flags);
 void tscpu_met_lock(unsigned long *flags)
 {
 	spin_lock_irqsave(&tscpu_met_spinlock, *flags);
 }
 EXPORT_SYMBOL(tscpu_met_lock);
 
+void tscpu_met_unlock(unsigned long *flags);
 void tscpu_met_unlock(unsigned long *flags)
 {
 	spin_unlock_irqrestore(&tscpu_met_spinlock, *flags);

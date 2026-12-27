@@ -71,7 +71,7 @@ static void mtk_dli_async_addon_config(struct mtk_ddp_comp *comp,
 	}
 }
 
-void mtk_dli_async_dump_mt6991(struct mtk_ddp_comp *comp)
+static void mtk_dli_async_dump_mt6991(struct mtk_ddp_comp *comp)
 {
 	void __iomem *baddr = comp->regs;
 

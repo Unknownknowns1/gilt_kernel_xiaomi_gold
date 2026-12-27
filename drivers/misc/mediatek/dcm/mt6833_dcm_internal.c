@@ -58,10 +58,12 @@ int dcm_topckg(int on)
 	return 0;
 }
 
+void dcm_infracfg_ao_emi_indiv(int on);
 void dcm_infracfg_ao_emi_indiv(int on)
 {
 }
 
+int dcm_infra_preset(int on);
 int dcm_infra_preset(int on)
 {
 	return 0;
@@ -158,11 +160,13 @@ int dcm_mcusys(int on)
 	return 0;
 }
 
+int dcm_mcusys_preset(int on);
 int dcm_mcusys_preset(int on)
 {
 	return 0;
 }
 
+int dcm_big_core_preset(void);
 int dcm_big_core_preset(void)
 {
 	return 0;
@@ -180,6 +184,7 @@ int dcm_big_core(int on)
 	return 0;
 }
 
+int dcm_stall_preset(int on);
 int dcm_stall_preset(int on)
 {
 	return 0;
@@ -289,11 +294,13 @@ int dcm_lpdma(int on)
 	return 0;
 }
 
+int dcm_pwrap(int on);
 int dcm_pwrap(int on)
 {
 	return 0;
 }
 
+int dcm_mcsi_preset(int on);
 int dcm_mcsi_preset(int on)
 {
 	return 0;
@@ -309,6 +316,7 @@ int dcm_mcsi(int on)
 	return 0;
 }
 
+void dcm_dump_regs(void);
 void dcm_dump_regs(void)
 {
 	dcm_pr_info("\n******** dcm dump register *********\n");
@@ -336,6 +344,7 @@ void dcm_dump_regs(void)
 	REG_DUMP(VDNR_DCM_TOP_INFRA_PAR_BUS_u_INFRA_PAR_BUS_CTRL_10);
 }
 
+void get_init_state_and_type(unsigned int *type, int *state);
 void get_init_state_and_type(unsigned int *type, int *state)
 {
 #if defined(DCM_DEFAULT_ALL_OFF)
@@ -513,6 +522,7 @@ int mt_dcm_dts_map(void)
 }
 #endif /* #if IS_ENABLED(CONFIG_OF) */
 
+void dcm_pre_init(void);
 void dcm_pre_init(void)
 {
 	dcm_pr_info("weak function of %s\n", __func__);

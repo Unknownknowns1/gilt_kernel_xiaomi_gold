@@ -180,7 +180,7 @@ out:
 	wake_up_interruptible(&pwr_queue);
 }
 
-void touch_boost_get_cmd(int *cmd, int *enable,
+static void touch_boost_get_cmd(int *cmd, int *enable,
 	int *boost_duration, int *idleprefer_ta, int *idleprefer_fg,
 	int *util_ta, int *util_fg, int *cpufreq_c0, int *cpufreq_c1,
 	int *cpufreq_c2, int *boost_up, int *boost_down)
@@ -217,7 +217,7 @@ void touch_boost_get_cmd(int *cmd, int *enable,
 	mutex_unlock(&tch2pwr_lock);
 }
 
-int _update_userlimit_cpufreq_min(int cid, int value)
+static int _update_userlimit_cpufreq_min(int cid, int value)
 {
 	_cpu_ctrl_systrace(value, "tchbst_freq_c%d", cid);
 	return freq_qos_update_request(&(freq_min_request[cid]), value);
@@ -240,7 +240,7 @@ static void notify_touch_up_timeout(struct work_struct *work)
 	send_boost_cmd(TOUCH_BOOST_CPU, 0);
 }
 
-void enable_touch_boost_timer(void)
+static void enable_touch_boost_timer(void)
 {
 	ktime_t ktime;
 
@@ -248,12 +248,12 @@ void enable_touch_boost_timer(void)
 	hrtimer_start(&hrt1, ktime, HRTIMER_MODE_REL);
 }
 
-void disable_touch_boost_timer(void)
+static void disable_touch_boost_timer(void)
 {
 	hrtimer_cancel(&hrt1);
 }
 
-enum hrtimer_restart mt_touch_timeout(struct hrtimer *timer)
+static enum hrtimer_restart mt_touch_timeout(struct hrtimer *timer)
 {
 	if (wq)
 		queue_work(wq, &mt_touch_timeout_work);
@@ -261,7 +261,7 @@ enum hrtimer_restart mt_touch_timeout(struct hrtimer *timer)
 	return HRTIMER_NORESTART;
 }
 
-void _force_stop_touch_boost(void)
+static void _force_stop_touch_boost(void)
 {
 	int i = 0, ret = -1;
 
@@ -279,6 +279,7 @@ void _force_stop_touch_boost(void)
 	force_stop_boost = 0;
 }
 
+void touch_boost(void);
 void touch_boost(void)
 {
 	int i = 0, ret = -1;

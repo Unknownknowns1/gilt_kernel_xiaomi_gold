@@ -132,6 +132,7 @@ void mtk_dp_phy_write_byte(struct mtk_dp *mtk_dp,
 	mtk_dp_write(mtk_dp, DP_TX_TOP_APB_WSTRB, 0x00);
 }
 
+unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para);
 unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para)
 {
 #ifndef CONFIG_FPGA_EARLY_PORTING
@@ -211,7 +212,7 @@ void mhal_DPTx_Verify_Clock(struct mtk_dp *mtk_dp)
 		pix_clk, pix_clk/4);
 }
 
-void mhal_DPTx_fec_init_setting(struct mtk_dp *mtk_dp)
+static void mhal_DPTx_fec_init_setting(struct mtk_dp *mtk_dp)
 {
 	msWrite4ByteMask(mtk_dp, REG_3540_DP_TRANS_P0,
 				1 << FEC_CLOCK_EN_MODE_DP_TRANS_P0_FLDMASK_POS,
@@ -948,6 +949,7 @@ void mhal_DPTx_PG_Frame(struct mtk_dp *mtk_dp, BYTE Location,
 	}
 }
 
+void mhal_DPTx_Audio_Setting(struct mtk_dp *mtk_dp, BYTE Channel, BYTE bEnable);
 void mhal_DPTx_Audio_Setting(struct mtk_dp *mtk_dp, BYTE Channel, BYTE bEnable)
 {
 	if (bEnable) {
@@ -974,7 +976,7 @@ void mhal_DPTx_Audio_Setting(struct mtk_dp *mtk_dp, BYTE Channel, BYTE bEnable)
 	}
 }
 
-void mhal_DPTx_audio_sample_arrange(struct mtk_dp *mtk_dp, BYTE bEnable)
+static void mhal_DPTx_audio_sample_arrange(struct mtk_dp *mtk_dp, BYTE bEnable)
 {
 	uint32_t value = 0;
 
@@ -1326,6 +1328,7 @@ void mhal_DPTx_Audio_TDM_PG_EN(struct mtk_dp *mtk_dp, BYTE Channel,
 }
 
 #if (DPTX_AutoTest_ENABLE == 0x1) && (DPTX_PHY_TEST_PATTERN_EN == 0x1)
+void mhal_DPTx_AudioClock(struct mtk_dp *mtk_dp, BYTE Channel, BYTE Fs);
 void mhal_DPTx_AudioClock(struct mtk_dp *mtk_dp, BYTE Channel, BYTE Fs)
 {
 	int bck, mck;
@@ -2520,7 +2523,7 @@ void mhal_DPTx_HPDDetectSetting(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mhal_DPTx_PhyCheckReady(struct mtk_dp *mtk_dp, u8 lane_count)
+static void mhal_DPTx_PhyCheckReady(struct mtk_dp *mtk_dp, u8 lane_count)
 {
 	UINT8 i;
 	UINT8 phyd_rdy_status;
@@ -2552,7 +2555,7 @@ void mhal_DPTx_PhyCheckReady(struct mtk_dp *mtk_dp, u8 lane_count)
 	DPTXERR("Polling tx_ln status fail %x\n", phyd_rdy_status);
 }
 
-void mhal_DPTx_PhyDPowerOn(struct mtk_dp *mtk_dp)
+static void mhal_DPTx_PhyDPowerOn(struct mtk_dp *mtk_dp)
 {
 	UINT8 i;
 	UINT8 phyd_rdy_status;
@@ -2576,7 +2579,7 @@ void mhal_DPTx_PhyDPowerOn(struct mtk_dp *mtk_dp)
 	DPTXERR("Polling BIAS status fail %x\n", phyd_rdy_status);
 }
 
-void mhal_DPTx_PhySetLanePower(struct mtk_dp *mtk_dp, u8 lane_count)
+static void mhal_DPTx_PhySetLanePower(struct mtk_dp *mtk_dp, u8 lane_count)
 {
 	// ***===power ON flow===***
 	// for 4Lane: -> 0x8 -> 0xC -> 0xE -> 0xF
@@ -2597,7 +2600,7 @@ void mhal_DPTx_PhySetLanePower(struct mtk_dp *mtk_dp, u8 lane_count)
 	} while (--power_indx >= 0);
 }
 
-void mhal_DPTx_PhyClearLanePower(struct mtk_dp *mtk_dp)
+static void mhal_DPTx_PhyClearLanePower(struct mtk_dp *mtk_dp)
 {
 	// ***===power OFF flow===***
 	// for 4Lane: -> 0x7 -> 0x3 -> 0x1 -> 0x0
@@ -2619,7 +2622,7 @@ void mhal_DPTx_PhyClearLanePower(struct mtk_dp *mtk_dp)
 	} while (power_bmp > 0);
 }
 
-void mhal_DPTx_PhyPowerDown(struct mtk_dp *mtk_dp)
+static void mhal_DPTx_PhyPowerDown(struct mtk_dp *mtk_dp)
 {
 	mhal_DPTx_PhyClearLanePower(mtk_dp);
 
@@ -2635,6 +2638,7 @@ void mhal_DPTx_PhyPowerDown(struct mtk_dp *mtk_dp)
 	DPTXMSG("DPTX PHYD power down\n");
 }
 
+void mhal_DPTx_phyd_power_off(struct mtk_dp *mtk_dp);
 void mhal_DPTx_phyd_power_off(struct mtk_dp *mtk_dp)
 {
 	mhal_DPTx_PHYD_Reset(mtk_dp);
@@ -2642,7 +2646,7 @@ void mhal_DPTx_phyd_power_off(struct mtk_dp *mtk_dp)
 			0x0, FORCE_PWR_STATE_VAL_FLDMASK);
 }
 
-void mhal_DPTx_phy_param_init(struct mtk_dp *mtk_dp, UINT32 *buffer, UINT32 size)
+static void mhal_DPTx_phy_param_init(struct mtk_dp *mtk_dp, UINT32 *buffer, UINT32 size)
 {
 	UINT32 i = 0;
 	UINT8  mask = 0x3F;
@@ -2659,7 +2663,7 @@ void mhal_DPTx_phy_param_init(struct mtk_dp *mtk_dp, UINT32 *buffer, UINT32 size
 	}
 }
 
-void mhal_DPTx_hw_phy_set_param(struct mtk_dp *mtk_dp, BYTE MAX_LANECOUNT)
+static void mhal_DPTx_hw_phy_set_param(struct mtk_dp *mtk_dp, BYTE MAX_LANECOUNT)
 {
 	//UINT32 value = 0;
 	UINT8 i;
@@ -3005,7 +3009,7 @@ static void mhal_DPTx_spkg_asp_hb32(struct mtk_dp *mtk_dp, u8 enable, u8 HB3, u8
 			ASP_HB3_DP_ENCODER0_P0_FLDMASK);
 }
 
-void mtk_dptx_hal_encoder_reset(struct mtk_dp *mtk_dp)
+static void mtk_dptx_hal_encoder_reset(struct mtk_dp *mtk_dp)
 {
 	// dp tx encoder reset all sw
 	msWrite2ByteMask(mtk_dp, (REG_3004_DP_ENCODER0_P0 ),
@@ -3577,7 +3581,7 @@ void mhal_DPTx_AnalogPowerOnOff(struct mtk_dp *mtk_dp, bool enable)
 	}
 }
 
-void mhal_DPTx_PhySSCenable(struct mtk_dp *mtk_dp, bool bENABLE)
+static void mhal_DPTx_PhySSCenable(struct mtk_dp *mtk_dp, bool bENABLE)
 {
 	if (bENABLE) {
 		// Set SSC enable

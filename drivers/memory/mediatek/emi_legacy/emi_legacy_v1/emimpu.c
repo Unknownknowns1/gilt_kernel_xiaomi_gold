@@ -422,6 +422,7 @@ EXPORT_SYMBOL(mtk_emimpu_md_handling_register);
  *
  * This function can only be called in a non-atomic context since it may sleep
  */
+int mtk_emimpu_register_callback( irqreturn_t (*debug_dump) (unsigned int emi_id, struct reg_info_t *dump, unsigned int len));
 int mtk_emimpu_register_callback(
 	irqreturn_t (*debug_dump)
 	(unsigned int emi_id, struct reg_info_t *dump, unsigned int len))

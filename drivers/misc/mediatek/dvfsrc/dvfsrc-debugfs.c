@@ -38,6 +38,7 @@ static u32 dvfsrc_read(u32 offset)
 	return readl(dvfsrc_golbal->dvfsrc_base + dvfsrc_golbal->dvd->regs[offset]);
 }
 
+void dvfsrc_write(u32 offset, u32 val);
 void dvfsrc_write(u32 offset, u32 val)
 {
 	writel(val, dvfsrc_golbal->dvfsrc_base + dvfsrc_golbal->dvd->regs[offset]);

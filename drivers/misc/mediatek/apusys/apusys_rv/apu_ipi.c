@@ -185,6 +185,7 @@ uint32_t virtio_recv_bufer_da;
 
 struct vhost_apu_platform_fp *vhost_apu_platform;
 
+void vhost_apu_set_fp(struct vhost_apu_platform_fp *apu_platform);
 void vhost_apu_set_fp(struct vhost_apu_platform_fp *apu_platform)
 {
 	if (!apu_platform) {
@@ -195,6 +196,7 @@ void vhost_apu_set_fp(struct vhost_apu_platform_fp *apu_platform)
 }
 EXPORT_SYMBOL(vhost_apu_set_fp);
 
+int vhost_apu_ipi_send(struct apu_mbox_hdr hdr);
 int vhost_apu_ipi_send(struct apu_mbox_hdr hdr)
 {
 	virtio_csum = hdr.csum;
@@ -655,7 +657,7 @@ out:
 	return IRQ_HANDLED;
 }
 
-irqreturn_t apu_ipi_int_handler(int irq, void *priv)
+static irqreturn_t apu_ipi_int_handler(int irq, void *priv)
 {
 	struct mtk_apu *apu = priv;
 	struct device *dev = apu->dev;
@@ -1705,6 +1707,7 @@ void apu_ipi_remove(struct mtk_apu *apu)
 		apu_ipi_ut_exit();
 }
 
+struct mtk_apu *get_mtk_apu(void);
 struct mtk_apu *get_mtk_apu(void)
 {
 	return g_apu;

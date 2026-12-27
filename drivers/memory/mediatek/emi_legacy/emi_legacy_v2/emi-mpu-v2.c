@@ -45,6 +45,7 @@ static void set_regs(
  *
  * Return 0 for success, -EINVAL for fail
  */
+int mtk_emimpu_iommu_handling_register(emimpu_iommu_handler iommu_handling_func);
 int mtk_emimpu_iommu_handling_register(emimpu_iommu_handler iommu_handling_func)
 {
 	struct emi_mpu *mpu_v2;

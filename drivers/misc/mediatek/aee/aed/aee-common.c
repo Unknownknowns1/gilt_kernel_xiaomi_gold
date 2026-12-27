@@ -13,6 +13,7 @@ void aee_register_api(struct aee_kernel_api *aee_api)
 	g_aee_api = aee_api;
 }
 
+void aee_disable_api(void);
 void aee_disable_api(void)
 {
 	if (g_aee_api) {

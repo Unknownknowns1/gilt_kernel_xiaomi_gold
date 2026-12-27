@@ -44,24 +44,28 @@ static int smmu_page_table_merge;
 
 unsigned int smmu_device_num;
 
+int get_hvc_smmu_s2_protect_mapping(void);
 int get_hvc_smmu_s2_protect_mapping(void)
 {
 	return smmu_s2_protect_mapping;
 }
 EXPORT_SYMBOL(get_hvc_smmu_s2_protect_mapping);
 
+int get_hvc_smmu_s2_protect_unmapping(void);
 int get_hvc_smmu_s2_protect_unmapping(void)
 {
 	return smmu_s2_protect_unmapping;
 }
 EXPORT_SYMBOL(get_hvc_smmu_s2_protect_unmapping);
 
+int get_hvc_smmu_share(void);
 int get_hvc_smmu_share(void)
 {
 	return smmu_share;
 }
 EXPORT_SYMBOL(get_hvc_smmu_share);
 
+int get_hvc_smmu_host_debug(void);
 int get_hvc_smmu_host_debug(void)
 {
 	return smmu_host_debug;
@@ -118,7 +122,7 @@ static bool fdt_node_check_compatible_contains(struct device_node *node,
 /* useing compatible content to define the dts node is belong with which
  * subsys smmu
  */
-int get_smmu_index_from_fdt(struct device_node *node)
+static int get_smmu_index_from_fdt(struct device_node *node)
 {
 	if (fdt_node_check_compatible_contains(node, "mm-smmu"))
 		return SMMU_MM;
@@ -167,7 +171,7 @@ enum setup_vm_ops {
 	IDENTITY_MAP_MBLOCK_EXCLUSIVE,
 	IPA_GRANULE
 };
-void all_vm_no_map_mblock(struct device_node *node)
+static void all_vm_no_map_mblock(struct device_node *node)
 {
 	struct device_node *mblock_node = NULL;
 	const char *rts_string[NR_RTS_STR_ARRAY] = { NULL };
@@ -196,6 +200,7 @@ void all_vm_no_map_mblock(struct device_node *node)
 	}
 }
 
+void s2_bypass_sid(struct device_node *node);
 void s2_bypass_sid(struct device_node *node)
 {
 	unsigned int property_array[NR_SID] = { 0U };
@@ -221,7 +226,7 @@ void s2_bypass_sid(struct device_node *node)
 	}
 }
 
-void get_dram_range(phys_addr_t *phy_dram_start, phys_addr_t *phy_dram_size)
+static void get_dram_range(phys_addr_t *phy_dram_start, phys_addr_t *phy_dram_size)
 {
 	struct device_node *memory = NULL;
 	const __be32 *memcell_buf = NULL;
@@ -245,7 +250,7 @@ void get_dram_range(phys_addr_t *phy_dram_start, phys_addr_t *phy_dram_size)
 	}
 }
 
-void vm_vmid_set(struct device_node *node, unsigned int *vmid)
+static void vm_vmid_set(struct device_node *node, unsigned int *vmid)
 {
 	int ret;
 	unsigned int property_value;
@@ -259,7 +264,7 @@ void vm_vmid_set(struct device_node *node, unsigned int *vmid)
 	}
 }
 
-void vm_sid_set(struct device_node *node, unsigned int vmid)
+static void vm_sid_set(struct device_node *node, unsigned int vmid)
 {
 	int array_size = 0;
 	int ret = 0;
@@ -283,7 +288,7 @@ void vm_sid_set(struct device_node *node, unsigned int vmid)
 	}
 }
 
-void vm_idmap_mode_set(struct device_node *node, unsigned int vmid)
+static void vm_idmap_mode_set(struct device_node *node, unsigned int vmid)
 {
 	int ret;
 	unsigned int property_value;
@@ -297,7 +302,7 @@ void vm_idmap_mode_set(struct device_node *node, unsigned int vmid)
 				  vmid, property_value);
 }
 
-void vm_idmap_set(struct device_node *node, unsigned int vmid,
+static void vm_idmap_set(struct device_node *node, unsigned int vmid,
 		  phys_addr_t phy_dram_start, phys_addr_t phy_dram_size)
 {
 	phys_addr_t base, size;
@@ -332,7 +337,7 @@ void vm_idmap_set(struct device_node *node, unsigned int vmid,
 	}
 }
 
-void vm_idunmap_set(struct device_node *node, unsigned int vmid,
+static void vm_idunmap_set(struct device_node *node, unsigned int vmid,
 		    phys_addr_t phy_dram_start, phys_addr_t phy_dram_size)
 {
 	phys_addr_t base, size;
@@ -366,7 +371,7 @@ void vm_idunmap_set(struct device_node *node, unsigned int vmid,
 	}
 }
 
-void vm_idmap_mblock_set(struct device_node *node, unsigned int vmid)
+static void vm_idmap_mblock_set(struct device_node *node, unsigned int vmid)
 {
 	unsigned int i;
 	struct device_node *mblock_node;
@@ -398,7 +403,7 @@ void vm_idmap_mblock_set(struct device_node *node, unsigned int vmid)
 	}
 }
 
-unsigned int get_pgt_granule(struct device_node *node)
+static unsigned int get_pgt_granule(struct device_node *node)
 {
 	unsigned int ipa_granule;
 	int ret;
@@ -419,7 +424,7 @@ unsigned int get_pgt_granule(struct device_node *node)
 	return ipa_granule;
 }
 
-unsigned int smmu_vm_info_probe(void)
+static unsigned int smmu_vm_info_probe(void)
 {
 	struct device_node *node;
 	phys_addr_t phy_dram_start, phy_dram_size;
@@ -461,7 +466,7 @@ unsigned int smmu_vm_info_probe(void)
 	return vm_num;
 }
 
-unsigned long long mpool_mem_calculate(unsigned int vm_num)
+static unsigned long long mpool_mem_calculate(unsigned int vm_num)
 {
 	unsigned long long num_4k_pages = 0;
 	phys_addr_t phy_dram_start = 0, phy_dram_size = 0;
@@ -487,7 +492,7 @@ unsigned long long mpool_mem_calculate(unsigned int vm_num)
 	return num_4k_pages;
 }
 
-bool device_reg_probe(struct device_node *node, unsigned int *reg_start, unsigned int *reg_size)
+static bool device_reg_probe(struct device_node *node, unsigned int *reg_start, unsigned int *reg_size)
 {
 	int array_size = 0;
 	unsigned int reg_range = 0U, reg[8] = { 0U };
@@ -510,14 +515,14 @@ bool device_reg_probe(struct device_node *node, unsigned int *reg_start, unsigne
 	return ret;
 }
 
-bool is_device_coherent(struct device_node *node)
+static bool is_device_coherent(struct device_node *node)
 {
 	if (of_property_read_bool(node, "dma-coherent"))
 		return true;
 	return false;
 }
 
-struct device_node *get_dev_node_by_alias(struct device_node *alias_node, unsigned int i)
+static struct device_node *get_dev_node_by_alias(struct device_node *alias_node, unsigned int i)
 {
 	char name[64] = "";
 	const char *path = NULL;
@@ -533,7 +538,7 @@ struct device_node *get_dev_node_by_alias(struct device_node *alias_node, unsign
 	return node;
 }
 
-void smmu_device_probe(void)
+static void smmu_device_probe(void)
 {
 	struct device_node *node = NULL, *alias_node = NULL;
 	unsigned int reg_start = 0U, reg_size = 0U;
@@ -565,7 +570,7 @@ void smmu_device_probe(void)
 	}
 }
 
-void smmu_setup_hvc(void)
+static void smmu_setup_hvc(void)
 {
 	add_smmu_device_handler = pkvm_register_el2_mod_call(
 		kvm_nvhe_sym(add_smmu_device), pkvm_module_token);
@@ -581,7 +586,7 @@ void smmu_setup_hvc(void)
 
 }
 
-void smmu_host_hvc(void)
+static void smmu_host_hvc(void)
 {
 	struct arm_smccc_res res;
 	/* register page base smmu mapping function into HYP */
@@ -626,7 +631,7 @@ void smmu_host_hvc(void)
 			  smmu_page_table_merge, 0, 0, 0, 0, &res);
 }
 
-void smmu_alloc_memory(struct mpt *mpt, unsigned long long target_page_counts,
+static void smmu_alloc_memory(struct mpt *mpt, unsigned long long target_page_counts,
 		       unsigned long long *acc_page_num)
 {
 	/* allocate memory from 2M contious memory to 4KB contious memory */
@@ -653,7 +658,7 @@ void smmu_alloc_memory(struct mpt *mpt, unsigned long long target_page_counts,
 	}
 }
 
-void free_mpool_mem(struct mpt *mpt)
+static void free_mpool_mem(struct mpt *mpt)
 {
 	unsigned int i;
 	unsigned long addr;
@@ -670,7 +675,7 @@ void free_mpool_mem(struct mpt *mpt)
 	}
 }
 
-unsigned long smmu_mpool_mem_allocate(struct mpt *mpt,
+static unsigned long smmu_mpool_mem_allocate(struct mpt *mpt,
 				      unsigned long long target_page_counts)
 {
 	unsigned long addr;
@@ -732,7 +737,7 @@ static int mtk_kvm_arm_smmu_v3_init(void)
 	return ret;
 }
 
-pkvm_handle_t mtk_kvm_arm_smmu_v3_id(struct device_node *np)
+static pkvm_handle_t mtk_kvm_arm_smmu_v3_id(struct device_node *np)
 {
 	return 0;
 }

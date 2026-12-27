@@ -179,7 +179,7 @@ static void esd_cmdq_timeout_cb(struct cmdq_cb_data data)
 	}
 }
 
-int _mtk_esd_check_read(struct drm_crtc *crtc)
+static int _mtk_esd_check_read(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *output_comp;
@@ -492,11 +492,13 @@ done:
 
 #ifdef CONFIG_MI_DISP_ESD_CHECK
 static atomic_t panel_dead;
+int get_panel_dead_flag(void);
 int get_panel_dead_flag(void) {
 	return atomic_read(&panel_dead);
 }
 EXPORT_SYMBOL(get_panel_dead_flag);
 
+void set_panel_dead_flag(int value);
 void set_panel_dead_flag(int value) {
 	atomic_set(&panel_dead, value);
 }
@@ -944,6 +946,7 @@ static void mtk_disp_esd_chk_init(struct drm_crtc *crtc)
 	wake_up_process(esd_ctx->disp_esd_chk_task);
 }
 
+void mtk_disp_chk_recover_deinit(struct drm_crtc *crtc);
 void mtk_disp_chk_recover_deinit(struct drm_crtc *crtc)
 {
 	struct mtk_drm_private *priv = crtc->dev->dev_private;

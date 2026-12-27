@@ -8,10 +8,15 @@
 #include "sspm_ipi_id.h"
 
 /* debug API */
+__weak void dump_emi_outstanding(void);
 __weak void dump_emi_outstanding(void) {}
+__weak void mtk_spm_dump_debug_info(void);
 __weak void mtk_spm_dump_debug_info(void) {}
+__weak void usb_dump_debug_register(void);
 __weak void usb_dump_debug_register(void) {}
+__weak void dpmaif_dump_reg(void);
 __weak void dpmaif_dump_reg(void) {}
+__weak void ccci_md_debug_dump(char *user_info);
 __weak void ccci_md_debug_dump(char *user_info) {}
 
 static char *pin_name[SSPM_IPI_COUNT] = {

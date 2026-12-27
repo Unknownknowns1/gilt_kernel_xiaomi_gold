@@ -929,7 +929,7 @@ struct pinctrl *mtk_wcn_consys_get_pinctrl(void)
 	return consys_pinctrl;
 }
 
-INT32 mtk_wcn_consys_hw_gpio_ctrl(UINT32 on)
+static INT32 mtk_wcn_consys_hw_gpio_ctrl(UINT32 on)
 {
 	INT32 iRet = 0;
 
@@ -1063,6 +1063,7 @@ INT32 mtk_wcn_consys_hw_state_show(VOID)
 	return 0;
 }
 
+INT32 mtk_wcn_consys_hw_restore(struct device *device);
 INT32 mtk_wcn_consys_hw_restore(struct device *device)
 {
 	if (gConEmiPhyBase) {

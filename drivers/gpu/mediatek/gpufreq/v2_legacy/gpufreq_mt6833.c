@@ -250,6 +250,7 @@ static struct gpufreq_platform_fp platform_eb_fp = {
  * ===============================================
  */
 /* API: get BRINGUP status */
+unsigned int __gpufreq_bringup(void);
 unsigned int __gpufreq_bringup(void)
 {
 	return GPUFREQ_BRINGUP;
@@ -397,6 +398,7 @@ const struct gpufreq_opp_info *__gpufreq_get_working_table_gpu(void)
 }
 
 /* API: get poiner of working OPP table of STACK */
+const struct gpufreq_opp_info *__gpufreq_get_working_table_stack(void);
 const struct gpufreq_opp_info *__gpufreq_get_working_table_stack(void)
 {
 	return NULL;
@@ -409,6 +411,7 @@ const struct gpufreq_opp_info *__gpufreq_get_signed_table_gpu(void)
 }
 
 /* API: get poiner of signed OPP table of STACK */
+const struct gpufreq_opp_info *__gpufreq_get_signed_table_stack(void);
 const struct gpufreq_opp_info *__gpufreq_get_signed_table_stack(void)
 {
 	return NULL;
@@ -452,6 +455,7 @@ struct gpufreq_debug_opp_info __gpufreq_get_debug_opp_info_gpu(void)
 }
 
 /* API: get debug info of STACK for Proc show */
+struct gpufreq_debug_opp_info __gpufreq_get_debug_opp_info_stack(void);
 struct gpufreq_debug_opp_info __gpufreq_get_debug_opp_info_stack(void)
 {
 	struct gpufreq_debug_opp_info opp_info = { };
@@ -460,6 +464,7 @@ struct gpufreq_debug_opp_info __gpufreq_get_debug_opp_info_stack(void)
 }
 
 /* API: get asensor info for Proc show */
+struct gpufreq_asensor_info __gpufreq_get_asensor_info(void);
 struct gpufreq_asensor_info __gpufreq_get_asensor_info(void)
 {
 	struct gpufreq_asensor_info asensor_info = { };
@@ -581,6 +586,7 @@ int __gpufreq_get_idx_by_pstack(unsigned int power)
 }
 
 /* API: get Volt of SRAM via volt of GPU */
+unsigned int __gpufreq_get_vsram_by_vgpu(unsigned int vgpu);
 unsigned int __gpufreq_get_vsram_by_vgpu(unsigned int vgpu)
 {
 	unsigned int vsram;
@@ -983,6 +989,7 @@ int __gpufreq_fix_custom_freq_volt_stack(unsigned int freq, unsigned int volt)
 	return GPUFREQ_EINVAL;
 }
 
+void __gpufreq_set_timestamp(void);
 void __gpufreq_set_timestamp(void)
 {
 	/* MFG_TIMESTAMP 0x13FBF130 [0] enable timestamp = 1'b1 */
@@ -991,6 +998,7 @@ void __gpufreq_set_timestamp(void)
 	writel(0x00000003, g_mfg_top_base + 0x130);
 }
 
+void __gpufreq_check_bus_idle(void);
 void __gpufreq_check_bus_idle(void)
 {
 	u32 val;
@@ -1131,6 +1139,7 @@ void __gpufreq_set_stress_test(unsigned int mode)
 }
 
 /* API: apply/restore Vaging to working table of GPU */
+int __gpufreq_set_aging_mode(unsigned int mode);
 int __gpufreq_set_aging_mode(unsigned int mode)
 {
 	/* prevent from repeatedly applying aging */

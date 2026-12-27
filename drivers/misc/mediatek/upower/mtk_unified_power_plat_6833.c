@@ -214,7 +214,7 @@ int cpu_cluster_mapping(unsigned int cpu)
 	return bank;
 }
 
-int get_cpu_level(void)
+static int get_cpu_level(void)
 {
 	unsigned int lv = CPU_LEVEL_0;
 	struct device_node *node;

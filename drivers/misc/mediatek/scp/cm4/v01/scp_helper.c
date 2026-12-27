@@ -1434,6 +1434,7 @@ EXPORT_SYMBOL_GPL(scp_set_reset_status);
 
 /******************************************************************************
  *****************************************************************************/
+void print_clk_registers(void);
 void print_clk_registers(void)
 {
 	void __iomem *loader_base = (void __iomem *)scp_loader_base_virt;
@@ -1468,6 +1469,7 @@ void print_clk_registers(void)
  * and should not be called in interrupt context
  * @param ws:   work struct
  */
+void scp_sys_reset_ws(struct work_struct *ws);
 void scp_sys_reset_ws(struct work_struct *ws)
 {
 	struct scp_work_struct *sws = container_of(ws
@@ -1624,6 +1626,7 @@ int scp_check_resource(void)
 }
 
 #if SCP_RECOVERY_SUPPORT
+void scp_region_info_init(void);
 void scp_region_info_init(void)
 {
 	int region_size = SCP_RTOS_START - SCP_REGION_INFO_OFFSET -
@@ -1642,9 +1645,11 @@ void scp_region_info_init(void)
 	memcpy_from_scp(&scp_region_info_copy, scp_region_info, struct_size);
 }
 #else
+void scp_region_info_init(void);
 void scp_region_info_init(void) {}
 #endif
 
+void scp_recovery_init(void);
 void scp_recovery_init(void)
 {
 #if SCP_RECOVERY_SUPPORT

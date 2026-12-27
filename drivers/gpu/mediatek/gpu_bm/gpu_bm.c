@@ -509,6 +509,7 @@ int MTKGPUQoS_is_inited(void)
 }
 EXPORT_SYMBOL(MTKGPUQoS_is_inited);
 
+uint32_t MTKGPUQoS_getBW(uint32_t offset);
 uint32_t MTKGPUQoS_getBW(uint32_t offset)
 {
 	return 0;

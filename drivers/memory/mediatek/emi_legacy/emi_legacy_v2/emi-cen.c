@@ -1330,6 +1330,7 @@ static struct platform_driver emicen_drv = {
 	},
 };
 
+__weak int emiisu_init(void);
 __weak int emiisu_init(void)
 {
 	return 0;

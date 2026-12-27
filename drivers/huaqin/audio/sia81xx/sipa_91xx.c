@@ -76,6 +76,7 @@ static irqreturn_t sia91xx_irq(
 }
 
 
+void sia91xx_register_interrupt(sipa_dev_t *si_pa);
 void sia91xx_register_interrupt(sipa_dev_t *si_pa)
 {
 	int irq_flags;
@@ -96,6 +97,7 @@ void sia91xx_register_interrupt(sipa_dev_t *si_pa)
 }
 
 #if 0
+void sia91xx_monitor(struct work_struct *work);
 void sia91xx_monitor(struct work_struct *work)
 {
 	uint16_t IntVal;
@@ -171,6 +173,7 @@ int sia91xx_ext_reset(sipa_dev_t *si_pa)
 	return 0;
 }
 
+void *sia91xx_devm_kstrdup(struct device *dev, char *buf);
 void *sia91xx_devm_kstrdup(struct device *dev, char *buf)
 {
 	char *str = devm_kzalloc(dev, strlen(buf) + 1, GFP_KERNEL);
@@ -321,7 +324,7 @@ int sia91xx_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	/* Supported mode: regular I2S, slave, or PDM */
 	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
 	case SND_SOC_DAIFMT_I2S:
-		if ((fmt & SND_SOC_DAIFMT_MASTER_MASK) != SND_SOC_DAIFMT_CBS_CFS) {
+		if ((fmt & SND_SOC_DAIFMT_MASTER_MASK) != SND_SOC_DAIFMT_CBC_CFC) {
 			pr_err("[  err][%s] %s: Invalid Codec master mode\n",LOG_FLAG, __func__);
 			return -EINVAL;
 		}

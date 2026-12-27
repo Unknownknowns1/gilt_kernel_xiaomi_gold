@@ -178,6 +178,7 @@ static const struct proc_ops \
 
 PROC_FOPS_RW(hw_voter_dbg);
 
+int scp_hw_voter_create_procfs(void);
 int scp_hw_voter_create_procfs(void)
 {
 	struct proc_dir_entry *dir = NULL;

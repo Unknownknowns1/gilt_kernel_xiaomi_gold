@@ -611,6 +611,7 @@ static void cmdq_release_handle_property(void **prop_addr, u32 *prop_size)
 	*prop_size = 0;
 }
 
+s32 cmdq_driver_ioctl_exec_command(struct file *pf, unsigned long param);
 s32 cmdq_driver_ioctl_exec_command(struct file *pf, unsigned long param)
 {
 	struct cmdqCommandStruct command = {0};
@@ -672,6 +673,7 @@ s32 cmdq_driver_ioctl_query_usage(struct file *pf, unsigned long param)
 	return 0;
 }
 
+s32 cmdq_driver_ioctl_async_job_exec(struct file *pf, unsigned long param);
 s32 cmdq_driver_ioctl_async_job_exec(struct file *pf,
 	unsigned long param)
 {
@@ -774,6 +776,7 @@ s32 cmdq_driver_ioctl_async_job_exec(struct file *pf,
 	return 0;
 }
 
+s32 cmdq_driver_ioctl_async_job_wait_and_close(unsigned long param);
 s32 cmdq_driver_ioctl_async_job_wait_and_close(unsigned long param)
 {
 	struct cmdqJobResultStruct jobResult = {0};
@@ -894,6 +897,7 @@ s32 cmdq_driver_ioctl_async_job_wait_and_close(unsigned long param)
 	return 0;
 }
 
+s32 cmdq_driver_ioctl_alloc_write_address(void *fp, unsigned long param);
 s32 cmdq_driver_ioctl_alloc_write_address(void *fp,
 	unsigned long param)
 {
@@ -924,6 +928,7 @@ s32 cmdq_driver_ioctl_alloc_write_address(void *fp,
 	return 0;
 }
 
+s32 cmdq_driver_ioctl_free_write_address(unsigned long param);
 s32 cmdq_driver_ioctl_free_write_address(unsigned long param)
 {
 	struct cmdqWriteAddressStruct freeReq;
@@ -938,6 +943,7 @@ s32 cmdq_driver_ioctl_free_write_address(unsigned long param)
 	return cmdqCoreFreeWriteAddress(freeReq.startPA, CMDQ_CLT_MDP);
 }
 
+s32 cmdq_driver_ioctl_read_address_value(unsigned long param);
 s32 cmdq_driver_ioctl_read_address_value(unsigned long param)
 {
 	struct cmdqReadAddressStruct readReq;

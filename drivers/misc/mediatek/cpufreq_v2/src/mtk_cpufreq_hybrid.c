@@ -131,6 +131,7 @@ unsigned int force_disable;
 #endif
 #endif
 
+void parse_time_log_content(unsigned int time_stamp_l_log, unsigned int time_stamp_h_log, int idx);
 void parse_time_log_content(unsigned int time_stamp_l_log,
 	unsigned int time_stamp_h_log, int idx)
 {
@@ -145,6 +146,7 @@ void parse_time_log_content(unsigned int time_stamp_l_log,
 		(unsigned long long)(time_stamp_l_log);
 }
 
+void parse_log_content(unsigned int *local_buf, int idx);
 void parse_log_content(unsigned int *local_buf, int idx)
 {
 	struct cpu_dvfs_log *log_box = (struct cpu_dvfs_log *)local_buf;
@@ -179,6 +181,7 @@ static DECLARE_COMPLETION(cpuhvfs_setup_done);
 uint32_t cpufreq_buf[4];
 int cpufreq_ipi_ackdata;
 
+int Ripi_cpu_dvfs_thread(void *data);
 int Ripi_cpu_dvfs_thread(void *data)
 {
 	int i;
@@ -415,6 +418,7 @@ int Ripi_cpu_dvfs_thread(void *data)
 }
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_MCUPM_SUPPORT) || \
 	(IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT) && defined(USE_SSPM_VER_V2))
+int dvfs_to_mcupm_command(u32 cmd, struct cdvfs_data *cdvfs_d);
 int dvfs_to_mcupm_command(u32 cmd, struct cdvfs_data *cdvfs_d)
 {
 #define OPT				(0) /* reserve for extensibility */
@@ -675,6 +679,7 @@ int dvfs_to_mcupm_command(u32 cmd, struct cdvfs_data *cdvfs_d)
 	return ret;
 }
 #elif IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT) && defined(USE_SSPM_VER_V1)
+int dvfs_to_spm2_command(u32 cmd, struct cdvfs_data *cdvfs_d);
 int dvfs_to_spm2_command(u32 cmd, struct cdvfs_data *cdvfs_d)
 {
 #define OPT				(0) /* reserve for extensibility */
@@ -1004,6 +1009,7 @@ static struct platform_driver _mt_dvfsp_pdrv = {
 	},
 };
 
+int cpuhvfs_set_init_ptbl(void);
 int cpuhvfs_set_init_ptbl(void)
 {
 	struct cdvfs_data cdvfs_d;
@@ -1560,6 +1566,7 @@ unsigned int get_sram_table_volt(unsigned int cluster_id, int idx)
 #endif
 
 #ifdef ENABLE_DOE
+void update_pvt_tbl_by_doe(void);
 void update_pvt_tbl_by_doe(void)
 {
 	int i;
@@ -1576,6 +1583,7 @@ void update_pvt_tbl_by_doe(void)
 }
 #endif
 /* Module driver */
+void cpuhvfs_pvt_tbl_create(void);
 void cpuhvfs_pvt_tbl_create(void)
 {
 	int i;

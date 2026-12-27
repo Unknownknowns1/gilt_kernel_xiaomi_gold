@@ -26,6 +26,7 @@ static struct ppm_policy_data lcmoff_policy = {
 	.status_change_cb	= ppm_lcmoff_status_change_cb,
 };
 
+bool ppm_lcmoff_is_policy_activated(void);
 bool ppm_lcmoff_is_policy_activated(void)
 {
 	bool is_activate;

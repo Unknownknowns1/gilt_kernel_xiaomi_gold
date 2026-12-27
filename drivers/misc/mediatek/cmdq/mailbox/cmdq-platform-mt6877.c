@@ -76,6 +76,7 @@ u32 cmdq_util_hw_id(u32 pa)
 	return 0;
 }
 
+u32 cmdq_test_get_subsys_list(u32 **regs_out);
 u32 cmdq_test_get_subsys_list(u32 **regs_out)
 {
 	static u32 regs[] = {
@@ -106,6 +107,7 @@ bool cmdq_thread_ddr_module(const s32 thread)
 	}
 }
 
+uint cmdq_get_mdp_min_thread(void);
 uint cmdq_get_mdp_min_thread(void)
 {
 	return MDP_THRD_MIN;

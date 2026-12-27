@@ -122,5 +122,8 @@ extern void pdchk_dump_trace_evt(void);
 extern const struct dev_pm_ops clk_chk_dev_pm_ops;
 extern void clkchk_external_dump(void);
 extern int clkchk_chk_pm_state(void);
+void clkchk_set_cfg(void);
+void clkchk_devapc_dump(void);
+struct clk *clk_chk_lookup(const char *name);
 
 #endif /* __MTK_CLK_CHK_H */

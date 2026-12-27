@@ -81,6 +81,7 @@ static void sspm_log_timeout(struct timer_list *unused)
 	}
 }
 
+ssize_t sspm_log_read(char __user *data, size_t len);
 ssize_t sspm_log_read(char __user *data, size_t len)
 {
 	unsigned long w_pos, r_pos, datalen;
@@ -134,6 +135,7 @@ error:
 	return datalen;
 }
 
+unsigned int sspm_log_poll(void);
 unsigned int sspm_log_poll(void)
 {
 	if (!sspm_logger_inited)

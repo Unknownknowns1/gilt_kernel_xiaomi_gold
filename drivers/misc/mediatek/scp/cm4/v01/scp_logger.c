@@ -180,6 +180,7 @@ static size_t scp_A_get_last_log(size_t b_len)
 	return ret;
 }
 
+ssize_t scp_A_log_read(char __user *data, size_t len);
 ssize_t scp_A_log_read(char __user *data, size_t len)
 {
 	unsigned int w_pos, r_pos, datalen;
@@ -235,6 +236,7 @@ error:
 	return datalen;
 }
 
+unsigned int scp_A_log_poll(void);
 unsigned int scp_A_log_poll(void)
 {
 	if (!scp_A_logger_inited)
@@ -694,6 +696,7 @@ const struct file_operations scp_A_log_file_ops = {
  * NOTE: this function may be blocked
  * @param scp_core_id:  fill scp id to get last log
  */
+void scp_crash_log_move_to_buf(enum scp_core_id scp_id);
 void scp_crash_log_move_to_buf(enum scp_core_id scp_id)
 {
 	int pos;

@@ -308,7 +308,7 @@ static inline int disp_chist_shift_num(struct mtk_ddp_comp *comp)
 	return comp_to_chist(comp)->data->chist_shift_num;
 }
 
-void disp_chist_dump_impl(struct mtk_ddp_comp *comp)
+static void disp_chist_dump_impl(struct mtk_ddp_comp *comp)
 {
 	void __iomem *baddr = comp->regs;
 	int i = 0;
@@ -854,7 +854,7 @@ static int disp_chist_cfg_set_config(struct mtk_ddp_comp *comp,
 	return ret;
 }
 
-int disp_chist_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
+static int disp_chist_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle,
 	      enum mtk_ddp_io_cmd cmd, void *params)
 {
 	switch (cmd) {
@@ -1143,7 +1143,7 @@ static void disp_chist_init_primary_data(struct mtk_ddp_comp *comp)
 	kthread_run(disp_chist_read_kthread, comp, thread_name);
 }
 
-void disp_chist_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_chist_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	DDPINFO("%s, comp->id:%s\n", __func__, mtk_dump_comp_str(comp));

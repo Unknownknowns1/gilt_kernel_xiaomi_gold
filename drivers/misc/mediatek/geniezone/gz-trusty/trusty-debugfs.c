@@ -470,6 +470,7 @@ static ssize_t vmm_fast_add_store(struct device *dev,
 }
 DEVICE_ATTR_RW(vmm_fast_add);
 
+ssize_t vmm_fast_multiply_show(struct device *dev, struct device_attribute *attr, char *buf);
 ssize_t vmm_fast_multiply_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {

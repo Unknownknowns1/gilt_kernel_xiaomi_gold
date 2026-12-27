@@ -241,7 +241,7 @@ void mtk_jpeg_dec_reset(void __iomem *base)
 	mtk_jpeg_dec_hard_reset(base);
 }
 
-void mtk_jpeg_dec_set_eoi(void __iomem *base, u8 eoi_exist)
+static void mtk_jpeg_dec_set_eoi(void __iomem *base, u8 eoi_exist)
 {
 	if (!eoi_exist)
 		writel(0x0, base + 0x35C);

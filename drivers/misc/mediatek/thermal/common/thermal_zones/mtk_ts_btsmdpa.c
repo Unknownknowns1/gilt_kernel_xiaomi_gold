@@ -809,7 +809,7 @@ static int get_hw_btsmdpa_temp(void)
 
 static DEFINE_MUTEX(BTSMDPA_lock);
 /*int ts_btsmdpa_at_boot_time = 0;*/
-int mtkts_btsmdpa_get_hw_temp(void)
+static int mtkts_btsmdpa_get_hw_temp(void)
 {
 	int t_ret = 0;
 
@@ -1126,7 +1126,7 @@ struct file *file, const char __user *buffer, size_t count, loff_t *data)
 	return -EINVAL;
 }
 
-void mtkts_btsmdpa_prepare_table(int table_num)
+static void mtkts_btsmdpa_prepare_table(int table_num)
 {
 
 	switch (table_num) {

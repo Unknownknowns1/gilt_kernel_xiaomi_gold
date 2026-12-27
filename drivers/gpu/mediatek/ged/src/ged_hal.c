@@ -38,6 +38,7 @@
 
 static struct kobject *hal_kobj;
 
+int tokenizer(char *pcSrc, int i32len, int *pi32IndexArray, int i32NumToken);
 int tokenizer(char *pcSrc, int i32len, int *pi32IndexArray, int i32NumToken)
 {
 	int i = 0;

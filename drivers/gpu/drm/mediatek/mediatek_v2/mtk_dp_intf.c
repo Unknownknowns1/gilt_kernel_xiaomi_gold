@@ -798,7 +798,7 @@ static void mtk_dp_intf_mask(struct mtk_dp_intf *dp_intf, u32 offset,
 	writel((temp & ~mask) | (data & mask), dp_intf->regs + offset);
 }
 
-void dp_intf_dump_reg(void)
+static void dp_intf_dump_reg(void)
 {
 	u32 i, val[4], reg;
 
@@ -963,7 +963,7 @@ static void mtk_dp_intf_unprepare(struct mtk_ddp_comp *comp)
 		DPTXERR("Failed to disable dp_intf clock\n");
 }
 
-void mtk_dp_inf_video_clock(struct mtk_dp_intf *dp_intf)
+static void mtk_dp_inf_video_clock(struct mtk_dp_intf *dp_intf)
 {
 	unsigned int clksrc = TVDPLL_D2;
 	unsigned int con1 = 0;
@@ -1483,6 +1483,7 @@ int mtk_dp_intf_analysis(struct mtk_ddp_comp *comp)
 	return 0;
 }
 
+unsigned long long mtk_dpintf_get_frame_hrt_bw_base( struct mtk_drm_crtc *mtk_crtc, struct mtk_dp_intf *dp_intf);
 unsigned long long mtk_dpintf_get_frame_hrt_bw_base(
 		struct mtk_drm_crtc *mtk_crtc, struct mtk_dp_intf *dp_intf)
 {

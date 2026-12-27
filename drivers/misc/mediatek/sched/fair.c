@@ -74,6 +74,7 @@ static int sched_idle_rq(struct rq *rq)
 }
 
 #ifdef CONFIG_SMP
+bool mtk_cpus_share_cache(unsigned int this_cpu, unsigned int that_cpu);
 bool mtk_cpus_share_cache(unsigned int this_cpu, unsigned int that_cpu)
 {
 	if (this_cpu == that_cpu)
@@ -713,6 +714,7 @@ static void android_rvh_sched_fork_init(void *unused, struct task_struct *p)
 	__sched_fork_init(p);
 }
 
+void init_task_soft_affinity(void);
 void init_task_soft_affinity(void)
 {
 	struct task_struct *g, *p;
@@ -739,6 +741,7 @@ void _init_tg_mask(struct cgroup_subsys_state *css)
 	cpumask_copy(&sa_tg->soft_cpumask, cpu_possible_mask);
 }
 
+void init_tg_soft_affinity(void);
 void init_tg_soft_affinity(void)
 {
 	struct cgroup_subsys_state *css = &root_task_group.css;
@@ -760,6 +763,7 @@ void soft_affinity_init(void)
 	init_tg_soft_affinity();
 }
 
+void __set_group_prefer_cpus(struct task_group *tg, unsigned int cpumask_val);
 void __set_group_prefer_cpus(struct task_group *tg, unsigned int cpumask_val)
 {
 	struct cpumask *tg_mask;
@@ -789,6 +793,7 @@ struct task_group *search_tg_by_name(char *group_name)
 	return &root_task_group;
 }
 
+void set_group_prefer_cpus_by_name(unsigned int cpumask_val, char *group_name);
 void set_group_prefer_cpus_by_name(unsigned int cpumask_val, char *group_name)
 {
 	struct task_group *tg = search_tg_by_name(group_name);
@@ -799,6 +804,7 @@ void set_group_prefer_cpus_by_name(unsigned int cpumask_val, char *group_name)
 	__set_group_prefer_cpus(tg, cpumask_val);
 }
 
+void get_task_group_cpumask_by_name(char *group_name, struct cpumask *__tg_mask);
 void get_task_group_cpumask_by_name(char *group_name, struct cpumask *__tg_mask)
 {
 	struct task_group *tg = search_tg_by_name(group_name);
@@ -829,6 +835,7 @@ struct task_group *search_tg_by_cpuctl_id(unsigned int cpuctl_id)
 }
 
 /* start of soft affinity interface */
+int set_group_prefer_cpus(unsigned int cpuctl_id, unsigned int cpumask_val);
 int set_group_prefer_cpus(unsigned int cpuctl_id, unsigned int cpumask_val)
 {
 	struct task_group *tg = search_tg_by_cpuctl_id(cpuctl_id);
@@ -859,6 +866,7 @@ void set_background_cpumask(unsigned int cpumask_val)
 }
 EXPORT_SYMBOL_GPL(set_background_cpumask);
 
+void get_group_prefer_cpus(unsigned int cpuctl_id, struct cpumask *__tg_mask);
 void get_group_prefer_cpus(unsigned int cpuctl_id, struct cpumask *__tg_mask)
 {
 	struct task_group *tg = search_tg_by_cpuctl_id(cpuctl_id);
@@ -946,6 +954,7 @@ void set_task_ls_prefer_cpus(int pid, unsigned int cpumask_val)
 }
 EXPORT_SYMBOL_GPL(set_task_ls_prefer_cpus);
 
+void unset_task_ls_prefer_cpus(int pid);
 void unset_task_ls_prefer_cpus(int pid)
 {
 	struct task_struct *p;
@@ -985,6 +994,7 @@ static inline bool cloned_uclamp_latency_sensitive(struct task_struct *p)
 }
 #endif /* CONFIG_UCLAMP_TASK_GROUP */
 
+bool is_task_ls_uclamp(struct task_struct *p);
 bool is_task_ls_uclamp(struct task_struct *p)
 {
 	bool latency_sensitive = false;
@@ -1417,6 +1427,7 @@ void init_gear_hints(void)
 	gear_hints_enable = sched_gear_hints_enable_get();
 }
 
+void __set_gear_indices(struct task_struct *p, int gear_start, int num_gear, int reverse);
 void __set_gear_indices(struct task_struct *p, int gear_start, int num_gear, int reverse)
 {
 	struct task_gear_hints *ghts = &(mtk_task_get(p))->gear_hints;
@@ -1487,6 +1498,7 @@ done:
 }
 EXPORT_SYMBOL_GPL(unset_gear_indices);
 
+void __get_gear_indices(struct task_struct *p, int *gear_start, int *num_gear, int *reverse);
 void __get_gear_indices(struct task_struct *p, int *gear_start, int *num_gear, int *reverse)
 {
 	struct task_gear_hints *ghts = &(mtk_task_get(p))->gear_hints;

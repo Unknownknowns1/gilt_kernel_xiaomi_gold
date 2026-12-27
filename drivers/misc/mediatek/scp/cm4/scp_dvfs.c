@@ -445,6 +445,7 @@ uint32_t scp_get_freq(void)
 	return return_freq;
 }
 
+void scp_vcore_request(unsigned int clk_opp);
 void scp_vcore_request(unsigned int clk_opp)
 {
 	int idx;
@@ -716,7 +717,7 @@ int scp_pll_ctrl_set(unsigned int pll_ctrl_flag, unsigned int pll_sel)
 	return ret;
 }
 
-void scp_pll_ctrl_handler(int id, void *data, unsigned int len)
+static void scp_pll_ctrl_handler(int id, void *data, unsigned int len)
 {
 	unsigned int *pll_ctrl_flag = (unsigned int *)data;
 	unsigned int *pll_sel =  (unsigned int *) (data + 1);
@@ -724,7 +725,7 @@ void scp_pll_ctrl_handler(int id, void *data, unsigned int len)
 	scp_pll_ctrl_set(*pll_ctrl_flag, *pll_sel);
 }
 
-void mt_scp_dvfs_state_dump(void)
+static void mt_scp_dvfs_state_dump(void)
 {
 	unsigned int scp_state;
 
@@ -741,13 +742,13 @@ void mt_scp_dvfs_state_dump(void)
 			"active mode" : "none of state");
 }
 
-int mt_scp_dvfs_syscore_suspend(void)
+static int mt_scp_dvfs_syscore_suspend(void)
 {
 	mt_scp_dvfs_state_dump();
 	return 0;
 }
 
-void mt_scp_dvfs_syscore_resume(void)
+static void mt_scp_dvfs_syscore_resume(void)
 {
 	mt_scp_dvfs_state_dump();
 }
@@ -1678,7 +1679,7 @@ static struct platform_driver mt_scp_dvfs_pdrv __refdata = {
 /**********************************
  * mediatek scp dvfs initialization
  ***********************************/
-void __init mt_scp_dvfs_ipi_init(void)
+static void __init mt_scp_dvfs_ipi_init(void)
 {
 	scp_ipi_registration(IPI_SCP_PLL_CTRL,
 			scp_pll_ctrl_handler,

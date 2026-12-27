@@ -553,6 +553,7 @@ void disp_ccorr_notify_backlight_changed(struct mtk_ddp_comp *comp, int bl_1024)
 }
 EXPORT_SYMBOL(disp_ccorr_notify_backlight_changed);
 
+int led_brightness_changed_event_to_pq(struct notifier_block *nb, unsigned long event, void *v);
 int led_brightness_changed_event_to_pq(struct notifier_block *nb, unsigned long event,
 	void *v)
 {
@@ -620,7 +621,7 @@ static struct notifier_block leds_init_notifier = {
 };
 #endif
 
-int disp_ccorr_eventctl(struct mtk_ddp_comp *comp, void *data)
+static int disp_ccorr_eventctl(struct mtk_ddp_comp *comp, void *data)
 {
 	int ret = 0;
 	/* TODO: dual pipe */
@@ -640,6 +641,7 @@ int disp_ccorr_eventctl(struct mtk_ddp_comp *comp, void *data)
 	return ret;
 }
 
+int disp_ccorr_set_RGB_gain(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle, int r, int g, int b);
 int disp_ccorr_set_RGB_gain(struct mtk_ddp_comp *comp,
 	struct cmdq_pkt *handle,
 	int r, int g, int b)
@@ -672,7 +674,7 @@ int disp_ccorr_set_RGB_gain(struct mtk_ddp_comp *comp,
 	return ret;
 }
 
-int disp_ccorr_cfg_set_ccorr(struct mtk_ddp_comp *comp,
+static int disp_ccorr_cfg_set_ccorr(struct mtk_ddp_comp *comp,
 	struct cmdq_pkt *handle, void *data, unsigned int data_size)
 {
 	struct mtk_drm_crtc *mtk_crtc = comp->mtk_crtc;
@@ -760,7 +762,7 @@ int disp_ccorr_act_get_irq(struct mtk_ddp_comp *comp, void *data)
 	return ret;
 }
 
-int disp_ccorr_act_sbd_cv_mode(struct mtk_ddp_comp *comp, void *data)
+static int disp_ccorr_act_sbd_cv_mode(struct mtk_ddp_comp *comp, void *data)
 {
 	struct mtk_disp_ccorr *ccorr_data = comp_to_ccorr(comp);
 	struct mtk_disp_ccorr_primary *primary_data = ccorr_data->primary_data;
@@ -1256,7 +1258,7 @@ static void disp_ccorr_config(struct mtk_ddp_comp *comp,
 	mutex_unlock(&primary_data->data_lock);
 }
 
-void disp_ccorr_first_cfg(struct mtk_ddp_comp *comp,
+static void disp_ccorr_first_cfg(struct mtk_ddp_comp *comp,
 	       struct mtk_ddp_config *cfg, struct cmdq_pkt *handle)
 {
 	disp_ccorr_config(comp, cfg, handle);

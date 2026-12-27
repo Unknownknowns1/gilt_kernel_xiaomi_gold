@@ -275,6 +275,7 @@ static struct class *mtk_rpmb_class;
 static int rpmb_mtk_snd_msg(void *pbuf, u16 len);
 #endif
 
+void rpmb_req_copy_data_for_hmac(u8 *buf, struct rpmb_frame *f);
 void rpmb_req_copy_data_for_hmac(u8 *buf, struct rpmb_frame *f)
 {
 	u32 size;
@@ -1563,6 +1564,7 @@ struct emmc_rpmb_req {
  * Since it is static inline function, we cannot extern to use it.
  * For syncing block data, this is the only way.
  */
+int emmc_rpmb_switch(struct mmc_card *card, struct emmc_rpmb_blk_data *md);
 int emmc_rpmb_switch(struct mmc_card *card, struct emmc_rpmb_blk_data *md)
 {
 	int ret;
@@ -1685,6 +1687,7 @@ static int emmc_rpmb_send_command(
 	return 0;
 }
 
+int emmc_rpmb_req_start(struct mmc_card *card, struct emmc_rpmb_req *req);
 int emmc_rpmb_req_start(struct mmc_card *card, struct emmc_rpmb_req *req)
 {
 	int err = 0;
@@ -1748,6 +1751,7 @@ out:
 
 }
 
+int emmc_rpmb_req_handle(struct mmc_card *card, struct emmc_rpmb_req *rpmb_req);
 int emmc_rpmb_req_handle(struct mmc_card *card, struct emmc_rpmb_req *rpmb_req)
 {
 	struct emmc_rpmb_blk_data *md = NULL, *part_md;
@@ -1806,6 +1810,7 @@ error:
 	return ret;
 }
 
+int rpmb_req_ioctl_set_key(struct mmc_card *card, u8 *key);
 int rpmb_req_ioctl_set_key(struct mmc_card *card, u8 *key)
 {
 	struct emmc_rpmb_req rpmb_req;
@@ -1936,6 +1941,7 @@ static int rpmb_gp_execute_emmc(u32 cmdId)
 }
 #endif
 
+int rpmb_req_get_wc_emmc(struct mmc_card *card, u8 *key, u32 *wc);
 int rpmb_req_get_wc_emmc(struct mmc_card *card, u8 *key, u32 *wc)
 {
 	struct emmc_rpmb_req rpmb_req;
@@ -2010,6 +2016,7 @@ int rpmb_req_get_wc_emmc(struct mmc_card *card, u8 *key, u32 *wc)
 	return ret;
 }
 
+int rpmb_req_ioctl_write_data_emmc(struct mmc_card *card, struct rpmb_ioc_param *param);
 int rpmb_req_ioctl_write_data_emmc(struct mmc_card *card,
 	struct rpmb_ioc_param *param)
 {
@@ -2271,6 +2278,7 @@ int rpmb_req_ioctl_write_data_emmc(struct mmc_card *card,
 	return ret;
 }
 
+int rpmb_req_ioctl_read_data_emmc(struct mmc_card *card, struct rpmb_ioc_param *param);
 int rpmb_req_ioctl_read_data_emmc(struct mmc_card *card,
 	struct rpmb_ioc_param *param)
 {
@@ -2513,6 +2521,7 @@ int rpmb_req_ioctl_read_data_emmc(struct mmc_card *card,
 #endif
 
 #if IS_ENABLED(CONFIG_MICROTRUST_TEE_SUPPORT)
+int ut_rpmb_req_get_max_wr_size(struct mmc_card *card, unsigned int *max_wr_size);
 int ut_rpmb_req_get_max_wr_size(struct mmc_card *card,
 	unsigned int *max_wr_size)
 {
@@ -2520,6 +2529,7 @@ int ut_rpmb_req_get_max_wr_size(struct mmc_card *card,
 
 	return 0;
 }
+int ut_rpmb_req_get_wc(struct mmc_card *card, unsigned int *wc);
 int ut_rpmb_req_get_wc(struct mmc_card *card, unsigned int *wc)
 {
 	struct emmc_rpmb_req rpmb_req;
@@ -2565,6 +2575,7 @@ int ut_rpmb_req_get_wc(struct mmc_card *card, unsigned int *wc)
 }
 EXPORT_SYMBOL(ut_rpmb_req_get_wc);
 
+int ut_rpmb_req_read_data(struct mmc_card *card, struct s_rpmb *param, u32 blk_cnt);
 int ut_rpmb_req_read_data(struct mmc_card *card,
 	struct s_rpmb *param, u32 blk_cnt)/*struct mmc_card *card, */
 {
@@ -2584,6 +2595,7 @@ int ut_rpmb_req_read_data(struct mmc_card *card,
 }
 EXPORT_SYMBOL(ut_rpmb_req_read_data);
 
+int ut_rpmb_req_write_data(struct mmc_card *card, struct s_rpmb *param, u32 blk_cnt);
 int ut_rpmb_req_write_data(struct mmc_card *card,
 	struct s_rpmb *param, u32 blk_cnt)/*struct mmc_card *card, */
 {
@@ -2603,6 +2615,7 @@ int ut_rpmb_req_write_data(struct mmc_card *card,
 }
 EXPORT_SYMBOL(ut_rpmb_req_write_data);
 
+int ut_rpmb_req_set_key(struct mmc_card *card, struct s_rpmb *param);
 int ut_rpmb_req_set_key(struct mmc_card *card, struct s_rpmb *param)
 {
     struct emmc_rpmb_req rpmb_req;
@@ -2619,6 +2632,7 @@ EXPORT_SYMBOL(ut_rpmb_req_set_key);
 
 
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_SCSI_UFS_MEDIATEK)
+int ut_rpmb_req_set_key_ufs(u8 *frame);
 int ut_rpmb_req_set_key_ufs(u8 *frame)
 {
     struct rpmb_data data;
@@ -3086,6 +3100,7 @@ static long rpmb_ioctl_ufs(struct file *pfile, unsigned int cmd, unsigned long a
 
 
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_MMC_MTK_PRO)
+long rpmb_ioctl_emmc(struct file *file, unsigned int cmd, unsigned long arg);
 long rpmb_ioctl_emmc(struct file *file, unsigned int cmd, unsigned long arg)
 {
 	struct mmc_host *mmc = mtk_mmc_host[0];

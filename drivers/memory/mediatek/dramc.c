@@ -181,6 +181,7 @@ static ssize_t dram_type_show(struct device_driver *driver, char *buf)
 		mtk_dramc_get_ddr_type());
 }
 
+__weak int mtk_dramc_binning_test(void);
 __weak int mtk_dramc_binning_test(void)
 {
 	return 0;

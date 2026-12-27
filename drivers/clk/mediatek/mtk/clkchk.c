@@ -66,6 +66,7 @@ bool is_valid_reg(void __iomem *addr)
 }
 EXPORT_SYMBOL(is_valid_reg);
 
+const struct regname *get_all_regnames(void);
 const struct regname *get_all_regnames(void)
 {
 	if (clkchk_ops == NULL || clkchk_ops->get_all_regnames == NULL)
@@ -74,6 +75,7 @@ const struct regname *get_all_regnames(void)
 	return clkchk_ops->get_all_regnames();
 }
 EXPORT_SYMBOL(get_all_regnames);
+void clkchk_devapc_dump(void);
 
 void clkchk_devapc_dump(void)
 {
@@ -150,6 +152,7 @@ static void setup_provider_clk(struct provider_clk *pvdck)
 	pvdck->pwr_mask = INV_MSK;
 }
 
+struct provider_clk *get_all_provider_clks(bool is_internal);
 struct provider_clk *get_all_provider_clks(bool is_internal)
 {
 	struct provider_clk *temp_clks;

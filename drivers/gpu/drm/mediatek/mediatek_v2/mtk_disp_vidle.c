@@ -183,7 +183,7 @@ int mtk_vidle_force_power_ctrl_by_cpu(bool power_on)
 	return ret;
 }
 
-int mtk_vidle_user_power_keep_v1(enum mtk_vidle_voter_user user)
+static int mtk_vidle_user_power_keep_v1(enum mtk_vidle_voter_user user)
 {
 	if (disp_dpc_driver.dpc_vidle_power_keep == NULL || vidle_data.drm_priv == NULL)
 		return 0;
@@ -196,7 +196,7 @@ int mtk_vidle_user_power_keep_v1(enum mtk_vidle_voter_user user)
 	return disp_dpc_driver.dpc_vidle_power_keep(user);
 }
 
-void mtk_vidle_user_power_release_v1(enum mtk_vidle_voter_user user)
+static void mtk_vidle_user_power_release_v1(enum mtk_vidle_voter_user user)
 {
 	if (disp_dpc_driver.dpc_vidle_power_release == NULL || vidle_data.drm_priv == NULL)
 		return;
@@ -211,7 +211,7 @@ void mtk_vidle_user_power_release_v1(enum mtk_vidle_voter_user user)
 	disp_dpc_driver.dpc_vidle_power_release(user);
 }
 
-int mtk_vidle_user_power_keep_v2(enum mtk_vidle_voter_user user)
+static int mtk_vidle_user_power_keep_v2(enum mtk_vidle_voter_user user)
 {
 	int pm_ret = 0;
 
@@ -240,7 +240,7 @@ int mtk_vidle_user_power_keep_v2(enum mtk_vidle_voter_user user)
 	return pm_ret;
 }
 
-void mtk_vidle_user_power_release_v2(enum mtk_vidle_voter_user user)
+static void mtk_vidle_user_power_release_v2(enum mtk_vidle_voter_user user)
 {
 	if (disp_dpc_driver.dpc_vidle_power_release == NULL || vidle_data.drm_priv == NULL)
 		return;
@@ -391,7 +391,7 @@ static int mtk_set_dt_configure_all(unsigned int dur_frame, unsigned int dur_vbl
 	return 0;
 }
 
-int mtk_vidle_update_dt_v1_by_type(void *_crtc, enum mtk_panel_type type)
+static int mtk_vidle_update_dt_v1_by_type(void *_crtc, enum mtk_panel_type type)
 {
 	struct drm_crtc *crtc = NULL;
 	struct mtk_drm_crtc *mtk_crtc = NULL;
@@ -483,7 +483,7 @@ static int mtk_vidle_update_dt_v2_by_period(unsigned int duration)
 	return duration;
 }
 
-int mtk_vidle_update_dt_v2(void *_crtc)
+static int mtk_vidle_update_dt_v2(void *_crtc)
 {
 	struct drm_crtc *crtc = NULL;
 	struct mtk_panel_params *panel_ext = NULL;
@@ -530,7 +530,7 @@ int mtk_vidle_update_dt_by_type(void *_crtc, enum mtk_panel_type type)
 		return mtk_vidle_update_dt_v2(_crtc);
 }
 
-int mtk_vidle_update_dt_v1_by_period(void *_crtc, unsigned int dur_frame, unsigned int dur_vblank)
+static int mtk_vidle_update_dt_v1_by_period(void *_crtc, unsigned int dur_frame, unsigned int dur_vblank)
 {
 	struct drm_crtc *crtc = NULL;
 	int ret = 0;
@@ -592,7 +592,7 @@ bool mtk_vidle_is_ff_enabled(void)
 	return (bool)atomic_read(&g_ff_enabled);
 }
 
-void mtk_vidle_force_enable_mml_v1(bool en)
+static void mtk_vidle_force_enable_mml_v1(bool en)
 {
 	if (!disp_dpc_driver.dpc_dc_force_enable)
 		return;
@@ -791,7 +791,7 @@ void mtk_vidle_dsi_pll_set(const u32 value)
 		disp_dpc_driver.dpc_dsi_pll_set(value);
 }
 
-void mtk_vidle_register_v1(const struct dpc_funcs *funcs)
+static void mtk_vidle_register_v1(const struct dpc_funcs *funcs)
 {
 	int ret = 0;
 

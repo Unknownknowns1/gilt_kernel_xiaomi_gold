@@ -542,7 +542,7 @@ struct file *file, const char __user *buffer, size_t count, loff_t *data)
 }
 
 
-int mtktsbattery_register_cooler(void)
+static int mtktsbattery_register_cooler(void)
 {
 	/* cooling devices */
 	cl_dev_sysrst = mtk_thermal_cooling_device_register(
@@ -565,7 +565,7 @@ static int mtktsbattery_register_thermal(void)
 	return 0;
 }
 
-void mtktsbattery_unregister_cooler(void)
+static void mtktsbattery_unregister_cooler(void)
 {
 	if (cl_dev_sysrst) {
 		mtk_thermal_cooling_device_unregister(cl_dev_sysrst);

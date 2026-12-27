@@ -120,7 +120,7 @@ static void sap_register_dump(uint8_t *out, uint8_t *out_end)
 	}
 }
 
-void sap_trace_buffer_dump(uint8_t *out, uint8_t *out_end)
+static void sap_trace_buffer_dump(uint8_t *out, uint8_t *out_end)
 {
 	uint32_t *buf = (uint32_t *)out;
 	uint32_t tmp, index, offset, wbuf_ptr;
@@ -312,6 +312,7 @@ void sap_wdt_reset(void)
 	sap_cfg_reg_write(CFG_WDT_CFG_OFFSET, V_INSTANT_WDT);
 }
 
+void sap_wdt_clear(void);
 void sap_wdt_clear(void)
 {
 	struct sap_device *dev = &sap_dev;

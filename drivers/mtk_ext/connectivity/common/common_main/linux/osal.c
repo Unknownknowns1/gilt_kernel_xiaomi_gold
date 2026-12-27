@@ -741,12 +741,14 @@ LONG osal_wait_for_event_bit_clr(P_OSAL_EVENT pEvent, PULONG pState, UINT32 bitO
 #define osal_bit_op_unlock(x)
 #else
 
+INT32 osal_bit_op_lock(P_OSAL_UNSLEEPABLE_LOCK pLock);
 INT32 osal_bit_op_lock(P_OSAL_UNSLEEPABLE_LOCK pLock)
 {
 
 	return 0;
 }
 
+INT32 osal_bit_op_unlock(P_OSAL_UNSLEEPABLE_LOCK pLock);
 INT32 osal_bit_op_unlock(P_OSAL_UNSLEEPABLE_LOCK pLock)
 {
 
@@ -877,6 +879,7 @@ INT32 osal_timer_modify(P_OSAL_TIMER pTimer, UINT32 ms)
 	return 0;
 }
 
+INT32 _osal_fifo_init(OSAL_FIFO *pFifo, PUINT8 buf, UINT32 size);
 INT32 _osal_fifo_init(OSAL_FIFO *pFifo, PUINT8 buf, UINT32 size)
 {
 	struct kfifo *fifo = NULL;
@@ -910,6 +913,7 @@ INT32 _osal_fifo_init(OSAL_FIFO *pFifo, PUINT8 buf, UINT32 size)
 	return (ret < 0) ? (-1) : (0);
 }
 
+INT32 _osal_fifo_deinit(OSAL_FIFO *pFifo);
 INT32 _osal_fifo_deinit(OSAL_FIFO *pFifo)
 {
 	struct kfifo *fifo = NULL;
@@ -927,6 +931,7 @@ INT32 _osal_fifo_deinit(OSAL_FIFO *pFifo)
 	return 0;
 }
 
+INT32 _osal_fifo_size(OSAL_FIFO *pFifo);
 INT32 _osal_fifo_size(OSAL_FIFO *pFifo)
 {
 	struct kfifo *fifo = NULL;
@@ -946,6 +951,7 @@ INT32 _osal_fifo_size(OSAL_FIFO *pFifo)
 }
 
 /*returns unused bytes in fifo*/
+INT32 _osal_fifo_avail_size(OSAL_FIFO *pFifo);
 INT32 _osal_fifo_avail_size(OSAL_FIFO *pFifo)
 {
 	struct kfifo *fifo = NULL;
@@ -965,6 +971,7 @@ INT32 _osal_fifo_avail_size(OSAL_FIFO *pFifo)
 }
 
 /*returns used bytes in fifo*/
+INT32 _osal_fifo_len(OSAL_FIFO *pFifo);
 INT32 _osal_fifo_len(OSAL_FIFO *pFifo)
 {
 	struct kfifo *fifo = NULL;
@@ -983,6 +990,7 @@ INT32 _osal_fifo_len(OSAL_FIFO *pFifo)
 	return ret;
 }
 
+INT32 _osal_fifo_is_empty(OSAL_FIFO *pFifo);
 INT32 _osal_fifo_is_empty(OSAL_FIFO *pFifo)
 {
 	struct kfifo *fifo = NULL;
@@ -1001,6 +1009,7 @@ INT32 _osal_fifo_is_empty(OSAL_FIFO *pFifo)
 	return ret;
 }
 
+INT32 _osal_fifo_is_full(OSAL_FIFO *pFifo);
 INT32 _osal_fifo_is_full(OSAL_FIFO *pFifo)
 {
 	struct kfifo *fifo = NULL;
@@ -1019,6 +1028,7 @@ INT32 _osal_fifo_is_full(OSAL_FIFO *pFifo)
 	return ret;
 }
 
+INT32 _osal_fifo_data_in(OSAL_FIFO *pFifo, const PVOID buf, UINT32 len);
 INT32 _osal_fifo_data_in(OSAL_FIFO *pFifo, const PVOID buf, UINT32 len)
 {
 	struct kfifo *fifo = NULL;
@@ -1043,6 +1053,7 @@ INT32 _osal_fifo_data_in(OSAL_FIFO *pFifo, const PVOID buf, UINT32 len)
 	return ret;
 }
 
+INT32 _osal_fifo_data_out(OSAL_FIFO *pFifo, PVOID buf, UINT32 len);
 INT32 _osal_fifo_data_out(OSAL_FIFO *pFifo, PVOID buf, UINT32 len)
 {
 	struct kfifo *fifo = NULL;
@@ -1067,6 +1078,7 @@ INT32 _osal_fifo_data_out(OSAL_FIFO *pFifo, PVOID buf, UINT32 len)
 	return ret;
 }
 
+INT32 _osal_fifo_reset(OSAL_FIFO *pFifo);
 INT32 _osal_fifo_reset(OSAL_FIFO *pFifo)
 {
 	struct kfifo *fifo = NULL;

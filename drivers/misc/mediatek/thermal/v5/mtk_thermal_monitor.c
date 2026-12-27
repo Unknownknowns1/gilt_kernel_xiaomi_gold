@@ -1103,6 +1103,7 @@ static const struct proc_ops _mtm_scen_call_fops = {
 
 
 /* Init */
+int mtkthermal_init(void);
 int  mtkthermal_init(void)
 {
 	int err = 0;
@@ -1160,6 +1161,7 @@ int  mtkthermal_init(void)
 }
 
 /* Exit */
+void mtkthermal_exit(void);
 void  mtkthermal_exit(void)
 {
 

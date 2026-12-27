@@ -65,6 +65,7 @@ static const struct of_device_id amms_of_ids[] = {
 
 static bool amms_static_free;
 
+int free_reserved_memory(phys_addr_t start_phys, phys_addr_t end_phys);
 int free_reserved_memory(phys_addr_t start_phys,
 				phys_addr_t end_phys)
 {

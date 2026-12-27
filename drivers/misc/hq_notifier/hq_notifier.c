@@ -39,7 +39,7 @@ int hq_notify_call_chain(unsigned long val, void *v)
 }
 EXPORT_SYMBOL(hq_notify_call_chain);
 
-int tcpc_typec_event(struct notifier_block *nb, unsigned long event,
+static int tcpc_typec_event(struct notifier_block *nb, unsigned long event,
 		     void *data)
 {
 	struct tcp_notify *noti = data;

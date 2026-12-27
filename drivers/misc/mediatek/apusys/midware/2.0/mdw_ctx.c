@@ -5,11 +5,13 @@
 
 #include "mdw_cmn.h"
 
+int mdw_ctx_init(struct mdw_device *mdev);
 int mdw_ctx_init(struct mdw_device *mdev)
 {
 	return 0;
 }
 
+void mdw_ctx_deinit(struct mdw_device *mdev);
 void mdw_ctx_deinit(struct mdw_device *mdev)
 {
 }

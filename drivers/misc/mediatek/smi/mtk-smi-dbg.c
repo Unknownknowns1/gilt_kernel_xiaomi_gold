@@ -1018,7 +1018,7 @@ static char	*mtk_smi_dbg_comp[] = {
 };
 
 static LIST_HEAD(smi_user_pwr_ctrl_list);
-void call_smi_user_pwr_ctrl(u32 action, char *caller)
+static void call_smi_user_pwr_ctrl(u32 action, char *caller)
 {
 	struct smi_user_pwr_ctrl *entry;
 	struct mtk_smi_dbg	*smi = gsmi;
@@ -1061,7 +1061,7 @@ void call_smi_user_pwr_ctrl(u32 action, char *caller)
 	}
 }
 
-void call_smi_pm_get_if_in_use(void)
+static void call_smi_pm_get_if_in_use(void)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	u32 i;
@@ -1086,7 +1086,7 @@ void call_smi_pm_get_if_in_use(void)
 	}
 }
 
-void call_smi_pm_put_if_in_use(void)
+static void call_smi_pm_put_if_in_use(void)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	u32 i;
@@ -1106,7 +1106,7 @@ void call_smi_pm_put_if_in_use(void)
 	}
 }
 
-void call_smi_user_get_if_in_use(char *caller)
+static void call_smi_user_get_if_in_use(char *caller)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	unsigned long flags;
@@ -1116,7 +1116,7 @@ void call_smi_user_get_if_in_use(char *caller)
 	spin_unlock_irqrestore(&smi->v2.lock, flags);
 }
 
-void call_smi_user_put_if_in_use(char *caller)
+static void call_smi_user_put_if_in_use(char *caller)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	unsigned long flags;
@@ -1126,12 +1126,12 @@ void call_smi_user_put_if_in_use(char *caller)
 	spin_unlock_irqrestore(&smi->v2.lock, flags);
 }
 
-void call_smi_user_force_all_on(char *caller)
+static void call_smi_user_force_all_on(char *caller)
 {
 	call_smi_user_pwr_ctrl(ACTION_FORCE_ALL_ON, caller);
 }
 
-void call_smi_user_force_all_put(char *caller)
+static void call_smi_user_force_all_put(char *caller)
 {
 	call_smi_user_pwr_ctrl(ACTION_FORCE_ALL_PUT, caller);
 }
@@ -1990,7 +1990,7 @@ static int __init mtk_smi_dbg_init(void)
 	return platform_register_drivers(smi_dbg_drivers, ARRAY_SIZE(smi_dbg_drivers));
 }
 
-int smi_ostdl_change_type(const char *val, const struct kernel_param *kp)
+static int smi_ostdl_change_type(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	u32		result, larb_id, ostdl_type;
@@ -2018,6 +2018,7 @@ module_param_cb(smi_ostdl_change_type, &smi_ostdl_change_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_ostdl_change_type, "modify smi ostdl type");
 
 #if IS_ENABLED(CONFIG_MTK_SMI_DEBUG)
+int smi_larb_set(const char *val, const struct kernel_param *kp);
 int smi_larb_set(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
@@ -2047,6 +2048,7 @@ static const struct kernel_param_ops smi_larb_set_ops = {
 module_param_cb(smi_larb_set, &smi_larb_set_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_larb_set, "modify smi larb setting");
 
+int smi_comm_set(const char *val, const struct kernel_param *kp);
 int smi_comm_set(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
@@ -2076,6 +2078,7 @@ static const struct kernel_param_ops smi_comm_set_ops = {
 module_param_cb(smi_comm_set, &smi_comm_set_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_comm_set, "modify smi comm setting");
 
+int smi_larb_clear(const char *val, const struct kernel_param *kp);
 int smi_larb_clear(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
@@ -2109,6 +2112,7 @@ static const struct kernel_param_ops smi_larb_clear_ops = {
 module_param_cb(smi_larb_clear, &smi_larb_clear_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_larb_clear, "clear smi larb setting");
 
+int smi_comm_clear(const char *val, const struct kernel_param *kp);
 int smi_comm_clear(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
@@ -2142,6 +2146,7 @@ static const struct kernel_param_ops smi_comm_clear_ops = {
 module_param_cb(smi_comm_clear, &smi_comm_clear_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_comm_clear, "clear smi common setting");
 
+int smi_dump_all_setting(char *buf, const struct kernel_param *kp);
 int smi_dump_all_setting(char *buf, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
@@ -2248,7 +2253,7 @@ static struct kernel_param_ops smi_ut_dump_ops = {
 module_param_cb(smi_ut_dump, &smi_ut_dump_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_ut_dump, "dump smi current setting and ut");
 
-int smi_get_larb_dump(const char *val, const struct kernel_param *kp)
+static int smi_get_larb_dump(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	s32		result, larb_id, ret;
@@ -2280,7 +2285,7 @@ static struct kernel_param_ops smi_get_larb_dump_ops = {
 module_param_cb(smi_larb_enable_dump, &smi_get_larb_dump_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_larb_enable_dump, "enable smi larb and dump current setting");
 
-int smi_put_larb(const char *val, const struct kernel_param *kp)
+static int smi_put_larb(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_smi_dbg	*smi = gsmi;
 	s32		result, larb_id;
@@ -2306,6 +2311,7 @@ module_param_cb(smi_larb_disable, &smi_put_larb_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_larb_disable, "disable smi larb");
 
 #if IS_ENABLED(CONFIG_MTK_SMI_DEBUG)
+int smi_force_skip_dump(const char *val, const struct kernel_param *kp);
 int smi_force_skip_dump(const char *val, const struct kernel_param *kp)
 {
 	s32	result;
@@ -2734,7 +2740,7 @@ s32 mtk_smi_golden_set(bool enable, bool is_larb, u32 id, u32 port)
 }
 EXPORT_SYMBOL_GPL(mtk_smi_golden_set);
 
-int smi_bw_monitor_ut(const char *val, const struct kernel_param *kp)
+static int smi_bw_monitor_ut(const char *val, const struct kernel_param *kp)
 {
 	u32 commonlarb_id[MAX_MON_REQ];
 	u32 flag[MAX_MON_REQ];
@@ -2772,7 +2778,7 @@ static struct kernel_param_ops smi_bw_monitor_ut_ops = {
 module_param_cb(smi_bw_monitor_ut, &smi_bw_monitor_ut_ops, NULL, 0644);
 MODULE_PARM_DESC(smi_bw_monitor_ut, "smi monitor bw");
 
-int get_smi_cg_status(char *buf, const struct kernel_param *kp)
+static int get_smi_cg_status(char *buf, const struct kernel_param *kp)
 {
 	mtk_smi_dbg_cg_status();
 	return 0;

@@ -423,6 +423,7 @@ static int __init hq_harware_init(void)
 	return 0;
 }
 
+char *get_audio_pa_vendor(void);
 char *get_audio_pa_vendor(void)
 {
 	return audio_pa;

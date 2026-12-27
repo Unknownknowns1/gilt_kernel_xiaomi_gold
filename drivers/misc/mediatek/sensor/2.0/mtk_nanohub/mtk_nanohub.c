@@ -198,7 +198,7 @@ struct mtk_nanohub_cmd {
 #define type_to_id(type) (type - ID_OFFSET)
 #define id_to_type(id) (id + ID_OFFSET)
 
-int mtk_nanohub_req_send(union SCP_SENSOR_HUB_DATA *data)
+static int mtk_nanohub_req_send(union SCP_SENSOR_HUB_DATA *data)
 {
 	int ret = 0;
 
@@ -966,7 +966,7 @@ static void mtk_nanohub_check_fusion_state(int sensor_type)
 	}
 }
 /*N17 code for HQ-297564 by wangshizhen at 2023/06/12 end*/
-int mtk_nanohub_enable_to_hub(uint8_t sensor_id, int enabledisable)
+static int mtk_nanohub_enable_to_hub(uint8_t sensor_id, int enabledisable)
 {
 	uint8_t sensor_type = id_to_type(sensor_id);
 	struct ConfigCmd cmd;
@@ -1001,7 +1001,7 @@ int mtk_nanohub_enable_to_hub(uint8_t sensor_id, int enabledisable)
 }
 
 
-int mtk_nanohub_batch_to_hub(uint8_t sensor_id,
+static int mtk_nanohub_batch_to_hub(uint8_t sensor_id,
 		int flag, int64_t samplingPeriodNs,
 		int64_t maxBatchReportLatencyNs)
 {
@@ -1040,7 +1040,7 @@ int mtk_nanohub_batch_to_hub(uint8_t sensor_id,
 	return ret < 0 ? ret : 0;
 }
 
-int mtk_nanohub_flush_to_hub(uint8_t sensor_id)
+static int mtk_nanohub_flush_to_hub(uint8_t sensor_id)
 {
 	uint8_t sensor_type = id_to_type(sensor_id);
 	struct ConfigCmd cmd;
@@ -1082,7 +1082,7 @@ int mtk_nanohub_flush_to_hub(uint8_t sensor_id)
 	return ret < 0 ? ret : 0;
 }
 
-int mtk_nanohub_cfg_to_hub(uint8_t sensor_id, uint8_t *data, uint8_t count)
+static int mtk_nanohub_cfg_to_hub(uint8_t sensor_id, uint8_t *data, uint8_t count)
 {
 	struct ConfigCmd *cmd = NULL;
 	int ret = 0;
@@ -1109,7 +1109,7 @@ int mtk_nanohub_cfg_to_hub(uint8_t sensor_id, uint8_t *data, uint8_t count)
 }
 
 
-int mtk_nanohub_calibration_to_hub(uint8_t sensor_id)
+static int mtk_nanohub_calibration_to_hub(uint8_t sensor_id)
 {
 	uint8_t sensor_type = id_to_type(sensor_id);
 	struct ConfigCmd cmd;
@@ -1134,7 +1134,7 @@ int mtk_nanohub_calibration_to_hub(uint8_t sensor_id)
 	return ret < 0 ? ret : 0;
 }
 
-int mtk_nanohub_selftest_to_hub(uint8_t sensor_id)
+static int mtk_nanohub_selftest_to_hub(uint8_t sensor_id)
 {
 	uint8_t sensor_type = id_to_type(sensor_id);
 	struct ConfigCmd cmd;
@@ -1159,6 +1159,7 @@ int mtk_nanohub_selftest_to_hub(uint8_t sensor_id)
 	return ret < 0 ? ret : 0;
 }
 
+int mtk_nanohub_get_data_from_hub(uint8_t sensor_id, struct data_unit_t *data);
 int mtk_nanohub_get_data_from_hub(uint8_t sensor_id,
 		struct data_unit_t *data)
 {
@@ -1249,7 +1250,7 @@ int mtk_nanohub_get_data_from_hub(uint8_t sensor_id,
 }
 
 
-int mtk_nanohub_set_cmd_to_hub(uint8_t sensor_id,
+static int mtk_nanohub_set_cmd_to_hub(uint8_t sensor_id,
 		enum CUST_ACTION action, void *data)
 {
 	union SCP_SENSOR_HUB_DATA req;
@@ -1813,7 +1814,7 @@ static void mtk_nanohub_start_timesync(void)
 		jiffies + msecs_to_jiffies(SYNC_TIME_START_CYCLC));
 }
 
-void mtk_nanohub_power_up_loop(void *data)
+static void mtk_nanohub_power_up_loop(void *data)
 {
 	int id = 0;
 	struct mtk_nanohub_device *device = mtk_nanohub_dev;

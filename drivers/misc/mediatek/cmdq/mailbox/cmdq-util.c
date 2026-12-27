@@ -324,7 +324,7 @@ u32 cmdq_util_get_hw_id(u32 pa)
 }
 EXPORT_SYMBOL(cmdq_util_get_hw_id);
 
-u32 cmdq_util_get_mdp_min_thrd(void)
+static u32 cmdq_util_get_mdp_min_thrd(void)
 {
 	if (!cmdq_platform || !cmdq_platform->get_mdp_min_thread) {
 		cmdq_msg("%s cmdq_platform->get_mdp_min_thread is NULL ",
@@ -548,7 +548,7 @@ static int cmdq_util_record_print(struct seq_file *seq, void *data)
 	return 0;
 }
 
-char *cmdq_util_user_buf_record_print(char *buf_start, char *buf_end)
+static char *cmdq_util_user_buf_record_print(char *buf_start, char *buf_end)
 {
 	struct cmdq_user_buf_record *user_buf_rec;
 
@@ -579,7 +579,7 @@ char *cmdq_util_user_buf_record_print(char *buf_start, char *buf_end)
 	return buf_start;
 }
 
-void cmdq_util_buf_record_save(void)
+static void cmdq_util_buf_record_save(void)
 {
 	struct cmdq_buf_record *buf_rec;
 
@@ -622,7 +622,7 @@ void cmdq_util_buf_record_save(void)
 	}
 }
 
-void cmdq_util_buf_record_aee_dump(unsigned long *vaddr, unsigned long *size)
+static void cmdq_util_buf_record_aee_dump(unsigned long *vaddr, unsigned long *size)
 {
 	cmdq_util_buf_record_save();
 

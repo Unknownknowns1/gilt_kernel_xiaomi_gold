@@ -600,6 +600,7 @@ int hal_btif_tx_ier_ctrl(struct _MTK_BTIF_INFO_STR_ *p_btif, bool en)
  * RETURNS
  *  positive means data is available, 0 means no data available
  *****************************************************************************/
+int _btif_receive_data(struct _MTK_BTIF_INFO_STR_ *p_btif, unsigned char *p_buf, const unsigned int max_len);
 int _btif_receive_data(struct _MTK_BTIF_INFO_STR_ *p_btif,
 		       unsigned char *p_buf, const unsigned int max_len)
 {

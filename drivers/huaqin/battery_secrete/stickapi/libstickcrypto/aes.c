@@ -277,6 +277,7 @@ int SETUP(const unsigned char *key, int keylen, int num_rounds, symmetric_key *s
 #ifdef LTC_CLEAN_STACK
 static int s_rijndael_ecb_encrypt(const unsigned char *pt, unsigned char *ct, const symmetric_key *skey)
 #else
+int ECB_ENC(const unsigned char *pt, unsigned char *ct, const symmetric_key *skey);
 int ECB_ENC(const unsigned char *pt, unsigned char *ct, const symmetric_key *skey)
 #endif
 {
@@ -441,6 +442,7 @@ int ECB_ENC(const unsigned char *pt, unsigned char *ct, const symmetric_key *ske
 }
 
 #ifdef LTC_CLEAN_STACK
+int ECB_ENC(const unsigned char *pt, unsigned char *ct, const symmetric_key *skey);
 int ECB_ENC(const unsigned char *pt, unsigned char *ct, const symmetric_key *skey)
 {
    int err = s_rijndael_ecb_encrypt(pt, ct, skey);
@@ -461,6 +463,7 @@ int ECB_ENC(const unsigned char *pt, unsigned char *ct, const symmetric_key *ske
 #ifdef LTC_CLEAN_STACK
 static int s_rijndael_ecb_decrypt(const unsigned char *ct, unsigned char *pt, const symmetric_key *skey)
 #else
+int ECB_DEC(const unsigned char *ct, unsigned char *pt, const symmetric_key *skey);
 int ECB_DEC(const unsigned char *ct, unsigned char *pt, const symmetric_key *skey)
 #endif
 {
@@ -626,6 +629,7 @@ int ECB_DEC(const unsigned char *ct, unsigned char *pt, const symmetric_key *ske
 
 
 #ifdef LTC_CLEAN_STACK
+int ECB_DEC(const unsigned char *ct, unsigned char *pt, const symmetric_key *skey);
 int ECB_DEC(const unsigned char *ct, unsigned char *pt, const symmetric_key *skey)
 {
    int err = s_rijndael_ecb_decrypt(ct, pt, skey);
@@ -638,6 +642,7 @@ int ECB_DEC(const unsigned char *ct, unsigned char *pt, const symmetric_key *ske
   Performs a self-test of the AES block cipher
   @return CRYPT_OK if functional, CRYPT_NOP if self-test has been disabled
 */
+int ECB_TEST(void);
 int ECB_TEST(void)
 {
  #ifndef LTC_TEST
@@ -710,6 +715,7 @@ int ECB_TEST(void)
 /** Terminate the context
    @param skey    The scheduled key
 */
+void ECB_DONE(symmetric_key *skey);
 void ECB_DONE(symmetric_key *skey)
 {
   LTC_UNUSED_PARAM(skey);
@@ -721,6 +727,7 @@ void ECB_DONE(symmetric_key *skey)
   @param keysize [in/out] The length of the recommended key (in bytes).  This function will store the suitable size back in this variable.
   @return CRYPT_OK if the input key size is acceptable.
 */
+int ECB_KS(int *keysize);
 int ECB_KS(int *keysize)
 {
    LTC_ARGCHK(keysize != NULL);

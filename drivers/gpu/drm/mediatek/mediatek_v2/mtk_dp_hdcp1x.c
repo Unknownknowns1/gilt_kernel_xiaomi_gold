@@ -17,6 +17,7 @@ unsigned char DPTX_HDCP1X_KEY_REAL[289] = {};
 
 static DWORD gdwPreTime;
 
+void mhal_DPTx_HDCP1X_StartCipher(struct mtk_dp *mtk_dp, bool bEnable);
 void mhal_DPTx_HDCP1X_StartCipher(struct mtk_dp *mtk_dp, bool bEnable)
 {
 	if (bEnable) {
@@ -28,6 +29,7 @@ void mhal_DPTx_HDCP1X_StartCipher(struct mtk_dp *mtk_dp, bool bEnable)
 	}
 }
 
+bool mhal_DPTx_HDCP1X_GetTxR0Available(struct mtk_dp *mtk_dp);
 bool mhal_DPTx_HDCP1X_GetTxR0Available(struct mtk_dp *mtk_dp)
 {
 	bool R0Available;
@@ -40,6 +42,7 @@ bool mhal_DPTx_HDCP1X_GetTxR0Available(struct mtk_dp *mtk_dp)
 	return R0Available;
 }
 
+void mhal_DPTx_HDCP1X_SetTxRepeater(struct mtk_dp *mtk_dp, bool bEnable);
 void mhal_DPTx_HDCP1X_SetTxRepeater(struct mtk_dp *mtk_dp, bool bEnable)
 {
 	if (bEnable)
@@ -129,6 +132,7 @@ bool mdrv_DPTx_HDCP1X_irq(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+bool mdrv_DPTx_HDCP1X_Init(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_Init(struct mtk_dp *mtk_dp)
 {
 	unsigned char i;
@@ -157,6 +161,7 @@ bool mdrv_DPTx_HDCP1X_Init(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+bool mdrv_DPTx_HDCP1X_ReadSinkBksv(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_ReadSinkBksv(struct mtk_dp *mtk_dp)
 {
 	unsigned char pReadBuffer[5], i;
@@ -174,6 +179,7 @@ bool mdrv_DPTx_HDCP1X_ReadSinkBksv(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+bool mdrv_DPTx_HDCP1X_CheckSinkKSVReady(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_CheckSinkKSVReady(struct mtk_dp *mtk_dp)
 {
 	unsigned char pReadBuffer;
@@ -186,6 +192,7 @@ bool mdrv_DPTx_HDCP1X_CheckSinkKSVReady(struct mtk_dp *mtk_dp)
 	return mtk_dp->info.hdcp1x_info.bKSV_READY;
 }
 
+bool mdrv_DPTx_HDCP1X_CheckSinkCap(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_CheckSinkCap(struct mtk_dp *mtk_dp)
 {
 	unsigned char  pReadBuffer[0x2];
@@ -199,6 +206,7 @@ bool mdrv_DPTx_HDCP1X_CheckSinkCap(struct mtk_dp *mtk_dp)
 }
 
 
+bool mdrv_DPTx_HDCP1X_ReadSinkBinfo(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_ReadSinkBinfo(struct mtk_dp *mtk_dp)
 {
 	unsigned char pReadBuffer[2];
@@ -223,6 +231,7 @@ bool mdrv_DPTx_HDCP1X_ReadSinkBinfo(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+bool mdrv_DPTx_HDCP1X_ReadSinkKSV(struct mtk_dp *mtk_dp, unsigned char ucDevCount);
 bool mdrv_DPTx_HDCP1X_ReadSinkKSV(struct mtk_dp *mtk_dp,
 	unsigned char ucDevCount)
 {
@@ -245,6 +254,7 @@ bool mdrv_DPTx_HDCP1X_ReadSinkKSV(struct mtk_dp *mtk_dp,
 	return true;
 }
 
+bool mdrv_DPTx_HDCP1X_ReadSinkSHA_V(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_ReadSinkSHA_V(struct mtk_dp *mtk_dp)
 {
 	unsigned char pReadBuffer[4], i, j;
@@ -263,6 +273,7 @@ bool mdrv_DPTx_HDCP1X_ReadSinkSHA_V(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+bool mdrv_DPTx_HDCP1X_AuthWithRepeater(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_AuthWithRepeater(struct mtk_dp *mtk_dp)
 {
 	bool ret = false;
@@ -300,6 +311,7 @@ bool mdrv_DPTx_HDCP1X_AuthWithRepeater(struct mtk_dp *mtk_dp)
 	return ret;
 }
 
+bool mdrv_DPTx_HDCP1X_VerifyBksv(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_VerifyBksv(struct mtk_dp *mtk_dp)
 {
 	int i, j, k = 0;
@@ -319,6 +331,7 @@ bool mdrv_DPTx_HDCP1X_VerifyBksv(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+bool mdrv_DPTx_HDCP1X_WriteAksv(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_WriteAksv(struct mtk_dp *mtk_dp)
 {
 	unsigned char temp;
@@ -345,6 +358,7 @@ bool mdrv_DPTx_HDCP1X_WriteAksv(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+void mdrv_DPTx_HDCP1X_WriteAn(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_HDCP1X_WriteAn(struct mtk_dp *mtk_dp)
 {
 	unsigned char ubAnValue[0x8] = {//on DP Spec p99
@@ -355,6 +369,7 @@ void mdrv_DPTx_HDCP1X_WriteAn(struct mtk_dp *mtk_dp)
 	mdelay(5);
 }
 
+bool mdrv_DPTx_HDCP1X_CheckR0(struct mtk_dp *mtk_dp);
 bool mdrv_DPTx_HDCP1X_CheckR0(struct mtk_dp *mtk_dp)
 {
 	unsigned char ubTempValue[2];
@@ -403,6 +418,7 @@ bool mdrv_DPTx_HDCP1X_CheckR0(struct mtk_dp *mtk_dp)
 	return false;
 }
 
+void mdrv_DPTx_HDCP1X_StateRst(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_HDCP1X_StateRst(struct mtk_dp *mtk_dp)
 {
 	DPTXMSG("Before State Reset:(M : S)= (%d, %d)",

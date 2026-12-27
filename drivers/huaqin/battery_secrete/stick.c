@@ -169,6 +169,7 @@ struct cpumask mask;
 /* N17 code for HQ-306004 by liunianliang at 2023/07/05 end */
 
 //wait delay, must be < 5000, cannot be interrupted
+void delay_us(int t);
 void delay_us(int t)
 {
 	if (t > 0)
@@ -179,7 +180,7 @@ void delay_us(int t)
 }
 
 //sleep wait, can be interrupted
-void Delay_us_sleep(int T)
+static void Delay_us_sleep(int T)
 {
 	if (T <= 10)
 		udelay(T);
@@ -239,7 +240,7 @@ struct stick_device {
 };
 
 // delay value in low state, i.e. from a set out low till a set in high
-void delay_us_low(int t, struct stick_device *sd)
+static void delay_us_low(int t, struct stick_device *sd)
 {
 	delay_us(((t * 1000) -
 		  (sd->tweak_ns_high_to_low_after_change +
@@ -247,7 +248,7 @@ void delay_us_low(int t, struct stick_device *sd)
 }
 
 // delay value in high state, i.e. from a set in high till a set out low
-void delay_us_high(int t, struct stick_device *sd)
+static void delay_us_high(int t, struct stick_device *sd)
 {
 	delay_us(((t * 1000) -
 		  (sd->tweak_ns_low_to_high_after_change +

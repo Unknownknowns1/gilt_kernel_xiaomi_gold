@@ -379,6 +379,7 @@ void mtk_drm_dp_encode_sideband_req(const struct mtk_drm_dp_sideband_msg_req_bod
 }
 
 /* Decode a sideband request we've encoded, mainly used for debugging */
+int mtk_drm_dp_decode_sideband_req(const struct mtk_drm_dp_sideband_msg_tx *raw, struct mtk_drm_dp_sideband_msg_req_body *req);
 int mtk_drm_dp_decode_sideband_req(const struct mtk_drm_dp_sideband_msg_tx *raw,
 				   struct mtk_drm_dp_sideband_msg_req_body *req)
 {
@@ -506,6 +507,7 @@ int mtk_drm_dp_decode_sideband_req(const struct mtk_drm_dp_sideband_msg_tx *raw,
 	return 0;
 }
 
+void mtk_drm_dp_dump_sideband_msg_req_body(const struct mtk_drm_dp_sideband_msg_req_body *req, int indent);
 void mtk_drm_dp_dump_sideband_msg_req_body(const struct mtk_drm_dp_sideband_msg_req_body *req,
 					   int indent)
 {
@@ -1145,6 +1147,7 @@ build_query_stream_enc_status(struct mtk_drm_dp_sideband_msg_tx *msg, u8 stream_
 	return 0;
 }
 
+u8 first_zero_bit(unsigned long *mask, u8 size);
 u8 first_zero_bit(unsigned long *mask, u8 size)
 {
 	u8 cur;
@@ -1155,11 +1158,13 @@ u8 first_zero_bit(unsigned long *mask, u8 size)
 	return cur;
 }
 
+void set_cur_bit(u8 cur, unsigned long *mask);
 void set_cur_bit(u8 cur, unsigned long *mask)
 {
 	(*mask) |= (1 << cur);
 }
 
+void clear_cur_bit(u8 cur, unsigned long *mask);
 void clear_cur_bit(u8 cur, unsigned long *mask)
 {
 	(*mask) &= (~(1 << cur));
@@ -1202,6 +1207,7 @@ static int mtk_drm_dp_mst_assign_payload_id(struct mtk_drm_dp_mst_topology_mgr *
 	return ret;
 }
 
+void mtk_drm_dp_mst_put_payload_id(struct mtk_drm_dp_mst_topology_mgr *mgr, int vcpi);
 void mtk_drm_dp_mst_put_payload_id(struct mtk_drm_dp_mst_topology_mgr *mgr,
 				   int vcpi)
 {

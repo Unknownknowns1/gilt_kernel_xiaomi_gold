@@ -40,7 +40,7 @@ static bool axi_id_is_gpu(unsigned int axi_id, int vio_type)
 
 	return false;
 }
-int bypass_info(unsigned int offset, int vio_type)
+static int bypass_info(unsigned int offset, int vio_type)
 {
 	unsigned int i;
 	struct smpu *mpu = NULL;
@@ -68,7 +68,7 @@ int bypass_info(unsigned int offset, int vio_type)
 
 }
 
-bool aid_is_gpu_w(int vio_type, struct smpu_reg_info_t *dump)
+static bool aid_is_gpu_w(int vio_type, struct smpu_reg_info_t *dump)
 {
 	int i;
 	ssize_t msg_len = 0;

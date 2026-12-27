@@ -123,6 +123,7 @@ struct tfa98xx_rate {
 static uint8_t g_tfa98xx_firmware_status;
 
 #if 0
+int tfa98xx_send_data_to_dsp(int8_t *buffer, int16_t DataLength);
 int tfa98xx_send_data_to_dsp(int8_t *buffer, int16_t DataLength)
 {
 	int result = 0;
@@ -137,6 +138,7 @@ int tfa98xx_send_data_to_dsp(int8_t *buffer, int16_t DataLength)
 	return result;
 }
 
+int tfa98xx_receive_data_from_dsp(int8_t *buffer, int16_t size, uint32_t *DataLength);
 int tfa98xx_receive_data_from_dsp(int8_t *buffer,
 	int16_t size,
 	uint32_t *DataLength)
@@ -741,6 +743,7 @@ static ssize_t tfa98xx_dbgfs_fw_state_get(struct file *file,
 #ifdef TFA_NON_DSP_SOLUTION
 
 #else
+int send_tfa_cal_apr(void *buf, int cmd_size, bool bRead);
 int send_tfa_cal_apr(void *buf, int cmd_size, bool bRead)
 {
 	return 0;

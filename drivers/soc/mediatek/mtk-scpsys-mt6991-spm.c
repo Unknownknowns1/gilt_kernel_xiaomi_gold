@@ -744,6 +744,7 @@ static struct platform_driver mt6991_scpsys_spm_drv = {
 	},
 };
 
+struct generic_pm_domain *mt6991_mmup_get_power_domain(void);
 struct generic_pm_domain *mt6991_mmup_get_power_domain(void)
 {
 

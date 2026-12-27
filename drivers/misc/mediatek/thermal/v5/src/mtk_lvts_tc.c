@@ -305,6 +305,7 @@ static unsigned int  lvts_temp_to_raw(int ret, enum lvts_sensor_enum ts_name);
 static void lvts_set_tc_trigger_hw_protect(
 		int temperature, int temperature2, int tc_num);
 
+void mt_reg_sync_writel_print(unsigned int val, void *addr);
 void mt_reg_sync_writel_print(unsigned int val, void *addr)
 {
 	if (lvts_debug_log)
@@ -374,6 +375,7 @@ unsigned int dev_reg_idx, int tc_num)
 
 	return data;
 }
+int lvts_raw_to_temp(unsigned int msr_raw, enum lvts_sensor_enum ts_name);
 int lvts_raw_to_temp(unsigned int msr_raw, enum lvts_sensor_enum ts_name)
 {
 	/* This function returns degree mC
@@ -652,6 +654,7 @@ void dump_lvts_error_info(void)
 	dump_lvts_register_value();
 }
 
+void dump_lvts_error_info_by_ctrl_num(int crtl_num);
 void dump_lvts_error_info_by_ctrl_num(int crtl_num)
 {
 	read_controller_reg_when_error_by_ctrl_num(crtl_num);

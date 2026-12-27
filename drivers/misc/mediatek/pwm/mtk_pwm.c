@@ -170,6 +170,7 @@ void mt_pwm_disable(u32 pwm_no, u8 pmic_pad)
 }
 EXPORT_SYMBOL(mt_pwm_disable);
 
+void mt_set_pwm_enable_seqmode(void);
 void mt_set_pwm_enable_seqmode(void)
 {
 	unsigned long flags;
@@ -185,6 +186,7 @@ void mt_set_pwm_enable_seqmode(void)
 	spin_unlock_irqrestore(&dev->lock, flags);
 }
 
+void mt_set_pwm_disable_seqmode(void);
 void mt_set_pwm_disable_seqmode(void)
 {
 	unsigned long flags;
@@ -200,6 +202,7 @@ void mt_set_pwm_disable_seqmode(void)
 	spin_unlock_irqrestore(&dev->lock, flags);
 }
 
+s32 mt_set_pwm_test_sel(u32 val);
 s32 mt_set_pwm_test_sel(u32 val)
 {
 	unsigned long flags;
@@ -221,7 +224,7 @@ err:
 	return -EPARMNOSUPPORT;
 }
 
-s32 mt_set_pwm_clk(u32 pwm_no, u32 clksrc, u32 div)
+static s32 mt_set_pwm_clk(u32 pwm_no, u32 clksrc, u32 div)
 {
 	unsigned long flags;
 	struct pwm_device *dev = pwm_dev;
@@ -253,6 +256,7 @@ s32 mt_set_pwm_clk(u32 pwm_no, u32 clksrc, u32 div)
 	return RSUCCESS;
 }
 
+s32 mt_get_pwm_clk(u32 pwm_no);
 s32 mt_get_pwm_clk(u32 pwm_no)
 {
 	struct pwm_device *dev = pwm_dev;
@@ -569,7 +573,7 @@ static s32 mt_set_pwm_GuardDur(u32 pwm_no, u16 DurVal)
  * pwm_no: pwm1~pwm7 (0~6)
  * addr: data address
  ******************************************************/
-s32 mt_set_pwm_buf0_addr(u32 pwm_no, dma_addr_t addr)
+static s32 mt_set_pwm_buf0_addr(u32 pwm_no, dma_addr_t addr)
 {
 	unsigned long flags;
 
@@ -596,7 +600,7 @@ s32 mt_set_pwm_buf0_addr(u32 pwm_no, dma_addr_t addr)
  * pwm_no: pwm1~pwm7 (0~6)
  * size: size of data
  ******************************************************/
-s32 mt_set_pwm_buf0_size(u32 pwm_no, u16 size)
+static s32 mt_set_pwm_buf0_size(u32 pwm_no, u16 size)
 {
 	unsigned long flags;
 
@@ -765,6 +769,7 @@ static s32 mt_set_pwm_thresh(u32 pwm_no, u16 thresh)
  * pwm_no: pwm1~pwm7 (0~6)
  *
  ******************************************************/
+s32 mt_get_pwm_send_wavenum(u32 pwm_no);
 s32 mt_get_pwm_send_wavenum(u32 pwm_no)
 {
 	struct pwm_device *dev = pwm_dev;

@@ -202,7 +202,7 @@ out:
 	return ret;
 }
 
-void vpu_mem_free(struct vpu_mem *m)
+static void vpu_mem_free(struct vpu_mem *m)
 {
 	kvfree((void *)m->va);
 }

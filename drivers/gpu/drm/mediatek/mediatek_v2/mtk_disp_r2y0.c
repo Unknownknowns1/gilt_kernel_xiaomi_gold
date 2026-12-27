@@ -106,6 +106,7 @@ static void mtk_r2y_config(struct mtk_ddp_comp *comp,
 			0, DISP_R2Y_RELAY_MODE);
 }
 
+int mtk_r2y_analysis(struct mtk_ddp_comp *comp);
 int mtk_r2y_analysis(struct mtk_ddp_comp *comp)
 {
 	return 0;

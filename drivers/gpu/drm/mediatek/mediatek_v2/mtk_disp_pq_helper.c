@@ -473,7 +473,7 @@ static int mtk_drm_ioctl_get_pixel_type_by_fence(struct drm_crtc *crtc, void *da
 	return ret;
 }
 
-int disp_pq_proxy_virtual_type_impl(struct drm_crtc *crtc, struct drm_device *dev,
+static int disp_pq_proxy_virtual_type_impl(struct drm_crtc *crtc, struct drm_device *dev,
 		unsigned int cmd, char *kdata, struct drm_file *file_priv)
 {
 	struct mtk_ddp_comp *comp;
@@ -521,6 +521,7 @@ int disp_pq_proxy_virtual_type_impl(struct drm_crtc *crtc, struct drm_device *de
 	return ret;
 }
 
+bool disp_pq_is_cmd_need_pm(enum mtk_pq_frame_cfg_cmd cmd);
 bool disp_pq_is_cmd_need_pm(enum mtk_pq_frame_cfg_cmd cmd)
 {
 	bool ret = true;
@@ -632,7 +633,7 @@ err:
 	return ret;
 }
 
-bool is_pq_frame_cfg_need_wait_done(struct mtk_drm_pq_param *requests, unsigned int cmds_len)
+static bool is_pq_frame_cfg_need_wait_done(struct mtk_drm_pq_param *requests, unsigned int cmds_len)
 {
 	bool ret = false;
 	int index;

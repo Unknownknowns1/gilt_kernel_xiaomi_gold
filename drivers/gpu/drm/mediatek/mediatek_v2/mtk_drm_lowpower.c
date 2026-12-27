@@ -57,6 +57,7 @@ unsigned int use_wrot_sram(void)
 	return is_wrot_sram;
 }
 
+void mtk_drm_update_rdma_golden_setting(struct cmdq_pkt *cmdq_handle, struct drm_crtc *crtc);
 void mtk_drm_update_rdma_golden_setting(struct cmdq_pkt *cmdq_handle,
 	struct drm_crtc *crtc)
 {
@@ -166,6 +167,7 @@ static int32_t _release_wrot_resource(enum CMDQ_EVENT_ENUM resourceEvent)
 	return 0;
 }
 
+void mtk_drm_register_share_sram_callback(struct drm_crtc *crtc);
 void mtk_drm_register_share_sram_callback(struct drm_crtc *crtc)
 {
 	if (!register_share_sram) {
@@ -178,6 +180,7 @@ void mtk_drm_register_share_sram_callback(struct drm_crtc *crtc)
 	}
 }
 
+void mtk_drm_unregister_share_sram_callback(struct drm_crtc *crtc);
 void mtk_drm_unregister_share_sram_callback(struct drm_crtc *crtc)
 {
 	if (register_share_sram) {
@@ -609,7 +612,7 @@ void mtk_drm_idlemgr_async_perf_detail_control(bool enable, struct drm_crtc *crt
 		__func__, drm_crtc_index(crtc), atomic_read(&perf->detail));
 }
 
-void mtk_drm_idlemgr_perf_dump_func(struct drm_crtc *crtc, bool lock)
+static void mtk_drm_idlemgr_perf_dump_func(struct drm_crtc *crtc, bool lock)
 {
 	struct mtk_drm_crtc *mtk_crtc = NULL;
 	struct mtk_drm_idlemgr *idlemgr = NULL;
@@ -751,7 +754,7 @@ static void mtk_drm_idlemgr_perf_update(struct drm_crtc *crtc,
 
 #define MTK_IDLE_PERF_DETAIL_DEBUG
 #define MTK_IDLE_PERF_DETAIL_LENGTH  1024
-void mtk_drm_idlemgr_perf_detail_check(bool detail, struct drm_crtc *crtc,
+static void mtk_drm_idlemgr_perf_detail_check(bool detail, struct drm_crtc *crtc,
 	char *next_event, int next_id, char *perf_string, bool kick)
 {
 #ifdef MTK_IDLE_PERF_DETAIL_DEBUG
@@ -1255,7 +1258,7 @@ void mtk_drm_idlemgr_async_complete(struct drm_crtc *crtc, unsigned int user_id,
 	}
 }
 
-void mtk_drm_idle_async_cb(struct cmdq_cb_data data)
+static void mtk_drm_idle_async_cb(struct cmdq_cb_data data)
 {
 	struct mtk_drm_async_cb_data *cb_data = data.data;
 	struct drm_crtc *crtc = NULL;
@@ -1269,7 +1272,7 @@ void mtk_drm_idle_async_cb(struct cmdq_cb_data data)
 	mtk_drm_idlemgr_async_put(crtc, cb_data->user_id);
 }
 
-int mtk_drm_idle_async_flush_func(struct drm_crtc *crtc,
+static int mtk_drm_idle_async_flush_func(struct drm_crtc *crtc,
 	unsigned int user_id, struct cmdq_pkt *cmdq_handle,
 	bool free_handle, cmdq_async_flush_cb cb)
 {
@@ -2677,7 +2680,7 @@ bool mtk_drm_idlemgr_wb_is_using(struct mtk_drm_crtc *mtk_crtc)
 	return false;
 }
 
-void mtk_drm_idlemgr_wb_capture(struct mtk_drm_crtc *mtk_crtc, struct cmdq_pkt *cmdq_handle,
+static void mtk_drm_idlemgr_wb_capture(struct mtk_drm_crtc *mtk_crtc, struct cmdq_pkt *cmdq_handle,
 		struct mtk_ddp_comp **wdma, struct mtk_ddp_comp **wdma_dual)
 {
 	const struct mtk_addon_scenario_data *addon_data;
@@ -2868,7 +2871,7 @@ void mtk_drm_idlemgr_wb_capture(struct mtk_drm_crtc *mtk_crtc, struct cmdq_pkt *
 }
 
 
-void mtk_drm_idlemgr_wb_reconfig(struct mtk_drm_crtc *mtk_crtc, struct cmdq_pkt *cmdq_handle,
+static void mtk_drm_idlemgr_wb_reconfig(struct mtk_drm_crtc *mtk_crtc, struct cmdq_pkt *cmdq_handle,
 		struct mtk_ddp_comp **ovl, struct mtk_ddp_comp **ovl_dual)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;

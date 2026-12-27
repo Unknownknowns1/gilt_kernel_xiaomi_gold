@@ -100,6 +100,7 @@ struct bthost_info{
 };
 struct bthost_info bthost_info_table[BTHOST_INFO_MAX];
 
+void bthost_debug_init(void);
 void bthost_debug_init(void)
 {
 	uint32_t i = 0;
@@ -126,6 +127,7 @@ void bthost_debug_print(void)
 	}
 }
 
+void bthost_debug_save(uint32_t id, uint32_t value, char* desc);
 void bthost_debug_save(uint32_t id, uint32_t value, char* desc)
 {
 	uint32_t i = 0;
@@ -397,6 +399,7 @@ static VOID BT_event_cb(VOID)
 	ftrace_print("%s wake_up triggered", __func__);
 }
 
+unsigned int BT_poll(struct file *filp, poll_table *wait);
 unsigned int BT_poll(struct file *filp, poll_table *wait)
 {
 	UINT32 mask = 0;
@@ -474,6 +477,7 @@ ssize_t send_hci_frame(const PUINT8 buff, size_t count)
 	return retval;
 }
 
+ssize_t BT_write_iter(struct kiocb *iocb, struct iov_iter *from);
 ssize_t BT_write_iter(struct kiocb *iocb, struct iov_iter *from)
 {
 	INT32 retval = 0;
@@ -511,6 +515,7 @@ OUT:
 	return retval;
 }
 
+ssize_t BT_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos);
 ssize_t BT_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
 	INT32 retval = 0;
@@ -547,6 +552,7 @@ OUT:
 	return retval;
 }
 
+ssize_t BT_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos);
 ssize_t BT_read(struct file *filp, char __user *buf, size_t count, loff_t *f_pos)
 {
 	INT32 retval = 0;
@@ -655,6 +661,7 @@ OUT:
 }
 
 /* int BT_ioctl(struct inode *inode, struct file *filp, unsigned int cmd, unsigned long arg) */
+long BT_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long BT_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	INT32 retval = 0;
@@ -716,6 +723,7 @@ long BT_unlocked_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	return retval;
 }
 
+long BT_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long BT_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	return BT_unlocked_ioctl(filp, cmd, arg);
@@ -1014,6 +1022,7 @@ int mtk_wcn_stpbt_drv_init(void)
 }
 EXPORT_SYMBOL(mtk_wcn_stpbt_drv_init);
 
+void mtk_wcn_stpbt_drv_exit(void);
 void mtk_wcn_stpbt_drv_exit(void)
 {
 	return BT_exit();

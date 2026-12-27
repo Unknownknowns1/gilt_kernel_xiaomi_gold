@@ -262,7 +262,7 @@ not_support:
 }
 EXPORT_SYMBOL_GPL(mml_drm_query_hw_support);
 
-enum mml_mode mml_drm_query_frame(struct mml_drm_ctx *dctx, struct mml_frame_info *info,
+static enum mml_mode mml_drm_query_frame(struct mml_drm_ctx *dctx, struct mml_frame_info *info,
 	struct mml_frame_info_cache *info_cache)
 {
 	u8 i;

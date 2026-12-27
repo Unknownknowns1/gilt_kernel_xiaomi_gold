@@ -901,6 +901,7 @@ for (i = start; i <= end; i += 0x10) {                                     \
 }                                                                          \
 }
 
+signed int rsc_enque_cb(struct frame *frames, void *req);
 signed int rsc_enque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
@@ -956,6 +957,7 @@ signed int rsc_enque_cb(struct frame *frames, void *req)
 	return 0;
 }
 
+signed int rsc_deque_cb(struct frame *frames, void *req);
 signed int rsc_deque_cb(struct frame *frames, void *req)
 {
 	unsigned int f, fcnt;
@@ -1070,6 +1072,7 @@ static void mmu_release(struct tee_mmu *mmu)
 	}
 }
 
+void rsc_cmdq_cb_destroy(struct cmdq_cb_data data);
 void rsc_cmdq_cb_destroy(struct cmdq_cb_data data)
 {
 	if (data.data) {
@@ -1091,6 +1094,7 @@ void rsc_cmdq_cb_destroy(struct cmdq_cb_data data)
 
 unsigned long FD_OFFSET_ADDR[NUM_BASEADDR];
 #endif
+signed int CmdqRSCHW(struct frame *frame);
 signed int CmdqRSCHW(struct frame *frame)
 {
 	struct RSC_Config *pRscConfig = NULL;
@@ -1385,6 +1389,7 @@ signed int CmdqRSCHW(struct frame *frame)
 	return 0;
 }
 
+signed int rsc_feedback(struct frame *frame);
 signed int rsc_feedback(struct frame *frame)
 {
 	struct RSC_Config *pRscConfig;
@@ -1405,6 +1410,7 @@ static const struct engine_ops rsc_ops = {
 
 #if CHECK_SERVICE_IF_0 // old cmdq command no more use in this version
 #if defined(RSC_PMQOS_EN) && defined(CONFIG_MTK_QOS_SUPPORT)
+void cmdq_pm_qos_start(struct TaskStruct *task, struct TaskStruct *task_list[], u32 size);
 void cmdq_pm_qos_start(struct TaskStruct *task, struct TaskStruct *task_list[],
 								u32 size)
 {
@@ -1415,6 +1421,7 @@ void cmdq_pm_qos_start(struct TaskStruct *task, struct TaskStruct *task_list[],
 	LOG_DBG("+ PMQOS Bandwidth : %d MB/sec\n", dma_bandwidth);
 }
 
+void cmdq_pm_qos_stop(struct TaskStruct *task, struct TaskStruct *task_list[], u32 size);
 void cmdq_pm_qos_stop(struct TaskStruct *task, struct TaskStruct *task_list[],
 								u32 size)
 {
@@ -2618,6 +2625,7 @@ static int compat_put_RSC_deque_req_data(
 	return ret;
 }
 
+signed int RSC_Enque_Func_32B(unsigned long Param, struct RSC_USER_INFO_STRUCT *pUserInfo);
 signed int RSC_Enque_Func_32B(unsigned long Param, struct RSC_USER_INFO_STRUCT *pUserInfo)
 {
 	signed int ret = 0;
@@ -2680,6 +2688,7 @@ signed int RSC_Enque_Func_32B(unsigned long Param, struct RSC_USER_INFO_STRUCT *
 	return ret;
 }
 
+signed int RSC_Deque_Func_32B(unsigned long Param);
 signed int RSC_Deque_Func_32B(unsigned long Param)
 {
 	signed int ret = 0;
@@ -3526,6 +3535,7 @@ static int rsc_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
+int RSC_pm_suspend(struct device *device);
 int RSC_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -3537,6 +3547,7 @@ int RSC_pm_suspend(struct device *device)
 	return RSC_suspend(pdev, PMSG_SUSPEND);
 }
 
+int RSC_pm_resume(struct device *device);
 int RSC_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -3551,6 +3562,7 @@ int RSC_pm_resume(struct device *device)
 /*extern void mt_irq_set_sens(unsigned int irq, unsigned int sens);*/
 /*extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity);*/
 #endif
+int RSC_pm_restore_noirq(struct device *device);
 int RSC_pm_restore_noirq(struct device *device)
 {
 	pr_debug("calling %s()\n", __func__);
@@ -3891,6 +3903,7 @@ static const struct file_operations rsc_reg_proc_fops __maybe_unused = {
  ******************************************************************************/
 
 #if CHECK_SERVICE_IF_0
+int32_t RSC_ClockOnCallback(uint64_t engineFlag);
 int32_t RSC_ClockOnCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("RSC_ClockOnCallback"); */
@@ -3900,6 +3913,7 @@ int32_t RSC_ClockOnCallback(uint64_t engineFlag)
 	return 0;
 }
 
+int32_t RSC_DumpCallback(uint64_t engineFlag, int level);
 int32_t RSC_DumpCallback(uint64_t engineFlag, int level)
 {
 	LOG_DBG("%s", __func__);
@@ -3910,6 +3924,7 @@ int32_t RSC_DumpCallback(uint64_t engineFlag, int level)
 	return 0;
 }
 
+int32_t RSC_ResetCallback(uint64_t engineFlag);
 int32_t RSC_ResetCallback(uint64_t engineFlag)
 {
 	LOG_DBG("%s", __func__);
@@ -3918,6 +3933,7 @@ int32_t RSC_ResetCallback(uint64_t engineFlag)
 	return 0;
 }
 
+int32_t RSC_ClockOffCallback(uint64_t engineFlag);
 int32_t RSC_ClockOffCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("RSC_ClockOffCallback"); */

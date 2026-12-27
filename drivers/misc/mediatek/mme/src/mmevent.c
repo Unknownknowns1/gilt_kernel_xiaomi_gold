@@ -99,7 +99,7 @@ EXPORT_SYMBOL(mmevent_log);
 
 DECLARE_HASHTABLE(str_hash_table, STR_HASH_BITS);
 
-void add_hash_entry(unsigned long key, char *value)
+static void add_hash_entry(unsigned long key, char *value)
 {
 	struct str_hash_entry *entry;
 	char c;
@@ -125,7 +125,7 @@ void add_hash_entry(unsigned long key, char *value)
 	hash_add(str_hash_table, &entry->hnode, key);
 }
 
-char *get_hash_value(unsigned long key)
+static char *get_hash_value(unsigned long key)
 {
 	struct str_hash_entry *entry;
 	char *value = NULL;
@@ -140,7 +140,7 @@ char *get_hash_value(unsigned long key)
 }
 
 #define MAX_INVALID_ENTRIES 128
-char *hash_table_to_char_array(unsigned int *p_buffer_size)
+static char *hash_table_to_char_array(unsigned int *p_buffer_size)
 {
 	struct str_hash_entry *entry;
 	unsigned int bkt;
@@ -942,6 +942,7 @@ static ssize_t mmevent_dbgfs_buffer_read(struct file *file, char __user *buf,
 	return total_copy;
 }
 
+void mmevent_mrdump_buffer(unsigned long *vaddr, unsigned long *size);
 void mmevent_mrdump_buffer(unsigned long *vaddr, unsigned long *size)
 {
 	unsigned int copy_size = 0;

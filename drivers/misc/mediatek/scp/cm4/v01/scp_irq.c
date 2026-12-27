@@ -48,6 +48,7 @@ static struct situation_context *situ_context_alloc_object(void)
 	return obj;
 }
 
+int situ_register_control(void);
 int situ_register_control(void)
 {
 	char wake_lock_name[20] = {0};

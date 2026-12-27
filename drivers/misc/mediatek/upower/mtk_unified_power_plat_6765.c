@@ -221,7 +221,7 @@ int cpu_cluster_mapping(unsigned int cpu)
 	return bank;
 }
 
-unsigned int cpufreq_get_cpu_level_upower(void)
+static unsigned int cpufreq_get_cpu_level_upower(void)
 {
 	int ret, val, efuse_ly, val_ly, fabinfo2;
 	struct nvmem_device *nvmem_dev;

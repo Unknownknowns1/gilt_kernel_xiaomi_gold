@@ -98,6 +98,7 @@ static kgid_t gid = KGIDT_INIT(1000);
 	return len;
 }
 
+int _mtk_cl_sd_rst_read(struct seq_file *m, void *v);
 int _mtk_cl_sd_rst_read(struct seq_file *m, void *v)
 {
 	return 0;

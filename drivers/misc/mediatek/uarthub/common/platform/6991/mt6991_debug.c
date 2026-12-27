@@ -1773,6 +1773,7 @@ int uarthub_trigger_dvt_ut_testing_mt6991(int type)
 	return 0;
 }
 
+int uarthub_start_sample_baud_rate_mt6991(int dev_index);
 int uarthub_start_sample_baud_rate_mt6991(int dev_index)
 {
 	if (dev_index < 0 || dev_index > UARTHUB_MAX_NUM_DEV_HOST) {
@@ -1788,6 +1789,7 @@ int uarthub_start_sample_baud_rate_mt6991(int dev_index)
 	return 0;
 }
 
+int uarthub_stop_sample_baud_rate_mt6991(void);
 int uarthub_stop_sample_baud_rate_mt6991(void)
 {
 	int cg_en = 0;
@@ -1850,6 +1852,7 @@ int uarthub_record_check_data_mode_sta_to_buffer(
 	return len;
 }
 
+int uarthub_record_intfhub_fsm_sta_to_buffer( unsigned char *dmp_info_buf, int len, int fsm_dbg_sta);
 int uarthub_record_intfhub_fsm_sta_to_buffer(
 	unsigned char *dmp_info_buf, int len, int fsm_dbg_sta)
 {

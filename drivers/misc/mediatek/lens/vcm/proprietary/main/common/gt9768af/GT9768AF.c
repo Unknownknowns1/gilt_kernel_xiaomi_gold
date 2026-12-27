@@ -245,6 +245,7 @@ int GT9768AF_Release(struct inode *a_pstInode, struct file *a_pstFile)
 	return Ret;
 }
 
+int GT9768AF_PowerDown(struct i2c_client *pstAF_I2Cclient, int *pAF_Opened);
 int GT9768AF_PowerDown(struct i2c_client *pstAF_I2Cclient,
 			int *pAF_Opened)
 {
@@ -273,6 +274,7 @@ int GT9768AF_SetI2Cclient(struct i2c_client *pstAF_I2Cclient,
 	return 1;
 }
 
+int GT9768AF_GetFileName_Main(unsigned char *pFileName);
 int GT9768AF_GetFileName_Main(unsigned char *pFileName)
 {
 	#if SUPPORT_GETTING_LENS_FOLDER_NAME

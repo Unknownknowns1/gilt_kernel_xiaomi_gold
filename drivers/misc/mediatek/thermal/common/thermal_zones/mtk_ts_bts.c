@@ -1098,7 +1098,7 @@ struct file *file, const char __user *buffer, size_t count, loff_t *data)
 	return -EINVAL;
 }
 
-void mtkts_bts_prepare_table(int table_num)
+static void mtkts_bts_prepare_table(int table_num)
 {
 
 	switch (table_num) {

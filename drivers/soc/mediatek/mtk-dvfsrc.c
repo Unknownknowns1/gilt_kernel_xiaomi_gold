@@ -168,6 +168,7 @@ static inline struct device_node *dvfsrc_parse_required_emi_opp(struct device_no
 	return required_np;
 }
 
+u32 dvfsrc_get_required_opp_emi_bw(struct device_node *np, int index);
 u32 dvfsrc_get_required_opp_emi_bw(struct device_node *np, int index)
 {
 	struct device_node *required_np;

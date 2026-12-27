@@ -746,7 +746,7 @@ inline void mtk_cec_rx_notify_data_taken(struct mtk_cec *cec)
 		CEC2_RX_BUF_RISC_ACK, CEC2_RX_BUF_RISC_ACK);
 }
 
-void mtk_cec_tx_work_handle(struct work_struct *data)
+static void mtk_cec_tx_work_handle(struct work_struct *data)
 {
 	struct mtk_cec *cec = mtk_global_cec;
 
@@ -774,7 +774,7 @@ void mtk_cec_tx_work_handle(struct work_struct *data)
 	}
 }
 
-void mtk_cec_rx_work_handle(struct work_struct *data)
+static void mtk_cec_rx_work_handle(struct work_struct *data)
 {
 	struct mtk_cec *cec = mtk_global_cec;
 	struct cec_frame *received_msg = &cec->received;

@@ -289,6 +289,7 @@ CMB_PIN_CTRL gCmbPinCtrl[3] = {
 
 #if CFG_FUNC_BT_SUPPORT
 
+INT32 _osal_inline_ wmt_func_bt_ctrl(ENUM_FUNC_STATE funcState);
 INT32 _osal_inline_ wmt_func_bt_ctrl(ENUM_FUNC_STATE funcState)
 {
 	/*only need to send turn BT subsystem wmt command */
@@ -357,6 +358,7 @@ INT32 wmt_func_bt_off(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf)
 #endif
 #if CFG_FUNC_ANT_SUPPORT
 
+INT32 _osal_inline_ wmt_func_ant_ctrl(ENUM_FUNC_STATE funcState);
 INT32 _osal_inline_ wmt_func_ant_ctrl(ENUM_FUNC_STATE funcState)
 {
 	/*only need to send turn BT subsystem wmt command */
@@ -379,6 +381,7 @@ INT32 wmt_func_ant_off(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf)
 
 #if CFG_FUNC_GPS_SUPPORT
 
+INT32 _osal_inline_ wmt_func_gps_ctrl(ENUM_FUNC_STATE funcState);
 INT32 _osal_inline_ wmt_func_gps_ctrl(ENUM_FUNC_STATE funcState)
 {
 	/*send turn GPS subsystem wmt command */
@@ -387,6 +390,7 @@ INT32 _osal_inline_ wmt_func_gps_ctrl(ENUM_FUNC_STATE funcState)
 				       funcState) ? MTK_WCN_BOOL_TRUE : MTK_WCN_BOOL_FALSE);
 }
 
+INT32 wmt_func_gps_pre_ctrl(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf, ENUM_FUNC_STATE funcStatus);
 INT32 wmt_func_gps_pre_ctrl(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf, ENUM_FUNC_STATE funcStatus)
 {
 	UINT32 i = 0;
@@ -503,11 +507,13 @@ INT32 wmt_func_gps_pre_ctrl(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf, ENUM_FUNC_S
 
 }
 
+INT32 wmt_func_gps_pre_on(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf);
 INT32 wmt_func_gps_pre_on(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf)
 {
 	return wmt_func_gps_pre_ctrl(pOps, pConf, FUNC_ON);
 }
 
+INT32 wmt_func_gps_pre_off(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf);
 INT32 wmt_func_gps_pre_off(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf)
 {
 
@@ -603,6 +609,7 @@ INT32 wmt_func_gps_off(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf)
 #endif
 
 #if CFG_FUNC_GPSL5_SUPPORT
+INT32 _osal_inline_ wmt_func_gpsl5_ctrl(ENUM_FUNC_STATE funcState);
 INT32 _osal_inline_ wmt_func_gpsl5_ctrl(ENUM_FUNC_STATE funcState)
 {
 	/*send turn GPS subsystem wmt command */
@@ -705,6 +712,7 @@ INT32 wmt_func_gpsl5_off(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf)
 
 #if CFG_FUNC_FM_SUPPORT
 
+INT32 _osal_inline_ wmt_func_fm_ctrl(ENUM_FUNC_STATE funcState);
 INT32 _osal_inline_ wmt_func_fm_ctrl(ENUM_FUNC_STATE funcState)
 {
 	/*only need to send turn FM subsystem wmt command */
@@ -770,6 +778,7 @@ INT32 wmt_func_fm_off(P_WMT_IC_OPS pOps, P_WMT_GEN_CONF pConf)
 
 #if CFG_FUNC_WIFI_SUPPORT
 
+INT32 wmt_func_wifi_ctrl(ENUM_FUNC_STATE funcState);
 INT32 wmt_func_wifi_ctrl(ENUM_FUNC_STATE funcState)
 {
 	INT32 iRet = 0;

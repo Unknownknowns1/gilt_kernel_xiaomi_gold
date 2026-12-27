@@ -67,7 +67,7 @@ static int mt6338_check_id(struct mt6338_pmic_info *mpi)
 	return 0;
 }
 
-void mt6338_Keyunlock(struct mt6338_pmic_info *mpi)
+static void mt6338_Keyunlock(struct mt6338_pmic_info *mpi)
 {
 	regmap_write(mpi->regmap, MT6338_TOP_DIG_WPK, 0x38);
 	regmap_write(mpi->regmap, MT6338_TOP_DIG_WPK_H, 0x63);
@@ -77,6 +77,7 @@ void mt6338_Keyunlock(struct mt6338_pmic_info *mpi)
 	regmap_write(mpi->regmap, MT6338_TOP2_ELR3, 0x2a);
 }
 
+void mt6338_Keylock(struct mt6338_pmic_info *mpi);
 void mt6338_Keylock(struct mt6338_pmic_info *mpi)
 {
 	regmap_write(mpi->regmap, MT6338_TOP_DIG_WPK, 0x0);
@@ -88,7 +89,7 @@ void mt6338_Keylock(struct mt6338_pmic_info *mpi)
 	regmap_write(mpi->regmap, MT6338_HK_TOP_WKEY_L, 0x0);
 	regmap_write(mpi->regmap, MT6338_HK_TOP_WKEY_H, 0x0);
 }
-void mt6338_LP_Setting(struct mt6338_pmic_info *mpi)
+static void mt6338_LP_Setting(struct mt6338_pmic_info *mpi)
 {
 #ifdef LP_SETTING
 	/*---Turn ON hardware clock DCM mode to save more power---*/
@@ -127,7 +128,7 @@ void mt6338_LP_Setting(struct mt6338_pmic_info *mpi)
 #endif
 }
 
-void mt6338_Suspend_Setting(struct mt6338_pmic_info *mpi)
+static void mt6338_Suspend_Setting(struct mt6338_pmic_info *mpi)
 {
 	regmap_write(mpi->regmap, MT6338_MTC_CTL0, 0x10);
 	regmap_write(mpi->regmap, MT6338_MTC_CTL0, 0x11);
@@ -144,7 +145,7 @@ void mt6338_Suspend_Setting(struct mt6338_pmic_info *mpi)
 	regmap_write(mpi->regmap, MT6338_DA_INTF_STTING1, 0x76);
 }
 
-void mt6338_InitSetting(struct mt6338_pmic_info *mpi)
+static void mt6338_InitSetting(struct mt6338_pmic_info *mpi)
 {
 
 	regmap_write(mpi->regmap, MT6338_TOP_CON, 0x7);

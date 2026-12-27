@@ -176,7 +176,7 @@ wl_disable:
 	return ret;
 }
 
-int check_curve_adj_support(struct device_node *dvfs_node)
+static int check_curve_adj_support(struct device_node *dvfs_node)
 {
 	struct device_node *curve_adj_node;
 
@@ -215,7 +215,7 @@ struct em_base_info *mtk_get_em_base_info(void)
 }
 EXPORT_SYMBOL(mtk_get_em_base_info);
 
-unsigned int get_nr_cpus(void)
+static unsigned int get_nr_cpus(void)
 {
 	unsigned int cpu_idx = 0, nr_cpus = 0;
 
@@ -225,7 +225,7 @@ unsigned int get_nr_cpus(void)
 	return nr_cpus;
 }
 
-unsigned int *get_cpu_cluster_id_array(void)
+static unsigned int *get_cpu_cluster_id_array(void)
 {
 	unsigned int cpu_idx = 0;
 	unsigned int *cpu_cluster_id;
@@ -238,7 +238,7 @@ unsigned int *get_cpu_cluster_id_array(void)
 	return cpu_cluster_id;
 }
 
-cpumask_t **get_cpu_cluster_mask_array(void)
+static cpumask_t **get_cpu_cluster_mask_array(void)
 {
 	unsigned int cpu_idx = 0;
 	cpumask_t **cpu_cluster_mask;

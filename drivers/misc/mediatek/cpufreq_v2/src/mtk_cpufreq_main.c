@@ -131,7 +131,7 @@ int _search_available_freq_idx(struct mt_cpu_dvfs *p, unsigned int target_khz,
 	return new_opp_idx;
 }
 
-int get_cur_volt_wrapper(struct mt_cpu_dvfs *p, struct buck_ctrl_t *volt_p)
+static int get_cur_volt_wrapper(struct mt_cpu_dvfs *p, struct buck_ctrl_t *volt_p)
 {
 	unsigned int volt;
 

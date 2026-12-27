@@ -250,6 +250,7 @@ exit:
 #endif
 
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_DEBUG_SUPPORT)
+ssize_t vcp_A_log_read(char __user *data, size_t len);
 ssize_t vcp_A_log_read(char __user *data, size_t len)
 {
 	unsigned int w_pos, r_pos, datalen;
@@ -397,6 +398,7 @@ error:
 	return datalen;
 }
 
+unsigned int vcp_A_log_poll(void);
 unsigned int vcp_A_log_poll(void)
 {
 	if (VCP_A_buf_info->r_pos != VCP_A_buf_info->w_pos) {
@@ -998,6 +1000,7 @@ const struct file_operations vcp_A_log_file_ops = {
  * NOTE: this function may be blocked
  * @param vcp_core_id:  fill vcp id to get last log
  */
+void vcp_crash_log_move_to_buf(enum vcp_core_id vcp_id);
 void vcp_crash_log_move_to_buf(enum vcp_core_id vcp_id)
 {
 	int pos;
