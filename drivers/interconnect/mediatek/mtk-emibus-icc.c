@@ -339,4 +339,5 @@ static void __exit mtk_emi_icc_exit(void)
 module_exit(mtk_emi_icc_exit);
 
 MODULE_AUTHOR("Arvin <arvin.wang@mediatek.com>");
+MODULE_DESCRIPTION("MediaTek mtk-emibus-icc driver");
 MODULE_LICENSE("GPL");

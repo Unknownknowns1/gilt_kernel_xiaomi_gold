@@ -88,6 +88,7 @@ int set_rps_map(struct netdev_rx_queue *queue, unsigned long rps_value)
 #endif
 }
 EXPORT_SYMBOL(set_rps_map);
+MODULE_DESCRIPTION("MediaTek rps_perf driver");
 MODULE_LICENSE("GPL");
 
 

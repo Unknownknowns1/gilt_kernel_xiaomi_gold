@@ -1122,4 +1122,5 @@ static __init int cmdq_bdg_init(void)
 }
 arch_initcall(cmdq_bdg_init);
 
+MODULE_DESCRIPTION("MediaTek cmdq-bdg-mailbox driver");
 MODULE_LICENSE("GPL v2");

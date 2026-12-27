@@ -265,4 +265,5 @@ int  lpm_dbg_common_fs_init(void)
 	return 0;
 }
 EXPORT_SYMBOL(lpm_dbg_common_fs_init);
+MODULE_DESCRIPTION("MediaTek mtk-lpm-dbg-common-v1-legacy driver");
 MODULE_LICENSE("GPL");

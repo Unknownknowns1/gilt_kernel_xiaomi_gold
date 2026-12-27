@@ -1515,4 +1515,5 @@ void cm_mgr_common_exit(void)
 		pr_info("[CM_MGR] FAILED TO UNREGISTER FB SUB-CLIENT (%d)\n", ret);
 }
 EXPORT_SYMBOL_GPL(cm_mgr_common_exit);
+MODULE_DESCRIPTION("MediaTek mtk_cm_mgr driver");
 MODULE_LICENSE("GPL");

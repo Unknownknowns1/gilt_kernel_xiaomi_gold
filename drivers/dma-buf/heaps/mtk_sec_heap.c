@@ -2326,4 +2326,6 @@ MODULE_SOFTDEP("pre: apusys");
 module_init(mtk_sec_heap_init);
 module_exit(mtk_sec_heap_exit);
 MODULE_IMPORT_NS("DMA_BUF");
+MODULE_IMPORT_NS("DMA_BUF_HEAP");
+MODULE_DESCRIPTION("MediaTek mtk_sec_heap driver");
 MODULE_LICENSE("GPL v2");

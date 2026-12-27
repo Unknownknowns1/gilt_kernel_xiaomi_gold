@@ -36,5 +36,6 @@ static struct usb_function *via_modem_alloc(struct usb_function_instance *fi)
 }
 
 DECLARE_USB_FUNCTION_INIT(via_modem, via_modem_alloc_inst, via_modem_alloc);
+MODULE_DESCRIPTION("MediaTek c2k_usb_f_via_modem driver");
 MODULE_LICENSE("GPL");
 

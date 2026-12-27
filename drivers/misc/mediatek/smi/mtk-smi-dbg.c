@@ -2336,6 +2336,7 @@ MODULE_PARM_DESC(smi_force_dump, "smi force skip dump ops");
 #endif
 
 module_init(mtk_smi_dbg_init);
+MODULE_DESCRIPTION("MediaTek mtk-smi-dbg driver");
 MODULE_LICENSE("GPL v2");
 
 /*

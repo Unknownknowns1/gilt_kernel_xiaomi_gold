@@ -45,4 +45,5 @@ static void __exit scpsys_disable_unused_exit(void)
 
 late_initcall_sync(scpsys_disable_unused_init);
 module_exit(scpsys_disable_unused_exit);
+MODULE_DESCRIPTION("MediaTek mtk-pm-domain-disable-unused driver");
 MODULE_LICENSE("GPL");

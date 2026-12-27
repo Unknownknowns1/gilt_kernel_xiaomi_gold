@@ -386,4 +386,5 @@ static struct platform_driver mt6853_scpsys_drv = {
 };
 
 module_platform_driver(mt6853_scpsys_drv);
+MODULE_DESCRIPTION("MediaTek mtk-scpsys-mt6853 driver");
 MODULE_LICENSE("GPL");

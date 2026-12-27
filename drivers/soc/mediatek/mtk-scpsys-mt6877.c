@@ -315,4 +315,5 @@ subsys_initcall(mt6877_scpsys_drv_init);
 #else
 module_platform_driver(mt6877_scpsys_drv);
 #endif
+MODULE_DESCRIPTION("MediaTek mtk-scpsys-mt6877 driver");
 MODULE_LICENSE("GPL");

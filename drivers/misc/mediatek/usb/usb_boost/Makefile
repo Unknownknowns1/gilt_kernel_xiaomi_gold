@@ -18,13 +18,11 @@ else
 obj-$(CONFIG_MTK_USB_BOOST) += usb_boost_common.o usb_boost_plat.o
 endif
 else
-ifeq ($(CONFIG_USB_MTK_HDRC), m)
-obj-$(CONFIG_MTK_USB_BOOST) += musb_boost.o
-
-musb_boost-y := musb_boost_common.o usb_boost_plat.o
-else
 obj-$(CONFIG_MTK_USB_BOOST) += usb_boost.o
 
 usb_boost-y := usb_boost_common.o usb_boost_plat.o
-endif
+
+obj-$(CONFIG_MTK_USB_BOOST) += musb_boost.o
+
+musb_boost-y := musb_boost_common.o musb_boost_plat.o
 endif

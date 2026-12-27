@@ -237,4 +237,5 @@ static struct platform_driver clk_mt6833_i2c_drv = {
 };
 
 module_platform_driver(clk_mt6833_i2c_drv);
+MODULE_DESCRIPTION("MediaTek clk-mt6833-i2c driver");
 MODULE_LICENSE("GPL");

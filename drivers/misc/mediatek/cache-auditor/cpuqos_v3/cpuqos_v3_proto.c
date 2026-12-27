@@ -53,6 +53,7 @@ static void __iomem *l3ctl_sram_base_addr;
 
 #define TAG "cpuqos"
 
+MODULE_DESCRIPTION("MediaTek cpuqos_v3 driver");
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Jing-Ting Wu");
 

@@ -460,4 +460,5 @@ static void __exit clkdbg_mt6833_exit(void)
 
 subsys_initcall(clkdbg_mt6833_init);
 module_exit(clkdbg_mt6833_exit);
+MODULE_DESCRIPTION("MediaTek clk-dbg-mt6833 driver");
 MODULE_LICENSE("GPL");

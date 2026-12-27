@@ -1178,4 +1178,5 @@ static struct platform_driver mt6991_scpsys_mmpc_drv = {
 };
 
 module_platform_driver(mt6991_scpsys_mmpc_drv);
+MODULE_DESCRIPTION("MediaTek mtk-scpsys-mt6991-mmpc driver");
 MODULE_LICENSE("GPL");

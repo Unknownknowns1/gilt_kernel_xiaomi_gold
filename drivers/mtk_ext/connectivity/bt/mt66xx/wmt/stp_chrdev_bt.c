@@ -12,6 +12,7 @@
 #include <linux/fb.h>
 #include <linux/suspend.h>
 
+MODULE_DESCRIPTION("MediaTek BT connac1x driver");
 MODULE_LICENSE("Dual BSD/GPL");
 
 /*******************************************************************************

@@ -366,4 +366,5 @@ int connectivity_export_gpio_get_tristate_input(unsigned int pin)
 }
 EXPORT_SYMBOL(connectivity_export_gpio_get_tristate_input);
 
+MODULE_DESCRIPTION("MediaTek connectivity built-in adapter driver");
 MODULE_LICENSE("GPL");

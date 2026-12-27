@@ -3456,4 +3456,5 @@ fs_initcall(mtk_m4u_dbg_init);
 #else
 module_platform_driver(mtk_m4u_dbg_drv);
 #endif
+MODULE_DESCRIPTION("MediaTek iommu_debug driver");
 MODULE_LICENSE("GPL v2");

@@ -376,4 +376,5 @@ static void __exit auth_battery_exit(void)
 
 module_init(auth_battery_init);
 module_exit(auth_battery_exit);
+MODULE_DESCRIPTION("MediaTek auth_battery driver");
 MODULE_LICENSE("GPL");

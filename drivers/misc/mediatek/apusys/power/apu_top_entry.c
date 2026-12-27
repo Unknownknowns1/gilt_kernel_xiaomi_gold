@@ -52,4 +52,5 @@ EXPORT_SYMBOL(apu_power_drv_exit);
 
 module_init(apu_top_entry_init);
 module_exit(apu_top_entry_exit);
+MODULE_DESCRIPTION("MediaTek apu_top driver");
 MODULE_LICENSE("GPL");

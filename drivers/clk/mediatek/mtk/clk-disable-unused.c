@@ -111,4 +111,5 @@ static void __exit disable_unused_exit(void)
 
 late_initcall_sync(disable_unused_init);
 module_exit(disable_unused_exit);
+MODULE_DESCRIPTION("MediaTek clk-disable-unused driver");
 MODULE_LICENSE("GPL");

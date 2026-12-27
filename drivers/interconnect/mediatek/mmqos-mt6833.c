@@ -446,4 +446,5 @@ static struct platform_driver mtk_mmqos_mt6833_driver = {
 },
 };
 module_platform_driver(mtk_mmqos_mt6833_driver);
+MODULE_DESCRIPTION("MediaTek mmqos-mt6833 driver");
 MODULE_LICENSE("GPL");

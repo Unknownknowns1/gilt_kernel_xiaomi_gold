@@ -305,4 +305,5 @@ static struct platform_driver mtk_iommu_pseudo_drv = {
 };
 
 module_platform_driver(mtk_iommu_pseudo_drv);
+MODULE_DESCRIPTION("MediaTek iommu_gz driver");
 MODULE_LICENSE("GPL v2");

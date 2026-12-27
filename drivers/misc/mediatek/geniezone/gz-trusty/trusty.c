@@ -1108,5 +1108,6 @@ static void __exit trusty_driver_exit(void)
 arch_initcall(trusty_driver_init);
 module_exit(trusty_driver_exit);
 
+MODULE_DESCRIPTION("MediaTek gz_trusty_mod driver");
 MODULE_LICENSE("GPL");
 

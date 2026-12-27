@@ -2902,5 +2902,6 @@ module_param_cb(check_channel, &mmqos_check_channel_ops, NULL, 0644);
 MODULE_PARM_DESC(check_channel, "mmqos check channel bw");
 
 EXPORT_SYMBOL_GPL(mtk_mmqos_remove);
+MODULE_DESCRIPTION("MediaTek MMQoS common driver");
 MODULE_LICENSE("GPL v2");
 #endif /* MMQOS_MTK_C */

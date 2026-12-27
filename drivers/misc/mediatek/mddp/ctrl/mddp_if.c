@@ -399,4 +399,5 @@ _init_fail:
 module_init(mddp_init);
 module_exit(mddp_exit);
 
+MODULE_DESCRIPTION("MediaTek mddp driver");
 MODULE_LICENSE("GPL v2");

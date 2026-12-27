@@ -902,4 +902,5 @@ void usb_audio_boost(bool enable)
 module_param(trigger_cnt_disabled, int, 0400);
 module_param(enabled, int, 0400);
 module_param(inited, int, 0400);
+MODULE_DESCRIPTION("MediaTek musb_boost driver");
 MODULE_LICENSE("GPL v2");

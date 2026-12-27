@@ -1180,5 +1180,6 @@ static struct usb_function *rndis_alloc(struct usb_function_instance *fi)
 }
 
 DECLARE_USB_FUNCTION_INIT(mtk_rndis, rndis_alloc_inst, rndis_alloc);
+MODULE_DESCRIPTION("MediaTek mtk_usb_f_rndis driver");
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("David Brownell");

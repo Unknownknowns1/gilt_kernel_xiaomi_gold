@@ -761,4 +761,5 @@ struct generic_pm_domain *mt6991_mmup_get_power_domain(void)
 EXPORT_SYMBOL_GPL(mt6991_mmup_get_power_domain);
 
 module_platform_driver(mt6991_scpsys_spm_drv);
+MODULE_DESCRIPTION("MediaTek mtk-scpsys-mt6991-spm driver");
 MODULE_LICENSE("GPL");

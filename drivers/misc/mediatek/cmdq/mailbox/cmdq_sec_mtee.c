@@ -310,4 +310,5 @@ s32 cmdq_sec_mtee_execute_session(struct cmdq_sec_mtee_context *tee,
 	return status;
 }
 
+MODULE_DESCRIPTION("MediaTek cmdq-sec-drv driver");
 MODULE_LICENSE("GPL v2");

@@ -337,4 +337,5 @@ subsys_initcall(mt6768_scpsys_drv_init);
 #else
 module_platform_driver(mt6768_scpsys_drv);
 #endif
+MODULE_DESCRIPTION("MediaTek mtk-scpsys-mt6768 driver");
 MODULE_LICENSE("GPL");

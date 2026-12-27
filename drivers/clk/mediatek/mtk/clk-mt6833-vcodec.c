@@ -140,4 +140,5 @@ static struct platform_driver clk_mt6833_vcodec_drv = {
 };
 
 module_platform_driver(clk_mt6833_vcodec_drv);
+MODULE_DESCRIPTION("MediaTek clk-mt6833-vcodec driver");
 MODULE_LICENSE("GPL");

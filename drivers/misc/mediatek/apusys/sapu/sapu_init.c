@@ -558,4 +558,5 @@ static void sapu_exit(void)
 
 module_init(sapu_init);
 module_exit(sapu_exit);
+MODULE_DESCRIPTION("MediaTek sapu driver");
 MODULE_LICENSE("GPL v2");

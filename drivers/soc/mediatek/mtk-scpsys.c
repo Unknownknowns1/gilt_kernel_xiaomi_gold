@@ -2895,4 +2895,5 @@ static void __exit scpsys_exit(void)
 
 arch_initcall(scpsys_init);
 module_exit(scpsys_exit);
+MODULE_DESCRIPTION("MediaTek mtk-scpsys driver");
 MODULE_LICENSE("GPL");

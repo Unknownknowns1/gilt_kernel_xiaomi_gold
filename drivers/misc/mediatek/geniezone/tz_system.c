@@ -1306,4 +1306,5 @@ module_init(tz_system_init);
 module_exit(tz_system_exit);
 MODULE_SOFTDEP("pre: gz_virtio_mod.ko");
 MODULE_SOFTDEP("pre: gz_irq_mod.ko");
+MODULE_DESCRIPTION("MediaTek gz_tz_system driver");
 MODULE_LICENSE("GPL v2");

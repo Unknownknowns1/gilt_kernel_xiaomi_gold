@@ -177,4 +177,5 @@ static struct platform_driver clk_mt6833_cam_drv = {
 };
 
 module_platform_driver(clk_mt6833_cam_drv);
+MODULE_DESCRIPTION("MediaTek clk-mt6833-cam driver");
 MODULE_LICENSE("GPL");

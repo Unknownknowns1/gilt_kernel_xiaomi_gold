@@ -449,4 +449,5 @@ static void __exit pd_chk_exit(void)
 
 subsys_initcall(pd_chk_init);
 module_exit(pd_chk_exit);
+MODULE_DESCRIPTION("MediaTek pd-chk-mt6833 driver");
 MODULE_LICENSE("GPL");

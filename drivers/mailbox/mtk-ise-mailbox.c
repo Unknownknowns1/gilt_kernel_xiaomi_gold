@@ -446,4 +446,5 @@ static __init int mtk_ise_mbox_driver(void)
 }
 
 arch_initcall(mtk_ise_mbox_driver);
+MODULE_DESCRIPTION("MediaTek mtk-ise-mailbox driver");
 MODULE_LICENSE("GPL");

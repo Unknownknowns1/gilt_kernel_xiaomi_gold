@@ -172,4 +172,5 @@ static struct platform_driver clk_mt6833_audiosys_drv = {
 };
 
 module_platform_driver(clk_mt6833_audiosys_drv);
+MODULE_DESCRIPTION("MediaTek clk-mt6833-audiosys driver");
 MODULE_LICENSE("GPL");

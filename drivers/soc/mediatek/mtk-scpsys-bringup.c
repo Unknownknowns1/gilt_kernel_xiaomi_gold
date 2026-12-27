@@ -88,4 +88,5 @@ static struct platform_driver scpsys_bring_up = {
 	},
 };
 module_platform_driver(scpsys_bring_up);
+MODULE_DESCRIPTION("MediaTek mtk-scpsys-bringup driver");
 MODULE_LICENSE("GPL");

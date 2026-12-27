@@ -105,4 +105,5 @@ static struct platform_driver bring_up = {
 };
 
 module_platform_driver(bring_up);
+MODULE_DESCRIPTION("MediaTek clk-bringup driver");
 MODULE_LICENSE("GPL");

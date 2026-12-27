@@ -964,4 +964,5 @@ static void __exit hq_charger_sysfs_exit(void)
 late_initcall_sync(hq_charger_sysfs_init);
 module_exit(hq_charger_sysfs_exit);
 
+MODULE_DESCRIPTION("MediaTek hq_charger_sysfs driver");
 MODULE_LICENSE("GPL");

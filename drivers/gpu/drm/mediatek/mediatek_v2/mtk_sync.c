@@ -337,4 +337,5 @@ int mtk_sync_share_fence_create(struct sync_timeline *obj,
 }
 EXPORT_SYMBOL_GPL(mtk_sync_share_fence_create);
 
+MODULE_DESCRIPTION("MediaTek mtk_sync driver");
 MODULE_LICENSE("GPL");

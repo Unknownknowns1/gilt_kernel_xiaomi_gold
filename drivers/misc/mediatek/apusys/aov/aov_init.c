@@ -807,4 +807,5 @@ void aov_exit(void)
 
 module_init(aov_init);
 module_exit(aov_exit);
+MODULE_DESCRIPTION("MediaTek APU AOV driver");
 MODULE_LICENSE("GPL");

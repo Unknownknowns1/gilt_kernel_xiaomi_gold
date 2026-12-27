@@ -36,6 +36,7 @@
 #include "wmt_exp.h"
 #include "stp_exp.h"
 #endif
+MODULE_DESCRIPTION("MediaTek WMT Wi-Fi character device driver");
 MODULE_LICENSE("Dual BSD/GPL");
 
 #define WIFI_DRIVER_NAME "mtk_wmt_wifi_chrdev"

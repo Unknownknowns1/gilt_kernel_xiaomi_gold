@@ -162,4 +162,5 @@ static void __exit binder_prio_exit(void)
 
 module_init(binder_prio_init);
 module_exit(binder_prio_exit);
+MODULE_DESCRIPTION("MediaTek binder_prio driver");
 MODULE_LICENSE("GPL");

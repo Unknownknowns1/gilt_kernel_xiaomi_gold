@@ -1018,8 +1018,10 @@ static int _mt_cpufreq_setup_freqs_table(struct cpufreq_policy *policy,
 
 	p = id_to_cpu_dvfs(_get_cpu_dvfs_id(policy->cpu));
 
-	policy->freq_table = p->freq_tbl_for_cpufreq;
-	ret = cpufreq_frequency_table_cpuinfo(policy);
+	ret = mtk_cpufreq_frequency_table_cpuinfo(policy, p->freq_tbl_for_cpufreq);
+
+	if (!ret)
+		policy->freq_table = p->freq_tbl_for_cpufreq;
 
 #ifdef SINGLE_CLUSTER
 	cpufreq_get_cluster_cpus(&cpu_mask, _get_cpu_dvfs_id(policy->cpu));
@@ -1233,6 +1235,9 @@ static int mtk_cpufreq_get_cpu_power( struct device *dev, unsigned long *uW, uns
 int cci_is_inited;
 #endif
 int turbo_is_inited;
+int mtk_cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
+				    struct cpufreq_frequency_table *table);
+
 static int _mt_cpufreq_init(struct cpufreq_policy *policy)
 {
 	int ret = -EINVAL;
@@ -1382,11 +1387,6 @@ static unsigned int _mt_cpufreq_get(unsigned int cpu)
 	return cpu_dvfs_get_cur_freq(p);
 }
 
-static struct freq_attr *_mt_cpufreq_attr[] = {
-	&cpufreq_freq_attr_scaling_available_freqs,
-	NULL,
-};
-
 static struct cpufreq_driver _mt_cpufreq_driver = {
 #ifdef GOV_PER_POLICY
 	.flags = CPUFREQ_ASYNC_NOTIFICATION | CPUFREQ_NEED_UPDATE_LIMITS | CPUFREQ_HAVE_GOVERNOR_PER_POLICY,
@@ -1400,7 +1400,7 @@ static struct cpufreq_driver _mt_cpufreq_driver = {
 	.register_em = _mt_cpufreq_register_em,
 	.get = _mt_cpufreq_get,
 	.name = "mt-cpufreq",
-	.attr = _mt_cpufreq_attr,
+	.attr = cpufreq_generic_attr,
 };
 
 

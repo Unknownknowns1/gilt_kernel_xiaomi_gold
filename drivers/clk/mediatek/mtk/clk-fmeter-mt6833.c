@@ -419,4 +419,5 @@ static void __exit clk_fmeter_exit(void)
 
 subsys_initcall(clk_fmeter_init);
 module_exit(clk_fmeter_exit);
+MODULE_DESCRIPTION("MediaTek clk-fmeter-mt6833 driver");
 MODULE_LICENSE("GPL");

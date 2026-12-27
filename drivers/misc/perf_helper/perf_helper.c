@@ -859,6 +859,7 @@ static void __exit perf_helper_exit(void)
 	remove_triggerevent_list(&trigger_head);
 	remove_memcg_list(&memcg_list_head);
 }
+MODULE_DESCRIPTION("MediaTek perf_helper driver");
 MODULE_LICENSE("GPL");
 module_init(perf_helper_init);
 module_exit(perf_helper_exit);

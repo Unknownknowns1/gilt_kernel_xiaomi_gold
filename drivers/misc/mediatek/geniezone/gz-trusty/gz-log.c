@@ -1029,6 +1029,7 @@ static void __exit trusty_gz_log_exit(void)
 arch_initcall(trusty_gz_log_init);
 module_exit(trusty_gz_log_exit);
 /*module_platform_driver(trusty_gz_log_driver);*/
+MODULE_DESCRIPTION("MediaTek gz_log_mod driver");
 MODULE_LICENSE("GPL");
 
 

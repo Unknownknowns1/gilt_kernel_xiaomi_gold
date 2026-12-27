@@ -216,4 +216,5 @@ static void __exit cmdq_platform_exit(void)
 module_init(cmdq_platform_init);
 module_exit(cmdq_platform_exit);
 
+MODULE_DESCRIPTION("MediaTek cmdq-platform-mt6761 driver");
 MODULE_LICENSE("GPL");

@@ -296,4 +296,5 @@ static int dmabuf_page_pool_init_shrinker(void)
 	return 0;
 }
 module_init(dmabuf_page_pool_init_shrinker);
+MODULE_DESCRIPTION("MediaTek page_pool driver");
 MODULE_LICENSE("GPL v2");

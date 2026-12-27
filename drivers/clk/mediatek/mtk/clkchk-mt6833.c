@@ -639,4 +639,5 @@ static void __exit clkchk_mt6833_exit(void)
 
 subsys_initcall(clkchk_mt6833_init);
 module_exit(clkchk_mt6833_exit);
+MODULE_DESCRIPTION("MediaTek clk-chk-mt6833 driver");
 MODULE_LICENSE("GPL");

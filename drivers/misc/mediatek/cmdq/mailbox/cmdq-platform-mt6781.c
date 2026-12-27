@@ -388,4 +388,5 @@ static int __init cmdq_platform_init(void)
 }
 
 module_init(cmdq_platform_init);
+MODULE_DESCRIPTION("MediaTek cmdq-platform-mt6781 driver");
 MODULE_LICENSE("GPL");

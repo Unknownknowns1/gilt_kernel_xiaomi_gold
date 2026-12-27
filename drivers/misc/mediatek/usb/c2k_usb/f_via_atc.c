@@ -36,5 +36,6 @@ static struct usb_function *via_atc_alloc(struct usb_function_instance *fi)
 }
 
 DECLARE_USB_FUNCTION_INIT(via_atc, via_atc_alloc_inst, via_atc_alloc);
+MODULE_DESCRIPTION("MediaTek c2k_usb_f_via_atc driver");
 MODULE_LICENSE("GPL");
 

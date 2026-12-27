@@ -558,4 +558,5 @@ static void __exit mt6893_scpsys_exit(void)
 
 arch_initcall(mt6893_scpsys_init);
 module_exit(mt6893_scpsys_exit);
+MODULE_DESCRIPTION("MediaTek mtk-scpsys-mt6893 driver");
 MODULE_LICENSE("GPL");

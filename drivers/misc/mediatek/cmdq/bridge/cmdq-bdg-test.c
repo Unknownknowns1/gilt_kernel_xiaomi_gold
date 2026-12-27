@@ -449,4 +449,5 @@ static struct platform_driver cmdq_bdg_test_drv = {
 
 module_platform_driver(cmdq_bdg_test_drv);
 
+MODULE_DESCRIPTION("MediaTek cmdq-bdg-test driver");
 MODULE_LICENSE("GPL v2");

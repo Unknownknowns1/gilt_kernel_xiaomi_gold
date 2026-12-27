@@ -82,4 +82,5 @@ static struct platform_driver clk_mt6833_mfgcfg_drv = {
 };
 
 module_platform_driver(clk_mt6833_mfgcfg_drv);
+MODULE_DESCRIPTION("MediaTek clk-mt6833-mfgcfg driver");
 MODULE_LICENSE("GPL");

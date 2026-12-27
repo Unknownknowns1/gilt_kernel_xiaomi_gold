@@ -1452,6 +1452,7 @@ static struct platform_driver
 
 module_platform_driver(memory_group_manager_driver);
 
+MODULE_DESCRIPTION("MediaTek mali_mgm_mt6833_r49 driver");
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("ARM Ltd.");
 MODULE_VERSION("1.0");

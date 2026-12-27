@@ -2537,5 +2537,6 @@ static void __exit ds28e30_exit(void)
 module_init(ds28e30_init);
 module_exit(ds28e30_exit);
 
+MODULE_DESCRIPTION("MediaTek ds28e30_verify driver");
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("HQ inc.");

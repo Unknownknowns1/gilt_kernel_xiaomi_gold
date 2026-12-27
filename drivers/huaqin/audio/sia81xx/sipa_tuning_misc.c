@@ -106,4 +106,5 @@ static void __exit sipa_tuning_if_exit(void)
 
 module_init(sipa_tuning_if_init);
 module_exit(sipa_tuning_if_exit);
+MODULE_DESCRIPTION("MediaTek snd-soc-sipa-tuning driver");
 MODULE_LICENSE("GPL");

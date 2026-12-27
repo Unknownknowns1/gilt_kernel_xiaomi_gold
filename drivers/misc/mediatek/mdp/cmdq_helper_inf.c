@@ -128,4 +128,5 @@ void mdp_set_resource_callback(enum cmdq_event res_event,
 }
 EXPORT_SYMBOL(mdp_set_resource_callback);
 
+MODULE_DESCRIPTION("MediaTek cmdq_helper_inf driver");
 MODULE_LICENSE("GPL");

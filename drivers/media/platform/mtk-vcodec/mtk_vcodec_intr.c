@@ -654,5 +654,6 @@ void mtk_vcodec_dec_timeout_dump(void *ctx)
 }
 
 
+MODULE_DESCRIPTION("MediaTek mtk-vcodec-common driver");
 MODULE_LICENSE("GPL v2");
 

@@ -169,4 +169,5 @@ static void __exit mtk_vcp_status_exit(void)
 }
 module_init(mtk_vcp_status_init);
 module_exit(mtk_vcp_status_exit);
+MODULE_DESCRIPTION("MediaTek vcp_status_v2 driver");
 MODULE_LICENSE("GPL");

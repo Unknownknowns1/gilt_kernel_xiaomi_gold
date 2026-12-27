@@ -1490,5 +1490,6 @@ static void __exit slg_exit(void)
 module_init(slg_init);
 module_exit(slg_exit);
 
+MODULE_DESCRIPTION("MediaTek slg_verify driver");
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("HQ inc.");

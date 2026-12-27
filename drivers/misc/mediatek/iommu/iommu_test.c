@@ -1829,4 +1829,5 @@ static void __exit iommu_test_exit(void)
 
 module_init(iommu_test_init);
 module_exit(iommu_test_exit);
+MODULE_DESCRIPTION("MediaTek iommu_test driver");
 MODULE_LICENSE("GPL v2");

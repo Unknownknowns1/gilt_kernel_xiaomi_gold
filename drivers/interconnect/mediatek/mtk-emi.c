@@ -399,4 +399,5 @@ static void __exit mtk_emi_icc_exit(void)
 module_exit(mtk_emi_icc_exit);
 
 MODULE_AUTHOR("Henry Chen <henryc.chen@mediatek.com>");
+MODULE_DESCRIPTION("MediaTek mtk-emi driver");
 MODULE_LICENSE("GPL v2");

@@ -5252,4 +5252,5 @@ EXPORT_SYMBOL(cmdq_set_outpin_event);
 
 module_init(cmdq_drv_init);
 
+MODULE_DESCRIPTION("MediaTek mtk-cmdq-drv-ext driver");
 MODULE_LICENSE("GPL v2");
