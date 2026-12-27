@@ -16,6 +16,11 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include "pinctrl-paris.h"
+#include "pinctrl-mtk-common-v2_debug.h"
+
+#ifndef GPIO_DYNAMIC_BASE
+#define GPIO_DYNAMIC_BASE 512
+#endif
 
 #define PULL_DELAY 50 /* in ms */
 #define FUN_3STATE "gpio_get_value_tristate"
