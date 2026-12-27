@@ -193,12 +193,17 @@ jobs:
           make "${MAKE_ARGS[@]}" modules_prepare >> "$OUT/logs/config.log" 2>&1 || { cat "$OUT/logs/config.log"; exit 1; }
 
           echo "=== Building in-tree vendor & MTK modules ==="
-          make -j"$(nproc)" "${MAKE_ARGS[@]}" \
+          rc=0
+          make -j"$(nproc)" -k "${MAKE_ARGS[@]}" \
             SKIP_BTF_MODULES=1 \
             CONFIG_MODULE_SCMVERSION= \
-            modules 2>&1 | tee "$OUT/logs/vendor_modules.log"
+            modules 2>&1 | tee "$OUT/logs/vendor_modules.log" || rc=$?
           kos=$(find -H "$KO" -name '*.ko' 2>/dev/null | wc -l)
-          echo "=== Done modules: $kos .ko ==="
+          echo "=== Done modules: rc=$rc ($kos .ko) ==="
+          if [ "$rc" -ne 0 ]; then
+            ccache -s
+            exit "$rc"
+          fi
 
           python3 - "$OUT/gki/Module.symvers" "$KO/Module.symvers" <<'PYEOF'
           import sys
@@ -250,7 +255,7 @@ jobs:
           ccache -s
 
       - name: Save ccache
-        if: ${{ !cancelled() && steps.build_kernel.outcome == 'success' }}
+        if: ${{ !cancelled() }}
         uses: actions/cache/save@v6
         with:
           path: ~/.ccache
