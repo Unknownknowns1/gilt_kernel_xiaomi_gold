@@ -288,7 +288,7 @@ jobs:
           if command -v avbtool >/dev/null 2>&1; then
             AVBTOOL="$(command -v avbtool)"
           else
-            curl -fsSL "https://android.googlesource.com/platform/external/avb/+/refs/heads/main/avbtool.py?format=TEXT" | base64 -d > "$AVBTOOL"
+            curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors "https://android.googlesource.com/platform/external/avb/+/refs/heads/main/avbtool.py?format=TEXT" | base64 -d > "$AVBTOOL"
             chmod +x "$AVBTOOL"
           fi
           cp "$OUT/dtb/dtbo.img" "$IMG/dtbo.img"
@@ -308,7 +308,13 @@ jobs:
           # Clone device tree once for module lists & static arm64 busybox
           DT="$RUNNER_TEMP/dt_gold"
           rm -rf "$DT"
-          git clone --depth=1 https://github.com/xiaomi-gold-iron/android_device_xiaomi_gold.git "$DT"
+          for attempt in 1 2 3; do
+            if git clone --depth=1 https://github.com/xiaomi-gold-iron/android_device_xiaomi_gold.git "$DT"; then
+              break
+            fi
+            rm -rf "$DT"
+            [ "$attempt" -lt 3 ] && sleep 5 || exit 1
+          done
 
           resolve_copy() {
             python3 - "$@" <<'PYEOF'
@@ -486,7 +492,13 @@ jobs:
           # Package AnyKernel3 zip (boot Image.gz + existing vendor_boot dtb/modules injection + vendor_dlkm.img + dtbo.img)
           AK="$RUNNER_TEMP/AnyKernel3"
           rm -rf "$AK"
-          git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git "$AK"
+          for attempt in 1 2 3; do
+            if git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git "$AK"; then
+              break
+            fi
+            rm -rf "$AK"
+            [ "$attempt" -lt 3 ] && sleep 5 || exit 1
+          done
           rm -rf "$AK/.git" "$AK/.github" "$AK/README.md" "$AK/modules" "$AK/ramdisk"
           cp "$DT/recovery/busybox" "$AK/tools/busybox"
           chmod 755 "$AK/tools/busybox"
