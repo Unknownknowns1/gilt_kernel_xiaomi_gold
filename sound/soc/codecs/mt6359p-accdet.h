@@ -138,4 +138,5 @@ extern void accdet_modify_vref_volt(void);
 extern int mt6359p_accdet_init(struct snd_soc_component *component,
 			struct snd_soc_card *card);
 extern int mt6359p_accdet_set_drvdata(struct snd_soc_card *card);
+extern int accdet_read_audio_res(unsigned int res_value);
 #endif

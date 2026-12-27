@@ -526,5 +526,6 @@ int mtk_clk_register_muxes(const struct mtk_mux *muxes,
 			   int num, struct device_node *node,
 			   spinlock_t *lock,
 			   struct clk_onecell_data *clk_data);
+void mtk_mux_set_quick_switch_chk_cb(void (*callback)(void));
 
 #endif /* __DRV_CLK_MTK_MUX_H */
