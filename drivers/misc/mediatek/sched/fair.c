@@ -69,7 +69,7 @@ MODULE_LICENSE("GPL");
 /* Runqueue only has SCHED_IDLE tasks enqueued */
 static int sched_idle_rq(struct rq *rq)
 {
-	return unlikely(rq->nr_running == rq->cfs.idle_h_nr_running &&
+	return unlikely(rq->nr_running == rq->cfs.h_nr_idle &&
 			rq->nr_running);
 }
 
@@ -2608,6 +2608,7 @@ int migrate_running_task(int this_cpu, struct task_struct *p, struct rq *target,
 	return active_balance;
 }
 
+void try_to_pull_VVIP(int this_cpu, bool *had_pull_vvip, struct rq_flags *src_rf);
 void try_to_pull_VVIP(int this_cpu, bool *had_pull_vvip, struct rq_flags *src_rf)
 {
 	struct root_domain *rd;
@@ -2817,11 +2818,11 @@ out:
 	 * have been enqueued in the meantime. Since we're not going idle,
 	 * pretend we pulled a task.
 	 */
-	if (this_rq->cfs.h_nr_running && !*pulled_task)
+	if (this_rq->cfs.h_nr_runnable && !*pulled_task)
 		*pulled_task = 1;
 
 	/* Is there a task of a high priority class? */
-	if (this_rq->nr_running != this_rq->cfs.h_nr_running)
+	if (this_rq->nr_running != this_rq->cfs.h_nr_runnable)
 		*pulled_task = -1;
 
 	if (*pulled_task)

@@ -1207,6 +1207,7 @@ int met_set_platform(const char *plf_name, int flag)
 }
 EXPORT_SYMBOL(met_set_platform);
 
+char *met_get_platform(void);
 char *met_get_platform(void)
 {
 	return met_platform;
@@ -1221,6 +1222,7 @@ int met_set_chip_id(const unsigned int chip_id)
 }
 EXPORT_SYMBOL(met_set_chip_id);
 
+unsigned int met_get_chip_id(void);
 unsigned int met_get_chip_id(void)
 {
 	return met_chip_id;
@@ -1298,6 +1300,7 @@ EXPORT_SYMBOL(met_set_topology);
 
 #include "met_struct.h"
 
+void force_sample(void *unused);
 void force_sample(void *unused)
 {
 	int cpu;
@@ -1718,6 +1721,7 @@ int tracepoint_unreg(void)
 	return 0;
 }
 
+unsigned int get_ctrl_flags(void);
 unsigned int get_ctrl_flags(void)
 {
 	return ctrl_flags;

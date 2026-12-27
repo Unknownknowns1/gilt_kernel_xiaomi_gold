@@ -576,8 +576,10 @@ EXPORT_SYMBOL_GPL(cm_mgr_set_dram_opp_floor);
 #endif
 
 #if !IS_ENABLED(CONFIG_MTK_CM_MGR_MT6877)
+int dbg_cm_mgr_platform_show(char *buff);
 int __weak dbg_cm_mgr_platform_show(char *buff) { return 0; }
 
+void dbg_cm_mgr_platform_write(int len, char *cmd, u32 val_1, u32 val_2);
 void __weak dbg_cm_mgr_platform_write(int len, char *cmd, u32 val_1, u32 val_2)
 {}
 
@@ -1321,6 +1323,7 @@ static void cm_mgr_cpu_frequency_tracer(void *ignore, unsigned int frequency,
 
 	if (policy) {
 		idx = cpufreq_frequency_table_target(policy, frequency,
+				policy->min, policy->max,
 				CPUFREQ_RELATION_L);
 		if (hk.check_cm_mgr_status)
 			hk.check_cm_mgr_status(cluster, frequency, idx);
@@ -1361,6 +1364,7 @@ static void tracepoint_cleanup(void)
 	}
 }
 
+void cm_mgr_process(struct work_struct *work);
 void cm_mgr_process(struct work_struct *work)
 {
 	if (hk.cm_mgr_get_perfs)

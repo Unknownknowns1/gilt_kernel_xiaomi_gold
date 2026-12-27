@@ -600,6 +600,7 @@ void apu_qos_resume(void)
  * enque cmd to qos_counter's linked list
  * if list is empty before enqueue, start qos timer
  */
+int apu_cmd_qos_start(uint64_t cmd_id, uint64_t sub_cmd_id, int dev_type, int dev_core, uint32_t boost_val);
 int apu_cmd_qos_start(uint64_t cmd_id, uint64_t sub_cmd_id,
 	int dev_type, int dev_core, uint32_t boost_val)
 {
@@ -684,6 +685,7 @@ EXPORT_SYMBOL(apu_cmd_qos_start);
  * suspend cmd due to preemption
  * set cmd status from CMD_RUNNING to CMD_BLOCKED
  */
+int apu_cmd_qos_suspend(uint64_t cmd_id, uint64_t sub_cmd_id, int dev_type, int dev_core);
 int apu_cmd_qos_suspend(uint64_t cmd_id, uint64_t sub_cmd_id,
 	int dev_type, int dev_core)
 {
@@ -763,6 +765,7 @@ EXPORT_SYMBOL(apu_cmd_qos_suspend);
  * deque cmd from qos_counter's linked list
  * if list becomes empty after dequeue, delete qos timer
  */
+int apu_cmd_qos_end(uint64_t cmd_id, uint64_t sub_cmd_id, int dev_type, int dev_core);
 int apu_cmd_qos_end(uint64_t cmd_id, uint64_t sub_cmd_id,
 	int dev_type, int dev_core)
 {

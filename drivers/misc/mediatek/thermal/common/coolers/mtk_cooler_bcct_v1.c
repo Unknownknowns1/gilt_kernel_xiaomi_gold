@@ -146,11 +146,13 @@ static int chrlmt_unregister(struct chrlmt_handle *handle)
 	return -1;
 }
 
+int clbcct_get_chr_curr_limit(void);
 int clbcct_get_chr_curr_limit(void)
 {
 	return chrlmt_bat_chr_curr_limit;
 }
 
+int clbcct_get_input_curr_limit(void);
 int clbcct_get_input_curr_limit(void)
 {
 	return chrlmt_chr_input_curr_limit;
@@ -1081,6 +1083,10 @@ static void bcct_lcmoff_switch(int onoff)
 	}
 }
 
+#ifndef FB_EVENT_BLANK
+#define FB_EVENT_BLANK 0x09
+#endif
+
 static int bcct_lcmoff_fb_notifier_callback(
 struct notifier_block *self, unsigned long event, void *data)
 {
@@ -1182,6 +1188,7 @@ int mtk_cooler_is_abcct_unlimit(void)
 EXPORT_SYMBOL(mtk_cooler_is_abcct_unlimit);
 
 
+int mtk_cooler_bcct_init(void);
 int mtk_cooler_bcct_init(void)
 {
 	int err = 0;
@@ -1272,6 +1279,7 @@ err_unreg:
 	return err;
 }
 
+void mtk_cooler_bcct_exit(void);
 void  mtk_cooler_bcct_exit(void)
 {
 	mtk_cooler_bcct_dprintk("%s\n", __func__);

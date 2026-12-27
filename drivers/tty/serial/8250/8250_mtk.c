@@ -742,6 +742,7 @@ int mtk8250_uart_hub_inband_is_support(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_inband_is_support);
 
+int mtk8250_uart_hub_bt_on_count_inc(void);
 int mtk8250_uart_hub_bt_on_count_inc(void)
 {
 	if (uarthub_drv_cbs.bt_on_count_inc)
@@ -801,6 +802,7 @@ int mtk8250_uart_hub_inband_is_tx_complete(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_inband_is_tx_complete);
 
+int mtk8250_uart_hub_dump_with_tag(const char *tag);
 int mtk8250_uart_hub_dump_with_tag(const char *tag)
 {
 	if (uarthub_drv_cbs.dump_debug_info_with_tag)
@@ -904,6 +906,7 @@ err_exit:
 EXPORT_SYMBOL(mtk8250_uart_dump_bus_status_info);
 
 
+int mtk8250_uart_hub_get_bt_sleep_flow_hw_mech_en(void);
 int mtk8250_uart_hub_get_bt_sleep_flow_hw_mech_en(void)
 {
 	if (uarthub_drv_cbs.get_bt_sleep_flow_hw_mech_en)
@@ -913,6 +916,7 @@ int mtk8250_uart_hub_get_bt_sleep_flow_hw_mech_en(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_bt_sleep_flow_hw_mech_en);
 
+int mtk8250_uart_hub_set_bt_sleep_flow_hw_mech_en(int enable);
 int mtk8250_uart_hub_set_bt_sleep_flow_hw_mech_en(int enable)
 {
 	if (uarthub_drv_cbs.set_bt_sleep_flow_hw_mech_en)
@@ -922,6 +926,7 @@ int mtk8250_uart_hub_set_bt_sleep_flow_hw_mech_en(int enable)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_set_bt_sleep_flow_hw_mech_en);
 
+int mtk8250_uart_hub_get_host_awake_sta(int dev_index);
 int mtk8250_uart_hub_get_host_awake_sta(int dev_index)
 {
 	if (uarthub_drv_cbs.get_host_awake_sta)
@@ -931,6 +936,7 @@ int mtk8250_uart_hub_get_host_awake_sta(int dev_index)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_host_awake_sta);
 
+int mtk8250_uart_hub_set_host_awake_sta(int dev_index);
 int mtk8250_uart_hub_set_host_awake_sta(int dev_index)
 {
 	if (uarthub_drv_cbs.set_host_awake_sta)
@@ -940,6 +946,7 @@ int mtk8250_uart_hub_set_host_awake_sta(int dev_index)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_set_host_awake_sta);
 
+int mtk8250_uart_hub_clear_host_awake_sta(int dev_index);
 int mtk8250_uart_hub_clear_host_awake_sta(int dev_index)
 {
 	if (uarthub_drv_cbs.clear_host_awake_sta)
@@ -949,6 +956,7 @@ int mtk8250_uart_hub_clear_host_awake_sta(int dev_index)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_clear_host_awake_sta);
 
+int mtk8250_uart_hub_get_host_bt_awake_sta(int dev_index);
 int mtk8250_uart_hub_get_host_bt_awake_sta(int dev_index)
 {
 	if (uarthub_drv_cbs.get_host_bt_awake_sta)
@@ -958,6 +966,7 @@ int mtk8250_uart_hub_get_host_bt_awake_sta(int dev_index)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_host_bt_awake_sta);
 
+int mtk8250_uart_hub_get_cmm_bt_awake_sta(void);
 int mtk8250_uart_hub_get_cmm_bt_awake_sta(void)
 {
 	if (uarthub_drv_cbs.get_cmm_bt_awake_sta)
@@ -967,6 +976,7 @@ int mtk8250_uart_hub_get_cmm_bt_awake_sta(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_cmm_bt_awake_sta);
 
+int mtk8250_uart_hub_get_bt_awake_sta(void);
 int mtk8250_uart_hub_get_bt_awake_sta(void)
 {
 	if (uarthub_drv_cbs.get_bt_awake_sta)
@@ -976,6 +986,7 @@ int mtk8250_uart_hub_get_bt_awake_sta(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_bt_awake_sta);
 
+int mtk8250_uart_dump(struct tty_struct *tty);
 int mtk8250_uart_dump(struct tty_struct *tty)
 {
 	int ret = 0;
@@ -1074,6 +1085,7 @@ err_exit:
 }
 EXPORT_SYMBOL(mtk8250_uart_dump);
 
+void mtk8250_uart_start_record(struct tty_struct *tty);
 void mtk8250_uart_start_record(struct tty_struct *tty)
 {
 	struct uart_8250_port *up = NULL;
@@ -1121,6 +1133,7 @@ void mtk8250_uart_start_record(struct tty_struct *tty)
 EXPORT_SYMBOL(mtk8250_uart_start_record);
 
 
+void mtk8250_uart_end_record(struct tty_struct *tty);
 void mtk8250_uart_end_record(struct tty_struct *tty)
 {
 	struct uart_8250_port *up = NULL;
@@ -1192,6 +1205,7 @@ int mtk8250_uart_hub_get_host_fw_own_status(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_host_fw_own_status);
 
+int mtk8250_uart_hub_reset_flow_ctrl(void);
 int mtk8250_uart_hub_reset_flow_ctrl(void)
 {
 	if (uarthub_drv_cbs.reset_flow_control)
@@ -1200,6 +1214,7 @@ int mtk8250_uart_hub_reset_flow_ctrl(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_reset_flow_ctrl);
 
+int mtk8250_uart_hub_get_host_wakeup_status(void);
 int mtk8250_uart_hub_get_host_wakeup_status(void)
 {
 	if (uarthub_drv_cbs.get_host_wakeup_status)
@@ -1209,6 +1224,7 @@ int mtk8250_uart_hub_get_host_wakeup_status(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_host_wakeup_status);
 
+int mtk8250_uart_hub_dev0_set_tx_request(struct tty_struct *tty);
 int mtk8250_uart_hub_dev0_set_tx_request(struct tty_struct *tty)
 {
 	int ret  = 0;
@@ -1292,6 +1308,7 @@ exit:
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_dev0_set_tx_request);
 
+int mtk8250_uart_hub_dev0_set_rx_request(void);
 int mtk8250_uart_hub_dev0_set_rx_request(void)
 {
 	if (uarthub_drv_cbs.dev0_set_rx_request)
@@ -1301,6 +1318,7 @@ int mtk8250_uart_hub_dev0_set_rx_request(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_dev0_set_rx_request);
 
+int mtk8250_uart_hub_dev0_clear_tx_request(void);
 int mtk8250_uart_hub_dev0_clear_tx_request(void)
 {
 	if (uarthub_drv_cbs.dev0_clear_tx_request)
@@ -1343,6 +1361,7 @@ static int mtk8250_polling_rx_handle_complete(unsigned int count)
 	return ret;
 }
 
+int mtk8250_uart_hub_dev0_clear_rx_request(struct tty_struct *tty);
 int mtk8250_uart_hub_dev0_clear_rx_request(struct tty_struct *tty)
 {
 	int ret = 0;
@@ -1446,6 +1465,7 @@ int mtk8250_uart_hub_get_uart_cmm_rx_count(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_get_uart_cmm_rx_count);
 
+int mtk8250_uart_hub_fifo_ctrl(int ctrl);
 int mtk8250_uart_hub_fifo_ctrl(int ctrl)
 {
 	if (uarthub_drv_cbs.md_adsp_fifo_ctrl)
@@ -1455,6 +1475,7 @@ int mtk8250_uart_hub_fifo_ctrl(int ctrl)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_fifo_ctrl);
 
+int mtk8250_uart_hub_assert_bit_ctrl(int ctrl);
 int mtk8250_uart_hub_assert_bit_ctrl(int ctrl)
 {
 	if (uarthub_drv_cbs.assert_state_ctrl)
@@ -1474,6 +1495,7 @@ int mtk8250_uart_hub_dump(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_dump);
 
+int mtk8250_uart_hub_reset(void);
 int mtk8250_uart_hub_reset(void)
 {
 	if (uarthub_drv_cbs.sw_reset)
@@ -1483,6 +1505,7 @@ int mtk8250_uart_hub_reset(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_reset);
 
+int mtk8250_uart_hub_register_cb(UARTHUB_IRQ_CB irq_callback);
 int mtk8250_uart_hub_register_cb(UARTHUB_IRQ_CB irq_callback)
 {
 	if (uarthub_drv_cbs.irq_register_cb)
@@ -1492,6 +1515,7 @@ int mtk8250_uart_hub_register_cb(UARTHUB_IRQ_CB irq_callback)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_register_cb);
 
+int mtk8250_uart_hub_enable_bypass_mode(int bypass);
 int mtk8250_uart_hub_enable_bypass_mode(int bypass)
 {
 	if (uarthub_drv_cbs.bypass_mode_ctrl)
@@ -1501,6 +1525,7 @@ int mtk8250_uart_hub_enable_bypass_mode(int bypass)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_enable_bypass_mode);
 
+int mtk8250_uart_hub_set_request(struct tty_struct *tty);
 int mtk8250_uart_hub_set_request(struct tty_struct *tty)
 {
 	int ret  = 0;
@@ -1525,6 +1550,7 @@ exit:
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_set_request);
 
+int mtk8250_uart_hub_clear_request(void);
 int mtk8250_uart_hub_clear_request(void)
 {
 	/*clear ap uart*/
@@ -1547,6 +1573,7 @@ int mtk8250_uart_hub_is_assert(void)
 }
 EXPORT_SYMBOL(mtk8250_uart_hub_is_assert);
 
+int mtk8250_uart_hub_is_ready(void);
 int mtk8250_uart_hub_is_ready(void)
 {
 	if (uarthub_drv_cbs.dev0_is_uarthub_ready)

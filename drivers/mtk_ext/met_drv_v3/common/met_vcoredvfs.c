@@ -128,6 +128,7 @@ static inline int do_vcoredvfs(void)
 /*	Data Output					*/
 /*======================================================================*/
 
+void vcorefs(unsigned char cnt, unsigned int *value);
 noinline void vcorefs(unsigned char cnt, unsigned int *value)
 {
 	char *SOB, *EOB;
@@ -137,6 +138,7 @@ noinline void vcorefs(unsigned char cnt, unsigned int *value)
 	MET_TRACE_PUTBUF(SOB, EOB);
 }
 
+void vcorefs_kicker(unsigned char cnt, int *value);
 noinline void vcorefs_kicker(unsigned char cnt, int *value)
 {
 	char *SOB, *EOB;
@@ -146,6 +148,7 @@ noinline void vcorefs_kicker(unsigned char cnt, int *value)
 	MET_TRACE_PUTBUF(SOB, EOB);
 }
 
+void ms_vcorefs(unsigned char cnt, unsigned int *value);
 noinline void ms_vcorefs(unsigned char cnt, unsigned int *value)
 {
 	char *SOB, *EOB;
@@ -158,6 +161,7 @@ noinline void ms_vcorefs(unsigned char cnt, unsigned int *value)
 /*======================================================================*/
 /*	Callback functions						*/
 /*======================================================================*/
+void vcoredvfs_irq(int opp);
 void vcoredvfs_irq(int opp)
 {
 	int num;

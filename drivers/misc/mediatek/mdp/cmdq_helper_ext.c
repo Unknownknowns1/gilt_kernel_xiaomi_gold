@@ -868,6 +868,7 @@ void cmdq_core_set_aee(bool enable)
 	cmdq_ctx.aee = enable;
 }
 
+bool cmdq_core_met_enabled(void);
 bool cmdq_core_met_enabled(void)
 {
 	return cmdq_ctx.enableProfile & (1 << CMDQ_PROFILE_MET);

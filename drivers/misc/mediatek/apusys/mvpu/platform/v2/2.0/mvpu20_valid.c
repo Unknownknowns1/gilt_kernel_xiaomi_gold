@@ -15,6 +15,7 @@
 #include "mvpu20_handler.h"
 #include "mvpu20_ipi.h"
 
+int mvpu20_validation(void *hnd);
 int mvpu20_validation(void *hnd)
 {
 	int ret = 0;

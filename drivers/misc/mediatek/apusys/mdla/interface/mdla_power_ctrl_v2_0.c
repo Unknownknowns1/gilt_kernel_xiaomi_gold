@@ -18,6 +18,7 @@
 #include <utilities/mdla_debug.h>
 
 
+int mdla_pwr_on_v2_0(u32 core_id, bool force);
 int mdla_pwr_on_v2_0(u32 core_id, bool force)
 {
 	int ret = 0;
@@ -68,6 +69,7 @@ power_on_done:
 	return 0;
 }
 
+int mdla_pwr_off_v2_0(u32 core_id, int suspend, bool force);
 int mdla_pwr_off_v2_0(u32 core_id,
 				int suspend, bool force)
 {

@@ -659,7 +659,7 @@ int pe4_hal_get_vbat(struct chg_alg_device *alg)
 
 	if (IS_ERR_OR_NULL(bat1_psy)) {
 		pr_notice("%s retry to get pe4->bat1_psy\n", __func__);
-		bat1_psy = devm_power_supply_get_by_phandle(&pe4->pdev->dev, "gauge");
+		bat1_psy = devm_power_supply_get_by_reference(&pe4->pdev->dev, "gauge");
 		pe4->bat1_psy = bat1_psy;
 	}
 
@@ -722,7 +722,7 @@ int pe4_hal_get_ibat(struct chg_alg_device *alg)
 
 	if (IS_ERR_OR_NULL(bat1_psy)) {
 		pr_notice("%s retry to get pe4->bat1_psy\n", __func__);
-		bat1_psy = devm_power_supply_get_by_phandle(&pe4->pdev->dev, "gauge");
+		bat1_psy = devm_power_supply_get_by_reference(&pe4->pdev->dev, "gauge");
 		pe4->bat1_psy = bat1_psy;
 	}
 
@@ -742,6 +742,7 @@ int pe4_hal_get_ibat(struct chg_alg_device *alg)
 	return ret / 1000;
 }
 
+int pe4_hal_get_charger_type(struct chg_alg_device *alg);
 int pe4_hal_get_charger_type(struct chg_alg_device *alg)
 {
 	struct mtk_charger *info = NULL;
@@ -782,6 +783,7 @@ int pe4_hal_reset_eoc_state(struct chg_alg_device *alg)
 	return 0;
 }
 
+int pe4_hal_reset_ta(struct chg_alg_device *alg, enum chg_idx chgidx);
 int pe4_hal_reset_ta(struct chg_alg_device *alg, enum chg_idx chgidx)
 {
 	struct pe40_hal *hal;
@@ -799,6 +801,7 @@ int pe4_hal_reset_ta(struct chg_alg_device *alg, enum chg_idx chgidx)
 	return 0;
 }
 
+int pe4_hal_enable_cable_drop_comp(struct chg_alg_device *alg, bool en);
 int pe4_hal_enable_cable_drop_comp(struct chg_alg_device *alg,
 	bool en)
 {

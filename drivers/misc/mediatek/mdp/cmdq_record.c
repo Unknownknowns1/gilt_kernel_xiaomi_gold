@@ -902,6 +902,7 @@ static s32 cmdq_append_rw_s_command(struct cmdqRecStruct *handle,
 	return 0;
 }
 
+s32 cmdq_append_command(struct cmdqRecStruct *handle, enum cmdq_code code, u32 arg_a, u32 arg_b, u32 arg_a_type, u32 arg_b_type);
 s32 cmdq_append_command(struct cmdqRecStruct *handle,
 	enum cmdq_code code, u32 arg_a, u32 arg_b, u32 arg_a_type,
 	u32 arg_b_type)
@@ -2037,6 +2038,7 @@ s32 cmdq_op_finalize_command(struct cmdqRecStruct *handle, bool loop)
 	return 0;
 }
 
+s32 cmdq_setup_sec_data_of_command_desc_by_rec_handle( struct cmdqCommandStruct *pDesc, struct cmdqRecStruct *handle);
 s32 cmdq_setup_sec_data_of_command_desc_by_rec_handle(
 	struct cmdqCommandStruct *pDesc, struct cmdqRecStruct *handle)
 {
@@ -2061,6 +2063,7 @@ s32 cmdq_setup_sec_data_of_command_desc_by_rec_handle(
 	return 0;
 }
 
+s32 cmdq_setup_replace_of_command_desc_by_rec_handle( struct cmdqCommandStruct *pDesc, struct cmdqRecStruct *handle);
 s32 cmdq_setup_replace_of_command_desc_by_rec_handle(
 	struct cmdqCommandStruct *pDesc, struct cmdqRecStruct *handle)
 {
@@ -2074,6 +2077,7 @@ s32 cmdq_setup_replace_of_command_desc_by_rec_handle(
 	return 0;
 }
 
+s32 cmdq_rec_setup_profile_marker_data( struct cmdqCommandStruct *pDesc, struct cmdqRecStruct *handle);
 s32 cmdq_rec_setup_profile_marker_data(
 	struct cmdqCommandStruct *pDesc, struct cmdqRecStruct *handle)
 {

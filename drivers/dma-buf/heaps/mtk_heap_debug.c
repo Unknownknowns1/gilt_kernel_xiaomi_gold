@@ -319,6 +319,7 @@ dmabuf_root_to_dump_fd_data(const struct rb_root *root)
 	return container_of(root, struct dump_fd_data, dmabuf_root);
 }
 
+void dump_pid_map(struct seq_file *s, struct pid_map *map, unsigned int map_cnt);
 void dump_pid_map(struct seq_file *s, struct pid_map *map, unsigned int map_cnt)
 {
 	int i;
@@ -333,6 +334,7 @@ void dump_pid_map(struct seq_file *s, struct pid_map *map, unsigned int map_cnt)
 		dmabuf_dump(s, "\n");
 }
 
+char *pid_map_get_name(struct dump_fd_data *fd_data, pid_t num);
 char *pid_map_get_name(struct dump_fd_data *fd_data, pid_t num)
 {
 	struct pid_map *map = fd_data->pid_map;
@@ -360,6 +362,7 @@ char *pid_map_get_name(struct dump_fd_data *fd_data, pid_t num)
  * return 0 means pass
  * return error code when fail
  */
+int add_pid_map_entry(struct dump_fd_data *fddata, pid_t num, const char *comm);
 int add_pid_map_entry(struct dump_fd_data *fddata, pid_t num, const char *comm)
 {
 	struct pid_map *map = fddata->pid_map;
@@ -428,6 +431,7 @@ static int is_dmabuf_from_dma_heap(const struct dma_buf *dmabuf)
 }
 
 /* not support @heap == NULL */
+int is_dmabuf_from_heap(const struct dma_buf *dmabuf, struct dma_heap *heap);
 int is_dmabuf_from_heap(const struct dma_buf *dmabuf, struct dma_heap *heap)
 {
 	struct dmaheap_buf_copy *heap_buf = dmabuf->priv;
@@ -659,6 +663,7 @@ static void dmdbuf_clear_size(struct dump_fd_data *fddata)
 }
 
 /* clear rbtree before every time iterate */
+unsigned long dmabuf_dbg_rbtree_clear(struct dump_fd_data *fd_data);
 unsigned long dmabuf_dbg_rbtree_clear(struct dump_fd_data *fd_data)
 {
 	struct rb_root *root = &fd_data->dmabuf_root;
@@ -962,14 +967,9 @@ static void dma_heap_attach_dump(const struct dma_buf *dmabuf,
 		iova = (dma_addr_t)0;
 
 		attach_cnt++;
-		if (!attach_obj->sgt)
-			if (!dump_all_attach)
-				continue;
 		if (!dev_iommu_fwspec_get(attach_obj->dev)) {
 			if (!dump_all_attach)
 				continue;
-		} else if (attach_obj->sgt) {
-			iova = sg_dma_address(attach_obj->sgt->sgl);
 		}
 
 		device_name = dev_name(attach_obj->dev);
@@ -977,7 +977,7 @@ static void dma_heap_attach_dump(const struct dma_buf *dmabuf,
 			    "\tattach[%d]: iova:0x%-14lx attr:%-4lx dir:%-2d dev:%s\n",
 			    attach_cnt, (unsigned long)iova,
 			    attach_obj->dma_map_attrs,
-			    attach_obj->dir,
+			    0,
 			    device_name);
 	}
 	//dmabuf_dump(s, "\tTotal %d devices attached\n", attach_cnt);
@@ -1013,7 +1013,7 @@ static int dma_heap_buf_dump_cb(const struct dma_buf *dmabuf, void *priv)
 		    file_inode(dmabuf->file)->i_ino,
 		    dmabuf->size,
 		    file_count(dmabuf->file) - delta,
-		    dmabuf->ops->cache_sgt_mapping,
+		    0,
 		    dmabuf->exp_name?:"NULL",
 		    dmabuf->name?:"NULL");
 	spin_unlock((spinlock_t *)&dmabuf->name_lock);

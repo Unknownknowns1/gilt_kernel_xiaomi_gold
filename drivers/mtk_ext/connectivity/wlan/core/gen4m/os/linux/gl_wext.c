@@ -733,6 +733,7 @@ u_int8_t wextSrchDesiredWAPIIE(uint8_t *pucIEStart,
  * \note
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t wextIsDesiredHS20IE(uint8_t *pucCurIE, int32_t i4TotalIeLen);
 u_int8_t wextIsDesiredHS20IE(uint8_t *pucCurIE,
 			     int32_t i4TotalIeLen)
 {
@@ -769,6 +770,7 @@ u_int8_t wextIsDesiredHS20IE(uint8_t *pucCurIE,
  * \note
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t wextIsDesiredInterworkingIE(uint8_t *pucCurIE, int32_t i4TotalIeLen);
 u_int8_t wextIsDesiredInterworkingIE(uint8_t *pucCurIE,
 				     int32_t i4TotalIeLen)
 {
@@ -811,6 +813,7 @@ u_int8_t wextIsDesiredInterworkingIE(uint8_t *pucCurIE,
  * \note
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t wextIsDesiredAdvProtocolIE(uint8_t *pucCurIE, int32_t i4TotalIeLen);
 u_int8_t wextIsDesiredAdvProtocolIE(uint8_t *pucCurIE,
 				    int32_t i4TotalIeLen)
 {
@@ -843,6 +846,7 @@ u_int8_t wextIsDesiredAdvProtocolIE(uint8_t *pucCurIE,
  * \note
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t wextIsDesiredRoamingConsortiumIE( uint8_t *pucCurIE, int32_t i4TotalIeLen);
 u_int8_t wextIsDesiredRoamingConsortiumIE(
 	uint8_t *pucCurIE, int32_t i4TotalIeLen)
 {
@@ -3510,6 +3514,7 @@ static int wext_set_country(struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
+int wext_get_priv(struct net_device *prNetDev, struct iw_point *prData);
 int wext_get_priv(struct net_device *prNetDev,
 		  struct iw_point *prData)
 {

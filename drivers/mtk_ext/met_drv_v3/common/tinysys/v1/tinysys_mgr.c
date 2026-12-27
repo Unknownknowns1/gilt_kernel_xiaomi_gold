@@ -359,6 +359,7 @@ int ondiemet_attr_init(struct device *dev)
 	return ret;
 }
 
+int met_ondiemet_attr_init_sspm(void);
 int met_ondiemet_attr_init_sspm(void)
 {
 	int ret = 0;
@@ -377,6 +378,7 @@ int met_ondiemet_attr_init_sspm(void)
 }
 EXPORT_SYMBOL(met_ondiemet_attr_init_sspm);
 
+int met_ondiemet_attr_init_mcupm(void);
 int met_ondiemet_attr_init_mcupm(void)
 {
 	int ret = 0;
@@ -395,6 +397,7 @@ int met_ondiemet_attr_init_mcupm(void)
 }
 EXPORT_SYMBOL(met_ondiemet_attr_init_mcupm);
 
+int met_ondiemet_attr_init_gpueb(void);
 int met_ondiemet_attr_init_gpueb(void)
 {
 	int ret = 0;
@@ -424,6 +427,7 @@ int ondiemet_attr_uninit(struct device *dev)
 	return 0;
 }
 
+int met_ondiemet_attr_uninit_sspm(void);
 int met_ondiemet_attr_uninit_sspm(void)
 {
 #ifdef MET_SSPM
@@ -435,6 +439,7 @@ int met_ondiemet_attr_uninit_sspm(void)
 }
 EXPORT_SYMBOL(met_ondiemet_attr_uninit_sspm);
 
+int met_ondiemet_attr_uninit_mcupm(void);
 int met_ondiemet_attr_uninit_mcupm(void)
 {
 #ifdef MET_MCUPM
@@ -446,6 +451,7 @@ int met_ondiemet_attr_uninit_mcupm(void)
 }
 EXPORT_SYMBOL(met_ondiemet_attr_uninit_mcupm);
 
+int met_ondiemet_attr_uninit_gpueb(void);
 int met_ondiemet_attr_uninit_gpueb(void)
 {
 #ifdef MET_GPUEB

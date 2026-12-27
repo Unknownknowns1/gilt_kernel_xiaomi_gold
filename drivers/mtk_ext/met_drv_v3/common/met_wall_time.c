@@ -52,6 +52,7 @@ struct metdevice met_wall_time;
 
 extern ktime_t ktime_get(void);
 
+int __sys_timer_get_cnt(u8 clksrc, u64 *cycles);
 int __sys_timer_get_cnt(u8 clksrc, u64 *cycles)
 {
 	*cycles = __arch_counter_get_cntvct();
@@ -117,6 +118,7 @@ static void wall_time_start(void)
 	}
 }
 
+void met_mono_time(void);
 noinline void met_mono_time(void)
 {
 	/* mono time vs local time */
@@ -127,6 +129,7 @@ noinline void met_mono_time(void)
 		(unsigned long long)ktime_to_ns(cur_mono_ts));
 }
 
+void met_ap_wall_time(unsigned long long ts, int cpu);
 noinline void met_ap_wall_time(unsigned long long ts, int cpu)
 {
 	u64 ap_ts;

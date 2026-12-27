@@ -18,6 +18,7 @@
 static struct file *lease_file;
 static DEFINE_MUTEX(lease_mutex);
 
+int mtk_drm_set_lease_info_ioctl(struct drm_device *dev, void *data, struct drm_file *file_priv);
 int mtk_drm_set_lease_info_ioctl(struct drm_device *dev, void *data,
 			 struct drm_file *file_priv)
 {
@@ -43,6 +44,7 @@ int mtk_drm_set_lease_info_ioctl(struct drm_device *dev, void *data,
 	return 0;
 }
 
+int mtk_drm_get_lease_info_ioctl(struct drm_device *dev, void *data, struct drm_file *file_priv);
 int mtk_drm_get_lease_info_ioctl(struct drm_device *dev, void *data,
 			 struct drm_file *file_priv)
 {

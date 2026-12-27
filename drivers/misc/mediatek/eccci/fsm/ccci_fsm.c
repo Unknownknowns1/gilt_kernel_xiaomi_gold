@@ -185,6 +185,7 @@ static void broadcast_md_state_kernel(int old_stat, int new_stat)
 
 static void (*s_dpmaif_debug_push_data_to_stack)(void);
 
+void ccci_set_dpmaif_debug_cb(void (*dpmaif_debug_cb)(void));
 void ccci_set_dpmaif_debug_cb(void (*dpmaif_debug_cb)(void))
 {
 	s_dpmaif_debug_push_data_to_stack = dpmaif_debug_cb;
@@ -1785,6 +1786,7 @@ struct ccci_fsm_ctl *fsm_get_entity(void)
 }
 EXPORT_SYMBOL(fsm_get_entity); /* TODO: maybe no need export */
 
+void ccci_get_spm_resource(void);
 void ccci_get_spm_resource(void)
 {
 	unsigned int size = 0, i = 0;

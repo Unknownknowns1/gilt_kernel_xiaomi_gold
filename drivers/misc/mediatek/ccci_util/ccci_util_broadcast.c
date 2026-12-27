@@ -173,6 +173,7 @@ static void send_last_md_status_to_user(
 				last_md_status.event_type, last_md_status.reason);
 }
 
+void inject_md_status_event(int event_type, char reason[]);
 void inject_md_status_event(int event_type, char reason[])
 {
 	struct timespec64 time_spec64;
@@ -202,6 +203,7 @@ void inject_md_status_event(int event_type, char reason[])
 }
 EXPORT_SYMBOL(inject_md_status_event);
 
+int get_lock_rst_user_list(char list_buff[], int size);
 int get_lock_rst_user_list(char list_buff[], int size)
 {
 	int cpy_size;
@@ -482,6 +484,7 @@ static long ccci_util_bc_ioctl(struct file *filp, unsigned int cmd,
 }
 
 #ifdef CONFIG_COMPAT
+long ccci_util_bc_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg);
 long ccci_util_bc_compat_ioctl(struct file *filp, unsigned int cmd,
 	unsigned long arg)
 {

@@ -23,6 +23,7 @@
 #include <sched/sched.h>
 #include "governor.h"
 #include "ufshcd-priv.h"
+#include "core/ufs_trace_types.h"
 #include <ufs/ufshcd.h>
 #if IS_ENABLED(CONFIG_MTK_AEE_IPANIC)
 #include <mt-plat/mrdump.h>
@@ -1665,15 +1666,17 @@ static void lookup_tracepoints(struct tracepoint *tp, void *ignore)
 	}
 }
 
+static atomic_t ufs_mtk_dbg_scsi_block_reqs_cnt = ATOMIC_INIT(0);
+
 static void ufs_mtk_scsi_unblock_requests(struct ufs_hba *hba)
 {
-	if (atomic_dec_and_test(&hba->scsi_block_reqs_cnt))
+	if (atomic_dec_and_test(&ufs_mtk_dbg_scsi_block_reqs_cnt))
 		scsi_unblock_requests(hba->host);
 }
 
 static void ufs_mtk_scsi_block_requests(struct ufs_hba *hba)
 {
-	if (atomic_inc_return(&hba->scsi_block_reqs_cnt) == 1)
+	if (atomic_inc_return(&ufs_mtk_dbg_scsi_block_reqs_cnt) == 1)
 		scsi_block_requests(hba->host);
 }
 

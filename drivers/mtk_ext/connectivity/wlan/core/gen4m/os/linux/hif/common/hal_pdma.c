@@ -822,6 +822,7 @@ static u_int8_t halIsWfdmaRxReady(struct RTMP_RX_RING *prRxRing,
 	return pRxD->DMADONE ? TRUE : FALSE;
 }
 
+void halManualUpdateWfdmaDmaDone(struct ADAPTER *prAdapter);
 void halManualUpdateWfdmaDmaDone(struct ADAPTER *prAdapter)
 {
 	struct GLUE_INFO *prGlueInfo = prAdapter->prGlueInfo;
@@ -1444,6 +1445,7 @@ uint32_t halGetMsduTokenFreeCnt(struct ADAPTER *prAdapter)
 }
 
 #if !CFG_SUPPORT_HIF_FIFO_TOKEN
+struct MSDU_TOKEN_ENTRY *halAcquireMsduTokenFromFreeList( struct ADAPTER *prAdapter);
 struct MSDU_TOKEN_ENTRY *halAcquireMsduTokenFromFreeList(
 	struct ADAPTER *prAdapter)
 {
@@ -1469,6 +1471,7 @@ struct MSDU_TOKEN_ENTRY *halAcquireMsduTokenFromFreeList(
 	return prToken;
 }
 
+void halReturnMsduTokenToFreeList( struct ADAPTER *prAdapter, struct MSDU_TOKEN_ENTRY *prToken);
 void halReturnMsduTokenToFreeList(
 	struct ADAPTER *prAdapter, struct MSDU_TOKEN_ENTRY *prToken)
 {
@@ -3001,6 +3004,7 @@ static int32_t halWpdmaFreeRingDesc(struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
+bool halWpdmaAllocTxRing(struct GLUE_INFO *prGlueInfo, uint32_t u4Num, uint32_t u4Size, uint32_t u4DescSize, bool fgAllocMem);
 bool halWpdmaAllocTxRing(struct GLUE_INFO *prGlueInfo, uint32_t u4Num,
 			 uint32_t u4Size, uint32_t u4DescSize, bool fgAllocMem)
 {
@@ -3085,6 +3089,7 @@ bool halWpdmaAllocTxRing(struct GLUE_INFO *prGlueInfo, uint32_t u4Num,
 	return true;
 }
 
+void halWpdmaGetRxBuf( struct GLUE_INFO *prGlueInfo, struct RTMP_DMACB *prRxCell, struct RTMP_DMABUF *pDmaBuf, uint32_t u4Num, uint32_t u4Idx, bool fgAllocMem);
 void halWpdmaGetRxBuf(
 	struct GLUE_INFO *prGlueInfo,
 	struct RTMP_DMACB *prRxCell,
@@ -3749,6 +3754,7 @@ void halWpdmaProcessCmdDmaDone(struct GLUE_INFO *prGlueInfo,
 
 }
 
+void halWpdmaProcessDataDmaDoneByDdone(struct ADAPTER *prAdapter, struct RTMP_TX_RING *prTxRing, uint16_t u2Port);
 void halWpdmaProcessDataDmaDoneByDdone(struct ADAPTER *prAdapter,
 				       struct RTMP_TX_RING *prTxRing,
 				       uint16_t u2Port)
@@ -3809,6 +3815,7 @@ exit:
 	return u4Cnt;
 }
 
+void halWpdmaProcessDataDmaDoneByIdx(struct ADAPTER *prAdapter, struct RTMP_TX_RING *prTxRing, uint16_t u2Port);
 void halWpdmaProcessDataDmaDoneByIdx(struct ADAPTER *prAdapter,
 				     struct RTMP_TX_RING *prTxRing,
 				     uint16_t u2Port)
@@ -4427,6 +4434,7 @@ void halWpdmaFreeMsdu(struct GLUE_INFO *prGlueInfo,
 		kalSetEvent(prGlueInfo);
 }
 
+u_int8_t halIsValidDataFormat( struct GLUE_INFO *prGlueInfo, struct MSDU_INFO *prMsduInfo);
 u_int8_t halIsValidDataFormat(
 	struct GLUE_INFO *prGlueInfo,
 	struct MSDU_INFO *prMsduInfo)

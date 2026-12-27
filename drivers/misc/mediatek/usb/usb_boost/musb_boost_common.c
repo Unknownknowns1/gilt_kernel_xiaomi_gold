@@ -816,6 +816,7 @@ static int update_time_audio(void)
 	return 1;
 }
 
+void musb_host_urb_giveback_dbg(void *unused, struct urb *urb);
 void musb_host_urb_giveback_dbg(void *unused, struct urb *urb)
 {
 	switch (usb_endpoint_type(&urb->ep->desc)) {

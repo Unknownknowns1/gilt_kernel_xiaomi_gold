@@ -759,6 +759,7 @@ MTK_WCN_BOOL mtk_wcn_wmt_do_reset_only(ENUM_WMTDRV_TYPE_T type)
 }
 EXPORT_SYMBOL(mtk_wcn_wmt_do_reset_only);
 
+VOID mtk_wcn_wmt_set_wifi_ver(UINT32 Value);
 VOID mtk_wcn_wmt_set_wifi_ver(UINT32 Value)
 {
 	wmt_lib_soc_set_wifiver(Value);

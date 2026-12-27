@@ -349,6 +349,7 @@ static struct platform_driver kpd_pdrv = {
 };
 module_platform_driver(kpd_pdrv);
 
+int ktf_mtk_kpd_test(char *str);
 int ktf_mtk_kpd_test(char *str)
 {
 	int ret = 0;

@@ -40,6 +40,7 @@ static int __percpu *cpu_status;
 
 
 /* void ms_st(unsigned long long timestamp, unsigned char cnt, unsigned int *value) */
+void ms_st(unsigned long long timestamp, unsigned char cnt, u64 *value);
 noinline void ms_st(unsigned long long timestamp, unsigned char cnt, u64 *value)
 {
 	unsigned long nano_rem = do_div(timestamp, 1000000000);
@@ -104,6 +105,7 @@ static int do_stat(void)
 	return met_stat.mode;
 }
 
+u64 met_usecs_to_cputime64(u64 n);
 u64 met_usecs_to_cputime64(u64 n)
 {
 #if (NSEC_PER_SEC % HZ) == 0

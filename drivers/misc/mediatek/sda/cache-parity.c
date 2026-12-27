@@ -105,6 +105,7 @@ static struct cache_parity cache_parity;
 static struct parity_irq_record_t *parity_irq_record;
 static DEFINE_SPINLOCK(parity_isr_lock);
 
+void ecc_dump_debug_info(void);
 void __attribute__((weak)) ecc_dump_debug_info(void)
 {
 	pr_notice("%s is not implemented\n", __func__);
@@ -420,7 +421,7 @@ static irqreturn_t cache_parity_isr_v3(int irq, void *dev_id)
 		 *    SERR = 0x12.
 		 */
 		if (hwirq == cache_parity.arm_dsu_ecc_hwirq) {
-			if (is_midr_in_range_list(read_cpuid_id(), bypass_list)) {
+			if (is_midr_in_range_list(bypass_list)) {
 				if ((serr == 0x2) || (serr == 0xC) || (serr == 0x12)) {
 					cpu = raw_smp_processor_id();
 					ECC_LOG("Cache ECC error, cpu%d serviced irq%d\n", cpu, irq);
@@ -429,7 +430,7 @@ static irqreturn_t cache_parity_isr_v3(int irq, void *dev_id)
 				}
 			}
 		} else {
-			if (is_midr_in_range_list(read_cpuid_id(), cpu_list)) {
+			if (is_midr_in_range_list(cpu_list)) {
 				if ((serr == 0x2) || (serr == 0xC) || (serr == 0x12)) {
 					cpu = raw_smp_processor_id();
 					ECC_LOG("Cache ECC error, cpu%d serviced irq%d\n", cpu, irq);
@@ -613,6 +614,7 @@ static irqreturn_t cache_parity_isr_v1(int irq, void *dev_id)
 	return IRQ_HANDLED;
 }
 
+void cache_parity_init_platform(void);
 void __attribute__((weak)) cache_parity_init_platform(void)
 {
 	pr_info("[%s] adopt default flow\n", __func__);

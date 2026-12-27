@@ -14,12 +14,14 @@
 DEFINE_MUTEX(mtk_lp_sysfs_locker);
 static LIST_HEAD(mtk_lp_sysfs_parent);
 
+int mtk_lp_sysfs_entry_create_plat(const char *name, int mode, struct mtk_lp_sysfs_handle *parent, struct mtk_lp_sysfs_handle *handle);
 int __weak mtk_lp_sysfs_entry_create_plat(const char *name,
 		int mode, struct mtk_lp_sysfs_handle *parent,
 		struct mtk_lp_sysfs_handle *handle)
 {
 	return 0;
 }
+int mtk_lp_sysfs_entry_node_add_plat(const char *name, int mode, const struct mtk_lp_sysfs_op *op, struct mtk_lp_sysfs_handle *parent, struct mtk_lp_sysfs_handle *handle);
 int __weak mtk_lp_sysfs_entry_node_add_plat(const char *name,
 		int mode, const struct mtk_lp_sysfs_op *op,
 		struct mtk_lp_sysfs_handle *parent,
@@ -28,12 +30,14 @@ int __weak mtk_lp_sysfs_entry_node_add_plat(const char *name,
 	return 0;
 }
 
+int mtk_lp_sysfs_entry_node_remove_plat( struct mtk_lp_sysfs_handle *node);
 int __weak mtk_lp_sysfs_entry_node_remove_plat(
 		struct mtk_lp_sysfs_handle *node)
 {
 	return 0;
 }
 
+int mtk_lp_sysfs_entry_group_create_plat(const char *name, int mode, struct mtk_lp_sysfs_group *_group, struct mtk_lp_sysfs_handle *parent, struct mtk_lp_sysfs_handle *handle);
 int __weak mtk_lp_sysfs_entry_group_create_plat(const char *name,
 		int mode, struct mtk_lp_sysfs_group *_group,
 		struct mtk_lp_sysfs_handle *parent,

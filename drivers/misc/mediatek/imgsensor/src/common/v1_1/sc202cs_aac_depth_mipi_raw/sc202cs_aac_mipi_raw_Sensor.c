@@ -842,6 +842,7 @@ static kal_uint32 set_test_pattern_mode(kal_bool enable)
   	return 0;
   }
    /* N17 code for HQ-293329 by wuzhenyue at 2023/04/28 start */
+unsigned int sc202cs_aac_read_otp(void);
   unsigned int sc202cs_aac_read_otp(void)
   {
   	int ret = 0;
@@ -861,6 +862,7 @@ static kal_uint32 set_test_pattern_mode(kal_bool enable)
   	return ret;
   }
 
+unsigned int sc202cs_aac_read_otp_info(struct i2c_client *client, unsigned int addr, unsigned char *data, unsigned int size);
   unsigned int sc202cs_aac_read_otp_info(struct i2c_client *client,
   		 unsigned int addr, unsigned char *data, unsigned int size)
   {
@@ -1836,6 +1838,7 @@ static struct SENSOR_FUNCTION_STRUCT sensor_func = {
     close
 };
 
+UINT32 SC202CS_AAC_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc);
 UINT32 SC202CS_AAC_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT  **pfFunc)
 {
     /* To Do : Check Sensor status here */

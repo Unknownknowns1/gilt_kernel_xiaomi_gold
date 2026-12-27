@@ -1445,6 +1445,7 @@ static struct platform_driver mtk_thermal_btsmdpa_driver = {
 };
 #endif /*CONFIG_DEVICE_MODULES_MEDIATEK_MT6577_AUXADC*/
 
+int mtkts_btsmdpa_init(void);
 int mtkts_btsmdpa_init(void)
 {
 	int i;
@@ -1503,6 +1504,7 @@ int mtkts_btsmdpa_init(void)
 	return 0;
 }
 
+void mtkts_btsmdpa_exit(void);
 void  mtkts_btsmdpa_exit(void)
 {
 	mtkts_btsmdpa_dprintk("[%s]\n", __func__);

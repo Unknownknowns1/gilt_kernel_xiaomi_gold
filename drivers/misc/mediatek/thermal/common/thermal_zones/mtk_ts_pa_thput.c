@@ -541,6 +541,7 @@ static const struct proc_ops mtk_mdm_proc_mdinfoex_threshold_fops = {
 };
 #endif
 
+int mtk_mdm_txpwr_init(void);
 int  mtk_mdm_txpwr_init(void)
 {
 	struct proc_dir_entry *entry __maybe_unused = NULL;
@@ -586,6 +587,7 @@ int  mtk_mdm_txpwr_init(void)
 	return 0;
 }
 
+void mtk_mdm_txpwr_exit(void);
 void  mtk_mdm_txpwr_exit(void)
 {
 	mtk_mdm_dprintk("[%s]\n", __func__);

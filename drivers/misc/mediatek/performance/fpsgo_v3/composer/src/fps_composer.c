@@ -105,6 +105,7 @@ int fpsgo_get_fpsgo_is_boosting(void)
 	return is_boosting;
 }
 
+void init_fpsgo_is_boosting_callback(void);
 void init_fpsgo_is_boosting_callback(void)
 {
 	int i;
@@ -206,6 +207,7 @@ void fpsgo_com_notify_fpsgo_is_boost(int enable)
 	mutex_unlock(&fpsgo_boost_cb_lock);
 }
 
+int fpsgo_register_frame_info_callback(unsigned long mask, fpsgo_frame_info_callback cb);
 int fpsgo_register_frame_info_callback(unsigned long mask, fpsgo_frame_info_callback cb)
 {
 	int i = 0;
@@ -233,6 +235,7 @@ out:
 }
 EXPORT_SYMBOL(fpsgo_register_frame_info_callback);
 
+int fpsgo_unregister_frame_info_callback(fpsgo_frame_info_callback cb);
 int fpsgo_unregister_frame_info_callback(fpsgo_frame_info_callback cb)
 {
 	int i = 0;
@@ -524,6 +527,7 @@ static void fpsgo_com_set_policy_cmd(int cmd, int value, int tgid,
  * Camera: fpsgo_control
  * Game: fpsgo_control_pid
  */
+int fpsgo_com_check_frame_type(int pid, int tgid, int queue_SF, int api, int hwui, int sbe_ctrl, int fpsgo_control_pid);
 int fpsgo_com_check_frame_type(int pid, int tgid, int queue_SF, int api,
 	int hwui, int sbe_ctrl, int fpsgo_control_pid)
 {
@@ -729,6 +733,7 @@ static void fpsgo_com_determine_cam_object(struct render_info *iter)
 	}
 }
 
+int fpsgo_com_update_render_api_info(struct render_info *f_render);
 int fpsgo_com_update_render_api_info(struct render_info *f_render)
 {
 	struct connect_api_info *connect_api;
@@ -1150,6 +1155,7 @@ exit:
 	fpsgo_render_tree_unlock(__func__);
 }
 
+void fpsgo_frame_start(struct render_info *f_render, unsigned long long frameID, unsigned long long frame_start_time, unsigned long long bufID);
 void fpsgo_frame_start(struct render_info *f_render,
 	unsigned long long frameID,
 	unsigned long long frame_start_time,
@@ -1159,6 +1165,7 @@ void fpsgo_frame_start(struct render_info *f_render,
 	fbt_ux_frame_start(f_render, frameID, frame_start_time);
 }
 
+void fpsgo_frame_end(struct render_info *f_render, unsigned long long frame_start_time, unsigned long long frame_end_time, unsigned long long frameid, unsigned long long bufID);
 void fpsgo_frame_end(struct render_info *f_render,
 	unsigned long long frame_start_time,
 	unsigned long long frame_end_time,
@@ -2034,6 +2041,7 @@ int notify_fpsgo_touch_latency_ko_ready(void)
 }
 EXPORT_SYMBOL(notify_fpsgo_touch_latency_ko_ready);
 
+int fpsgo_ktf2comp_test_check_BQ_type(int *a_p_pid_arr, int *a_c_pid_arr, int *a_c_tid_arr, int *a_api_arr, unsigned long long *a_bufID_arr, int a_num, int *r_tgid_arr, int *r_pid_arr, unsigned long long *r_bufID_arr, int *r_api_arr, int *r_frame_type_arr, int *r_hwui_arr, int *r_tfps_arr, int *r_qfps_arr, int *final_bq_type_arr, int r_num);
 int fpsgo_ktf2comp_test_check_BQ_type(int *a_p_pid_arr,  int *a_c_pid_arr,
 	int *a_c_tid_arr, int *a_api_arr, unsigned long long *a_bufID_arr, int a_num,
 	int *r_tgid_arr, int *r_pid_arr, unsigned long long *r_bufID_arr, int *r_api_arr,
@@ -2129,6 +2137,7 @@ out:
 }
 EXPORT_SYMBOL(fpsgo_ktf2comp_test_check_BQ_type);
 
+int fpsgo_ktf2comp_test_queue_dequeue(int pid, unsigned long long bufID, int frame_num, unsigned long enq_length_us, unsigned long deq_length_us, unsigned long q2q_us);
 int fpsgo_ktf2comp_test_queue_dequeue(int pid, unsigned long long bufID, int frame_num,
 	unsigned long enq_length_us, unsigned long deq_length_us, unsigned long q2q_us)
 {
@@ -2493,6 +2502,7 @@ out:
 
 static KOBJ_ATTR_RO(is_fpsgo_boosting);
 
+void fpsgo_ktf2comp_fuzz_test_node(char *input_data, int op, int cmd);
 void fpsgo_ktf2comp_fuzz_test_node(char *input_data, int op, int cmd)
 {
 	struct kobject *kobj = NULL;
@@ -2588,6 +2598,7 @@ out:
 }
 EXPORT_SYMBOL(fpsgo_ktf2comp_fuzz_test_node);
 
+void init_fpsgo_frame_info_cb_list(void);
 void init_fpsgo_frame_info_cb_list(void)
 {
 	int i;

@@ -33,6 +33,7 @@ static int arch_get_nr_clusters(void)
 #if IS_BUILTIN(CONFIG_MTK_CPUHOTPLUG)
 static int arch_get_cluster_id(unsigned int cpu)
 #else
+int arch_get_cluster_id(unsigned int cpu);
 int arch_get_cluster_id(unsigned int cpu)
 #endif
 {

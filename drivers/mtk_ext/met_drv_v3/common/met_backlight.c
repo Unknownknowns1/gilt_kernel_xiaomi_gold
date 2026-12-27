@@ -42,6 +42,7 @@ unsigned int gpio_reg_addr_base = 0;
 #define MATE_GPIO_IN_SHIFT(num)         ((num - ((num / 32) * 32)) * 1)
 
 
+unsigned int MET_GET_REG(unsigned int addr);
 unsigned int MET_GET_REG(unsigned int addr)
 {
 	unsigned int value = 0;
@@ -59,6 +60,7 @@ unsigned int MET_GET_REG(unsigned int addr)
 	return value;
 }
 
+int MET_SET_REG(unsigned int value, unsigned int addr);
 int MET_SET_REG(unsigned int value, unsigned int addr)
 {
 	void __iomem *remap_addr = 0;
@@ -104,6 +106,7 @@ char _trigger_DAQ_[TRIGGER_SIZE_MAX+2] = {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x
 					0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 
 					0x4D, 0x0}; 
 
+void reset_trigger_DAQ(int size);
 void reset_trigger_DAQ(int size)
 {
 	int i = 0;

@@ -69,6 +69,7 @@ static bool is_invalid_hooks(struct trusted_mem_device *mem_device)
 	return false;
 }
 
+int tmem_core_session_open(enum TRUSTED_MEM_TYPE mem_type);
 int tmem_core_session_open(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -85,6 +86,7 @@ int tmem_core_session_open(enum TRUSTED_MEM_TYPE mem_type)
 		mem_device->dev_desc);
 }
 
+int tmem_core_session_close(enum TRUSTED_MEM_TYPE mem_type);
 int tmem_core_session_close(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -102,6 +104,7 @@ int tmem_core_session_close(enum TRUSTED_MEM_TYPE mem_type)
 		mem_device->dev_desc);
 }
 
+int tmem_core_ssmr_allocate(enum TRUSTED_MEM_TYPE mem_type);
 int tmem_core_ssmr_allocate(enum TRUSTED_MEM_TYPE mem_type)
 {
 	u64 region_pa;
@@ -120,6 +123,7 @@ int tmem_core_ssmr_allocate(enum TRUSTED_MEM_TYPE mem_type)
 					     mem_device->dev_desc);
 }
 
+int tmem_core_ssmr_release(enum TRUSTED_MEM_TYPE mem_type);
 int tmem_core_ssmr_release(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -294,6 +298,7 @@ static int tmem_core_alloc_chunk_internal(enum TRUSTED_MEM_TYPE mem_type,
 	return TMEM_OK;
 }
 
+int tmem_core_alloc_page(enum TRUSTED_MEM_TYPE mem_type, u32 size, struct ssheap_buf_info **buf_info);
 int tmem_core_alloc_page(enum TRUSTED_MEM_TYPE mem_type, u32 size,
 			  struct ssheap_buf_info **buf_info)
 {
@@ -343,6 +348,7 @@ int tmem_core_alloc_page(enum TRUSTED_MEM_TYPE mem_type, u32 size,
 	return TMEM_OK;
 }
 
+int tmem_core_unref_page(enum TRUSTED_MEM_TYPE mem_type, struct ssheap_buf_info *buf_info);
 int tmem_core_unref_page(enum TRUSTED_MEM_TYPE mem_type,
 			  struct ssheap_buf_info *buf_info)
 {
@@ -373,6 +379,7 @@ int tmem_core_unref_page(enum TRUSTED_MEM_TYPE mem_type,
 	return TMEM_OK;
 }
 
+int tmem_core_alloc_chunk(enum TRUSTED_MEM_TYPE mem_type, u32 alignment, u32 size, u32 *refcount, u64 *sec_handle, u8 *owner, u32 id, u32 clean);
 int tmem_core_alloc_chunk(enum TRUSTED_MEM_TYPE mem_type, u32 alignment,
 			  u32 size, u32 *refcount, u64 *sec_handle, u8 *owner,
 			  u32 id, u32 clean)
@@ -381,6 +388,7 @@ int tmem_core_alloc_chunk(enum TRUSTED_MEM_TYPE mem_type, u32 alignment,
 				refcount, sec_handle, owner, id, clean, true);
 }
 
+int tmem_core_alloc_chunk_priv(enum TRUSTED_MEM_TYPE mem_type, u32 alignment, u32 size, u32 *refcount, u64 *sec_handle, u8 *owner, u32 id, u32 clean);
 int tmem_core_alloc_chunk_priv(enum TRUSTED_MEM_TYPE mem_type, u32 alignment,
 			       u32 size, u32 *refcount, u64 *sec_handle,
 			       u8 *owner, u32 id, u32 clean)
@@ -389,6 +397,7 @@ int tmem_core_alloc_chunk_priv(enum TRUSTED_MEM_TYPE mem_type, u32 alignment,
 				refcount, sec_handle, owner, id, clean, false);
 }
 
+int tmem_core_unref_chunk(enum TRUSTED_MEM_TYPE mem_type, u64 sec_handle, u8 *owner, u32 id);
 int tmem_core_unref_chunk(enum TRUSTED_MEM_TYPE mem_type, u64 sec_handle,
 			  u8 *owner, u32 id)
 {
@@ -425,6 +434,7 @@ int tmem_core_unref_chunk(enum TRUSTED_MEM_TYPE mem_type, u64 sec_handle,
 	return TMEM_OK;
 }
 
+bool tmem_core_is_regmgr_region_on(enum TRUSTED_MEM_TYPE mem_type);
 bool tmem_core_is_regmgr_region_on(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -444,6 +454,7 @@ bool tmem_core_is_regmgr_region_on(enum TRUSTED_MEM_TYPE mem_type)
 	return is_dev_busy;
 }
 
+u64 tmem_core_get_regmgr_region_online_cnt(enum TRUSTED_MEM_TYPE mem_type);
 u64 tmem_core_get_regmgr_region_online_cnt(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -455,6 +466,7 @@ u64 tmem_core_get_regmgr_region_online_cnt(enum TRUSTED_MEM_TYPE mem_type)
 	return get_regmgr_region_online_cnt(mem_device->reg_mgr);
 }
 
+u32 tmem_core_get_regmgr_region_ref_cnt(enum TRUSTED_MEM_TYPE mem_type);
 u32 tmem_core_get_regmgr_region_ref_cnt(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -466,6 +478,7 @@ u32 tmem_core_get_regmgr_region_ref_cnt(enum TRUSTED_MEM_TYPE mem_type)
 	return get_regmgr_region_ref_cnt(mem_device->reg_mgr);
 }
 
+int tmem_core_regmgr_online(enum TRUSTED_MEM_TYPE mem_type);
 int tmem_core_regmgr_online(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -477,6 +490,7 @@ int tmem_core_regmgr_online(enum TRUSTED_MEM_TYPE mem_type)
 	return regmgr_online(mem_device->reg_mgr, mem_device->mem_type);
 }
 
+int tmem_core_regmgr_offline(enum TRUSTED_MEM_TYPE mem_type);
 int tmem_core_regmgr_offline(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -488,6 +502,7 @@ int tmem_core_regmgr_offline(enum TRUSTED_MEM_TYPE mem_type)
 	return regmgr_offline(mem_device->reg_mgr);
 }
 
+bool tmem_core_is_device_registered(enum TRUSTED_MEM_TYPE mem_type);
 bool tmem_core_is_device_registered(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -499,6 +514,7 @@ bool tmem_core_is_device_registered(enum TRUSTED_MEM_TYPE mem_type)
 	return true;
 }
 
+u32 tmem_core_get_min_chunk_size(enum TRUSTED_MEM_TYPE mem_type);
 u32 tmem_core_get_min_chunk_size(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -540,6 +556,7 @@ static int get_max_pool_size(enum TRUSTED_MEM_TYPE mem_type)
 	}
 }
 
+u32 tmem_core_get_max_pool_size(enum TRUSTED_MEM_TYPE mem_type);
 u32 tmem_core_get_max_pool_size(enum TRUSTED_MEM_TYPE mem_type)
 {
 	struct trusted_mem_device *mem_device =
@@ -555,6 +572,7 @@ u32 tmem_core_get_max_pool_size(enum TRUSTED_MEM_TYPE mem_type)
 	return mem_size;
 }
 
+bool tmem_core_get_region_info(enum TRUSTED_MEM_TYPE mem_type, phys_addr_t *pa, u32 *size);
 bool tmem_core_get_region_info(enum TRUSTED_MEM_TYPE mem_type, phys_addr_t *pa,
 			       u32 *size)
 {
@@ -600,6 +618,7 @@ bool is_mtee_mchunks(enum TRUSTED_MEM_TYPE mem_type)
 
 #if IS_ENABLED(CONFIG_MTK_GZ_KREE)
 #define SECMEM_64BIT_PHYS_SHIFT (6)
+int tmem_query_gz_handle_to_pa(enum TRUSTED_MEM_TYPE mem_type, u32 alignment, u32 size, u32 *refcount, u32 *gz_handle, u8 *owner, u32 id, u32 clean, uint64_t *phy_addr);
 int tmem_query_gz_handle_to_pa(enum TRUSTED_MEM_TYPE mem_type, u32 alignment,
 			u32 size, u32 *refcount, u32 *gz_handle,
 			u8 *owner, u32 id, u32 clean, uint64_t *phy_addr)
@@ -673,6 +692,7 @@ static u64 get_phy_addr_by_handle(enum TRUSTED_MEM_TYPE mem_type,
 	return SECMEM_HANDLE_TO_PA(sec_handle);
 }
 
+int tmem_query_sec_handle_to_pa(enum TRUSTED_MEM_TYPE mem_type, u32 alignment, u32 size, u32 *refcount, u32 *sec_handle, u8 *owner, u32 id, u32 clean, uint64_t *phy_addr);
 int tmem_query_sec_handle_to_pa(enum TRUSTED_MEM_TYPE mem_type, u32 alignment,
 		u32 size, u32 *refcount, u32 *sec_handle,
 		u8 *owner, u32 id, u32 clean, uint64_t *phy_addr)

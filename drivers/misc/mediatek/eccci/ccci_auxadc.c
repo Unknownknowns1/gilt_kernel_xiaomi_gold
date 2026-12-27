@@ -79,24 +79,28 @@ Fail:
 	return -1;
 }
 
+int ccci_get_adc_num(void);
 int ccci_get_adc_num(void)
 {
 	return adc_num;
 }
 EXPORT_SYMBOL(ccci_get_adc_num);
 
+int ccci_get_adc_val(void);
 int ccci_get_adc_val(void)
 {
 	return adc_val;
 }
 EXPORT_SYMBOL(ccci_get_adc_val);
 
+int ccci_get_adc_mV(void);
 int ccci_get_adc_mV(void)
 {
 	return adc_mV;
 }
 EXPORT_SYMBOL(ccci_get_adc_mV);
 
+int get_auxadc_probe(struct platform_device *pdev);
 int get_auxadc_probe(struct platform_device *pdev)
 {
 	int ret;

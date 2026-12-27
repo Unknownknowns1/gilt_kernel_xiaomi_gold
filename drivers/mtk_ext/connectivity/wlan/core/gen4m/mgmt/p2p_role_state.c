@@ -7,6 +7,7 @@
 
 #if CFG_ENABLE_WIFI_DIRECT
 
+void p2pRoleStateInit_IDLE(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct BSS_INFO *prP2pBssInfo);
 void
 p2pRoleStateInit_IDLE(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
@@ -20,6 +21,7 @@ p2pRoleStateInit_IDLE(struct ADAPTER *prAdapter,
 		: prAdapter->rWifiVar.u4P2pChnlHoldTime);
 }				/* p2pRoleStateInit_IDLE */
 
+void p2pRoleStateAbort_IDLE(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct P2P_CHNL_REQ_INFO *prP2pChnlReqInfo);
 void
 p2pRoleStateAbort_IDLE(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
@@ -37,6 +39,7 @@ p2pRoleStateAbort_IDLE(struct ADAPTER *prAdapter,
 		&(prP2pRoleFsmInfo->rP2pRoleFsmTimeoutTimer));
 }				/* p2pRoleStateAbort_IDLE */
 
+void p2pRoleStateInit_SCAN(struct ADAPTER *prAdapter, uint8_t ucBssIndex, struct P2P_SCAN_REQ_INFO *prScanReqInfo);
 void p2pRoleStateInit_SCAN(struct ADAPTER *prAdapter,
 		uint8_t ucBssIndex,
 		struct P2P_SCAN_REQ_INFO *prScanReqInfo)
@@ -77,6 +80,7 @@ void p2pRoleStateInit_SCAN(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pRoleStateInit_SCAN */
 
+void p2pRoleStateAbort_SCAN(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo);
 void p2pRoleStateAbort_SCAN(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo)
 {
@@ -98,6 +102,7 @@ void p2pRoleStateAbort_SCAN(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pRoleStateAbort_SCAN */
 
+void p2pRoleStateInit_REQING_CHANNEL(struct ADAPTER *prAdapter, uint8_t ucBssIdx, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pRoleStateInit_REQING_CHANNEL(struct ADAPTER *prAdapter,
 		uint8_t ucBssIdx,
@@ -118,6 +123,7 @@ p2pRoleStateInit_REQING_CHANNEL(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pRoleStateInit_REQING_CHANNEL */
 
+void p2pRoleStateAbort_REQING_CHANNEL(struct ADAPTER *prAdapter, struct BSS_INFO *prP2pRoleBssInfo, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, enum ENUM_P2P_ROLE_STATE eNextState);
 void
 p2pRoleStateAbort_REQING_CHANNEL(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prP2pRoleBssInfo,
@@ -176,6 +182,7 @@ p2pRoleStateAbort_REQING_CHANNEL(struct ADAPTER *prAdapter,
 #endif /* CFG_AP_GO_DELAY_CARRIER_ON */
 }				/* p2pRoleStateAbort_REQING_CHANNEL */
 
+void p2pRoleStateInit_AP_CHNL_DETECTION(struct ADAPTER *prAdapter, uint8_t ucBssIndex, struct P2P_SCAN_REQ_INFO *prScanReqInfo, struct P2P_CONNECTION_REQ_INFO *prConnReqInfo);
 void
 p2pRoleStateInit_AP_CHNL_DETECTION(struct ADAPTER *prAdapter,
 		uint8_t ucBssIndex,
@@ -253,6 +260,7 @@ p2pRoleStateInit_AP_CHNL_DETECTION(struct ADAPTER *prAdapter,
 
 }				/* p2pRoleStateInit_AP_CHNL_DETECTION */
 
+void p2pRoleStateAbort_AP_CHNL_DETECTION(struct ADAPTER *prAdapter, uint8_t ucBssIndex, struct P2P_CONNECTION_REQ_INFO *prP2pConnReqInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, struct P2P_SCAN_REQ_INFO *prP2pScanReqInfo, enum ENUM_P2P_ROLE_STATE eNextState);
 void
 p2pRoleStateAbort_AP_CHNL_DETECTION(struct ADAPTER *prAdapter,
 		uint8_t ucBssIndex,
@@ -327,6 +335,7 @@ p2pRoleStateAbort_AP_CHNL_DETECTION(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }
 
+void p2pRoleStateInit_GC_JOIN(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pRoleStateInit_GC_JOIN(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
@@ -353,6 +362,7 @@ p2pRoleStateInit_GC_JOIN(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pRoleStateInit_GC_JOIN */
 
+void p2pRoleStateAbort_GC_JOIN(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct P2P_JOIN_INFO *prJoinInfo, enum ENUM_P2P_ROLE_STATE eNextState);
 void
 p2pRoleStateAbort_GC_JOIN(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
@@ -415,6 +425,7 @@ p2pRoleStateAbort_GC_JOIN(struct ADAPTER *prAdapter,
 }
 
 #if (CFG_SUPPORT_DFS_MASTER == 1)
+void p2pRoleStateInit_DFS_CAC(struct ADAPTER *prAdapter, uint8_t ucBssIdx, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pRoleStateInit_DFS_CAC(struct ADAPTER *prAdapter,
 		uint8_t ucBssIdx,
@@ -428,6 +439,7 @@ p2pRoleStateInit_DFS_CAC(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pRoleStateInit_DFS_CAC */
 
+void p2pRoleStateAbort_DFS_CAC(struct ADAPTER *prAdapter, struct BSS_INFO *prP2pRoleBssInfo, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, enum ENUM_P2P_ROLE_STATE eNextState);
 void
 p2pRoleStateAbort_DFS_CAC(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prP2pRoleBssInfo,
@@ -445,6 +457,7 @@ p2pRoleStateAbort_DFS_CAC(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pRoleStateAbort_DFS_CAC */
 
+void p2pRoleStateInit_SWITCH_CHANNEL(struct ADAPTER *prAdapter, uint8_t ucBssIdx, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pRoleStateInit_SWITCH_CHANNEL(struct ADAPTER *prAdapter,
 		uint8_t ucBssIdx,
@@ -463,6 +476,7 @@ p2pRoleStateInit_SWITCH_CHANNEL(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pRoleStateInit_SWITCH_CHANNEL */
 
+void p2pRoleStateAbort_SWITCH_CHANNEL(struct ADAPTER *prAdapter, uint8_t ucBssIdx, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pRoleStateAbort_SWITCH_CHANNEL(struct ADAPTER *prAdapter,
 		uint8_t ucBssIdx,
@@ -472,6 +486,7 @@ p2pRoleStateAbort_SWITCH_CHANNEL(struct ADAPTER *prAdapter,
 }				/* p2pRoleStateAbort_SWITCH_CHANNEL */
 #endif
 
+void p2pRoleStatePrepare_To_REQING_CHANNEL_STATE(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo, struct P2P_CONNECTION_REQ_INFO *prConnReqInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pRoleStatePrepare_To_REQING_CHANNEL_STATE(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prBssInfo,
@@ -573,6 +588,7 @@ p2pRoleStatePrepare_To_REQING_CHANNEL_STATE(struct ADAPTER *prAdapter,
 }
 
 #if (CFG_SUPPORT_DFS_MASTER == 1)
+void p2pRoleStatePrepare_To_DFS_CAC_STATE(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo, enum ENUM_CHANNEL_WIDTH rChannelWidth, struct P2P_CONNECTION_REQ_INFO *prConnReqInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pRoleStatePrepare_To_DFS_CAC_STATE(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prBssInfo,
@@ -675,6 +691,7 @@ p2pRoleStatePrepare_To_DFS_CAC_STATE(struct ADAPTER *prAdapter,
 }
 #endif
 
+u_int8_t p2pRoleStateInit_OFF_CHNL_TX(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, struct P2P_MGMT_TX_REQ_INFO *prP2pMgmtTxInfo, enum ENUM_P2P_ROLE_STATE *peNextState);
 u_int8_t
 p2pRoleStateInit_OFF_CHNL_TX(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
@@ -751,6 +768,7 @@ p2pRoleStateInit_OFF_CHNL_TX(struct ADAPTER *prAdapter,
 	return FALSE;
 }
 
+void p2pRoleStateAbort_OFF_CHNL_TX(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct P2P_MGMT_TX_REQ_INFO *prP2pMgmtTxInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, enum ENUM_P2P_ROLE_STATE eNextState);
 void
 p2pRoleStateAbort_OFF_CHNL_TX(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,

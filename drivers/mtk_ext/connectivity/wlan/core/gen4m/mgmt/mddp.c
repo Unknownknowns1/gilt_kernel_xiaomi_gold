@@ -1032,6 +1032,7 @@ int32_t mddpNotifyWifiPcieBarInfo(void)
 }
 #endif /* _HIF_PCIE */
 
+int32_t mddpNotifyWifiStatus(enum ENUM_MDDPW_DRV_INFO_STATUS status);
 int32_t mddpNotifyWifiStatus(enum ENUM_MDDPW_DRV_INFO_STATUS status)
 {
 	struct mddpw_drv_notify_info_t *prNotifyInfo;
@@ -1181,6 +1182,7 @@ exit:
 	return ret;
 }
 
+int32_t mddpNotifyDrvOwnTimeoutTime(void);
 int32_t mddpNotifyDrvOwnTimeoutTime(void)
 {
 	struct mddpw_drv_notify_info_t *prNotifyInfo;
@@ -1945,6 +1947,7 @@ static void mddpResetGlobalVariable(void)
 	g_u4MddpRstFlag = 0;
 }
 
+void __mddpNotifyWifiOnStart(u_int8_t fgIsForce);
 void __mddpNotifyWifiOnStart(u_int8_t fgIsForce)
 {
 	if (!fgIsForce &&
@@ -1989,6 +1992,7 @@ void mddpNotifyWifiOnStart(u_int8_t fgIsForce)
 	mutex_unlock(&rMddpLock);
 }
 
+int32_t __mddpNotifyWifiOnEnd(u_int8_t fgIsForce);
 int32_t __mddpNotifyWifiOnEnd(u_int8_t fgIsForce)
 {
 	int32_t ret = 0;
@@ -2058,6 +2062,7 @@ int32_t mddpNotifyWifiOnEnd(u_int8_t fgIsForce)
 	return ret;
 }
 
+void __mddpNotifyWifiOffStart(void);
 void __mddpNotifyWifiOffStart(void)
 {
 	int32_t ret;
@@ -2128,6 +2133,7 @@ void mddpNotifyWifiOffStart(void)
 #endif
 }
 
+void __mddpNotifyWifiOffEnd(void);
 void __mddpNotifyWifiOffEnd(void)
 {
 	int32_t u4ClrBits = 0;

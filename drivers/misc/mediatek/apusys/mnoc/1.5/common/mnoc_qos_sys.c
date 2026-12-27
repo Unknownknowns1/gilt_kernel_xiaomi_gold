@@ -192,6 +192,7 @@ static struct attribute_group mnoc_qos_attr_group = {
 	.attrs	= qos_attrs,
 };
 
+int mnoc_qos_create_sys(struct device *dev);
 int mnoc_qos_create_sys(struct device *dev)
 {
 	int ret = 0;
@@ -217,6 +218,7 @@ out:
 	return ret;
 }
 
+void mnoc_qos_remove_sys(struct device *dev);
 void mnoc_qos_remove_sys(struct device *dev)
 {
 	struct apu_mnoc *p_mnoc = dev_get_drvdata(dev);

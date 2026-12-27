@@ -56,6 +56,7 @@ char md_img_info_str[256];
 
 static char *s_ap_platform_info;
 
+char *ccci_get_ap_platform(void);
 char *ccci_get_ap_platform(void)
 {
 	unsigned int ap_plat_id = 0;

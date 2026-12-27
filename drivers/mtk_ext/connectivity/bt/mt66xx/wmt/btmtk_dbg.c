@@ -379,6 +379,7 @@ ssize_t bt_dbg_write(struct file *filp, const char __user *buffer, size_t count,
 #endif
 }
 
+int bt_dev_dbg_init(void);
 int bt_dev_dbg_init(void)
 {
 	int i_ret = 0;
@@ -413,6 +414,7 @@ int bt_dev_dbg_init(void)
 	return i_ret;
 }
 
+int bt_dev_dbg_deinit(void);
 int bt_dev_dbg_deinit(void)
 {
 	mutex_destroy(&g_bt_lock);

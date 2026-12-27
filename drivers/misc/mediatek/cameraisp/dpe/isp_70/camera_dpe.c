@@ -5986,6 +5986,7 @@ static int dpe_fop_release(struct file *file)
 	DPE_release(NULL, file);
 	return 0;
 }
+unsigned int dpe_fop_poll(struct file *file, poll_table *wait);
 unsigned int dpe_fop_poll(struct file *file, poll_table *wait)
 {
 	//struct DPE_Kernel_Config *pDpeConfig;
@@ -6247,6 +6248,7 @@ cap->device_caps =
 	cap->capabilities = cap->device_caps | V4L2_CAP_DEVICE_CAPS;
 	return 0;
 }
+int vidioc_g_fmt_vid_cap(struct file *file, void *priv, struct v4l2_format *f);
 int vidioc_g_fmt_vid_cap(struct file *file, void *priv,
 					struct v4l2_format *f)
 {
@@ -6734,6 +6736,7 @@ static int dpe_suspend_pm_event(struct notifier_block *notifier,
 	return NOTIFY_OK;
 }
 
+int DPE_pm_suspend(struct device *device);
 int DPE_pm_suspend(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -6742,6 +6745,7 @@ int DPE_pm_suspend(struct device *device)
 	LOG_DBG("calling %s()\n", __func__);
 	return DPE_suspend(pdev, PMSG_SUSPEND);
 }
+int DPE_pm_resume(struct device *device);
 int DPE_pm_resume(struct device *device)
 {
 	struct platform_device *pdev = to_platform_device(device);
@@ -6754,6 +6758,7 @@ int DPE_pm_resume(struct device *device)
 /*extern void mt_irq_set_sens(unsigned int irq, unsigned int sens);*/
 /*extern void mt_irq_set_polarity(unsigned int irq, unsigned int polarity);*/
 #endif
+int DPE_pm_restore_noirq(struct device *device);
 int DPE_pm_restore_noirq(struct device *device)
 {
 	pr_debug("calling %s()\n", __func__);
@@ -7088,6 +7093,7 @@ enum m4u_callback_ret_t DPE_M4U_TranslationFault_callback(int port,
 /*******************************************************************************
  *
  ******************************************************************************/
+int32_t DPE_ClockOnCallback(uint64_t engineFlag);
 int32_t DPE_ClockOnCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("DPE_ClockOnCallback"); */
@@ -7095,6 +7101,7 @@ int32_t DPE_ClockOnCallback(uint64_t engineFlag)
 	/* DPE_EnableClock(MTRUE); */
 	return 0;
 }
+int32_t DPE_DumpCallback(uint64_t engineFlag, int level);
 int32_t DPE_DumpCallback(uint64_t engineFlag, int level)
 {
 	LOG_DBG("DPE DumpCallback");
@@ -7102,12 +7109,14 @@ int32_t DPE_DumpCallback(uint64_t engineFlag, int level)
 	dpe_request_dump(&dpe_reqs_dvs);
 	return 0;
 }
+int32_t DPE_ResetCallback(uint64_t engineFlag);
 int32_t DPE_ResetCallback(uint64_t engineFlag)
 {
 	LOG_DBG("DPE ResetCallback");
 	DPE_Reset();
 	return 0;
 }
+int32_t DPE_ClockOffCallback(uint64_t engineFlag);
 int32_t DPE_ClockOffCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("DPE_ClockOffCallback"); */

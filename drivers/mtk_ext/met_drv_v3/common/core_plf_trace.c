@@ -61,6 +61,7 @@ char *ms_formatH(char *__restrict__ buf, unsigned int cnt, unsigned int *__restr
 }
 EXPORT_SYMBOL(ms_formatH);
 
+char *ms_formatD(char *__restrict__ buf, unsigned int cnt, unsigned int *__restrict__ value);
 char *ms_formatD(char *__restrict__ buf, unsigned int cnt, unsigned int *__restrict__ value)
 {
 	char *s = buf;

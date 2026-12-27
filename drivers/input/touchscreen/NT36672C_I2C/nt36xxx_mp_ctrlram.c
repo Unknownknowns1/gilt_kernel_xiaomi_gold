@@ -1266,6 +1266,7 @@ static int32_t RawDataTest_SinglePoint_Sub(int32_t rawdata[],
  * return:
  *	n.a.
  *******************************************************/
+void print_selftest_result(struct seq_file *m, int32_t TestResult, uint8_t RecordResult[], int32_t rawdata[], uint8_t x_len, uint8_t y_len);
 void print_selftest_result(struct seq_file *m, int32_t TestResult,
 uint8_t RecordResult[], int32_t rawdata[], uint8_t x_len, uint8_t y_len)
 {
@@ -1748,6 +1749,7 @@ static const struct proc_ops nvt_selftest_fops = {
  * return:
  *	n.a.
  *******************************************************/
+void nvt_mp_parse_ain(struct device_node *np, const char *name, uint8_t *array, int32_t size);
 void nvt_mp_parse_ain(struct device_node *np, const char *name,
 	uint8_t *array, int32_t size)
 {
@@ -1787,6 +1789,7 @@ void nvt_mp_parse_ain(struct device_node *np, const char *name,
  * return:
  *	n.a.
  *******************************************************/
+void nvt_mp_parse_u32(struct device_node *np, const char *name, int32_t *para);
 void nvt_mp_parse_u32(struct device_node *np, const char *name, int32_t *para)
 {
 	int32_t ret;
@@ -1808,6 +1811,7 @@ void nvt_mp_parse_u32(struct device_node *np, const char *name, int32_t *para)
  * return:
  *	n.a.
  *******************************************************/
+void nvt_mp_parse_array(struct device_node *np, const char *name, int32_t *array, int32_t size);
 void nvt_mp_parse_array(struct device_node *np,
 	const char *name, int32_t *array,
 		int32_t size)
@@ -1859,6 +1863,7 @@ void nvt_mp_parse_array(struct device_node *np,
  * return:
  *	n.a.
  *******************************************************/
+void nvt_mp_parse_dt(struct device_node *root, const char *node_compatible);
 void nvt_mp_parse_dt(struct device_node *root, const char *node_compatible)
 {
 	struct device_node *np = root;

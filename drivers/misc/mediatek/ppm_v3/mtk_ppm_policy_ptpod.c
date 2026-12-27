@@ -24,6 +24,7 @@ static struct ppm_policy_data ptpod_policy = {
 	.status_change_cb	= ppm_ptpod_status_change_cb,
 };
 unsigned int (*get_ptpod_fix_idx_register)(unsigned int cluster_id);
+void mt_ppm_get_cluster_ptpod_fix_freq_idx_register(void *fun);
 void mt_ppm_get_cluster_ptpod_fix_freq_idx_register(void *fun)
 {
 	if (fun != NULL)

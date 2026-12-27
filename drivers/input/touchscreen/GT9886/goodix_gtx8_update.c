@@ -952,6 +952,7 @@ static int goodix_update_finish(struct goodix_ts_device *ts_dev,
  * @fwu_ctrl: firmware control
  * return: 0 ok, < 0 error
  */
+int goodix_fw_update_proc(struct fw_update_ctrl *fwu_ctrl);
 int goodix_fw_update_proc(struct fw_update_ctrl *fwu_ctrl)
 {
 #define FW_UPDATE_RETRY		2
@@ -1273,13 +1274,13 @@ static ssize_t goodix_sysfs_fwsize_store(struct goodix_ext_module *module,
 }
 
 static ssize_t goodix_sysfs_fwimage_store(struct file *file,
-		struct kobject *kobj, struct bin_attribute *attr,
+		struct kobject *kobj, const struct bin_attribute *attr,
 		char *buf, loff_t pos, size_t count)
 {
 	struct fw_update_ctrl *fw_ctrl;
 	struct firmware_data *fw_data;
 
-	fw_ctrl = container_of(attr, struct fw_update_ctrl,
+	fw_ctrl = container_of((struct bin_attribute *)attr, struct fw_update_ctrl,
 			attr_fwimage);
 	fw_data = &fw_ctrl->fw_data;
 

@@ -132,6 +132,7 @@ struct smmu_vm *get_vm(uint16_t vmid)
 	return &get_vms_data()->vms[vmid];
 }
 
+struct smmu_vm_locked smmu_vm_lock(struct smmu_vm *vm);
 struct smmu_vm_locked smmu_vm_lock(struct smmu_vm *vm)
 {
 	struct smmu_vm_locked locked = {
@@ -142,26 +143,31 @@ struct smmu_vm_locked smmu_vm_lock(struct smmu_vm *vm)
 	return locked;
 }
 
+void smmu_vm_unlock(struct smmu_vm_locked *locked);
 void smmu_vm_unlock(struct smmu_vm_locked *locked)
 {
 	sl_unlock(&locked->vm->lock);
 }
 
+uint8_t smmu_is_dma_coherent(void);
 uint8_t smmu_is_dma_coherent(void)
 {
 	return get_vms_data()->dma_coherent;
 }
 
+void smmu_set_dma_coherent(uint8_t dma_coherent);
 void smmu_set_dma_coherent(uint8_t dma_coherent)
 {
 	get_vms_data()->dma_coherent = dma_coherent;
 }
 
+void smmu_set_skip_flush(bool if_flush);
 void smmu_set_skip_flush(bool if_flush)
 {
 	smmu_skip_flush = if_flush;
 }
 
+uint8_t smmu_is_skip_flush(void);
 uint8_t smmu_is_skip_flush(void)
 {
 	return smmu_skip_flush;
@@ -236,6 +242,7 @@ paddr_t smmu_get_cmdq_buf_pa(unsigned int idx)
 	return mpool_va_to_pa(smmu_cmdqs[idx]);
 }
 
+struct mm_ptable_b *smmu_get_vm_ptable(uint16_t vmid);
 struct mm_ptable_b *smmu_get_vm_ptable(uint16_t vmid)
 {
 	return &get_vms_data()->vms[vmid].ptable;
@@ -284,6 +291,7 @@ uint64_t hypmmu_lookup_entry(uint64_t ipa, int *valid, uint16_t vmid)
 	return pte;
 }
 
+void smmu_dtb_vm_identity_map(struct mm_ptable_b *t, struct smmu_vm *vm);
 void smmu_dtb_vm_identity_map(struct mm_ptable_b *t, struct smmu_vm *vm)
 {
 	uint64_t base, end, size, dram_size, pa_max;
@@ -327,6 +335,7 @@ void smmu_dtb_vm_identity_map(struct mm_ptable_b *t, struct smmu_vm *vm)
 	}
 }
 
+void smmu_dtb_vm_identity_unmap(struct mm_ptable_b *t, struct smmu_vm *vm);
 void smmu_dtb_vm_identity_unmap(struct mm_ptable_b *t, struct smmu_vm *vm)
 {
 	uint64_t begin, end, base, size;
@@ -567,6 +576,7 @@ static uint64_t *get_step(uint16_t sid)
 	return get_vms_data()->ste_base + (64 * sid);
 }
 
+void init_ste_valid(uint16_t sid, uint16_t valid);
 void init_ste_valid(uint16_t sid, uint16_t valid)
 {
 	uint64_t *step, v;
@@ -576,6 +586,7 @@ void init_ste_valid(uint16_t sid, uint16_t valid)
 	step[0] = v;
 }
 
+void init_all_sids_to_default_vmid(uint16_t vmid);
 void init_all_sids_to_default_vmid(uint16_t vmid)
 {
 	uint64_t *step;
@@ -586,6 +597,7 @@ void init_all_sids_to_default_vmid(uint16_t vmid)
 	}
 }
 
+void init_vms(struct smmu_hyp_vms *vms);
 void init_vms(struct smmu_hyp_vms *vms)
 {
 	uint64_t *step;
@@ -602,6 +614,7 @@ void init_vms(struct smmu_hyp_vms *vms)
 	}
 }
 
+void init_default_s1_bypass_s2_bypass(uint16_t sid);
 void init_default_s1_bypass_s2_bypass(uint16_t sid)
 {
 	uint64_t *step;
@@ -612,6 +625,7 @@ void init_default_s1_bypass_s2_bypass(uint16_t sid)
 	step[0] |= COMPOSE(STE_CFG_BYPASS, STE_CFG_SHIFT, STE_CFG_MASK);
 }
 
+void init_default_s1_bypass_s2_trans(void);
 void init_default_s1_bypass_s2_trans(void)
 {
 	uint64_t *step;
@@ -624,6 +638,7 @@ void init_default_s1_bypass_s2_trans(void)
 	}
 }
 
+void init_default_s1_s2_bypass(void);
 void init_default_s1_s2_bypass(void)
 {
 	uint64_t *step;
@@ -663,6 +678,7 @@ void dump_ste(void)
 			HYP_SMMU_GLOBAL_STE_DUMP, 0, 0, 0, 0, 0, 0, &smc_res);
 }
 
+void smmu_configure_streams(void);
 void smmu_configure_streams(void)
 {
 	struct smmu_hyp_vms *hyp;
@@ -696,6 +712,7 @@ void smmu_configure_streams(void)
 	smmu_flush_dcache(global_ste, global_ste_sz);
 }
 
+void smmu_init_streams(void);
 void smmu_init_streams(void)
 {
 	struct smmu_hyp_vms *vms;

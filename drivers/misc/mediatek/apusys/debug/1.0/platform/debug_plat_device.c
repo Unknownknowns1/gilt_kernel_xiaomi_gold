@@ -46,6 +46,7 @@ static const struct of_device_id debug_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, debug_of_match);
 
+const struct of_device_id *debug_plat_get_device(void);
 const struct of_device_id *debug_plat_get_device(void)
 {
 	return debug_of_match;

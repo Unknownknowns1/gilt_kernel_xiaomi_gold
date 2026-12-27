@@ -11,6 +11,7 @@
 #include "met_drv.h"
 #include "met_kernel_symbol.h"
 
+void cpu_frequency(unsigned int frequency, unsigned int cpu_id);
 noinline void cpu_frequency(unsigned int frequency, unsigned int cpu_id)
 {
 	trace_cpu_frequency(frequency, cpu_id);

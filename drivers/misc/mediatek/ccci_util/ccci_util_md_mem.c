@@ -220,6 +220,7 @@ struct nc_smem_update_node {
 	unsigned int id;
 };
 
+void nc_smem_info_parsing_for_lk(void);
 void nc_smem_info_parsing_for_lk(void)
 {
 	unsigned int size, num = 0, i, j;
@@ -703,6 +704,7 @@ static void smem_layout_dump(const char name[], struct rt_smem_region_lk_fmt *rt
  * Export to external
  ****************************************************************************/
 
+int mtk_ccci_md_smem_layout_init(void);
 int mtk_ccci_md_smem_layout_init(void)
 {
 	int ret;
@@ -756,6 +758,7 @@ int mtk_ccci_md_smem_layout_init(void)
 }
 
 
+u32 mtk_ccci_get_smem_by_id(enum SMEM_USER_ID user_id, void __iomem **o_ap_vir, phys_addr_t *o_ap_phy, u32 *o_md_phy);
 u32 mtk_ccci_get_smem_by_id(enum SMEM_USER_ID user_id,
 				void __iomem **o_ap_vir, phys_addr_t *o_ap_phy, u32 *o_md_phy)
 {
@@ -778,6 +781,7 @@ u32 mtk_ccci_get_smem_by_id(enum SMEM_USER_ID user_id,
 EXPORT_SYMBOL(mtk_ccci_get_smem_by_id);
 
 
+void __iomem *mtk_ccci_get_smem_start_addr(enum SMEM_USER_ID user_id, int *size_o);
 void __iomem *mtk_ccci_get_smem_start_addr(enum SMEM_USER_ID user_id, int *size_o)
 {
 	void __iomem *addr = NULL;
@@ -802,6 +806,7 @@ void __iomem *mtk_ccci_get_smem_start_addr(enum SMEM_USER_ID user_id, int *size_
 EXPORT_SYMBOL(mtk_ccci_get_smem_start_addr);
 
 
+phys_addr_t mtk_ccci_get_smem_phy_start_addr(enum SMEM_USER_ID user_id, int *size_o);
 phys_addr_t mtk_ccci_get_smem_phy_start_addr(enum SMEM_USER_ID user_id, int *size_o)
 {
 	phys_addr_t addr = 0;
@@ -824,6 +829,7 @@ phys_addr_t mtk_ccci_get_smem_phy_start_addr(enum SMEM_USER_ID user_id, int *siz
 EXPORT_SYMBOL(mtk_ccci_get_smem_phy_start_addr);
 
 
+unsigned int mtk_ccci_get_md_nc_smem_inf(void __iomem **o_ap_vir, phys_addr_t *o_ap_phy, u32 *o_md_phy);
 unsigned int mtk_ccci_get_md_nc_smem_inf(void __iomem **o_ap_vir, phys_addr_t *o_ap_phy,
 						u32 *o_md_phy)
 {
@@ -842,11 +848,13 @@ unsigned int mtk_ccci_get_md_nc_smem_inf(void __iomem **o_ap_vir, phys_addr_t *o
 }
 EXPORT_SYMBOL(mtk_ccci_get_md_nc_smem_inf);
 
+unsigned int mtk_ccci_get_md_nc_smem_mpu_size(void);
 unsigned int mtk_ccci_get_md_nc_smem_mpu_size(void)
 {
 	return s_md_nc_smem_mpu_size;
 }
 
+unsigned int mtk_ccci_get_md_c_smem_inf(void __iomem **o_ap_vir, phys_addr_t *o_ap_phy, u32 *o_md_phy);
 unsigned int mtk_ccci_get_md_c_smem_inf(void __iomem **o_ap_vir, phys_addr_t *o_ap_phy,
 					u32 *o_md_phy)
 {
@@ -865,6 +873,7 @@ unsigned int mtk_ccci_get_md_c_smem_inf(void __iomem **o_ap_vir, phys_addr_t *o_
 }
 EXPORT_SYMBOL(mtk_ccci_get_md_c_smem_inf);
 
+unsigned int mtk_ccci_get_md_c_smem_mpu_size(void);
 unsigned int mtk_ccci_get_md_c_smem_mpu_size(void)
 {
 	return s_md_c_smem_mpu_size;
@@ -879,6 +888,7 @@ struct md_mem_blk {
 	unsigned long long ap_phy;
 };
 
+void mtk_ccci_dump_md_mem_layout(void);
 void mtk_ccci_dump_md_mem_layout(void)
 {
 	int ret;

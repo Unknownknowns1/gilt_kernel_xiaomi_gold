@@ -186,6 +186,7 @@ void scnSendScanReq(struct ADAPTER *prAdapter)
 	scnSendScanReqV2(prAdapter);
 }
 
+void scanAddPerBandIE(struct ADAPTER *prAdapter, struct SCAN_PARAM *prScanParam, struct CMD_SCAN_REQ_V2 *prCmdScanReq);
 void scanAddPerBandIE(struct ADAPTER *prAdapter,
 	struct SCAN_PARAM *prScanParam,
 	struct CMD_SCAN_REQ_V2 *prCmdScanReq)
@@ -1145,6 +1146,7 @@ cleanup:
 #endif
 
 #if (CFG_SUPPORT_WIFI_RNR == 1)
+void scnCopyRnrScanParam(struct SCAN_PARAM *prScanParam, struct NEIGHBOR_AP_PARAM *prNeighborParam);
 void scnCopyRnrScanParam(struct SCAN_PARAM *prScanParam,
 	struct NEIGHBOR_AP_PARAM *prNeighborParam)
 {

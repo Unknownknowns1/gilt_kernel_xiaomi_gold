@@ -506,6 +506,7 @@ static void devapc_dump(void)
 
 #endif
 
+u32 get_mt6877_reg_value(u32 id, u32 ofs);
 u32 get_mt6877_reg_value(u32 id, u32 ofs)
 {
 	if (id >= chk_sys_num)

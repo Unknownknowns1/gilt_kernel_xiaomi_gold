@@ -234,6 +234,7 @@ static struct thermal_cooling_device_ops mtktsbif_cooling_sysrst_ops = {
 };
 #endif
 
+int mtk_cooler_sysrst_init(void);
 int mtk_cooler_sysrst_init(void)
 {
 	tscpu_dprintk("%s: Start\n", __func__);
@@ -259,6 +260,7 @@ int mtk_cooler_sysrst_init(void)
 	return 0;
 }
 
+void mtk_cooler_sysrst_exit(void);
 void mtk_cooler_sysrst_exit(void)
 {
 	tscpu_dprintk("%s\n", __func__);

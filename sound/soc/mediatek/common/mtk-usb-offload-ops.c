@@ -230,6 +230,7 @@ static int get_target_idx_from_list(struct mtk_audio_usb_mem *list, dma_addr_t t
 	return -EINVAL;
 }
 
+struct mtk_audio_usb_mem *mtk_audio_usb_offload_allocate_afe_sram(unsigned int size);
 struct mtk_audio_usb_mem
 *mtk_audio_usb_offload_allocate_afe_sram(unsigned int size)
 {
@@ -275,6 +276,7 @@ force_not_alloc:
 EXPORT_SYMBOL_GPL(mtk_audio_usb_offload_allocate_afe_sram);
 
 /* Allocate from ADSP L2 SRAM */
+struct mtk_audio_usb_mem *mtk_audio_usb_offload_allocate_adsp_sram(unsigned int size);
 struct mtk_audio_usb_mem
 *mtk_audio_usb_offload_allocate_adsp_sram(unsigned int size)
 {

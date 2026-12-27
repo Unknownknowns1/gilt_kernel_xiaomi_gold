@@ -8,6 +8,7 @@
 #include "mmqos-mtk.h"
 #include "mmqos-test.h"
 
+struct icc_node *create_fake_icc_node(int id);
 struct icc_node *create_fake_icc_node(int id)
 {
 	struct icc_node *node;
@@ -16,6 +17,7 @@ struct icc_node *create_fake_icc_node(int id)
 	return node;
 }
 
+void set_fake_v2_bw(struct icc_node *node, int srt_r, int srt_w, int hrt_r, int hrt_w);
 void set_fake_v2_bw(struct icc_node *node, int srt_r, int srt_w, int hrt_r, int hrt_w)
 {
 	node->v2_avg_r_bw = srt_r;

@@ -1027,6 +1027,7 @@ static int dsi_panel_get_lockdown_from_cmdline(unsigned char *plockdowninfo)
 	return ret;
 }
 
+int get_lockdown_info_for_nvt(unsigned char* p_lockdown_info);
 int get_lockdown_info_for_nvt(unsigned char* p_lockdown_info) {
 	int ret = 0;
 	int i = 0;
@@ -1399,6 +1400,7 @@ int mi_dsi_panel_get_max_brightness_clone(struct mtk_dsi *dsi,
 	}
 }
 
+int mi_dsi_panel_get_factory_max_brightness(struct mtk_dsi *dsi, u32 *max_brightness_clone);
 int mi_dsi_panel_get_factory_max_brightness(struct mtk_dsi *dsi,
 			u32 *max_brightness_clone)
 {

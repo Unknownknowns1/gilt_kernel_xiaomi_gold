@@ -158,6 +158,7 @@ enum {
  *******************************************************************************
  */
 
+void dumpQueue(struct ADAPTER *prAdapter);
 void dumpQueue(struct ADAPTER *prAdapter)
 {
 
@@ -223,6 +224,7 @@ void dumpQueue(struct ADAPTER *prAdapter)
 
 }
 
+void dumpSTA(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec);
 void dumpSTA(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec)
 {
 	uint8_t ucWTEntry;
@@ -312,6 +314,7 @@ void dumpSTA(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec)
 
 }
 
+void dumpBss(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo);
 void dumpBss(struct ADAPTER *prAdapter,
 	     struct BSS_INFO *prBssInfo)
 {
@@ -784,6 +787,7 @@ void swCtrlCmdCategory1(struct ADAPTER *prAdapter,
 
 #if TEST_PS
 
+void testPsSendQoSNullFrame(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, uint8_t ucUP, uint8_t ucBssIndex, u_int8_t fgBMC, u_int8_t fgIsBurstEnd, u_int8_t ucPacketType, u_int8_t ucPsSessionID, u_int8_t fgSetEOSP);
 void
 testPsSendQoSNullFrame(struct ADAPTER *prAdapter,
 		       struct STA_RECORD *prStaRec,
@@ -842,6 +846,7 @@ testPsSendQoSNullFrame(struct ADAPTER *prAdapter,
 
 }
 
+void testPsSetupBss(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void testPsSetupBss(struct ADAPTER *prAdapter,
 		    uint8_t ucBssIndex)
 {

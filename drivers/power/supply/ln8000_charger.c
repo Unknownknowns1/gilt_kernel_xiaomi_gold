@@ -1425,7 +1425,7 @@ static char *ln8000_charger_supplied_to[] = {
 static int ln8000_register_power_supply(ln8000_charger_t * chip)
 {
 	struct power_supply_config psy_cfg = {.drv_data = chip,
-		.of_node = chip->dev->of_node,
+		.fwnode = dev_fwnode(chip->dev),
 	};
 
 	psy_cfg.supplied_to = ln8000_charger_supplied_to;

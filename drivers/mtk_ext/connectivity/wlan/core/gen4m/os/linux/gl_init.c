@@ -666,6 +666,7 @@ int kalDcSetWow(void)
 }
 #endif
 
+int CFG80211_Suspend(struct wiphy *wiphy, struct cfg80211_wowlan *wow);
 int CFG80211_Suspend(struct wiphy *wiphy,
 		     struct cfg80211_wowlan *wow)
 {
@@ -674,6 +675,7 @@ int CFG80211_Suspend(struct wiphy *wiphy,
 	return 0;
 }
 
+int CFG80211_Resume(struct wiphy *wiphy);
 int CFG80211_Resume(struct wiphy *wiphy)
 {
 	DBGLOG(INIT, INFO, "CFG80211 resume CB\n");
@@ -2342,6 +2344,7 @@ unsigned int _cfg80211_classify8021d(struct sk_buff *skb)
 }
 #endif
 
+u_int8_t __is_critical_packet(struct net_device *dev);
 u_int8_t __is_critical_packet(struct net_device *dev)
 {
 	bool is_critical = FALSE;
@@ -3061,6 +3064,7 @@ static int wlanGetDevIdx(struct net_device *prDev)
  * \retval OTHER The execution of IOCTL command is failed.
  */
 /*----------------------------------------------------------------------------*/
+int wlanDoIOCTL(struct net_device *prDev, struct ifreq *prIfReq, int i4Cmd);
 int wlanDoIOCTL(struct net_device *prDev,
 		struct ifreq *prIfReq, int i4Cmd)
 {
@@ -3117,6 +3121,7 @@ int wlanDoIOCTL(struct net_device *prDev,
 }				/* end of wlanDoIOCTL() */
 
 #if KERNEL_VERSION(5, 15, 0) <= CFG80211_VERSION_CODE
+int wlanDoPrivIOCTL(struct net_device *prDev, struct ifreq *prIfReq, void __user *prData, int i4Cmd);
 int wlanDoPrivIOCTL(struct net_device *prDev, struct ifreq *prIfReq,
 		void __user *prData, int i4Cmd)
 {
@@ -3355,6 +3360,7 @@ static void wlanSetMulticastListWorkQueue(
  *           None
  */
 /*----------------------------------------------------------------------------*/
+void wlanSchedScanStoppedWorkQueue(struct work_struct *work);
 void wlanSchedScanStoppedWorkQueue(struct work_struct *work)
 {
 	struct GLUE_INFO *prGlueInfo = NULL;
@@ -3487,6 +3493,7 @@ netdev_tx_t wlanHardStartXmit(struct sk_buff *prSkb,
  * \return net_device_stats buffer pointer.
  */
 /*----------------------------------------------------------------------------*/
+struct net_device_stats *wlanGetStats(struct net_device *prDev);
 struct net_device_stats *wlanGetStats(struct net_device
 				      *prDev)
 {
@@ -3790,6 +3797,7 @@ static int wlanStop(struct net_device *prDev)
 	return 0;		/* success */
 }				/* end of wlanStop() */
 
+void wlanUpdateChannelFlagByBand(struct GLUE_INFO *prGlueInfo, enum ENUM_BAND eBand);
 void wlanUpdateChannelFlagByBand(struct GLUE_INFO *prGlueInfo,
 				enum ENUM_BAND eBand)
 {
@@ -5153,6 +5161,7 @@ static void wlanDestroyAllWdev(void)
 	}
 }
 
+void wlanWakeLockInit(struct GLUE_INFO *prGlueInfo);
 void wlanWakeLockInit(struct GLUE_INFO *prGlueInfo)
 {
 #if CFG_ENABLE_WAKE_LOCK
@@ -5175,6 +5184,7 @@ void wlanWakeLockInit(struct GLUE_INFO *prGlueInfo)
 #endif
 }
 
+void wlanWakeLockUninit(struct GLUE_INFO *prGlueInfo);
 void wlanWakeLockUninit(struct GLUE_INFO *prGlueInfo)
 {
 #if CFG_ENABLE_WAKE_LOCK
@@ -5228,6 +5238,7 @@ static struct lock_class_key rMutexKey[MUTEX_NUM];
 #if CFG_SUPPORT_RX_PAGE_POOL
 static struct lock_class_key rMutexPagePoolKey[PAGE_POOL_NUM];
 #endif
+struct wireless_dev *wlanNetCreate(void *pvData, void *pvDriverData);
 struct wireless_dev *wlanNetCreate(void *pvData,
 		void *pvDriverData)
 {
@@ -5510,6 +5521,7 @@ netcreate_err:
  * \return (none)
  */
 /*----------------------------------------------------------------------------*/
+void wlanNetDestroy(struct wireless_dev *prWdev);
 void wlanNetDestroy(struct wireless_dev *prWdev)
 {
 	struct GLUE_INFO *prGlueInfo = NULL;
@@ -5972,6 +5984,7 @@ static void wlan_late_resume(struct early_suspend *h)
 
 #if (CFG_MTK_ANDROID_WMT || WLAN_INCLUDE_PROC) && CFG_ENABLE_WIFI_DIRECT
 
+void reset_p2p_mode(struct GLUE_INFO *prGlueInfo, uint8_t fgIsRtnlLockAcquired);
 void reset_p2p_mode(struct GLUE_INFO *prGlueInfo,
 	uint8_t fgIsRtnlLockAcquired)
 {
@@ -6000,6 +6013,7 @@ void reset_p2p_mode(struct GLUE_INFO *prGlueInfo,
 			"ret = 0x%08x\n", (uint32_t) rWlanStatus);
 }
 
+int set_p2p_mode_handler_wrapper(struct net_device *netdev, struct PARAM_CUSTOM_P2P_SET_STRUCT p2pmode);
 int set_p2p_mode_handler_wrapper(struct net_device *netdev,
 		struct PARAM_CUSTOM_P2P_SET_STRUCT p2pmode)
 {
@@ -6121,6 +6135,7 @@ int set_p2p_mode_handler(struct net_device *netdev,
  * \retval VOID
  */
 /*----------------------------------------------------------------------------*/
+void wlanGetParseConfig(struct ADAPTER *prAdapter);
 void wlanGetParseConfig(struct ADAPTER *prAdapter)
 {
 	uint8_t *pucConfigBuf = NULL;
@@ -7036,6 +7051,7 @@ static uint32_t wlanServiceFreeInfo(struct GLUE_INFO *prGlueInfo)
 	return rStatus;
 }
 
+uint32_t wlanServiceInit(struct GLUE_INFO *prGlueInfo);
 uint32_t wlanServiceInit(struct GLUE_INFO *prGlueInfo)
 {
 
@@ -7127,6 +7143,7 @@ uint32_t wlanServiceInit(struct GLUE_INFO *prGlueInfo)
 	return rStatus;
 }
 
+uint32_t wlanServiceExit(struct GLUE_INFO *prGlueInfo);
 uint32_t wlanServiceExit(struct GLUE_INFO *prGlueInfo)
 {
 	uint32_t rStatus = WLAN_STATUS_SUCCESS;
@@ -7937,6 +7954,7 @@ int set_nan_handler(struct net_device *netdev, uint32_t ucEnable,
 }
 #endif
 
+void wlanOffWaitWlanThreads(struct completion *prComp, struct task_struct *prThread);
 void wlanOffWaitWlanThreads(struct completion *prComp,
 		struct task_struct *prThread)
 {
@@ -7980,6 +7998,7 @@ void wlanOffWaitWlanThreads(struct completion *prComp,
 	}
 }
 
+void wlanOffStopWlanThreads(struct GLUE_INFO *prGlueInfo);
 void wlanOffStopWlanThreads(struct GLUE_INFO *prGlueInfo)
 {
 #if (defined(CFG_MTK_WIFI_DRV_OWN_INT_MODE) && CFG_ENABLE_WAKE_LOCK)
@@ -8026,6 +8045,7 @@ void wlanOffStopWlanThreads(struct GLUE_INFO *prGlueInfo)
  * WLAN_STATUS_SUCCESS - reset off success
  */
 /*----------------------------------------------------------------------------*/
+int32_t wlanOffAtReset(void);
 int32_t wlanOffAtReset(void)
 {
 	struct ADAPTER *prAdapter = NULL;
@@ -8160,6 +8180,7 @@ int32_t wlanOffAtReset(void)
  * WLAN_STATUS_SUCCESS - reset on success
  */
 /*----------------------------------------------------------------------------*/
+int32_t wlanOnAtReset(void);
 int32_t wlanOnAtReset(void)
 {
 	struct net_device *prDev = NULL;
@@ -8392,11 +8413,13 @@ int32_t wlanOnAtReset(void)
 }
 #endif
 
+u_int8_t wlanIsProbing(void);
 u_int8_t wlanIsProbing(void)
 {
 	return GLUE_GET_REF_CNT(g_wlanProbing) ? TRUE : FALSE;
 }
 
+u_int8_t wlanIsRemoving(void);
 u_int8_t wlanIsRemoving(void)
 {
 	return GLUE_GET_REF_CNT(g_wlanRemoving) ? TRUE : FALSE;
@@ -8821,6 +8844,7 @@ WLAN_PROBE_RETURN:
 	return i4Status;
 }				/* end of wlanProbe() */
 
+void wlanOffNotifyCfg80211Disconnect(struct GLUE_INFO *prGlueInfo);
 void
 wlanOffNotifyCfg80211Disconnect(struct GLUE_INFO *prGlueInfo)
 {
@@ -9218,12 +9242,14 @@ WLAN_REMOVE_RETURN:
  */
 /*----------------------------------------------------------------------------*/
 #if CFG_MTK_ANDROID_WMT
+uint8_t kalGetShutdownState(void);
 uint8_t kalGetShutdownState(void)
 {
 	return uShutdownState;
 }
 #endif
 #if CFG_MTK_ANDROID_WMT && CFG_WIFI_PLAT_SHUTDOWN_SUPPORT
+void wlanShutdown(void);
 void wlanShutdown(void)
 {
 	/* there are two shutdown entry,
@@ -9256,6 +9282,7 @@ void wlanShutdown(void)
 #endif
 
 #if CFG_MTK_WIFI_DFD_DUMP_SUPPORT
+int wlanFuncPreOnImpl(void);
 int wlanFuncPreOnImpl(void)
 {
 	struct mt66xx_chip_info *chip = NULL;
@@ -9273,6 +9300,7 @@ int wlanFuncPreOnImpl(void)
 }
 #endif
 
+int wlanFuncOnImpl(void);
 int wlanFuncOnImpl(void)
 {
 	struct mt66xx_chip_info *chip = NULL;
@@ -9312,6 +9340,7 @@ exit:
 	return ret;
 }
 
+void wlanFuncOffImpl(void);
 void wlanFuncOffImpl(void)
 {
 	struct mt66xx_chip_info *chip = NULL;
@@ -9326,6 +9355,7 @@ void wlanFuncOffImpl(void)
 		wlan_pinctrl_action(chip, WLAN_PINCTRL_MSG_FUNC_OFF);
 }
 
+int wlanFuncOn(void);
 int wlanFuncOn(void)
 {
 	int ret = 0;
@@ -9974,6 +10004,7 @@ struct net_device *wlanGetAisNetDev(struct GLUE_INFO *prGlueInfo,
 }
 
 
+struct net_device *wlanGetP2pNetDev(struct GLUE_INFO *prGlueInfo, uint8_t ucP2pIndex);
 struct net_device *wlanGetP2pNetDev(struct GLUE_INFO *prGlueInfo,
 	uint8_t ucP2pIndex)
 {
@@ -10008,6 +10039,7 @@ uint8_t wlanGetBssIdx(struct net_device *ndev)
 	return 0xff;
 }
 
+u_int8_t wlanIsAisDev(struct net_device *prDev);
 u_int8_t wlanIsAisDev(struct net_device *prDev)
 {
 	uint32_t u4Idx = 0;
@@ -10092,12 +10124,14 @@ wlanNotifyFwSuspend(struct GLUE_INFO *prGlueInfo,
 #if ((MTK_WCN_HIF_SDIO == 1) && (CFG_BUILT_IN_DRIVER == 1)) || \
 	((MTK_WCN_HIF_AXI == 1) && (CFG_BUILT_IN_DRIVER == 1))
 
+int mtk_wcn_wlan_gen4_init(void);
 int mtk_wcn_wlan_gen4_init(void)
 {
 	return initWlan();
 }
 EXPORT_SYMBOL(mtk_wcn_wlan_gen4_init);
 
+void mtk_wcn_wlan_gen4_exit(void);
 void mtk_wcn_wlan_gen4_exit(void)
 {
 	return exitWlan();

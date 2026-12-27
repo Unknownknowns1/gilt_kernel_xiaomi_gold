@@ -110,6 +110,7 @@ static void mtk_cooler_gpu_unregister_ltf(void)
 	}
 }
 
+int mtk_cooler_gpu_init(void);
 int mtk_cooler_gpu_init(void)
 {
 	int err = 0;
@@ -125,6 +126,7 @@ err_unreg:
 	return err;
 }
 
+void mtk_cooler_gpu_exit(void);
 void mtk_cooler_gpu_exit(void)
 {
 	mtk_cooler_gpu_unregister_ltf();

@@ -551,6 +551,7 @@ static void mtk_cooler_cam_urgent_unregister_ltf(void)
 	}
 }
 
+int mtk_cooler_cam_init(void);
 int  mtk_cooler_cam_init(void)
 {
 	int err = 0;
@@ -625,6 +626,7 @@ int  mtk_cooler_cam_init(void)
 	return err;
 }
 
+void mtk_cooler_cam_exit(void);
 void mtk_cooler_cam_exit(void)
 {
 	/* mtk_cooler_cam_dprintk("%s\n", __func__); */

@@ -109,6 +109,7 @@ noinline int tracing_mark_write(int type, unsigned int class_id,
 	return 0;
 }
 
+int met_tag_init(void);
 int met_tag_init(void)
 {
 	memset(&bltab, 0, sizeof(struct bltable_t));
@@ -117,6 +118,7 @@ int met_tag_init(void)
 	return 0;
 }
 
+int met_tag_uninit(void);
 int met_tag_uninit(void)
 {
 	met_set_dump_buffer_real(0);

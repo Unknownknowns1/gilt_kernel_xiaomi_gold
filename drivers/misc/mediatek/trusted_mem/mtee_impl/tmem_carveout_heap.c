@@ -26,15 +26,18 @@
 #include "private/tmem_utils.h"
 #include "ssmr/memory_ssmr.h"
 
+int tmem_register_ffa_module(void);
 int tmem_register_ffa_module(void)
 {
 	return 0;
 }
+int tmem_query_ffa_handle_to_pa(u64 handle, uint64_t *phy_addr);
 int tmem_query_ffa_handle_to_pa(u64 handle, uint64_t *phy_addr)
 {
 	pr_info("%s: trusted_mem.ko Not Support FF-A\n", __func__);
 	return 0;
 }
+int tmem_ffa_region_alloc(enum MTEE_MCHUNKS_ID mchunk_id, unsigned long size, unsigned long alignment, u64 *handle);
 int tmem_ffa_region_alloc(enum MTEE_MCHUNKS_ID mchunk_id,
 						  unsigned long size,
 						  unsigned long alignment,
@@ -43,26 +46,31 @@ int tmem_ffa_region_alloc(enum MTEE_MCHUNKS_ID mchunk_id,
 	pr_info("%s: trusted_mem.ko Not Support FF-A allocation\n", __func__);
 	return 0;
 }
+int tmem_ffa_region_free(enum MTEE_MCHUNKS_ID mchunk_id, u64 handle);
 int tmem_ffa_region_free(enum MTEE_MCHUNKS_ID mchunk_id, u64 handle)
 {
 	pr_info("%s: trusted_mem.ko Not Support FF-A free\n", __func__);
 	return 0;
 }
+int tmem_ffa_page_alloc(enum MTEE_MCHUNKS_ID mchunk_id, struct sg_table *sg_tbl, u64 *handle);
 int tmem_ffa_page_alloc(enum MTEE_MCHUNKS_ID mchunk_id,
 		struct sg_table *sg_tbl, u64 *handle)
 {
 	pr_info("%s: trusted_mem.ko Not Support FF-A allocation\n", __func__);
 	return 0;
 }
+int tmem_ffa_page_free(u64 handle);
 int tmem_ffa_page_free(u64 handle)
 {
 	pr_info("%s: trusted_mem.ko Not Support FF-A free\n", __func__);
 	return 0;
 }
+int tmem_carveout_create(int idx, phys_addr_t heap_base, size_t heap_size);
 int tmem_carveout_create(int idx, phys_addr_t heap_base, size_t heap_size)
 {
 	return 0;
 }
+int tmem_carveout_destroy(int idx);
 int tmem_carveout_destroy(int idx)
 {
 	return 0;

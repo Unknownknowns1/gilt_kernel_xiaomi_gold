@@ -457,6 +457,7 @@ static struct port_t md_ccci_ports[] = {
 
 };
 
+int port_get_cfg(struct port_t **ports);
 int port_get_cfg(struct port_t **ports)
 {
 	int port_number = 0;

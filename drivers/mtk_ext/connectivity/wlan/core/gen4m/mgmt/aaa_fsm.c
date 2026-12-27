@@ -59,6 +59,7 @@
 
 #if CFG_SUPPORT_AAA
 
+void aaaFsmRunEventTxReqTimeOut(struct ADAPTER *prAdapter, uintptr_t plParamPtr);
 void aaaFsmRunEventTxReqTimeOut(struct ADAPTER *prAdapter,
 		uintptr_t plParamPtr)
 {

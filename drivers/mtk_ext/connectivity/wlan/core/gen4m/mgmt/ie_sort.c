@@ -1008,6 +1008,7 @@ uint16_t BEACON_IE_ORDER[ELEM_ID_MAX_NUM + ELEM_EXT_ID_MAX_NUM] = {
  ******************************************************************************
  */
 
+void sortSwap(struct IE_ORDER_TABLE_INFO *a, struct IE_ORDER_TABLE_INFO *b);
 void sortSwap(struct IE_ORDER_TABLE_INFO *a, struct IE_ORDER_TABLE_INFO *b)
 {
 	struct IE_ORDER_TABLE_INFO temp;
@@ -1017,6 +1018,7 @@ void sortSwap(struct IE_ORDER_TABLE_INFO *a, struct IE_ORDER_TABLE_INFO *b)
 	kalMemCopy(b, &temp, sizeof(temp));
 }
 
+int sortPartition(struct IE_ORDER_TABLE_INFO *arr, uint16_t *order, int front, int end);
 int sortPartition(struct IE_ORDER_TABLE_INFO *arr,
 	uint16_t *order, int front, int end)
 {
@@ -1035,6 +1037,7 @@ int sortPartition(struct IE_ORDER_TABLE_INFO *arr,
 	return i;
 }
 
+void sortQuickSort(struct IE_ORDER_TABLE_INFO *arr, uint16_t *order, int front, int end);
 void sortQuickSort(struct IE_ORDER_TABLE_INFO *arr,
 	uint16_t *order, int front, int end)
 {
@@ -1046,6 +1049,7 @@ void sortQuickSort(struct IE_ORDER_TABLE_INFO *arr,
 	}
 }
 
+void sortIE(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, uint16_t *apu2OrderTable, const char *pucIeDesc);
 void sortIE(struct ADAPTER *prAdapter,
 	    struct MSDU_INFO *prMsduInfo,
 	    uint16_t *apu2OrderTable,

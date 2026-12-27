@@ -28,6 +28,7 @@ static const struct of_device_id security_ao_ids[] = {
 	{}
 };
 
+int masp_hal_set_dm_verity_error(void);
 int masp_hal_set_dm_verity_error(void)
 {
 	// LCOV_EXCL_START

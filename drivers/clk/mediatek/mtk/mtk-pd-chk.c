@@ -85,6 +85,7 @@ static struct pd_check_swcg *get_subsys_cg(unsigned int id)
  * pm_domain status check
  */
 
+int pdchk_pd_is_on(int pd_id);
 int pdchk_pd_is_on(int pd_id)
 {
 	struct pd_msk *pm;

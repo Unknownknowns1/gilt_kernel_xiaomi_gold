@@ -363,6 +363,7 @@ static const struct mtk_nanohub_cmd mtk_nanohub_cmds[] = {
 		mtk_nanohub_common_cmd),
 };
 
+const struct mtk_nanohub_cmd * mtk_nanohub_find_cmd(uint32_t packetReason);
 const struct mtk_nanohub_cmd *
 mtk_nanohub_find_cmd(uint32_t packetReason)
 {

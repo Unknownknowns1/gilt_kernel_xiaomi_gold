@@ -42,6 +42,7 @@
 static int adapter_switch_dbg_level =
 	ADAPTER_SWITCH_DEBUG_LEVEL;
 
+int adapter_switch_get_debug_level(void);
 int adapter_switch_get_debug_level(void)
 {
 	return adapter_switch_dbg_level;

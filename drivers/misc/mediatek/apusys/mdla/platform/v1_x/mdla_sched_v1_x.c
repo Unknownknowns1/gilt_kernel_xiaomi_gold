@@ -369,6 +369,7 @@ unlock:
 		spin_unlock_irqrestore(&mdla_get_device(i)->sched->lock, flags[i]);
 }
 
+void mdla_preempt_ce(unsigned int core_id, struct command_entry *high_ce);
 void mdla_preempt_ce(unsigned int core_id, struct command_entry *high_ce)
 {
 	struct mdla_scheduler *sched = mdla_get_device(core_id)->sched;
@@ -526,6 +527,7 @@ static void mdla_restore_command_batch(struct command_entry *ce)
 	apusys_mem_flush_kva(ce->kva, ce->cmdbuf->size - (ce->kva - ce->cmdbuf->kva));
 }
 
+int mdla_v1_x_sched_init(void);
 int mdla_v1_x_sched_init(void)
 {
 	struct mdla_scheduler *sched;
@@ -578,6 +580,7 @@ err:
 	return -ENOMEM;
 }
 
+void mdla_v1_x_sched_deinit(void);
 void mdla_v1_x_sched_deinit(void)
 {
 	int i;

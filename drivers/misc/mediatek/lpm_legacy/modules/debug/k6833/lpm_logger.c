@@ -641,6 +641,7 @@ static struct lpm_dbg_plat_ops mt6833_dbg_ops = {
 	.lpm_get_wakeup_status = lpm_get_wakeup_status,
 };
 
+int dbg_ops_register(void);
 int dbg_ops_register(void)
 {
 	int ret;

@@ -79,6 +79,7 @@ module_param_named(pl_t, bf_pl_t, int, 0644);
 module_param_named(lk_t, bf_lk_t, int, 0644);
 module_param_named(logo_t, bf_logo_t, int, 0644);
 
+bool mt_boot_finish(void);
 bool mt_boot_finish(void)
 {
 	return boot_finish;
@@ -128,6 +129,7 @@ void register_bootprof_write_log(void (*fn)(char *str, size_t str_len))
 EXPORT_SYMBOL_GPL(register_bootprof_write_log);
 #endif
 
+void bootprof_log_boot(char *str);
 void bootprof_log_boot(char *str)
 {
 	unsigned long long ts;

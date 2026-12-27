@@ -360,6 +360,7 @@ VOID stp_drv_exit(VOID)
 #endif
 }
 
+INT32 mtk_wcn_stp_sdio_wake_up_ctrl(MTK_WCN_HIF_SDIO_CLTCTX ctx);
 INT32 mtk_wcn_stp_sdio_wake_up_ctrl(MTK_WCN_HIF_SDIO_CLTCTX ctx)
 {
 	stp_sdio_wake_up_ctrl(ctx);

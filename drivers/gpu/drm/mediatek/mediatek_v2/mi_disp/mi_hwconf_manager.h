@@ -29,8 +29,8 @@ static inline int update_hw_monitor_info(char *component_name, char *mon_key, ch
 static inline int hw_monitor_notifier_register(struct notifier_block *nb) {return 0;}
 static inline int hw_monitor_notifier_unregister(struct notifier_block *nb) {return 0;}
 static inline int unregister_hw_monitor_info(char *component_name) {return 0;}
-int hwconf_init(void) { return 0; }
-void hwconf_exit(void) {}
+static inline int hwconf_init(void) { return 0; }
+static inline void hwconf_exit(void) {}
 #endif
 
 #endif /* _MI_HWCONF_MANAGER_H_ */

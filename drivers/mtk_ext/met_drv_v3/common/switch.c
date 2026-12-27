@@ -50,6 +50,7 @@ static const char kworker_str[]="kworker";
 int process_filter_is_empty =1;
 
 
+void mt_switch(struct task_struct *prev, struct task_struct *next);
 noinline void mt_switch(struct task_struct *prev, struct task_struct *next)
 {
 	int cpu;
@@ -95,8 +96,10 @@ MET_DEFINE_PROBE(sched_switch,
 #endif
 
 #if KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE
+void met_sched_switch(void *data, bool preempt, struct task_struct *prev, struct task_struct *next, unsigned int prev_state);
 void met_sched_switch(void *data, bool preempt, struct task_struct *prev, struct task_struct *next, unsigned int prev_state)
 #else
+void met_sched_switch(void *data, bool preempt, struct task_struct *prev, struct task_struct *next);
 void met_sched_switch(void *data, bool preempt, struct task_struct *prev, struct task_struct *next)
 #endif
 {

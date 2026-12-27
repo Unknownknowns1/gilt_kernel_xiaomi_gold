@@ -467,6 +467,7 @@ static unsigned long get_tx_bytes(unsigned long pre_tx_bytes)
 }
 
 
+int tswmt_get_WiFi_tx_tput(void);
 int tswmt_get_WiFi_tx_tput(void)
 {
 	return tx_throughput;
@@ -1825,6 +1826,7 @@ static int wmt_tm_thz_cl_unregister(void)
 	return 0;
 }
 
+int wmt_tm_init(void);
 int  wmt_tm_init(void)
 {
 	int err = 0;
@@ -1860,6 +1862,7 @@ int  wmt_tm_init(void)
 	return 0;
 }
 
+void wmt_tm_deinit(void);
 void wmt_tm_deinit(void)
 {
 	int err = 0;

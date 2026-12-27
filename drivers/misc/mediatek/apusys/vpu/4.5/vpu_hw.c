@@ -180,8 +180,7 @@ static int vpu_xos_wait_idle(struct vpu_device *vd)
  *   -ETIME: lock timeout
  *   -EAGAIN: crashed by other priority
  */
-static inline
-static int vpu_reg_lock(struct vpu_device *vd, bool boot, unsigned long *flags)
+static inline int vpu_reg_lock(struct vpu_device *vd, bool boot, unsigned long *flags)
 {
 	int ret = 0;
 	struct vpu_sys_ops *sops = vd_sops(vd);

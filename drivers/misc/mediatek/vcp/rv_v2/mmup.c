@@ -20,6 +20,7 @@
 
 uint32_t msg_vcp_ready1;
 
+void mmup_enable_irqs(void);
 void mmup_enable_irqs(void)
 {
 	int i = 0;
@@ -30,6 +31,7 @@ void mmup_enable_irqs(void)
 	pr_debug("[MMUP] MMUP IRQ enabled\n");
 }
 
+void mmup_disable_irqs(void);
 void mmup_disable_irqs(void)
 {
 	int i = 0;
@@ -40,6 +42,7 @@ void mmup_disable_irqs(void)
 	pr_debug("[MMUP] MMUP IRQ disabled\n");
 }
 
+void dump_mmup_irq_status(void);
 void dump_mmup_irq_status(void)
 {
 	int i;
@@ -52,11 +55,13 @@ void dump_mmup_irq_status(void)
 
 }
 
+struct mtk_ipi_device *mmup_get_ipidev(void);
 struct mtk_ipi_device *mmup_get_ipidev(void)
 {
 	return &mmup_ipidev;
 }
 
+void mmup_dump_last_regs(void);
 void mmup_dump_last_regs(void)
 {
 	c1_m->status = readl(R_CORE1_STATUS);
@@ -114,6 +119,7 @@ void mmup_dump_last_regs(void)
 		readl(R_CORE1_GENERAL_REG6), readl(R_CORE1_GENERAL_REG7));
 }
 
+void mmup_do_tbufdump_RV33(void);
 void mmup_do_tbufdump_RV33(void)
 {
 	uint32_t tmp, index, offset, wbuf_ptr;
@@ -378,6 +384,7 @@ static struct platform_driver mtk_mmup_device = {
 /*
  * driver initialization entry point
  */
+int mmup_init(void);
 int mmup_init(void)
 {
 	/* mmup platform initialise */
@@ -399,6 +406,7 @@ err_mmup:
 /*
  * driver exit point
  */
+void mmup_exit(void);
 void mmup_exit(void)
 {
 	platform_driver_unregister(&mtk_mmup_device);

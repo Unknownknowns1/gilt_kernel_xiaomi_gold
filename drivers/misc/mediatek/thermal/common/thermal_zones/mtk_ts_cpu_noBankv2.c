@@ -2616,6 +2616,7 @@ static int get_gpu_power_info(void)
 	return 0;
 }
 
+int tscpu_init(void);
 int tscpu_init(void)
 {
 	int err = 0;
@@ -2635,6 +2636,7 @@ int tscpu_init(void)
 }
 
 
+void tscpu_exit(void);
 void tscpu_exit(void)
 {
 

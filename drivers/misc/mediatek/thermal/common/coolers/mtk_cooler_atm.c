@@ -450,6 +450,7 @@ static void set_adaptive_gpu_power_limit(unsigned int limit);
  *Weak functions
  *=============================================================
  */
+int mtk_eara_thermal_pb_handle(int total_pwr_budget, int max_cpu_power, int max_gpu_power, int max_vpu_power, int max_mdla_power);
 int __attribute__((weak))
 mtk_eara_thermal_pb_handle(int total_pwr_budget,
 			   int max_cpu_power, int max_gpu_power,
@@ -458,6 +459,7 @@ mtk_eara_thermal_pb_handle(int total_pwr_budget,
 	return 0;
 }
 
+void print_risky_temps(char *prefix, int offset, int printLevel);
 void __attribute__ ((weak))
 print_risky_temps(char *prefix, int offset, int printLevel)
 {
@@ -1475,6 +1477,7 @@ static int phpb_calc_delta(int curr_temp, int prev_temp)
 }
 
 /* get current power from current opp, real value, does not set minimum */
+int clatm_get_curr_opp_power(void);
 int clatm_get_curr_opp_power(void)
 {
 	int cpu_power = 0, gpu_power = 0;
@@ -3774,6 +3777,7 @@ static void init_ctm_param(void)
 #endif /* CLCTM_TARGET_TJ */
 /*-----------------N85 end---------------------*/
 
+int mtk_cooler_atm_init(void);
 int mtk_cooler_atm_init(void)
 {
 	int err = 0;
@@ -3849,6 +3853,7 @@ int mtk_cooler_atm_init(void)
 	return 0;
 }
 
+void mtk_cooler_atm_exit(void);
 void  mtk_cooler_atm_exit(void)
 {
 #ifdef FAST_RESPONSE_ATM

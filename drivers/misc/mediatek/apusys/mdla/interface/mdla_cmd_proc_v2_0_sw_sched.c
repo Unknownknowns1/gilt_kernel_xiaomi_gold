@@ -194,6 +194,7 @@ static int mdla_cmd_get_codebuf_addr(struct mdla_run_cmd *cd, struct apusys_cmdb
 	return 0;
 }
 
+int mdla_cmd_run_sync_v2_0_sw_sched(struct mdla_run_cmd_sync *cmd_data, struct mdla_dev *mdla_info, struct apusys_cmd_handle *apusys_hd, uint32_t priority);
 int mdla_cmd_run_sync_v2_0_sw_sched(struct mdla_run_cmd_sync *cmd_data,
 				    struct mdla_dev *mdla_info,
 				    struct apusys_cmd_handle *apusys_hd,
@@ -358,6 +359,7 @@ error_handle:
 	return ret;
 }
 
+int mdla_cmd_ut_run_sync_v2_0_sw_sched(void *run_cmd, void *wait_cmd, struct mdla_dev *mdla_info);
 int mdla_cmd_ut_run_sync_v2_0_sw_sched(void *run_cmd, void *wait_cmd,
 				       struct mdla_dev *mdla_info)
 {

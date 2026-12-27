@@ -135,6 +135,7 @@ static void pmu_pmcr_read(void *data) {
     /*PR_BOOTMSG("[eric debug] core_id=%d, pmcr_el0=%d\n", core_id, i);*/
 }
 
+ssize_t pmu_count_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf);
 ssize_t pmu_count_show(struct kobject *kobj,
 				struct kobj_attribute *attr,
 				char *buf)

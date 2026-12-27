@@ -165,6 +165,7 @@ void p2pGenerate_IEForAssocReq(struct ADAPTER *prAdapter,
 
 }				/* p2pGenerate_IEForAssocReq */
 #if CFG_SUPPORT_WFD
+uint32_t wfdFuncAppendAttriDevInfo(struct ADAPTER *prAdapter, u_int8_t fgIsAssocFrame, uint16_t *pu2Offset, uint8_t *pucBuf, uint16_t u2BufSize);
 uint32_t
 wfdFuncAppendAttriDevInfo(struct ADAPTER *prAdapter,
 		u_int8_t fgIsAssocFrame,

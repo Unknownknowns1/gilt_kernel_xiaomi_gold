@@ -396,6 +396,7 @@ void tpd_gpio_output(int pin, int level)
 	mutex_unlock(&tpd_set_gpio_mutex);
 }
 
+int tpd_get_pinctrl(struct i2c_client *client);
 int tpd_get_pinctrl(struct i2c_client *client)
 {
 	int ret;
@@ -518,6 +519,7 @@ void gt1x_irq_disable(void)
 	/*GTP_INFO("Disable irq_flag=%d",irq_flag);*/
 }
 
+void gt1x_power_off(void);
 void gt1x_power_off(void)
 {
 	int ret = 0;
@@ -683,6 +685,7 @@ static int gt1x_ts_power_init(void)
 }
 
 #ifdef GTP_AUTO_UPDATE
+int gt1x_pm_notifier(struct notifier_block *nb, unsigned long val, void *ign);
 int gt1x_pm_notifier(struct notifier_block *nb, unsigned long val, void *ign)
 {
 	switch (val) {
@@ -697,6 +700,7 @@ int gt1x_pm_notifier(struct notifier_block *nb, unsigned long val, void *ign)
 }
 #endif
 
+int tpd_reregister_from_tui(void);
 int tpd_reregister_from_tui(void)
 {
 	int ret = 0;
@@ -1366,6 +1370,7 @@ int gt1151_tpd_exit_tui(void)
 }
 EXPORT_SYMBOL(gt1151_tpd_exit_tui);
 #else
+int tpd_enter_tui(void);
 int tpd_enter_tui(void)
 {
 	int ret = 0;
@@ -1375,6 +1380,7 @@ int tpd_enter_tui(void)
 	return ret;
 }
 
+int tpd_exit_tui(void);
 int tpd_exit_tui(void)
 {
 	int ret = 0;

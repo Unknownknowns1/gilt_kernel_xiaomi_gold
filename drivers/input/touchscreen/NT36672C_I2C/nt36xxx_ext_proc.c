@@ -41,6 +41,7 @@ static struct proc_dir_entry *NVT_proc_diff_entry;
  * return:
  *	n.a.
  *******************************************************/
+void nvt_change_mode(uint8_t mode);
 void nvt_change_mode(uint8_t mode)
 {
 	uint8_t buf[8] = {0};
@@ -71,6 +72,7 @@ void nvt_change_mode(uint8_t mode)
  * return:
  *	Executive outcomes. 0---pipe 0. 1---pipe 1.
  *******************************************************/
+uint8_t nvt_get_fw_pipe(void);
 uint8_t nvt_get_fw_pipe(void)
 {
 	uint8_t buf[8] = {0};
@@ -98,6 +100,7 @@ uint8_t nvt_get_fw_pipe(void)
  * return:
  *	n.a.
  *******************************************************/
+void nvt_read_mdata(uint32_t xdata_addr, uint32_t xdata_btn_addr);
 void nvt_read_mdata(uint32_t xdata_addr, uint32_t xdata_btn_addr)
 {
 	int32_t i = 0;
@@ -218,6 +221,7 @@ void nvt_read_mdata(uint32_t xdata_addr, uint32_t xdata_btn_addr)
  * return:
  *	n.a.
  *******************************************************/
+void nvt_read_mdata_rss(uint32_t xdata_i_addr, uint32_t xdata_q_addr, uint32_t xdata_btn_i_addr, uint32_t xdata_btn_q_addr);
 void nvt_read_mdata_rss(uint32_t xdata_i_addr, uint32_t xdata_q_addr,
 uint32_t xdata_btn_i_addr, uint32_t xdata_btn_q_addr)
 {
@@ -246,6 +250,7 @@ uint32_t xdata_btn_i_addr, uint32_t xdata_btn_q_addr)
  * return:
  *    n.a.
  *******************************************************/
+void nvt_get_mdata(int32_t *buf, uint8_t *m_x_num, uint8_t *m_y_num);
 void nvt_get_mdata(int32_t *buf, uint8_t *m_x_num, uint8_t *m_y_num)
 {
 	*m_x_num = ts->x_num;

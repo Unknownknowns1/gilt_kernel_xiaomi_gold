@@ -2125,6 +2125,7 @@ static uint32_t fill_ml_link_stats(struct ADAPTER *prAdapter, uint8_t *dst,
  *
  * TODO: Sum up time_slicing_duty_cycle_percent from all BSSes?
  */
+uint32_t fill_ml_iface(struct ADAPTER *prAdapter, uint8_t *dst, uint8_t bss_idx);
 uint32_t fill_ml_iface(struct ADAPTER *prAdapter, uint8_t *dst, uint8_t bss_idx)
 {
 	struct STATS_LLS_WIFI_IFACE_ML_STAT *ml_iface;
@@ -2636,6 +2637,7 @@ void forcePredBrIdx(
 	}
 }
 #else
+void forcePredBrIdx( struct ADAPTER *prAdapter, struct EVENT_STATS_LLS_TX_BIT_RATE *src, struct EVENT_STATS_LLS_TX_BIT_RATE *dest );
 void forcePredBrIdx(
 	struct ADAPTER *prAdapter,
 	struct EVENT_STATS_LLS_TX_BIT_RATE *src,

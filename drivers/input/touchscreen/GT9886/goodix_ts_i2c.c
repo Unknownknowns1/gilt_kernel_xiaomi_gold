@@ -538,6 +538,7 @@ static int goodix_parse_acpi_cfg(struct acpi_device *dev,
  * @len: bytes to read
  * return: 0 - read ok, < 0 - i2c transter error
  */
+int goodix_i2c_read_trans(struct goodix_ts_device *dev, unsigned int reg, unsigned char *data, unsigned int len);
 int goodix_i2c_read_trans(struct goodix_ts_device *dev, unsigned int reg,
 	unsigned char *data, unsigned int len)
 {
@@ -614,6 +615,7 @@ read_exit:
  * @len: bytes to write
  * return: 0 - write ok; < 0 - i2c transter error.
  */
+int goodix_i2c_write_trans(struct goodix_ts_device *dev, unsigned int reg, unsigned char *data, unsigned int len);
 int goodix_i2c_write_trans(struct goodix_ts_device *dev, unsigned int reg,
 		unsigned char *data, unsigned int len)
 {
@@ -687,6 +689,7 @@ write_exit:
  * Between set_doze_false and set_doze_true, do not reset
  * IC!
  */
+int goodix_set_i2c_doze_mode(struct goodix_ts_device *dev, int enable);
 int goodix_set_i2c_doze_mode(struct goodix_ts_device *dev, int enable)
 {
 	int result = -EINVAL;
@@ -826,6 +829,7 @@ int goodix_i2c_read(struct goodix_ts_device *dev, unsigned int reg,
  * @len: bytes to write
  * return: 0 - write ok; < 0 - i2c transter error.
  */
+int goodix_i2c_write_trans_once(struct goodix_ts_device *dev, unsigned int reg, unsigned char *data, unsigned int len);
 int goodix_i2c_write_trans_once(struct goodix_ts_device *dev, unsigned int reg,
 		unsigned char *data, unsigned int len)
 {
@@ -900,6 +904,7 @@ static void goodix_cmds_init(struct goodix_ts_cmd *ts_cmd,
  * @cmd: pointer to command struct which cotain command data
  * Returns 0 - succeed,<0 - failed
  */
+int goodix_send_command(struct goodix_ts_device *dev, struct goodix_ts_cmd *cmd);
 int goodix_send_command(struct goodix_ts_device *dev,
 		struct goodix_ts_cmd *cmd)
 {
@@ -1717,6 +1722,7 @@ static int goodix_hw_init(struct goodix_ts_device *ts_dev)
  * @dev: pointer to touch device
  * Returns 0 - succeed,<0 - failed
  */
+int goodix_hw_reset(struct goodix_ts_device *dev);
 int goodix_hw_reset(struct goodix_ts_device *dev)
 {
 	u8 data[2] = {0x00};

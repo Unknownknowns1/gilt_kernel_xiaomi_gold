@@ -4152,6 +4152,7 @@ static struct SENSOR_FUNCTION_STRUCT sensor_func = {
 	close
 };
 
+UINT32 OV50D40_SUNNY_MAIN_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc);
 UINT32 OV50D40_SUNNY_MAIN_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc)
 {
 	/* To Do : Check Sensor status here */

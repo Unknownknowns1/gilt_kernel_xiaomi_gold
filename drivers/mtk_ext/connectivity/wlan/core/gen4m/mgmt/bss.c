@@ -236,6 +236,7 @@ struct APPEND_VAR_IE_ENTRY txProbRspIETable[] = {
  * @retval   VOID
  */
 /*---------------------------------------------------------------------------*/
+void bssDetermineStaRecPhyTypeSet(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc, struct STA_RECORD *prStaRec);
 void bssDetermineStaRecPhyTypeSet(struct ADAPTER *prAdapter,
 				  struct BSS_DESC *prBssDesc,
 				  struct STA_RECORD *prStaRec)
@@ -1246,6 +1247,7 @@ uint32_t bssUpdateBeaconContent(struct ADAPTER
 		IE_UPD_METHOD_UPDATE_ALL);
 }
 
+struct MSDU_INFO *bssComposeBeaconContent(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 struct MSDU_INFO *bssComposeBeaconContent(struct ADAPTER *prAdapter,
 				uint8_t ucBssIndex)
 {
@@ -2532,11 +2534,13 @@ void bssInitForAP(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo,
 
 #endif /* CFG_SUPPORT_AAA */
 
+void bssCreateStaRecFromAuth(struct ADAPTER *prAdapter);
 void bssCreateStaRecFromAuth(struct ADAPTER *prAdapter)
 {
 
 }
 
+void bssUpdateStaRecFromAssocReq(struct ADAPTER *prAdapter);
 void bssUpdateStaRecFromAssocReq(struct ADAPTER *prAdapter)
 {
 
@@ -2823,6 +2827,7 @@ void bssProcessErTxModeEvent(struct ADAPTER *prAdapter,
  * @return ENUM_WLAN_IOT_ACTION
  */
 /*----------------------------------------------------------------------------*/
+uint32_t bssGetIotApAction(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc);
 uint32_t bssGetIotApAction(struct ADAPTER *prAdapter,
 	struct BSS_DESC *prBssDesc)
 {

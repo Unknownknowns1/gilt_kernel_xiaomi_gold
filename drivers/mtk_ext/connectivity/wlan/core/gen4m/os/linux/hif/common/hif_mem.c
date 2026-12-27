@@ -1803,6 +1803,7 @@ void halZeroCopyPathFreeDesc(struct GL_HIF_INFO *prHifInfo,
 	memset(prDescRing, 0, sizeof(struct RTMP_DMABUF));
 }
 
+void halZeroCopyPathFreeDataBuf(void *pucSrc, uint32_t u4Len, phys_addr_t rDmaAddr, uint32_t u4Idx);
 void halZeroCopyPathFreeDataBuf(void *pucSrc, uint32_t u4Len,
 	phys_addr_t rDmaAddr, uint32_t u4Idx)
 {
@@ -2481,6 +2482,7 @@ static int halSetMemOpsPC(
 	return 0;
 }
 
+int halSetMemOps( struct platform_device *prPlatDev, struct HIF_MEM_OPS *prMemOps);
 int halSetMemOps(
 	struct platform_device *prPlatDev,
 	struct HIF_MEM_OPS *prMemOps)
@@ -2493,6 +2495,7 @@ int halSetMemOps(
 	return 0;
 }
 
+void glUpdateRxCopyMemOps(struct HIF_MEM_OPS *prMemOps);
 void glUpdateRxCopyMemOps(struct HIF_MEM_OPS *prMemOps)
 {
 	halSetMemOpsRxData(prMemOps, WF_MEM_OP_RX_DATA_COPY_PATH);

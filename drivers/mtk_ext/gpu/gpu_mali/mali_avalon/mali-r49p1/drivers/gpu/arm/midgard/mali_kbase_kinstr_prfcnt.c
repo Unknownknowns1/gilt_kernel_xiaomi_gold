@@ -2286,6 +2286,7 @@ free_buf:
 	return err;
 }
 
+void kbasep_vinstr_dump_worker(struct work_struct *work);
 void kbasep_vinstr_dump_worker(struct work_struct *work)
 {
 	return;

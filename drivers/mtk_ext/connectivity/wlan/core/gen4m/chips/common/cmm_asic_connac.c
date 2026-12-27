@@ -567,6 +567,7 @@ static void asicDisableSlpProt(struct GLUE_INFO *prGlueInfo)
 	kalDevRegWrite(prGlueInfo, CONN_HIF_PDMA_CSR_PDMA_SLP_PROT_ADDR, u4Val);
 }
 
+u_int8_t asicWpdmaWaitIdle(struct GLUE_INFO *prGlueInfo, int32_t round, int32_t wait_us);
 u_int8_t asicWpdmaWaitIdle(struct GLUE_INFO *prGlueInfo,
 	int32_t round, int32_t wait_us)
 {

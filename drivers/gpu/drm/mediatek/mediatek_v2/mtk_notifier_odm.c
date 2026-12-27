@@ -24,6 +24,7 @@ static BLOCKING_NOTIFIER_HEAD(odm_drm_notifier_list);
  * to msm_drm_notifier_list, which would be called when
  * received unblank/power down event.
  */
+int drm_register_client(struct notifier_block *nb);
 int drm_register_client(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_register(&odm_drm_notifier_list, nb);
@@ -37,6 +38,7 @@ EXPORT_SYMBOL(drm_register_client);
  * This function unregisters the callback function from
  * msm_drm_notifier_list.
  */
+int drm_unregister_client(struct notifier_block *nb);
 int drm_unregister_client(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_unregister(&odm_drm_notifier_list, nb);
@@ -49,6 +51,7 @@ EXPORT_SYMBOL(drm_unregister_client);
  * @v: notifier data, inculde display id and display blank
  *     event(unblank or power down).
  */
+int drm_notifier_call_chain(unsigned long val, void *v);
 int drm_notifier_call_chain(unsigned long val, void *v)
 {
 	return blocking_notifier_call_chain(&odm_drm_notifier_list, val, v);

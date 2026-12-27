@@ -446,6 +446,7 @@ static __KAL_INLINE__ void assocBuildReAssocReqFrameCommonIEs(
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void assocComposeReAssocReqFrameHeaderAndFF(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, uint8_t *pucBuffer, uint8_t aucMACAddress[], uint16_t *pu2PayloadLen);
 void
 assocComposeReAssocReqFrameHeaderAndFF(struct ADAPTER *prAdapter,
 				       struct STA_RECORD *prStaRec,
@@ -543,6 +544,7 @@ assocComposeReAssocReqFrameHeaderAndFF(struct ADAPTER *prAdapter,
 	}
 }				/* end of assocComposeReAssocReqFrame() */
 
+struct MSDU_INFO *assocComposeReAssocReqFrame(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec);
 struct MSDU_INFO *assocComposeReAssocReqFrame(struct ADAPTER *prAdapter,
 				  struct STA_RECORD *prStaRec)
 {

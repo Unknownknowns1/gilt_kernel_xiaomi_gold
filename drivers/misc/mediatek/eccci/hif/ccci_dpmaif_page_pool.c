@@ -184,6 +184,7 @@ void ccci_dpmaif_create_page_pool(unsigned int index)
 }
 
 
+void ccci_dpmaif_destroy_page_pool(struct page_pool *g_page_pool);
 void ccci_dpmaif_destroy_page_pool(struct page_pool *g_page_pool)
 {
 	page_pool_destroy(g_page_pool);

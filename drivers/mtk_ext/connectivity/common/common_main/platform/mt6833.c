@@ -686,6 +686,7 @@ static VOID consys_hw_spm_clk_gating_enable(VOID)
 }
 
 #if (COMMON_KERNEL_CLK_SUPPORT)
+int consys_platform_spm_conn_ctrl_mt6833(unsigned int enable);
 int consys_platform_spm_conn_ctrl_mt6833(unsigned int enable)
 {
 	int ret = 0;

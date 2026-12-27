@@ -13,11 +13,13 @@
 #define CREATE_TRACE_POINTS
 #include <utilities/met_mdlasys_events.h>
 
+bool mdla_trace_enable(void);
 bool mdla_trace_enable(void)
 {
 	return cfg_apusys_trace;
 }
 
+void mdla_trace_begin(u32 core_id, struct command_entry *ce);
 void mdla_trace_begin(u32 core_id, struct command_entry *ce)
 {
 	char buf[TRACE_LEN] = {0};
@@ -33,6 +35,7 @@ void mdla_trace_begin(u32 core_id, struct command_entry *ce)
 	}
 }
 
+void mdla_trace_end(u32 core_id, int preempt, struct command_entry *ce);
 void mdla_trace_end(u32 core_id, int preempt, struct command_entry *ce)
 {
 	char buf[TRACE_LEN] = {0};
@@ -49,6 +52,7 @@ void mdla_trace_end(u32 core_id, int preempt, struct command_entry *ce)
 }
 
 /* restore trace settings after reset */
+void mdla_trace_reset(u32 core_id, const char *str);
 void mdla_trace_reset(u32 core_id, const char *str)
 {
 	if (!mdla_trace_enable())
@@ -58,6 +62,7 @@ void mdla_trace_reset(u32 core_id, const char *str)
 			  task_pid_nr(current), core_id, str);
 }
 
+void mdla_trace_pmu_polling(u32 core_id, u32 *c);
 void mdla_trace_pmu_polling(u32 core_id, u32 *c)
 {
 	trace_mdla_polling(core_id, c);

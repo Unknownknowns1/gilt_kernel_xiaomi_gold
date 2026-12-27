@@ -4779,6 +4779,7 @@ static int32_t HQA_MPSStop(struct net_device *prNetDev,
  * \brief  internal function used by HQA_GetRxStatisticsAllV2.
  */
 /*----------------------------------------------------------------------------*/
+int32_t hqa_genStatBandReport( u_int8_t band_idx, u_int8_t blk_idx, struct hqa_rx_stat_band_format *rx_st_band);
 int32_t hqa_genStatBandReport(
 	u_int8_t band_idx,
 	u_int8_t blk_idx,
@@ -4900,6 +4901,7 @@ int32_t hqa_genStatBandReport(
 	return ret;
 }
 
+int32_t hqa_genStatPathReport( u_int8_t band_idx, u_int8_t blk_idx, struct hqa_rx_stat_path_format *rx_st_path);
 int32_t hqa_genStatPathReport(
 	u_int8_t band_idx,
 	u_int8_t blk_idx,
@@ -4945,6 +4947,7 @@ int32_t hqa_genStatPathReport(
 	return ret;
 }
 
+int32_t hqa_genStatUserReport( u_int8_t band_idx, u_int8_t blk_idx, struct hqa_rx_stat_user_format *rx_st_user);
 int32_t hqa_genStatUserReport(
 	u_int8_t band_idx,
 	u_int8_t blk_idx,
@@ -4965,6 +4968,7 @@ int32_t hqa_genStatUserReport(
 	return ret;
 }
 
+int32_t hqa_genStatCommReport( u_int8_t band_idx, u_int8_t blk_idx, struct hqa_rx_stat_comm_format *rx_st_comm);
 int32_t hqa_genStatCommReport(
 	u_int8_t band_idx,
 	u_int8_t blk_idx,
@@ -4996,6 +5000,7 @@ int32_t hqa_genStatCommReport(
 }
 
 
+int32_t hqa_getRxStatisticsByType( struct GLUE_INFO *prGlueInfo, u_int8_t band_idx, u_int8_t blk_idx, u_int8_t test_rx_stat_cat, struct hqa_rx_stat_u *st);
 int32_t hqa_getRxStatisticsByType(
 	struct GLUE_INFO *prGlueInfo,
 	u_int8_t band_idx,

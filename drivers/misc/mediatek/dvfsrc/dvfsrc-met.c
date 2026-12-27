@@ -107,6 +107,7 @@ unsigned int *vcorefs_get_src_req(void)
 	return NULL;
 }
 EXPORT_SYMBOL(vcorefs_get_src_req);
+int get_cur_ddr_ratio(void);
 int get_cur_ddr_ratio(void)
 {
 	struct mtk_dvfsrc_met *dvfsrc = dvfsrc_drv;
@@ -469,11 +470,13 @@ static struct platform_driver mtk_dvfsrc_met_driver = {
 	},
 };
 
+int mtk_dvfsrc_met_init(void);
 int __init mtk_dvfsrc_met_init(void)
 {
 	return platform_driver_register(&mtk_dvfsrc_met_driver);
 }
 
+void mtk_dvfsrc_met_exit(void);
 void __exit mtk_dvfsrc_met_exit(void)
 {
 	platform_driver_unregister(&mtk_dvfsrc_met_driver);

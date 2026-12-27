@@ -223,6 +223,7 @@ static ssize_t lpm_cpuidle_control_write(char *FromUserBuf,
 	return sz;
 }
 
+void lpm_cpuidle_control_init(void);
 void lpm_cpuidle_control_init(void)
 {
 

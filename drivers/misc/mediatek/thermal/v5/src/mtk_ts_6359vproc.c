@@ -502,12 +502,14 @@ static struct platform_driver mt6359vproc_driver = {
 		},
 };
 
+int mt6359vproc_init(void);
 int mt6359vproc_init(void)
 {
 	platform_driver_register(&mt6359vproc_driver);
 	return 0;
 }
 
+void mt6359vproc_exit(void);
 void mt6359vproc_exit(void)
 {
 	mt6359vproc_unregister_thermal();

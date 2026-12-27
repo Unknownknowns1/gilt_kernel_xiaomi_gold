@@ -560,6 +560,7 @@ out:
 }
 
 
+void mdla_v1_0_pmu_init(struct mdla_dev *mdla_info);
 void mdla_v1_0_pmu_init(struct mdla_dev *mdla_info)
 {
 	int i;
@@ -620,6 +621,7 @@ void mdla_v1_0_pmu_init(struct mdla_dev *mdla_info)
 	pmu_ops->apu_cmd_prepare      = mdla_pmu_cmd_prepare;
 }
 
+void mdla_v1_0_pmu_deinit(struct mdla_dev *mdla_info);
 void mdla_v1_0_pmu_deinit(struct mdla_dev *mdla_info)
 {
 	mdla_ioctl_unregister_perf_handle();

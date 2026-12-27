@@ -184,6 +184,7 @@ static int scp_set_clk_cg(unsigned int on)
 	return 0;
 }
 
+void ccci_notify_atf_set_scpmem(void);
 void ccci_notify_atf_set_scpmem(void)
 {
 	struct arm_smccc_res res = {0};
@@ -416,6 +417,7 @@ static int fsm_sim_type_handler(int data)
 #endif
 
 #ifdef FEATURE_SCP_CCCI_SUPPORT
+void fsm_scp_init0(void);
 void fsm_scp_init0(void)
 {
 	enum MD_STATE md_stat = ccci_fsm_get_md_state();
@@ -585,6 +587,7 @@ static int fsm_scp_ipi_out_msg_init(struct ccci_fsm_scp *scp_ctl)
 #endif
 }
 
+int fsm_scp_init(struct ccci_fsm_scp *scp_ctl, struct device *dev);
 int fsm_scp_init(struct ccci_fsm_scp *scp_ctl, struct device *dev)
 {
 	int ret = 0;
@@ -633,6 +636,7 @@ int fsm_scp_init(struct ccci_fsm_scp *scp_ctl, struct device *dev)
 #ifdef CCCI_KMODULE_ENABLE
 #ifdef FEATURE_SCP_CCCI_SUPPORT
 
+int ccci_scp_probe(struct platform_device *pdev);
 int ccci_scp_probe(struct platform_device *pdev)
 {
 	int ret;

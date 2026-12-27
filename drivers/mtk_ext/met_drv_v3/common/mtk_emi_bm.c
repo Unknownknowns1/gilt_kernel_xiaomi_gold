@@ -1551,6 +1551,7 @@ int MET_BM_SetTtype_burst_range(unsigned int *bnd_dis, unsigned int *low_bnd, un
 	return BM_REQ_OK;
 }
 
+int MET_BM_SetSLC_pmu_reg(unsigned int counter_num, unsigned int offset, unsigned int filter_setting, unsigned int emi_no);
 int MET_BM_SetSLC_pmu_reg(unsigned int counter_num, unsigned int offset, unsigned int filter_setting, unsigned int emi_no)
 {
 
@@ -1563,6 +1564,7 @@ int MET_BM_SetSLC_pmu_reg(unsigned int counter_num, unsigned int offset, unsigne
 	return BM_REQ_OK;
 }
 
+int MET_BM_SetSLC_pmu_2nd_reg(unsigned int counter_num, unsigned int offset, unsigned int filter_setting, unsigned int emi_no);
 int MET_BM_SetSLC_pmu_2nd_reg(unsigned int counter_num, unsigned int offset, unsigned int filter_setting, unsigned int emi_no)
 {
 
@@ -1575,6 +1577,7 @@ int MET_BM_SetSLC_pmu_2nd_reg(unsigned int counter_num, unsigned int offset, uns
 	return BM_REQ_OK;
 }
 
+int MET_BM_SetSLC_pmu_cnt_filter(unsigned int *enable, unsigned int *filter0, unsigned int *filter1, int *bw_lat_sel, int *gid_filter, unsigned int emi_no);
 int MET_BM_SetSLC_pmu_cnt_filter(unsigned int *enable, unsigned int *filter0, unsigned int *filter1,  int *bw_lat_sel, 
 									int *gid_filter, unsigned int emi_no)
 {
@@ -1596,6 +1599,7 @@ int MET_BM_SetSLC_pmu_cnt_filter(unsigned int *enable, unsigned int *filter0, un
 	return BM_REQ_OK;
 }
 
+int MET_BM_SetDRAMC_bus_mon_trigger(unsigned int emi_no, unsigned int on);
 int MET_BM_SetDRAMC_bus_mon_trigger(unsigned int emi_no, unsigned int on)
 {
 	int i;
@@ -1791,6 +1795,7 @@ int emi_inited;
 
 char default_val[FILE_NODE_DATA_LEN] = {'\0'};
 
+void _clear_default_val(void);
 void _clear_default_val(void) {
 	met_emi_default_val[e_MET_DRAM_FREQ] = DRAM_FREQ_DEFAULT;
 	met_emi_default_val[e_MET_DRAM_TYPE] = DRAM_TYPE_DEFAULT;
@@ -1799,6 +1804,7 @@ void _clear_default_val(void) {
 	default_val[0] = '\0';
 }
 
+ssize_t default_val_store(struct kobject *kobj, struct kobj_attribute *attr, const char *buf, size_t n);
 ssize_t default_val_store(struct kobject *kobj,
 		struct kobj_attribute *attr,
 		const char *buf,
@@ -1855,6 +1861,7 @@ ssize_t default_val_store(struct kobject *kobj,
 	return n;
 }
 
+ssize_t default_val_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf);
 ssize_t default_val_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
 {
 	int i;
@@ -2912,6 +2919,7 @@ ssize_t ttype_burst_range_show(struct kobject *kobj, struct kobj_attribute *attr
 	return strlen(buf);
 }
 
+void _clear_wmask_msel(void);
 void _clear_wmask_msel(void)
 {
 	int i,j;
@@ -3001,6 +3009,7 @@ ssize_t wmask_msel_show(struct kobject *kobj, struct kobj_attribute *attr, char 
 	return strlen(buf);
 }
 
+void _clear_ageexp_msel_rw(void);
 void _clear_ageexp_msel_rw(void)
 {
 	int i;
@@ -3553,6 +3562,7 @@ ssize_t slc_pmu_cnt_gid_filter_show(struct kobject *kobj, struct kobj_attribute 
 
 
 /* KOBJ: emi_clock_rate */
+ssize_t sspm_support_feature_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf);
 ssize_t sspm_support_feature_show(struct kobject *kobj,
 				struct kobj_attribute *attr,
 				char *buf)
@@ -3643,6 +3653,7 @@ ssize_t clear_setting_store(struct kobject *kobj,
 	return n;
 }
 
+void store_emi_para(unsigned int emi_no);
 void store_emi_para(unsigned int emi_no)
 {
 	STORE_EMI_PARA(msel_enable,emi_no);
@@ -3694,6 +3705,7 @@ void store_emi_para(unsigned int emi_no)
 	// STORE_EMI_PARA(reserve_wsct_setting,emi_no);
 }
 
+ssize_t parameter_apply_store(struct kobject *kobj, struct kobj_attribute *attr, const char *buf, size_t n);
 ssize_t parameter_apply_store(struct kobject *kobj,
 			struct kobj_attribute *attr,
 			const char *buf,
@@ -3729,6 +3741,7 @@ ssize_t parameter_apply_store(struct kobject *kobj,
 	return n;
 }
 
+ssize_t parameter_apply_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf);
 ssize_t parameter_apply_show(struct kobject *kobj,
 				struct kobj_attribute *attr,
 				char *buf)

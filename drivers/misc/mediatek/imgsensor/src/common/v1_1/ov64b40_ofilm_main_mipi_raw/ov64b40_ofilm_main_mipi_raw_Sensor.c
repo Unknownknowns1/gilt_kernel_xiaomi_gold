@@ -580,9 +580,11 @@ static kal_uint16 set_gain(kal_uint16 gain)
 
 	/* N17 code for HQ-299842 by chenxiaoyong at 2023/06/16 start */
 	if (gain > 1020) {
-		kernel_neon_begin();
+		struct user_fpsimd_state fpsimd_state;
+
+		kernel_neon_begin(&fpsimd_state);
 		digital_gain_calc(gain);
-		kernel_neon_end();
+		kernel_neon_end(&fpsimd_state);
 		write_cmos_sensor(0x3508, 0x0F);//15.5x analog
 		write_cmos_sensor(0x3509, 0xF0);
 		//write_cmos_sensor(0x350A, (reg_dig_gain >> 16) & 0x0F);//dgain
@@ -2135,6 +2137,7 @@ static struct SENSOR_FUNCTION_STRUCT sensor_func = {
 	close
 };
 
+UINT32 OV64B40_OFILM_MAIN_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc);
 UINT32 OV64B40_OFILM_MAIN_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc)
 {
     LOG_INF("OV64B40OFILM_MIPI_RAW_SensorInit in\n");

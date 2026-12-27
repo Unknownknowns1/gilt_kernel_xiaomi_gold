@@ -526,6 +526,7 @@ static INT32 wmt_dev_tra_sdio_update(VOID)
 	return 0;
 }
 
+extern INT32 wmt_dev_tra_bitf_update(VOID);
 extern INT32 wmt_dev_tra_bitf_update(VOID)
 {
 	count_last_access_btif += 1;
@@ -534,6 +535,7 @@ extern INT32 wmt_dev_tra_bitf_update(VOID)
 	return 0;
 }
 
+extern INT32 wmt_dev_tra_uart_update(VOID);
 extern INT32 wmt_dev_tra_uart_update(VOID)
 {
 	count_last_access_uart += 1;

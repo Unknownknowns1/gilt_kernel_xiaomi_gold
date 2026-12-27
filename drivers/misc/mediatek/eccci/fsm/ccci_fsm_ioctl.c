@@ -25,6 +25,7 @@
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_MTK_DEVAPC)
 extern atomic_t pw_off_disable_dapc_ke;
 #endif
+signed int battery_get_bat_voltage(void);
 signed int __weak battery_get_bat_voltage(void)
 {
 	pr_debug("[ccci/dummy] %s is not supported!\n", __func__);
@@ -45,6 +46,7 @@ unsigned int get_sim_switch_type(void)
 }
 #endif
 
+struct ccci_runtime_feature * ccci_md_get_rt_feature_by_id(u8 feature_id, u8 ap_query_md);
 struct ccci_runtime_feature *
 ccci_md_get_rt_feature_by_id(u8 feature_id, u8 ap_query_md)
 {
@@ -85,6 +87,7 @@ ccci_md_get_rt_feature_by_id(u8 feature_id, u8 ap_query_md)
 	return NULL;
 }
 
+int ccci_md_parse_rt_feature(struct ccci_runtime_feature *rt_feature, void *data, u32 data_len);
 int ccci_md_parse_rt_feature(struct ccci_runtime_feature *rt_feature,
 	void *data, u32 data_len)
 {
@@ -107,6 +110,7 @@ int ccci_md_parse_rt_feature(struct ccci_runtime_feature *rt_feature,
 	return 0;
 }
 
+int ccci_md_set_boot_data(unsigned int data[], int len);
 int ccci_md_set_boot_data(unsigned int data[], int len)
 {
 	struct ccci_modem *md = ccci_get_modem();

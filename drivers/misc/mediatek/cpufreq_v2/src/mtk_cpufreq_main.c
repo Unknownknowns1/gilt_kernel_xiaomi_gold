@@ -1018,10 +1018,8 @@ static int _mt_cpufreq_setup_freqs_table(struct cpufreq_policy *policy,
 
 	p = id_to_cpu_dvfs(_get_cpu_dvfs_id(policy->cpu));
 
-	ret = cpufreq_frequency_table_cpuinfo(policy, p->freq_tbl_for_cpufreq);
-
-	if (!ret)
-		policy->freq_table = p->freq_tbl_for_cpufreq;
+	policy->freq_table = p->freq_tbl_for_cpufreq;
+	ret = cpufreq_frequency_table_cpuinfo(policy);
 
 #ifdef SINGLE_CLUSTER
 	cpufreq_get_cluster_cpus(&cpu_mask, _get_cpu_dvfs_id(policy->cpu));
@@ -1123,7 +1121,7 @@ static int _mt_cpufreq_verify(struct cpufreq_policy_data *policy)
 	if (!p)
 		return -EINVAL;
 
-	ret = cpufreq_frequency_table_verify(policy, p->freq_tbl_for_cpufreq);
+	ret = cpufreq_frequency_table_verify(policy);
 
 	if (!ret) {
 		p->idx_opp_ppm_base = cpu_dvfs_get_idx_by_freq(p, policy->min);
@@ -1157,6 +1155,7 @@ static int _mt_cpufreq_target(struct cpufreq_policy *policy,
 #endif
 
 	new_opp_idx = cpufreq_frequency_table_target(policy, target_freq,
+							policy->min, policy->max,
 							relation);
 	if (new_opp_idx >= p->nr_opp_tbl)
 		return -EINVAL;
@@ -1405,13 +1404,10 @@ static struct cpufreq_driver _mt_cpufreq_driver = {
 };
 
 
-#if IS_BUILTIN(CONFIG_MEDIATEK_CPU_DVFS)
+int mtk_cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
+				    struct cpufreq_frequency_table *table);
 int mtk_cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
 				    struct cpufreq_frequency_table *table)
-#else
-int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
-				    struct cpufreq_frequency_table *table)
-#endif
 {
 	struct cpufreq_frequency_table *pos;
 	unsigned int min_freq = ~0;

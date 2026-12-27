@@ -1109,6 +1109,7 @@ void mlrDetermineRateCode(struct ADAPTER *prAdapter,
 		*pu2RateCode = RATE_MLR_1_5M;
 }
 
+void mlrGetMlrBandConfig(struct ADAPTER *prAdapter, uint8_t *uc2gTxEnValue, uint8_t *uc5gTxEnValue);
 void mlrGetMlrBandConfig(struct ADAPTER *prAdapter,
 	uint8_t *uc2gTxEnValue, uint8_t *uc5gTxEnValue)
 {
@@ -1140,6 +1141,7 @@ void mlrGetMlrBandConfig(struct ADAPTER *prAdapter,
 	}
 }
 
+u_int8_t mlrCheckMlrConditions(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, enum ENUM_BAND eBand, uint8_t uc2gTxEnValue, uint8_t uc5gTxEnValue);
 u_int8_t mlrCheckMlrConditions(struct ADAPTER *prAdapter,
 	struct STA_RECORD *prStaRec, enum ENUM_BAND eBand,
 	uint8_t uc2gTxEnValue, uint8_t uc5gTxEnValue)

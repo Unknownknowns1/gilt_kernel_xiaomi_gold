@@ -66,12 +66,14 @@ static pid_t list_head_to_pid(struct list_head *lh)
 }
 
 int vip_in_gh;
+void turn_on_vip_in_gh(void);
 void turn_on_vip_in_gh(void)
 {
 	vip_in_gh = 1;
 }
 EXPORT_SYMBOL_GPL(turn_on_vip_in_gh);
 
+void turn_off_vip_in_gh(void);
 void turn_off_vip_in_gh(void)
 {
 	vip_in_gh = 0;
@@ -729,6 +731,7 @@ void set_task_priority_based_vip(int pid, int prio)
 }
 EXPORT_SYMBOL_GPL(set_task_priority_based_vip);
 
+void unset_task_priority_based_vip(int pid);
 void unset_task_priority_based_vip(int pid)
 {
 	struct task_struct *p;
@@ -1154,7 +1157,7 @@ static void vip_cfs_tick(struct rq *rq)
 	 * If the current is not VIP means, we have to re-schedule to
 	 * see if we can run any other task including VIP tasks.
 	 */
-	if ((vrq->vip_tasks.next != &vts->vip_list) && rq->cfs.h_nr_running > 1)
+	if ((vrq->vip_tasks.next != &vts->vip_list) && rq->cfs.h_nr_runnable > 1)
 		resched_curr(rq);
 
 out:

@@ -748,6 +748,7 @@ static void stickapitest_doTest_EDDSA(void)
     kfree(stick_handler);
 }
 
+void stickapitest_doTest_sequence(void);
 void stickapitest_doTest_sequence(void)
 {
     stick_Handler_t *stick_handler;

@@ -1151,6 +1151,7 @@ void rlmGenerateCsaIE(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo)
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void rlmProcessPublicAction2040Coexist(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 void rlmProcessPublicAction2040Coexist(struct ADAPTER *prAdapter,
 		struct SW_RFB *prSwRfb)
 {
@@ -2528,6 +2529,7 @@ void rlmGenerateVhtTPEIE(
  * \return ucRxNss
  */
 /*----------------------------------------------------------------------------*/
+uint8_t rlmGetSupportRxNssInVhtCap(struct IE_VHT_CAP *prVhtCap);
 uint8_t
 rlmGetSupportRxNssInVhtCap(struct IE_VHT_CAP *prVhtCap)
 {
@@ -3017,6 +3019,7 @@ void rlmFillVhtOpInfoByBssOpBw(struct ADAPTER *prAdapter,
 	prBssInfo->ucVhtChannelFrequencyS2 = 0;
 }
 
+void rlmParseMtkOui(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, struct BSS_INFO *prBssInfo, const uint8_t *pucIE);
 void rlmParseMtkOui(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec,
 	struct BSS_INFO *prBssInfo, const uint8_t *pucIE)
 {
@@ -3098,6 +3101,7 @@ void rlmParseMtkOui(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec,
 	}
 }
 
+void rlmParseMtkOuiForAssocResp(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, struct BSS_INFO *prBssInfo, const uint8_t *pucIE);
 void rlmParseMtkOuiForAssocResp(struct ADAPTER *prAdapter,
 	struct STA_RECORD *prStaRec, struct BSS_INFO *prBssInfo,
 	const uint8_t *pucIE)
@@ -5577,6 +5581,7 @@ void rlmProcessHtAction(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb)
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void rlmUpdateVhtOpCapInfo(struct ADAPTER *prAdapter, uint8_t ucVhtOpModeChannelWidth, struct STA_RECORD *prStaRec);
 void rlmUpdateVhtOpCapInfo(struct ADAPTER *prAdapter,
 	uint8_t ucVhtOpModeChannelWidth,
 	struct STA_RECORD *prStaRec)
@@ -7520,6 +7525,7 @@ void rlmProcessSpecMgtAction(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb)
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void rlmProcessPublicActionExCsa(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 void rlmProcessPublicActionExCsa(struct ADAPTER *prAdapter,
 		struct SW_RFB *prSwRfb)
 {
@@ -10577,6 +10583,7 @@ void rlmSetSrControl(struct ADAPTER *prAdapter, bool fgIsEnableSr)
 }
 #endif
 
+uint32_t rlmSendChannelSwitchTxDone(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, enum ENUM_TX_RESULT_CODE rTxDoneStatus);
 uint32_t rlmSendChannelSwitchTxDone(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo,
 	enum ENUM_TX_RESULT_CODE rTxDoneStatus)
@@ -10711,6 +10718,7 @@ static void __rlmSendChannelSwitchFrame(struct ADAPTER *prAdapter,
 	nicTxEnqueueMsdu(prAdapter, prMsduInfo);
 }
 
+uint32_t rlmSendExChannelSwitchTxDone(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, enum ENUM_TX_RESULT_CODE rTxDoneStatus);
 uint32_t rlmSendExChannelSwitchTxDone(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo,
 	enum ENUM_TX_RESULT_CODE rTxDoneStatus)

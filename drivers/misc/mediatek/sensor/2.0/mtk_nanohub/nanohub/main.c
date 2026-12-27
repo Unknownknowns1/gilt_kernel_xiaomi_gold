@@ -147,6 +147,7 @@ int nanohub_resume(struct nanohub_device *nano_dev)
 	return 0;
 }
 
+int nanohub_init(void);
 int nanohub_init(void)
 {
 	int ret = 0;

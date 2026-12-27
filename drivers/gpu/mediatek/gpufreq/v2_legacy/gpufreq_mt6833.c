@@ -3166,6 +3166,7 @@ static void __gpufreq_init_shader_present(void)
 	GPUFREQ_LOGD("segment_id: %d, shader_present: %d", segment_id, g_shader_present);
 }
 
+void mt_gpufreq_set_gpu_wrap_fp(int (*gpu_wrap_fp) (void));
 void mt_gpufreq_set_gpu_wrap_fp(int (*gpu_wrap_fp) (void))
 {
 	mt_gpufreq_wrap_fp = gpu_wrap_fp;
@@ -3175,6 +3176,7 @@ EXPORT_SYMBOL(mt_gpufreq_set_gpu_wrap_fp);
 /*
  * API : get current segment max opp index
  */
+unsigned int mt_gpufreq_get_seg_max_opp_index(void);
 unsigned int mt_gpufreq_get_seg_max_opp_index(void)
 {
 	return g_gpu.segment_upbound;
@@ -3183,6 +3185,7 @@ EXPORT_SYMBOL(mt_gpufreq_get_seg_max_opp_index);
 
 /* API : get OPP table index number */
 /* need to sub g_segment_max_opp_idx to map to real idx */
+unsigned int mt_gpufreq_get_dvfs_table_num(void);
 unsigned int mt_gpufreq_get_dvfs_table_num(void)
 {
 	return g_gpu.segment_lowbound - g_gpu.segment_upbound + 1;
@@ -3301,12 +3304,14 @@ static void __mt_update_gpufreqs_power_table(void)
 	mutex_unlock(&gpufreq_lock);
 }
 
+struct mt_gpufreq_power_table_info *mt_gpufreq_get_power_table(void);
 struct mt_gpufreq_power_table_info *mt_gpufreq_get_power_table(void)
 {
 	return g_power_table;
 }
 EXPORT_SYMBOL(mt_gpufreq_get_power_table);
 
+unsigned int mt_gpufreq_get_power_table_num(void);
 unsigned int mt_gpufreq_get_power_table_num(void)
 {
 	return g_gpu.signed_opp_num;

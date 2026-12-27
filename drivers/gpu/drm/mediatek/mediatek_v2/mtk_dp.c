@@ -3892,10 +3892,6 @@ static enum drm_mode_status mtk_dp_conn_mode_valid(struct drm_connector *conn,
 		if (mode->hdisplay == 640 && mode->vdisplay == 480)
 			break;
 
-		if (mode->clock == 0)
-			mode->clock
-			= mode->htotal * mode->vtotal * drm_mode_vrefresh(mode);
-
 		if ((abs(dp_plat_limit[i].vrefresh - drm_mode_vrefresh(mode)) <= 1)
 			&& (mode->vdisplay == dp_plat_limit[i].vdisplay)
 			&& (mode->hdisplay == dp_plat_limit[i].hdisplay)

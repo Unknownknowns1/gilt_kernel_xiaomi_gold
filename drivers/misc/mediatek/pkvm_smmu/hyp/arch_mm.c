@@ -12,6 +12,7 @@
 #define UINT16_C(c) (c)
 #define UINT32_C(c) (c##U)
 #define UINT64_C(c) (c##ULL)
+bool has_vhe_support(void);
 bool has_vhe_support(void)
 {
 	return false;

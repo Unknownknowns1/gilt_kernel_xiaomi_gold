@@ -27,6 +27,7 @@ unsigned long (*get_cpu_power_hook)(unsigned int mtk_em, unsigned int get_lkg,
 	unsigned long *data, unsigned long *output);
 EXPORT_SYMBOL(get_cpu_power_hook);
 
+unsigned long get_cpu_power(unsigned int mtk_em, unsigned int get_lkg, int quant, int wl, int *val_s, int r_o, int caller, int this_cpu, int *cpu_temp, int opp, unsigned int cpumask_val, unsigned long *data, unsigned long *output, struct em_perf_domain *pd, unsigned long freq, unsigned long max_util);
 unsigned long get_cpu_power(unsigned int mtk_em, unsigned int get_lkg,
 	int quant, int wl, int *val_s, int r_o, int caller,
 	int this_cpu, int *cpu_temp, int opp, unsigned int cpumask_val,
@@ -63,6 +64,7 @@ unsigned long (*get_cpu_pwr_eff_hook)(int cpu, unsigned long pd_freq, int quant,
 	int temperature, unsigned long extern_volt, unsigned long *output);
 EXPORT_SYMBOL(get_cpu_pwr_eff_hook);
 
+unsigned long get_cpu_pwr_eff(int cpu, unsigned long pd_freq, int quant, int wl, int *val_s, int r_o, int caller, int temperature, unsigned long extern_volt, unsigned long *output);
 unsigned long get_cpu_pwr_eff(int cpu, unsigned long pd_freq,
 	int quant, int wl, int *val_s, int r_o, int caller,
 	int temperature, unsigned long extern_volt, unsigned long *output)

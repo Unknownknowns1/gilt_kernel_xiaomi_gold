@@ -135,9 +135,9 @@ void (*binder_start_vip_inherit_hook)(int to_pid, int inherited_vip_prio) = NULL
 EXPORT_SYMBOL(binder_start_vip_inherit_hook);
 void (*binder_stop_vip_inherit_hook)(int pid, int inherited_vip_prio) = NULL;
 EXPORT_SYMBOL(binder_stop_vip_inherit_hook);
-static inline struct task_struct *rwsem_owner(struct rw_semaphore *sem);
+static inline struct task_struct *tt_rwsem_owner(struct rw_semaphore *sem);
 static inline bool rwsem_test_oflags(struct rw_semaphore *sem, long flags);
-static inline bool is_rwsem_reader_owned(struct rw_semaphore *sem);
+static inline bool tt_is_rwsem_reader_owned(struct rw_semaphore *sem);
 static void rwsem_start_turbo_inherit(struct rw_semaphore *sem);
 static bool sub_feat_enable(int type);
 static bool start_turbo_inherit(struct task_struct *task, int type, int cnt);
@@ -239,6 +239,7 @@ static int get_cpu_loading(struct cpu_info *_ci)
 
 inline bool launch_turbo_enable(void);
 
+void exp_trace_turbo_vip(const char *desc, int pid);
 void exp_trace_turbo_vip(const char *desc, int pid)
 {
 	trace_turbo_vip(avg_cpu_loading, cpu_loading_thres, desc, pid, "-1", INVALID_VAL, enforced_qualified_mask);
@@ -657,6 +658,7 @@ MODULE_PARM_DESC(enable_binder_nonvip_inheritance, "Enable or disable binder non
  *
  * Return: 0 on success, -EINVAL if the caller id is out of range
  */
+int enforce_ct_to_vip(int val, int caller_id);
 int enforce_ct_to_vip(int val, int caller_id)
 {
 	u64 tmp_mask;
@@ -1095,6 +1097,7 @@ static void probe_android_vh_binder_transaction_init(void *ignore, struct binder
 }
 
 
+bool binder_start_vip_inherit(struct task_struct *from, struct task_struct *to);
 bool binder_start_vip_inherit(struct task_struct *from,
 					struct task_struct *to)
 {
@@ -1151,6 +1154,7 @@ done:
 }
 
 
+void binder_stop_vip_inherit(struct task_struct *p);
 void binder_stop_vip_inherit(struct task_struct *p)
 {
 	struct task_turbo_t *turbo_data;
@@ -1247,7 +1251,7 @@ static void probe_android_rvh_select_task_rq_fair(void *ignore, struct task_stru
 }
 
 
-static inline struct task_struct *rwsem_owner(struct rw_semaphore *sem)
+static inline struct task_struct *tt_rwsem_owner(struct rw_semaphore *sem)
 {
 	return (struct task_struct *)
 		(atomic_long_read(&sem->owner) & ~RWSEM_OWNER_FLAGS_MASK);
@@ -1260,7 +1264,7 @@ static inline bool rwsem_test_oflags(struct rw_semaphore *sem, long flags)
 }
 
 
-static inline bool is_rwsem_reader_owned(struct rw_semaphore *sem)
+static inline bool tt_is_rwsem_reader_owned(struct rw_semaphore *sem)
 {
 #if IS_ENABLED(CONFIG_DEBUG_RWSEMS)
 	/*
@@ -1623,12 +1627,12 @@ static void rwsem_start_turbo_inherit(struct rw_semaphore *sem)
 		return;
 
 	spin_lock_irqsave(&RWSEM_SPIN_LOCK, flags);
-	owner = rwsem_owner(sem);
+	owner = tt_rwsem_owner(sem);
 	should_inherit = should_set_inherit_turbo(current);
 	if (should_inherit) {
 		inherited_owner = get_inherit_task(sem);
 		turbo_data = get_task_turbo_t(current);
-		if (owner && !is_rwsem_reader_owned(sem) &&
+		if (owner && !tt_is_rwsem_reader_owned(sem) &&
 		    !is_turbo_task(owner) &&
 		    !inherited_owner) {
 			for (i = 0; i < INHERITED_RWSEM_COUNT; i++)

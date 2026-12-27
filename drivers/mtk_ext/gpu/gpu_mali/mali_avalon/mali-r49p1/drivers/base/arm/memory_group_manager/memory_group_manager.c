@@ -614,6 +614,7 @@ static void update_size(struct memory_group_manager_device *mgm_dev, unsigned in
 }
 
 #if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+struct page* mtk_fetch_page(struct mgm_groups *data, int order, int i32Rank);
 struct page* mtk_fetch_page(struct mgm_groups *data, int order, int i32Rank)
 {
 	struct page* p = NULL, *pp;
@@ -806,6 +807,7 @@ void mtk_mgm_pool_flush(struct mgm_groups *data, int order, int rank, size_t tar
 	dev_dbg(data->dev, "Flush %d-pool[%d]: %zu freed, (%zu / %zu) pages wasted\n", order, rank, count, w_count, target_waste);
 }
 
+void mtk_mgm_pool_trim(struct mgm_groups *data, int order, int rank, size_t nr_pages);
 void mtk_mgm_pool_trim(struct mgm_groups *data, int order, int rank, size_t nr_pages)
 {
 	int o = 0;

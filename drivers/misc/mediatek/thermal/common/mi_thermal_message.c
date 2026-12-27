@@ -742,7 +742,7 @@ static void create_thermal_message_node(void)
 	struct subsys_private *cp = NULL;
 	struct kobject *kobj_tmp = NULL;
 
-	sysfs_sd = kernel_kobj->sd->parent;
+	sysfs_sd = rcu_dereference_raw(kernel_kobj->sd->__parent);
 	if (!sysfs_sd) {
 		printk(KERN_ERR "%s: sysfs_sd is NULL\n", __func__);
 	} else {
@@ -810,6 +810,7 @@ static void usb_online_work(struct work_struct *work)
 }
 #endif
 
+int thermal_message_init(void);
 int thermal_message_init(void)
 {
 	int result;
@@ -851,6 +852,7 @@ int thermal_message_init(void)
 	return 0;
 }
 
+void thermal_message_exit(void);
 void thermal_message_exit(void)
 {
 	cancel_delayed_work_sync(&cpu_thermal_retry_work);

@@ -417,6 +417,7 @@ static uint16_t scanCalculateScoreByClientCnt(struct BSS_DESC *prBssDesc,
 }
 
 #if CFG_SUPPORT_802_11K
+struct NEIGHBOR_AP *scanGetNeighborAPEntry( struct ADAPTER *prAdapter, uint8_t *pucBssid, uint8_t ucBssIndex);
 struct NEIGHBOR_AP *scanGetNeighborAPEntry(
 	struct ADAPTER *prAdapter, uint8_t *pucBssid, uint8_t ucBssIndex)
 {
@@ -1095,6 +1096,7 @@ done:
 	return score * gasMtkWeightConfig[eRoamType].ucChnlIdleWeight;
 }
 
+uint16_t scanCalculateScoreByBlockList(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc, enum ROAM_TYPE eRoamType);
 uint16_t scanCalculateScoreByBlockList(struct ADAPTER *prAdapter,
 	    struct BSS_DESC *prBssDesc, enum ROAM_TYPE eRoamType)
 {
@@ -1117,6 +1119,7 @@ uint16_t scanCalculateScoreByBlockList(struct ADAPTER *prAdapter,
 	return u2Score * gasMtkWeightConfig[ucRoamType].ucBlockListWeight;
 }
 
+uint16_t scanCalculateScoreByTput(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc, enum ROAM_TYPE eRoamType);
 uint16_t scanCalculateScoreByTput(struct ADAPTER *prAdapter,
 	    struct BSS_DESC *prBssDesc, enum ROAM_TYPE eRoamType)
 {
@@ -1129,6 +1132,7 @@ uint16_t scanCalculateScoreByTput(struct ADAPTER *prAdapter,
 	return u2Score * gasMtkWeightConfig[eRoamType].ucTputWeight;
 }
 
+uint16_t scanCalculateScoreByPreference(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc, enum ENUM_ROAMING_REASON eRoamReason);
 uint16_t scanCalculateScoreByPreference(struct ADAPTER *prAdapter,
 	    struct BSS_DESC *prBssDesc, enum ENUM_ROAMING_REASON eRoamReason)
 {
@@ -1148,6 +1152,7 @@ uint16_t scanCalculateScoreByPreference(struct ADAPTER *prAdapter,
 	return 0;
 }
 
+uint16_t scanCalculateTotalScore(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc, enum ENUM_ROAMING_REASON eRoamReason, uint8_t ucBssIndex);
 uint16_t scanCalculateTotalScore(struct ADAPTER *prAdapter,
 	struct BSS_DESC *prBssDesc, enum ENUM_ROAMING_REASON eRoamReason,
 	uint8_t ucBssIndex)
@@ -1348,6 +1353,7 @@ void scanFillSecondaryLink(struct ADAPTER *prAdapter,
 }
 #endif
 
+void apsResetEssApList(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void apsResetEssApList(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 {
 	struct LINK *prCurEssLink;
@@ -1369,6 +1375,7 @@ void apsResetEssApList(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 	log_dbg(SCN, INFO, "BssIndex:%d reset prCurEssLin done\n", ucBssIndex);
 }
 
+void apsUpdateEssApList(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void apsUpdateEssApList(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {

@@ -465,6 +465,7 @@ static u32 cmdq_sec_get_cookie(struct cmdq_sec *cmdq, u32 idx)
 		CMDQ_SEC_SHARED_THR_CNT_OFFSET + idx * sizeof(u32));
 }
 
+s32 cmdq_sec_get_secure_thread_exec_counter(struct mbox_chan *chan);
 s32 cmdq_sec_get_secure_thread_exec_counter(struct mbox_chan *chan)
 {
 	struct cmdq_sec *cmdq =

@@ -31,6 +31,7 @@ void mdla_set_device(struct mdla_dev *dev, u32 num)
 	mdla_device_num = num;
 }
 
+int mdla_init(struct apusys_core_info *info);
 int mdla_init(struct apusys_core_info *info)
 {
 	mdla_dbg_fs_init(NULL);
@@ -46,6 +47,7 @@ int mdla_init(struct apusys_core_info *info)
 	return 0;
 }
 
+void mdla_exit(void);
 void mdla_exit(void)
 {
 	mdla_dbg_fs_exit();

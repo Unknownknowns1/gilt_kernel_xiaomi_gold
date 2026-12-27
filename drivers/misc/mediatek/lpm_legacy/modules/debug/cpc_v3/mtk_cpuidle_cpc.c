@@ -243,6 +243,7 @@ void mtk_cpc_prof_stop(void)
 	mtk_cpupm_allow();
 }
 
+int mtk_cpc_notify(struct notifier_block *nb, unsigned long action, void *data);
 int mtk_cpc_notify(struct notifier_block *nb,
 			unsigned long action, void *data)
 {

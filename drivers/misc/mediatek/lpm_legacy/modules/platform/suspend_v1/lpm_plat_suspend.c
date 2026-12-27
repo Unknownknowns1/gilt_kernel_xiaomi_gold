@@ -233,6 +233,7 @@ static void __lpm_suspend_reflect(int type, int cpu,
 		_suspend_issuer.log(LPM_ISSUER_SUSPEND, "suspend", (void *)&_suspend_issuer);
 	}
 }
+int lpm_suspend_system_prompt(int cpu, const struct lpm_issuer *issuer);
 int lpm_suspend_system_prompt(int cpu,
 					const struct lpm_issuer *issuer)
 {
@@ -240,6 +241,7 @@ int lpm_suspend_system_prompt(int cpu,
 				       cpu, issuer);
 }
 
+void lpm_suspend_system_reflect(int cpu, const struct lpm_issuer *issuer);
 void lpm_suspend_system_reflect(int cpu,
 					const struct lpm_issuer *issuer)
 {
@@ -247,6 +249,7 @@ void lpm_suspend_system_reflect(int cpu,
 					cpu, issuer);
 }
 
+int lpm_suspend_s2idle_prompt(int cpu, const struct lpm_issuer *issuer);
 int lpm_suspend_s2idle_prompt(int cpu,
 					const struct lpm_issuer *issuer)
 {
@@ -268,6 +271,7 @@ int lpm_suspend_s2idle_prompt(int cpu,
 	return ret;
 }
 
+void lpm_suspend_s2idle_reflect(int cpu, const struct lpm_issuer *issuer);
 void lpm_suspend_s2idle_reflect(int cpu,
 					const struct lpm_issuer *issuer)
 {

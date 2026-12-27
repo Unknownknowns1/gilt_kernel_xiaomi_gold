@@ -2759,6 +2759,7 @@ static void mtk_ovl_exdma_layer_config(struct mtk_ddp_comp *comp, unsigned int i
 		comp->bind_comp->funcs->layer_config(comp->bind_comp, idx, state, handle);
 }
 
+bool compr_ovl_exdma_l_config_AFBC_V1_2(struct mtk_ddp_comp *comp, unsigned int idx, struct mtk_plane_state *state, struct cmdq_pkt *handle);
 bool compr_ovl_exdma_l_config_AFBC_V1_2(struct mtk_ddp_comp *comp,
 			unsigned int idx, struct mtk_plane_state *state,
 			struct cmdq_pkt *handle)
@@ -4140,9 +4141,6 @@ static int mtk_ovl_exdma_io_cmd(struct mtk_ddp_comp *comp, struct cmdq_pkt *hand
 
 		mtk_ovl_exdma_stash_config(comp, handle);
 		mtk_ovl_replace_bootup_mva(comp, handle, params, fb_info);
-		if (priv->data->mmsys_id == MMSYS_MT6989 ||
-			priv->data->mmsys_id == MMSYS_MT6991)
-			iommu_dev_disable_feature(comp->dev, IOMMU_DEV_FEAT_BYPASS_S1);
 		break;
 	}
 	case BACKUP_INFO_CMP: {

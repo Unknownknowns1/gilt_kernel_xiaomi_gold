@@ -196,6 +196,7 @@ static void set_image_sensor_state(int device, enum sensor_state status)
  * If bit 1 is 1, it means the image sensor 1 is power on. Otherwise,
  * it is power off.
  */
+int get_image_sensor_state(void);
 int get_image_sensor_state(void)
 {
 	return sensor_on_off_bitmap;
@@ -726,6 +727,7 @@ static struct thermal_cooling_device_ops mtk_imgs_cooling_sysrst_ops = {
 };
 
 /*=============================================================*/
+int mtk_imgs_init(void);
 int mtk_imgs_init(void)
 {
 	int i, j, ret;
@@ -819,6 +821,7 @@ int mtk_imgs_init(void)
 	return 0;
 }
 
+void mtk_imgs_exit(void);
 void  mtk_imgs_exit(void)
 {
 	int i;

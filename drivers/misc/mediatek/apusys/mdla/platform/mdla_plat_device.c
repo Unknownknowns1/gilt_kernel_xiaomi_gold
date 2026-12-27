@@ -109,6 +109,7 @@ static const struct of_device_id mdla_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, mdla_of_match);
 
+const struct of_device_id *mdla_plat_get_device(void);
 const struct of_device_id *mdla_plat_get_device(void)
 {
 	return mdla_of_match;

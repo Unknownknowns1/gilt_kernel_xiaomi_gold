@@ -867,6 +867,7 @@ void saaFsmRunEventRxRespTimeOut(struct ADAPTER *prAdapter,
 			    (struct SW_RFB *) NULL);
 }				/* end of saaFsmRunEventRxRespTimeOut() */
 
+struct STA_RECORD *saaFsmFindStaRec(struct ADAPTER *prAdapter, struct WLAN_MAC_MGMT_HEADER *mgmt);
 struct STA_RECORD *saaFsmFindStaRec(struct ADAPTER *prAdapter,
 		struct WLAN_MAC_MGMT_HEADER *mgmt)
 {
@@ -1301,6 +1302,7 @@ uint32_t saaFsmRunEventRxAssoc(struct ADAPTER *prAdapter,
  * @retval WLAN_STATUS_SUCCESS   Always not retain deauthentication frames
  */
 /*----------------------------------------------------------------------------*/
+uint32_t saaFsmStaState2HandleRxDeauth(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec);
 uint32_t saaFsmStaState2HandleRxDeauth(struct ADAPTER *prAdapter,
 		struct STA_RECORD *prStaRec)
 {

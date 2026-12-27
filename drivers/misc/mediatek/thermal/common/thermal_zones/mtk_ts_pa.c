@@ -122,6 +122,7 @@ static unsigned long get_tx_bytes(unsigned long pre_tx_bytes)
 }
 
 
+int tspa_get_MD_tx_tput(void);
 int tspa_get_MD_tx_tput(void)
 {
 	return tx_throughput;
@@ -667,6 +668,7 @@ static void mtktspa_unregister_thermal(void)
 	}
 }
 
+int mtktspa_init(void);
 int  mtktspa_init(void)
 {
 	int err = 0;
@@ -733,6 +735,7 @@ err_unreg:
 	return err;
 }
 
+void mtktspa_exit(void);
 void mtktspa_exit(void)
 {
 	mtktspa_dprintk("[%s]\n", __func__);

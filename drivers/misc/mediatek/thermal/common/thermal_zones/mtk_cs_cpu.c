@@ -1401,6 +1401,7 @@ static struct platform_driver mtk_thermal_cscpu_driver = {
 #endif /*CONFIG_DEVICE_MODULES_MEDIATEK_MT6577_AUXADC*/
 
 
+int mtkcs_cpu_init(void);
 int mtkcs_cpu_init(void)
 {
 	int i;
@@ -1459,6 +1460,7 @@ int mtkcs_cpu_init(void)
 	return 0;
 }
 
+void mtkcs_cpu_exit(void);
 void mtkcs_cpu_exit(void)
 {
 	mtkcs_cpu_dprintk("[%s]\n", __func__);

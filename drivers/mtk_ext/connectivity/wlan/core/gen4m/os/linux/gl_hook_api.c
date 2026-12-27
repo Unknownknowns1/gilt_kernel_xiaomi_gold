@@ -4040,6 +4040,7 @@ int32_t TxBfPfmuMemRelease(struct net_device *prNetDev,
 	return i4Status;
 }
 
+int32_t TxBfBssInfoUpdate(struct net_device *prNetDev, uint8_t ucOwnMacIdx, uint8_t ucBssIdx, uint8_t ucBssId[MAC_ADDR_LEN]);
 int32_t TxBfBssInfoUpdate(struct net_device *prNetDev,
 			  uint8_t ucOwnMacIdx, uint8_t ucBssIdx,
 			  uint8_t ucBssId[MAC_ADDR_LEN])
@@ -4208,6 +4209,7 @@ int32_t TxBfPseudoTagUpdate(struct net_device *prNetDev,
 #endif
 #endif /*CFG_SUPPORT_QA_TOOL */
 #if (CONFIG_WLAN_SERVICE == 1)
+uint32_t ServiceRfTestInit(void *winfos);
 uint32_t ServiceRfTestInit(void *winfos)
 {
 	uint32_t u4SetInfoLen = 0;
@@ -4259,6 +4261,7 @@ uint32_t ServiceRfTestInit(void *winfos)
 }
 
 #if CFG_SUPPORT_QA_TOOL
+uint32_t ServiceIcapInit(struct ADAPTER *prAdapter);
 uint32_t ServiceIcapInit(struct ADAPTER *prAdapter)
 {
 	struct mt66xx_chip_info *prChipInfo = NULL;
@@ -4325,6 +4328,7 @@ uint32_t ServiceIcapInit(struct ADAPTER *prAdapter)
 
 	return u4Status;
 }
+uint32_t ServiceIcapDeInit(struct ADAPTER *prAdapter);
 uint32_t ServiceIcapDeInit(struct ADAPTER *prAdapter)
 {
 	struct mt66xx_chip_info *prChipInfo = NULL;

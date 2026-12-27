@@ -8,6 +8,7 @@
 
 static int (*tpd_tui_enter_func_request)(void);
 static int (*tpd_tui_exit_func_request)(void);
+void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void));
 void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void))
 {
 	pr_info("[%s] request tui function\n", __func__);
@@ -15,6 +16,7 @@ void register_tpd_tui_request(int (*enter_func)(void), int (*exit_func)(void))
 	tpd_tui_exit_func_request = exit_func;
 }
 EXPORT_SYMBOL(register_tpd_tui_request);
+int tpd_enter_tui(void);
 int tpd_enter_tui(void)
 {
 	int ret = 0;
@@ -28,6 +30,7 @@ int tpd_enter_tui(void)
 	return ret;
 }
 EXPORT_SYMBOL(tpd_enter_tui);
+int tpd_exit_tui(void);
 int tpd_exit_tui(void)
 {
 	int ret = 0;

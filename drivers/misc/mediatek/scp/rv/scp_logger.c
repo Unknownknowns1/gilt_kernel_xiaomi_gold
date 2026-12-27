@@ -1047,6 +1047,7 @@ exit:
  * NOTE: this function may be blocked
  * @param scp_core_id:  fill scp id to get last log
  */
+void scp_get_log(enum scp_core_id scp_id);
 void scp_get_log(enum scp_core_id scp_id)
 {
 	pr_debug("[SCP] %s\n", __func__);
@@ -1062,6 +1063,7 @@ void scp_get_log(enum scp_core_id scp_id)
  */
 #define CMP_SAFT_RANGE	176
 #define DEFAULT_IDX (last_log_info.scp_log_buf_maxlen/3)
+char *scp_pickup_log_for_aee(void);
 char *scp_pickup_log_for_aee(void)
 {
 	char *last_log;

@@ -45,6 +45,7 @@ static ssize_t ccci_sib_read(struct file *file, char __user *buf,
 	return read_len;
 }
 
+unsigned int ccci_sib_poll(struct file *fp, struct poll_table_struct *poll);
 unsigned int ccci_sib_poll(struct file *fp, struct poll_table_struct *poll)
 {
 	unsigned int *read_ptr;
@@ -108,6 +109,7 @@ static void ccci_sib_smem_remap(void)
 		ccci_sib.size);
 }
 
+void ccci_sib_init(void);
 void ccci_sib_init(void)
 {
 	struct proc_dir_entry *ccci_sib_proc;

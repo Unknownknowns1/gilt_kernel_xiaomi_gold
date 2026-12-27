@@ -647,6 +647,7 @@ static int fbt_is_enable(void)
 	return enable;
 }
 
+int fbt_cluster_X2Y(int cluster, unsigned long input, enum sugov_type in_type, enum sugov_type out_type, int is_to_scale_cap, const char *caller);
 int fbt_cluster_X2Y(int cluster, unsigned long input, enum sugov_type in_type,
 	enum sugov_type out_type, int is_to_scale_cap, const char *caller)
 {
@@ -1913,6 +1914,7 @@ EXIT:
 	kfree(dep_need_set);
 }
 
+int fbt_is_light_loading(int loading, int loading_threshold);
 int fbt_is_light_loading(int loading, int loading_threshold)
 {
 	if (!loading_threshold || loading > loading_threshold
@@ -2415,6 +2417,7 @@ void fbt_cal_min_max_cap(struct render_info *thr,
 	*final_max_cap_m = max_cap_m;
 }
 
+void fbt_get_user_group_setting(struct render_info *thr, int *cpu_mask);
 void fbt_get_user_group_setting(struct render_info *thr, int *cpu_mask)
 {
 	cpu_mask[FPSGO_GROUP_HEAVY] = thr->attr.cpumask_heavy_by_pid;
@@ -4404,6 +4407,7 @@ static int update_quota(struct fbt_boost_info *boost_info, int target_fps,
 #endif
 
 #if IS_ENABLED(CONFIG_ARM64)
+int fbt_eva_gcc(struct fbt_boost_info *boost_info, int target_fps, int fps_margin, unsigned long long t_Q2Q, int blc_wt, long long t_cpu, int target_fpks, int max_iso_cap, int cooler_on, int pid, struct fpsgo_boost_attr *attr);
 int fbt_eva_gcc(struct fbt_boost_info *boost_info,
 		int target_fps, int fps_margin, unsigned long long t_Q2Q,
 		int blc_wt, long long t_cpu, int target_fpks,
@@ -4699,6 +4703,7 @@ static int fbt_get_separatecap(int separate_enable, long aa, long aa_b, long aa_
 	return ret;
 }
 
+int Test_fbt_get_separatecap(int separate_enable, long *cl_loading, unsigned long long t_cpu, unsigned long long target_time, unsigned long long t_q2q, long aa, unsigned int last_blc_wt_b, unsigned int last_blc_wt_m, unsigned int *blc_wt_b, unsigned int *blc_wt_m, int clusnum);
 int Test_fbt_get_separatecap(int separate_enable, long *cl_loading,
 			unsigned long long t_cpu, unsigned long long target_time,
 			unsigned long long t_q2q, long aa, unsigned int last_blc_wt_b,
@@ -4758,6 +4763,7 @@ int fbt_get_powerRL_ko_is_ready(void)
 	return powerRL_ko_is_ready;
 }
 
+void fbt_get_l2q_ns(struct render_info *iter, unsigned long long cur_queue_end_ts, unsigned long long *logical_head_time_ns, unsigned long long *l2q_ns, int *is_logic_head_alive);
 void fbt_get_l2q_ns(struct render_info *iter, unsigned long long cur_queue_end_ts,
 	unsigned long long *logical_head_time_ns, unsigned long long *l2q_ns,
 	int *is_logic_head_alive)
@@ -4781,6 +4787,7 @@ void fbt_get_l2q_ns(struct render_info *iter, unsigned long long cur_queue_end_t
 		iter->l2q_info[index].l2q_ts);
 }
 
+unsigned int fbt_get_expected_fpks(int pid, unsigned long long bufID, unsigned int target_fpks, unsigned int target_raw_fpks, unsigned long long vsync_period_ns, unsigned int normalized_target_fps, int display_fps_enable, int target_raw_fps_enable, int normalized_fps_pct, int cooler_on);
 unsigned int fbt_get_expected_fpks(int pid, unsigned long long bufID,
 	unsigned int target_fpks, unsigned int target_raw_fpks,
 	unsigned long long vsync_period_ns, unsigned int normalized_target_fps,
@@ -4845,6 +4852,7 @@ void fbt_update_freq_qos_min(int policy_id, unsigned int freq)
 
 }
 
+int fbt_get_limit_min_cap(int limit_min_cap_freq_qos, int limit_min_cap_user);
 int fbt_get_limit_min_cap(int limit_min_cap_freq_qos, int limit_min_cap_user)
 {
 	int limit_min_cap_final = 1;
@@ -4971,6 +4979,7 @@ out:
 }
 EXPORT_SYMBOL(fbt_cal_target_time_ns);
 
+int fbt_power_rl(struct render_info *thr, int is_powerRL_ready, int separate_aa_active, int powerRL_FPS_margin_final, int powerRL_cap_limit_range_final, unsigned long long ts, unsigned int target_fps_ori);
 int fbt_power_rl(struct render_info *thr, int is_powerRL_ready, int separate_aa_active, int powerRL_FPS_margin_final,
 	int powerRL_cap_limit_range_final, unsigned long long ts, unsigned int target_fps_ori)
 {
@@ -5678,12 +5687,14 @@ out:
 	kfree(cpu_obv);
 	return ret;
 }
+void set_fpsgo_testing_mode(int _test_mode);
 void set_fpsgo_testing_mode(int _test_mode)
 {
 	test_mode = _test_mode;
 }
 
 
+int Test_fbt_get_loading_exp(int pid, unsigned long long buffer_id, unsigned long long thr_last_cb_ts, unsigned long long *loading, unsigned long long ts_100us, unsigned long long *_freq_prev_cb_ts, unsigned long long *_freq_lastest_ts, unsigned int *_freq_lastest_obv, unsigned int *_freq_last_obv, unsigned long long *_freq_last_cb_ts);
 int Test_fbt_get_loading_exp(int pid, unsigned long long buffer_id,
 	unsigned long long thr_last_cb_ts, unsigned long long *loading, unsigned long long ts_100us,
 	unsigned long long *_freq_prev_cb_ts, unsigned long long *_freq_lastest_ts,
@@ -6824,6 +6835,7 @@ int fpsgo_ctrl2fbt_switch_uclamp(int enable)
 	return fbt_switch_uclamp_onoff(enable);
 }
 
+int fbt_set_filter_frame_enable(int enable);
 int fbt_set_filter_frame_enable(int enable)
 {
 	if (enable == filter_frame_enable)
@@ -6834,6 +6846,7 @@ int fbt_set_filter_frame_enable(int enable)
 	return 0;
 }
 
+int fbt_set_filter_frame_window_size(int window_size);
 int fbt_set_filter_frame_window_size(int window_size)
 {
 	if (window_size == filter_frame_window_size)
@@ -6846,6 +6859,7 @@ int fbt_set_filter_frame_window_size(int window_size)
 	return 0;
 }
 
+int fbt_set_filter_frame_kmin(int filter_kmin);
 int fbt_set_filter_frame_kmin(int filter_kmin)
 {
 	if (filter_frame_kmin == filter_kmin)
@@ -6901,6 +6915,7 @@ int fbt_switch_uclamp_onoff(int enable)
 	return 0;
 }
 
+int fbt_switch_to_ta(int input);
 int fbt_switch_to_ta(int input)
 {
 	if (input < 0 || input > 1)
@@ -6931,6 +6946,7 @@ static int fbt_set_separate_aa(int enable)
 	return 0;
 }
 
+void fbt_jank_thread_uclamp(int boost, int pid, int min_cap_ratio, int max_cap_ratio);
 void fbt_jank_thread_uclamp(int boost, int pid, int min_cap_ratio, int max_cap_ratio)
 {
 	int local_min_cap = 0;
@@ -6959,6 +6975,7 @@ void fbt_jank_thread_uclamp(int boost, int pid, int min_cap_ratio, int max_cap_r
 	fbt_set_per_task_cap(pid, local_min_cap, local_max_cap, 1024);
 }
 
+void fbt_jank_thread_priority(int boost, int pid, int cmd);
 void fbt_jank_thread_priority(int boost, int pid, int cmd)
 {
 #if IS_ENABLED(CONFIG_MTK_SCHEDULER) && IS_ENABLED(CONFIG_MTK_SCHED_VIP_TASK)
@@ -6971,6 +6988,7 @@ void fbt_jank_thread_priority(int boost, int pid, int cmd)
 	fpsgo_systrace_c_fbt(pid, 0, (boost ? cmd : 0), "jank_priority");
 }
 
+void fbt_jank_thread_affinity(int pid, int mask);
 void fbt_jank_thread_affinity(int pid, int mask)
 {
 	int ret = 0;
@@ -9588,6 +9606,7 @@ FBT_SYSFS_READ(powerRL_voltage, fbt_mlock, powerRL_voltage);
 FBT_SYSFS_WRITE_VALUE(powerRL_voltage, fbt_mlock, powerRL_voltage, 1, 10);
 static KOBJ_ATTR_RW(powerRL_voltage);
 
+void fbt_init_cpu_loading_info(void);
 void fbt_init_cpu_loading_info(void)
 {
 	int i = 0;
@@ -9630,6 +9649,7 @@ out:
 	kfree(cpu_cl_iso_ptr);
 }
 
+void fbt_delete_cpu_loading_info(void);
 void fbt_delete_cpu_loading_info(void)
 {
 	int i = 0;
@@ -9644,6 +9664,7 @@ void fbt_delete_cpu_loading_info(void)
 	spin_unlock_irqrestore(&loading_slock, lock_flag);
 }
 
+void fbt_cpu_exit(void);
 void __exit fbt_cpu_exit(void)
 {
 	int i = 0;
@@ -9744,6 +9765,7 @@ void __exit fbt_cpu_exit(void)
 	fbt_cpu_ux_exit();
 }
 
+int fbt_cpu_init(void);
 int __init fbt_cpu_init(void)
 {
 	int i = 0;

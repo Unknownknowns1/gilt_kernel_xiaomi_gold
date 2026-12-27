@@ -541,7 +541,7 @@ static int mdw_cmd_record(struct mdw_cmd *c)
 		predict_start_ts = c->start_ts + ch_tbl->h_period;
 		mdw_cmd_min_heap_sanity_check(c);
 		min_heap_push(&mdev->heap, &predict_start_ts, &mdw_min_heap_funcs, NULL);
-		mdw_cmd_debug("predict_start_ts(%llu) nr(%d)",
+		mdw_cmd_debug("predict_start_ts(%llu) nr(%zu)",
 				 mdev->predict_cmd_ts[0], mdev->heap.nr);
 	}
 

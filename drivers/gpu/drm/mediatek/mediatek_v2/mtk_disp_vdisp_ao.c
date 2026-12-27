@@ -297,6 +297,7 @@ static void mtk_vdisp_ao_int_sel_g6_MT6991(void)
 	DDPINFO("%s,%d,value:0x%x\n", __func__, __LINE__, value);
 }
 
+void mtk_vdisp_ao_irq_config_MT6991(struct drm_device *drm);
 void mtk_vdisp_ao_irq_config_MT6991(struct drm_device *drm)
 {
 	DDPINFO("%s:%d\n", __func__, __LINE__);

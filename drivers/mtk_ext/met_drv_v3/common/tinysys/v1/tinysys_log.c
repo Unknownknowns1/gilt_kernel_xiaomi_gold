@@ -122,6 +122,7 @@ int tinysys_log_manager_init(struct device *dev)
 }
 
 #ifdef MET_SSPM
+int met_sspm_log_init(void);
 int met_sspm_log_init(void)
 {
 	if (!(met_sspm_api_ready && met_scmi_api_ready))
@@ -132,6 +133,7 @@ EXPORT_SYMBOL(met_sspm_log_init);
 #endif
 
 #ifdef MET_MCUPM
+int met_mcupm_log_init(void);
 int met_mcupm_log_init(void)
 {
 	if (!(met_mcupm_api_ready && met_ipi_api_ready))
@@ -179,6 +181,7 @@ int tinysys_log_manager_uninit(struct device *dev)
 }
 
 #ifdef MET_SSPM
+int met_sspm_log_uninit(void);
 int met_sspm_log_uninit(void)
 {
 	if (!(met_sspm_api_ready && met_scmi_api_ready))
@@ -189,6 +192,7 @@ EXPORT_SYMBOL(met_sspm_log_uninit);
 #endif
 
 #ifdef MET_MCUPM
+int met_mcupm_log_uninit(void);
 int met_mcupm_log_uninit(void)
 {
 	if (!(met_mcupm_api_ready && met_ipi_api_ready))

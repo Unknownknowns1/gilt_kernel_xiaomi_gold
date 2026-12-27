@@ -111,6 +111,7 @@ void bthost_debug_init(void)
 	}
 }
 
+void bthost_debug_print(void);
 void bthost_debug_print(void)
 {
 	uint32_t i = 0;

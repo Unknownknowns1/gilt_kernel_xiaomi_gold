@@ -404,6 +404,7 @@ int heap_monitor_proc_open(struct inode *inode, struct file *file)
 }
 EXPORT_SYMBOL_GPL(heap_monitor_proc_open);
 
+int get_mtk_heap_tag(struct dma_heap *heap);
 int get_mtk_heap_tag(struct dma_heap *heap)
 {
 	int i;

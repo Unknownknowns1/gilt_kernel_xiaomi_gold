@@ -357,6 +357,7 @@ static void  kalDevRegL2Write(struct GLUE_INFO *prGlueInfo,
 	kalReleaseSpinLock(prGlueInfo, SPIN_LOCK_HIF_REMAP, flags);
 }
 
+u_int8_t kalDevRegL1ReadRange(struct GLUE_INFO *glue, struct mt66xx_chip_info *chip_info, uint32_t reg, void *buf, uint32_t total_size);
 u_int8_t kalDevRegL1ReadRange(struct GLUE_INFO *glue,
 	struct mt66xx_chip_info *chip_info,
 	uint32_t reg,
@@ -409,6 +410,7 @@ u_int8_t kalDevRegL1ReadRange(struct GLUE_INFO *glue,
 	return TRUE;
 }
 
+u_int8_t kalDevRegL1WriteRange(struct GLUE_INFO *glue, struct mt66xx_chip_info *chip_info, uint32_t reg, void *buf, uint32_t total_size);
 u_int8_t kalDevRegL1WriteRange(struct GLUE_INFO *glue,
 	struct mt66xx_chip_info *chip_info,
 	uint32_t reg,
@@ -461,6 +463,7 @@ u_int8_t kalDevRegL1WriteRange(struct GLUE_INFO *glue,
 	return TRUE;
 }
 
+u_int8_t kalDevRegL2ReadRange(struct GLUE_INFO *glue, struct mt66xx_chip_info *chip_info, uint32_t reg, void *buf, uint32_t total_size);
 u_int8_t kalDevRegL2ReadRange(struct GLUE_INFO *glue,
 	struct mt66xx_chip_info *chip_info,
 	uint32_t reg,
@@ -548,6 +551,7 @@ exit:
 	return ret;
 }
 
+u_int8_t kalDevRegL2WriteRange(struct GLUE_INFO *glue, struct mt66xx_chip_info *chip_info, uint32_t reg, void *buf, uint32_t total_size);
 u_int8_t kalDevRegL2WriteRange(struct GLUE_INFO *glue,
 	struct mt66xx_chip_info *chip_info,
 	uint32_t reg,

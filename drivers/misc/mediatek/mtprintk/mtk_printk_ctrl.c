@@ -38,6 +38,7 @@ static struct proc_dir_entry *entry;
 static int printk_ctrl_disable;
 module_param_named(disable_uart, printk_ctrl_disable, int, 0644);
 
+bool mt_get_uartlog_status(void);
 bool mt_get_uartlog_status(void)
 {
 	if (printk_ctrl_disable == 1)
@@ -49,6 +50,7 @@ bool mt_get_uartlog_status(void)
 EXPORT_SYMBOL_GPL(mt_get_uartlog_status);
 
 /* 0:disable uart, 1:enable uart */
+void update_uartlog_status(bool new_value, int value);
 void update_uartlog_status(bool new_value, int value)
 {
 	struct console *bcon = NULL;
@@ -298,29 +300,34 @@ static const struct proc_ops log_much_ops = {
 	.proc_release = single_release,
 };
 #else
+void set_detect_count(int val);
 void set_detect_count(int val)
 {
 
 }
 EXPORT_SYMBOL_GPL(set_detect_count);
 
+int get_detect_count(void);
 int get_detect_count(void)
 {
 	return 0;
 }
 EXPORT_SYMBOL_GPL(get_detect_count);
+void set_logtoomuch_enable(void);
 void set_logtoomuch_enable(void)
 {
 
 }
 EXPORT_SYMBOL_GPL(set_logtoomuch_enable);
 
+void set_logtoomuch_disable(void);
 void set_logtoomuch_disable(void)
 {
 
 }
 EXPORT_SYMBOL_GPL(set_logtoomuch_disable);
 
+bool get_logtoomuch_status(void);
 bool get_logtoomuch_status(void)
 {
 	return false;

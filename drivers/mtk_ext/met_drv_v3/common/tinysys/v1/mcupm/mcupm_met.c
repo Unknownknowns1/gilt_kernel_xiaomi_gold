@@ -75,6 +75,7 @@ static int (*mcupm_print_header_real_sym)(char *buf, int len, int cnt) = NULL;
 /*****************************************************************************
  * external function implement
  *****************************************************************************/
+void notify_mcupm_cpu_pmu(int flag);
 void notify_mcupm_cpu_pmu(int flag)
 {
 	if (flag == 1) {
@@ -84,24 +85,28 @@ void notify_mcupm_cpu_pmu(int flag)
 	}
 }
 
+void register_mcupm_process_argument(void (*fn)(const char *arg));
 void register_mcupm_process_argument(void (*fn)(const char *arg))
 {
 	mcupm_process_argument_real_sym = fn;
 }
 EXPORT_SYMBOL(register_mcupm_process_argument);
 
+void register_mcupm_print_header(int (*fn)(char *buf, int len, int cnt));
 void register_mcupm_print_header(int (*fn)(char *buf, int len, int cnt))
 {
 	mcupm_print_header_real_sym = fn;
 }
 EXPORT_SYMBOL(register_mcupm_print_header);
 
+void deregister_mcupm_process_argument(void);
 void deregister_mcupm_process_argument(void)
 {
 	mcupm_process_argument_real_sym = NULL;
 }
 EXPORT_SYMBOL(deregister_mcupm_process_argument);
 
+void deregister_mcupm_print_header(void);
 void deregister_mcupm_print_header(void)
 {
 	mcupm_print_header_real_sym = NULL;

@@ -32,6 +32,7 @@ struct vendor_ops cld_ops_arry[] = {
 		{"MICRON", AUTO_HIBERN8_ENABLE, &micron_cld_ops},
 };
 
+int ufscld_init_ops(struct ufscld_dev *cld);
 int ufscld_init_ops(struct ufscld_dev *cld)
 {
 	struct standard_inquiry stdinq = {};

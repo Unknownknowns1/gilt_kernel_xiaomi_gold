@@ -2074,6 +2074,7 @@ PROC_FOPS_RW(cooler_lv);
 PROC_FOPS_RW(scg_off);
 PROC_FOPS_RW(tx_pwr);
 
+int mtk_cooler_mutt_init(void);
 int  mtk_cooler_mutt_init(void)
 {
 	int err = 0;
@@ -2134,6 +2135,7 @@ err_unreg:
 	return err;
 }
 
+void mtk_cooler_mutt_exit(void);
 void  mtk_cooler_mutt_exit(void)
 {
 	mtk_cooler_mutt_dprintk("exit\n");

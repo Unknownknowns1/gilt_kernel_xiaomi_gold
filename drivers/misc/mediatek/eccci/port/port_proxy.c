@@ -62,6 +62,7 @@ static struct port_t *ccci_port_get_port_by_user_id(unsigned int user_id)
 	return NULL;
 }
 
+char *ccci_port_get_dev_name(unsigned int rx_user_id);
 char *ccci_port_get_dev_name(unsigned int rx_user_id)
 {
 	struct port_t *port = ccci_port_get_port_by_user_id(rx_user_id);
@@ -113,6 +114,7 @@ int send_new_time_to_new_md(int tz)
 	return ret;
 }
 
+int port_dev_kernel_read(struct port_t *port, char *buf, int size);
 int port_dev_kernel_read(struct port_t *port, char *buf, int size)
 {
 	int read_done = 0, ret = 0, read_len = 0, md_state;

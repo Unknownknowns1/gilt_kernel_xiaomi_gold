@@ -486,8 +486,7 @@ static void set_offline_throttle_ms(struct cluster_data *cluster, unsigned int v
 	apply_demand(cluster);
 }
 
-static inline
-static void update_next_cluster_down_thres(unsigned int index,
+static inline void update_next_cluster_down_thres(unsigned int index,
 				     unsigned int new_thresh)
 {
 	struct cluster_data *next_cluster;
@@ -499,8 +498,7 @@ static void update_next_cluster_down_thres(unsigned int index,
 	next_cluster->down_thres = new_thresh;
 }
 
-static inline
-static void set_not_preferred_locked(int cpu, bool enable)
+static inline void set_not_preferred_locked(int cpu, bool enable)
 {
 	struct cpu_data *c;
 	struct cluster_data *cluster;
@@ -743,6 +741,7 @@ EXPORT_SYMBOL(core_ctl_set_up_thres);
  */
 static bool test_disable_cpu(unsigned int cpu);
 static void core_ctl_call_notifier(unsigned int cpu, unsigned int is_pause);
+int core_ctl_force_pause_cpu(unsigned int cpu, bool is_pause);
 int core_ctl_force_pause_cpu(unsigned int cpu, bool is_pause)
 {
 	int ret;

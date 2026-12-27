@@ -104,6 +104,7 @@ EXPORT_SYMBOL(mtk_set_bottom_gpu_freq);
 unsigned int (*mtk_get_bottom_gpu_freq_fp)(void) = NULL;
 EXPORT_SYMBOL(mtk_get_bottom_gpu_freq_fp);
 
+bool mtk_get_bottom_gpu_freq(unsigned int *pui32FreqLevel);
 bool mtk_get_bottom_gpu_freq(unsigned int *pui32FreqLevel)
 {
 	if ((mtk_get_bottom_gpu_freq_fp != NULL) && (pui32FreqLevel)) {
@@ -644,6 +645,7 @@ EXPORT_SYMBOL(mtk_get_fastdvfs_mode);
 void (*mtk_ltr_gpu_pmu_start_fp)(unsigned int interval_ns) = NULL;
 EXPORT_SYMBOL(mtk_ltr_gpu_pmu_start_fp);
 
+bool mtk_ltr_gpu_pmu_start(unsigned int interval_ns);
 bool mtk_ltr_gpu_pmu_start(unsigned int interval_ns)
 {
 	if (mtk_ltr_gpu_pmu_start_fp != NULL) {
@@ -658,6 +660,7 @@ EXPORT_SYMBOL(mtk_ltr_gpu_pmu_start);
 void (*mtk_swpm_gpu_pm_start_fp)(void) = NULL;
 EXPORT_SYMBOL(mtk_swpm_gpu_pm_start_fp);
 
+bool mtk_swpm_gpu_pm_start(void);
 bool mtk_swpm_gpu_pm_start(void)
 {
 	if (mtk_swpm_gpu_pm_start_fp != NULL) {
@@ -672,6 +675,7 @@ EXPORT_SYMBOL(mtk_swpm_gpu_pm_start);
 void (*mtk_ltr_gpu_pmu_stop_fp)(void) = NULL;
 EXPORT_SYMBOL(mtk_ltr_gpu_pmu_stop_fp);
 
+bool mtk_ltr_gpu_pmu_stop(void);
 bool mtk_ltr_gpu_pmu_stop(void)
 {
 	if (mtk_ltr_gpu_pmu_stop_fp != NULL) {

@@ -127,6 +127,7 @@ bool dp_dfp_u_notify_pe_ready(
 	return true;
 }
 
+bool dp_notify_pe_shutdown( struct pd_port *pd_port, struct svdm_svid_data *svid_data);
 bool dp_notify_pe_shutdown(
 	struct pd_port *pd_port, struct svdm_svid_data *svid_data)
 {

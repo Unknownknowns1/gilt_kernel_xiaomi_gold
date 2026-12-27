@@ -274,8 +274,7 @@ unsigned long pd_get_util_cpufreq(struct energy_env *eenv,
 }
 EXPORT_SYMBOL_GPL(pd_get_util_cpufreq);
 
-static inline
-static int pd_get_efficient_state_opp(struct em_perf_domain *pd, int cpu,
+static inline int pd_get_efficient_state_opp(struct em_perf_domain *pd, int cpu,
 						unsigned long freq, int wl)
 {
 	int opp = -1;
@@ -304,8 +303,7 @@ static int pd_get_efficient_state_opp(struct em_perf_domain *pd, int cpu,
 
 DEFINE_PER_CPU(cpumask_var_t, em_energy_mask);
 
-static inline
-static unsigned long estimate_energy(struct em_perf_domain *pd,
+static inline unsigned long estimate_energy(struct em_perf_domain *pd,
 		int opp, unsigned long sum_util, struct energy_env *eenv,
 		unsigned long scale_cpu, unsigned long freq, unsigned long extern_volt, unsigned long max_util)
 {
@@ -753,6 +751,7 @@ static int select_bigger_idle_cpu(struct task_struct *p)
 	return bigger_idle_cpu;
 }
 
+void check_for_migration(struct task_struct *p);
 void check_for_migration(struct task_struct *p)
 {
 	int new_cpu = -1, better_idle_cpu = -1;
@@ -1057,15 +1056,15 @@ static inline unsigned long task_util_est(struct task_struct *p)
 
 static inline s64 entity_key(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
-	return (s64)(se->vruntime - cfs_rq->min_vruntime);
+	return (s64)(se->vruntime - cfs_rq->zero_vruntime);
 }
 
 int _entity_eligible(struct cfs_rq *cfs_rq, struct sched_entity *se);
 int _entity_eligible(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
 	struct sched_entity *curr = cfs_rq->curr;
-	s64 avg = cfs_rq->avg_vruntime;
-	long load = cfs_rq->avg_load;
+	s64 avg = cfs_rq->sum_w_vruntime;
+	long load = cfs_rq->sum_weight;
 
 	if (curr && curr->on_rq) {
 		unsigned long weight = scale_load_down(curr->load.weight);
@@ -1074,7 +1073,7 @@ int _entity_eligible(struct cfs_rq *cfs_rq, struct sched_entity *se)
 		load += weight;
 	}
 
-	return avg >= entity_key(cfs_rq, se) * load;
+	return avg >= (__int128)entity_key(cfs_rq, se) * load;
 }
 
 void mtk_sched_switch(void *data, struct task_struct *prev,
@@ -1113,7 +1112,6 @@ void mtk_update_misfit_status(void *data, struct task_struct *p, struct rq *rq, 
 
 	if (!p || p->nr_cpus_allowed == 1) {
 		rq->misfit_task_load = 0;
-		rq->misfit_reason = -1;
 		return;
 	}
 
@@ -1124,7 +1122,6 @@ void mtk_update_misfit_status(void *data, struct task_struct *p, struct rq *rq, 
 	fits = util_fits_capacity(util, uclamp_min, uclamp_max, capacity, cpu_of(rq));
 	if (fits > 0) {
 		rq->misfit_task_load = 0;
-		rq->misfit_reason = -1;
 		goto out;
 	}
 
@@ -1134,7 +1131,6 @@ void mtk_update_misfit_status(void *data, struct task_struct *p, struct rq *rq, 
 	 */
 	misfit_task_load = task_h_load(p);
 	rq->misfit_task_load = max_t(unsigned long, misfit_task_load, 1);
-	rq->misfit_reason = MISFIT_PERF;
 
 out:
 	if (trace_sched_mtk_update_misfit_status_enabled())

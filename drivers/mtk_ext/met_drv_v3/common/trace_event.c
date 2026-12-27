@@ -54,6 +54,7 @@ noinline void gpu_job_enqueue(void *data, u32 ctx_id, u32 job_id, const char *ty
 static int event_power_registered;
 static int event_power_enabled;
 
+const char * met_trace_print_symbols_seq(char* pclass_name, unsigned long val, const struct trace_print_flags *symbol_array);
 const char *
 met_trace_print_symbols_seq(char* pclass_name, unsigned long val,
 			const struct trace_print_flags *symbol_array)
@@ -90,6 +91,7 @@ met_trace_print_symbols_seq(char* pclass_name, unsigned long val,
 #ifdef pm_qos_update_request
 #undef pm_qos_update_request
 #endif
+void pm_qos_update_request(void *data, int pm_qos_class, s32 value);
 void pm_qos_update_request(void *data, int pm_qos_class, s32 value)
 {
 	char class_name[64];
@@ -105,6 +107,7 @@ void pm_qos_update_request(void *data, int pm_qos_class, s32 value)
 #ifdef pm_qos_update_target
 #undef pm_qos_update_target
 #endif
+void pm_qos_update_target(void *data, unsigned int action, int prev_value, int curr_value);
 void pm_qos_update_target(void *data, unsigned int action, int prev_value, int curr_value)
 {
 	char class_name[64];

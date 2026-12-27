@@ -424,6 +424,7 @@ static int perf_thread_set_perf_events(int cpu, u32 smmu_id)
 	return 0;
 }
 
+void met_perf_smmu_lmu_down(u32 smmu_id);
 void met_perf_smmu_lmu_down(u32 smmu_id)
 {
 	int i;
@@ -534,6 +535,7 @@ static void smmu_lmu_delete_subfs(void)
 	DBG("%s enter\n", __func__);
 }
 
+void met_perf_smmu_lmu_polling(unsigned long long stamp, int cpu, u32 smmu_id);
 void met_perf_smmu_lmu_polling(unsigned long long stamp, int cpu, u32 smmu_id)
 {
 	int event_count = lmu_hw[smmu_id]->event_count;

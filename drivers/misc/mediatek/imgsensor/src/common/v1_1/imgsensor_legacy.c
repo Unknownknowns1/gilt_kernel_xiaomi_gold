@@ -7,11 +7,13 @@
 #include "imgsensor_i2c.h"
 
 #ifdef IMGSENSOR_LEGACY_COMPAT
+void kdSetI2CSpeed(u16 i2cSpeed);
 void kdSetI2CSpeed(u16 i2cSpeed)
 {
 
 }
 
+int iReadRegI2C(u8 *a_pSendData, u16 a_sizeSendData, u8 *a_pRecvData, u16 a_sizeRecvData, u16 i2cId);
 int iReadRegI2C(u8 *a_pSendData, u16 a_sizeSendData,
 		u8 *a_pRecvData, u16 a_sizeRecvData,
 		u16 i2cId)
@@ -29,6 +31,7 @@ int iReadRegI2C(u8 *a_pSendData, u16 a_sizeSendData,
 			IMGSENSOR_I2C_SPEED);
 }
 
+int iReadRegI2CTiming(u8 *a_pSendData, u16 a_sizeSendData, u8 *a_pRecvData, u16 a_sizeRecvData, u16 i2cId, u16 timing);
 int iReadRegI2CTiming(u8 *a_pSendData, u16 a_sizeSendData, u8 *a_pRecvData,
 			u16 a_sizeRecvData, u16 i2cId, u16 timing)
 {
@@ -45,6 +48,7 @@ int iReadRegI2CTiming(u8 *a_pSendData, u16 a_sizeSendData, u8 *a_pRecvData,
 			timing);
 }
 
+int iWriteRegI2C(u8 *a_pSendData, u16 a_sizeSendData, u16 i2cId);
 int iWriteRegI2C(u8 *a_pSendData, u16 a_sizeSendData, u16 i2cId)
 {
 	if (imgsensor_i2c_get_device() == NULL)
@@ -59,6 +63,7 @@ int iWriteRegI2C(u8 *a_pSendData, u16 a_sizeSendData, u16 i2cId)
 			IMGSENSOR_I2C_SPEED);
 }
 
+int iWriteRegI2CTiming(u8 *a_pSendData, u16 a_sizeSendData, u16 i2cId, u16 timing);
 int iWriteRegI2CTiming(u8 *a_pSendData, u16 a_sizeSendData,
 			u16 i2cId, u16 timing)
 {
@@ -74,6 +79,7 @@ int iWriteRegI2CTiming(u8 *a_pSendData, u16 a_sizeSendData,
 			timing);
 }
 
+int iBurstWriteReg(u8 *pData, u32 bytes, u16 i2cId);
 int iBurstWriteReg(u8 *pData, u32 bytes, u16 i2cId)
 {
 	if (imgsensor_i2c_get_device() == NULL)
@@ -88,6 +94,7 @@ int iBurstWriteReg(u8 *pData, u32 bytes, u16 i2cId)
 			IMGSENSOR_I2C_SPEED);
 }
 
+int iBurstWriteReg_multi(u8 *pData, u32 bytes, u16 i2cId, u16 transfer_length, u16 timing);
 int iBurstWriteReg_multi(u8 *pData, u32 bytes, u16 i2cId,
 				u16 transfer_length, u16 timing)
 {

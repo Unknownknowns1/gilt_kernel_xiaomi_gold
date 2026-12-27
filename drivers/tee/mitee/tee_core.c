@@ -1207,6 +1207,7 @@ struct bus_type tee_bus_type = {
 	.uevent = tee_client_device_uevent,
 };
 
+int mitee_tee_init(void);
 int mitee_tee_init(void)
 {
 	int rc;
@@ -1242,6 +1243,7 @@ out_unreg_class:
 	return rc;
 }
 
+void mitee_tee_exit(void);
 void mitee_tee_exit(void)
 {
 	bus_unregister(&tee_bus_type);

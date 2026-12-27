@@ -749,6 +749,7 @@ static inline MINT32 seninf_reg_of_dev(struct SENINF *pseninf)
 	return 0;
 }
 
+int seninf_init(void);
 int __init seninf_init(void)
 {
 	if (platform_driver_register(&gseninf_platform_driver) < 0) {
@@ -765,6 +766,7 @@ int __init seninf_init(void)
 	return 0;
 }
 
+void seninf_exit(void);
 void __exit seninf_exit(void)
 {
 #ifdef IMGSENSOR_DFS_CTRL_ENABLE

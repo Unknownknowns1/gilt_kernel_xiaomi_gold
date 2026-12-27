@@ -256,6 +256,7 @@ void arpMonHandleLegacyBTOEvent(struct ADAPTER *ad)
 }
 #endif /* !CFG_QM_ARP_MONITOR_MSG */
 
+void arpMonHandleTxArpPkt(struct ADAPTER *ad, struct ARP_MON_PKT_INFO *prArpMonPktInfo);
 void arpMonHandleTxArpPkt(struct ADAPTER *ad,
 	struct ARP_MON_PKT_INFO *prArpMonPktInfo)
 {
@@ -378,6 +379,7 @@ void arpMonHandleTxArpPkt(struct ADAPTER *ad,
 	}
 }
 
+void arpMonHandleRxArpPkt(struct ADAPTER *ad, struct ARP_MON_PKT_INFO *prArpMonPktInfo);
 void arpMonHandleRxArpPkt(struct ADAPTER *ad,
 	struct ARP_MON_PKT_INFO *prArpMonPktInfo)
 {
@@ -438,6 +440,7 @@ void arpMonHandleRxArpPkt(struct ADAPTER *ad,
 	}
 }
 
+void arpMonHandleRxDhcpPkt(struct ADAPTER *ad, struct ARP_MON_PKT_INFO *prArpMonPktInfo);
 void arpMonHandleRxDhcpPkt(struct ADAPTER *ad,
 	struct ARP_MON_PKT_INFO *prArpMonPktInfo)
 {
@@ -549,6 +552,7 @@ const struct ARP_MON_HANDLER arArpMonHandler[ARP_MON_TYPE_MAX] = {
 	{ARP_MON_TYPE_RX_DHCP, arpMonHandleRxDhcpPkt},
 };
 
+void arpMonHandlePkt(struct ADAPTER *ad, enum ENUM_ARP_MON_TYPE eType, struct ARP_MON_PKT_INFO *prArpMonPktInfo);
 void arpMonHandlePkt(struct ADAPTER *ad, enum ENUM_ARP_MON_TYPE eType,
 	struct ARP_MON_PKT_INFO *prArpMonPktInfo)
 {

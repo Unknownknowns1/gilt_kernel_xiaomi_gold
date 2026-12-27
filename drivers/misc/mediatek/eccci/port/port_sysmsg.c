@@ -122,6 +122,7 @@ int register_ccci_sys_call_back(unsigned int id, ccci_sys_cb_func_t func)
 }
 EXPORT_SYMBOL(register_ccci_sys_call_back);
 
+void exec_ccci_sys_call_back(int cb_id, int data);
 void exec_ccci_sys_call_back(int cb_id, int data)
 {
 	ccci_sys_cb_func_t func;

@@ -117,6 +117,7 @@ irqreturn_t edmaV30_isr_handler(int irq, void *edma_sub_info)
 
 }
 
+void edmaV30_sw_reset(struct edma_sub *edma_sub);
 void edmaV30_sw_reset(struct edma_sub *edma_sub)
 {
 	unsigned long flags;
@@ -142,6 +143,7 @@ void edmaV30_sw_reset(struct edma_sub *edma_sub)
  *    num_desp: number of desc.
  *    desp_iommu_en: enable iommu or not
  */
+void edmaV30_trigger_external(struct edma_sub *edma_sub, u32 ext_addr, u32 num_desp, u8 desp_iommu_en);
 void edmaV30_trigger_external(struct edma_sub *edma_sub, u32 ext_addr, u32 num_desp,
 					u8 desp_iommu_en)
 {

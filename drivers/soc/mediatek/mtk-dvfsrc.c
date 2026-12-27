@@ -139,6 +139,7 @@ static inline struct device_node *dvfsrc_parse_required_opp(
 	}
 	return required_np;
 }
+u32 dvfsrc_get_required_opp_peak_bw(struct device_node *np, int index);
 u32 dvfsrc_get_required_opp_peak_bw(struct device_node *np, int index)
 {
 	struct device_node *required_np;
@@ -231,12 +232,14 @@ EXPORT_SYMBOL(dvfsrc_get_required_opp_peak_bw_legacy);
 #define DVFSRC_AEE_TIMEOUT_ERROR 3
 
 static BLOCKING_NOTIFIER_HEAD(dvfsrc_debug_notifier);
+int register_dvfsrc_debug_notifier(struct notifier_block *nb);
 int register_dvfsrc_debug_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_register(&dvfsrc_debug_notifier, nb);
 }
 EXPORT_SYMBOL_GPL(register_dvfsrc_debug_notifier);
 
+int unregister_dvfsrc_debug_notifier(struct notifier_block *nb);
 int unregister_dvfsrc_debug_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_unregister(&dvfsrc_debug_notifier, nb);
@@ -688,6 +691,7 @@ static void mt6873_set_opp_level(struct mtk_dvfsrc *dvfsrc, u32 level)
 	mt6873_set_dram_level(dvfsrc, opp->dram_opp);
 }
 
+void dvfsrc_set_power_model_ddr_request(const struct device *dev, int level);
 void dvfsrc_set_power_model_ddr_request(const struct device *dev, int level)
 {
 	struct mtk_dvfsrc *dvfsrc = dev_get_drvdata(dev);

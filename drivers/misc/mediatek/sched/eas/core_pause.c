@@ -31,7 +31,7 @@
 
 #ifdef CONFIG_HOTPLUG_CPU
 
-extern struct task_struct *pick_task(struct rq *rq);
+extern struct task_struct *pick_task(struct rq *rq, struct rq_flags *rf);
 
 static DEFINE_RAW_SPINLOCK(sched_pause_lock);
 static DEFINE_RAW_SPINLOCK(drain_pending_lock);
@@ -119,7 +119,7 @@ static void migrate_tasks(struct rq *dead_rq, struct rq_flags *rf)
 		if (rq->nr_running == 1)
 			break;
 
-		next = pick_task(rq);
+		next = pick_task(rq, rf);
 		/* prevent warn on rq_pin_lock() */
 		if (rq->balance_callback && rq->balance_callback != &balance_push_callback)
 			rq->balance_callback = NULL;

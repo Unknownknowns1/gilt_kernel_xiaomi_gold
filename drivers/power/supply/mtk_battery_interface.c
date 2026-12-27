@@ -93,6 +93,7 @@ int gauge_get_int_property(struct mtk_battery *gm, enum gauge_property gp)
 	return val;
 }
 
+int prop_control_mapping(enum gauge_property gp);
 int prop_control_mapping(enum gauge_property gp)
 {
 	switch (gp) {

@@ -417,6 +417,7 @@ static irqreturn_t mdla_irq_handler(int irq, void *dev_id)
 
 /* platform public function */
 
+int mdla_v2_0_get_irq_num(u32 core_id);
 int mdla_v2_0_get_irq_num(u32 core_id)
 {
 	int i;
@@ -429,6 +430,7 @@ int mdla_v2_0_get_irq_num(u32 core_id)
 	return 0;
 }
 
+int mdla_v2_0_irq_request(struct device *dev, int irqdesc_num);
 int mdla_v2_0_irq_request(struct device *dev, int irqdesc_num)
 {
 	int i;
@@ -472,6 +474,7 @@ err:
 	return -1;
 }
 
+void mdla_v2_0_irq_release(struct device *dev);
 void mdla_v2_0_irq_release(struct device *dev)
 {
 	int i;

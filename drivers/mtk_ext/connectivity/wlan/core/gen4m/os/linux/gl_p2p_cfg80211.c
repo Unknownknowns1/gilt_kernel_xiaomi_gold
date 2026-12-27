@@ -3024,6 +3024,7 @@ int mtk_p2p_cfg80211_cancel_remain_on_channel(struct wiphy *wiphy,
 	return i4Rslt;
 }				/* mtk_p2p_cfg80211_cancel_remain_on_channel */
 
+int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev, struct ieee80211_channel *chan, bool offchan, unsigned int wait, const u8 *buf, size_t len, bool no_cck, bool dont_wait_for_ack, int link_id, u64 *cookie);
 int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
 		struct wireless_dev *wdev, struct ieee80211_channel *chan,
 		bool offchan, unsigned int wait, const u8 *buf, size_t len,
@@ -5218,6 +5219,7 @@ int mtk_p2p_cfg80211_testmode_hotspot_block_list_cmd(struct wiphy *wiphy,
 
 #endif
 
+int mtk_p2p_cfg80211_testmode_sw_cmd(struct wiphy *wiphy, void *data, int len);
 int mtk_p2p_cfg80211_testmode_sw_cmd(struct wiphy *wiphy,
 		void *data, int len)
 {

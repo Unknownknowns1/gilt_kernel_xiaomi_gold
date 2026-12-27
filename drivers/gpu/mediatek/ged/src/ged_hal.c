@@ -838,6 +838,10 @@ static KOBJ_ATTR_RW(pre_fence_chk);
 
 //-----------------------------------------------------------------------------
 
+#ifndef FB_EVENT_BLANK
+#define FB_EVENT_BLANK 0x09
+#endif
+
 static struct notifier_block ged_fb_notifier;
 
 static int ged_fb_notifier_callback(struct notifier_block *self,

@@ -557,6 +557,7 @@ void wnmSendBTMResponseFrame(struct ADAPTER *adapter,
 }				/* end of wnmComposeBTMResponseFrame() */
 
 #if CFG_SUPPORT_MBO
+void wnmMboIeTransReq(struct ADAPTER *adapter, uint8_t wnmMode, const uint8_t *ie, uint16_t len, uint8_t bssIndex);
 void wnmMboIeTransReq(struct ADAPTER *adapter, uint8_t wnmMode,
 		const uint8_t *ie, uint16_t len, uint8_t bssIndex)
 {

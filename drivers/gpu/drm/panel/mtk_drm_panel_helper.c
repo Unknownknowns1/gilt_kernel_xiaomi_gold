@@ -746,6 +746,7 @@ end:
 }
 EXPORT_SYMBOL(parse_lcm_ops_func);
 
+int parse_lcm_common_ops_func(struct device_node *np, void **list, unsigned int *list_len, char *list_name, struct mtk_lcm_ops_table *table, char *func, unsigned int flag_len, unsigned int panel_type, const struct mtk_panel_cust *cust, unsigned int phase, unsigned int list_unit);
 int parse_lcm_common_ops_func(struct device_node *np,
 		void **list, unsigned int *list_len, char *list_name,
 		struct mtk_lcm_ops_table *table, char *func,
@@ -2211,6 +2212,7 @@ void mtk_lcm_destroy_ddic_packet(struct mtk_lcm_dsi_cmd_packet *packet)
 EXPORT_SYMBOL(mtk_lcm_destroy_ddic_packet);
 
 /* output: return the ddic cmd count has been executed */
+int mtk_execute_func_ddic_package(struct mipi_dsi_device *dsi, void *handle, struct mtk_lcm_ops_table *table, struct mtk_lcm_ops_input_packet *input, mtk_dsi_ddic_handler_cb handler_cb, unsigned int prop, struct mtk_lcm_ops_data **op_start, struct mtk_lcm_ops_data **op_end);
 int mtk_execute_func_ddic_package(struct mipi_dsi_device *dsi,
 	void *handle, struct mtk_lcm_ops_table *table,
 	struct mtk_lcm_ops_input_packet *input,

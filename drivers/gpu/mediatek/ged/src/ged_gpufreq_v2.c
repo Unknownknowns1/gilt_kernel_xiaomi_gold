@@ -84,6 +84,7 @@ static int ged_get_top_idx_by_freq(int gpu_freq_tar, int minfreq_idx)
 	return minfreq_idx;
 }
 
+GED_ERROR ged_gpufreq_init(void);
 GED_ERROR ged_gpufreq_init(void)
 {
 	int i, j, k = 0;
@@ -341,6 +342,7 @@ GED_ERROR ged_gpufreq_init(void)
 	return GED_OK;
 }
 
+void ged_gpufreq_exit(void);
 void ged_gpufreq_exit(void)
 {
 	mutex_destroy(&g_ud_DCS_lock);
@@ -353,6 +355,7 @@ void ged_gpufreq_exit(void)
 	kfree(g_async_ratio_low);
 }
 
+unsigned int ged_get_cur_freq(void);
 unsigned int ged_get_cur_freq(void)
 {
 	unsigned int freq = 0;
@@ -371,6 +374,7 @@ unsigned int ged_get_cur_freq(void)
 	return freq;
 }
 
+int ged_get_min_oppidx(void);
 int ged_get_min_oppidx(void)
 {
 	if (is_dcs_enable() && g_async_virtual_table_support)
@@ -385,6 +389,7 @@ int ged_get_min_oppidx(void)
 		return gpufreq_get_opp_num(TARGET_DEFAULT) - 1;
 }
 
+unsigned int ged_get_freq_by_idx(int oppidx);
 unsigned int ged_get_freq_by_idx(int oppidx)
 {
 	if (oppidx < 0)
@@ -401,6 +406,7 @@ unsigned int ged_get_freq_by_idx(int oppidx)
 
 	return g_working_table[oppidx].freq;
 }
+int ged_get_sc_freq_by_virt_opp(int oppidx);
 int ged_get_sc_freq_by_virt_opp(int oppidx)
 {
 	// check oppidx is valid
@@ -413,6 +419,7 @@ int ged_get_sc_freq_by_virt_opp(int oppidx)
 	return ged_get_freq_by_idx(oppidx);
 }
 
+int ged_get_top_freq_by_virt_opp(int oppidx);
 int ged_get_top_freq_by_virt_opp(int oppidx)
 {
 	// check oppidx is valid
@@ -434,6 +441,7 @@ int ged_get_top_freq_by_virt_opp(int oppidx)
 	return g_working_top_table[oppidx].freq;
 }
 
+unsigned int ged_get_cur_top_freq(void);
 unsigned int ged_get_cur_top_freq(void)
 {
 	unsigned int cur_minfreq = ged_get_freq_by_idx(ged_get_min_oppidx());
@@ -446,6 +454,7 @@ unsigned int ged_get_cur_top_freq(void)
 		return cur_top_freq;
 }
 
+unsigned int ged_get_cur_stack_freq(void);
 unsigned int ged_get_cur_stack_freq(void)
 {
 	unsigned int cur_minfreq = ged_get_freq_by_idx(ged_get_min_oppidx());
@@ -483,16 +492,19 @@ unsigned int ged_get_cur_stack_freq(void)
 
 }
 
+unsigned int ged_get_cur_top_out_freq(void);
 unsigned int ged_get_cur_top_out_freq(void)
 {
 	return gpufreq_get_cur_out_freq(TARGET_GPU);
 }
 
+unsigned int ged_get_cur_stack_out_freq(void);
 unsigned int ged_get_cur_stack_out_freq(void)
 {
 	return gpufreq_get_cur_out_freq(TARGET_DEFAULT);
 }
 
+unsigned int ged_get_cur_real_stack_freq(void);
 unsigned int ged_get_cur_real_stack_freq(void)
 {
 	unsigned int cur_minfreq = ged_get_freq_by_idx(ged_get_min_oppidx());
@@ -505,6 +517,7 @@ unsigned int ged_get_cur_real_stack_freq(void)
 		return cur_real_stack_freq;
 }
 
+unsigned int ged_get_cur_volt(void);
 unsigned int ged_get_cur_volt(void)
 {
 	return gpufreq_get_cur_volt(TARGET_DEFAULT);
@@ -559,6 +572,7 @@ static int ged_get_cur_virtual_oppidx(void)
 	return g_cur_oppidx;
 }
 
+int ged_get_cur_oppidx(void);
 int ged_get_cur_oppidx(void)
 {
 	unsigned int core_num = 0;
@@ -591,22 +605,26 @@ int ged_get_cur_oppidx(void)
 	return oppidx;
 }
 
+int ged_get_max_freq_in_opp(void);
 int ged_get_max_freq_in_opp(void)
 {
 	return g_max_freq_in_mhz;
 }
 
+int ged_get_max_oppidx(void);
 int ged_get_max_oppidx(void)
 {
 	return g_max_working_oppidx;
 }
 
 /* get the largest oppidx whose stack freq does not repeat */
+int ged_get_min_stack_oppidx(void);
 int ged_get_min_stack_oppidx(void)
 {
 	return g_min_stack_oppidx;
 }
 
+int ged_get_min_oppidx_real(void);
 int ged_get_min_oppidx_real(void)
 {
 	if (g_async_virtual_table_support && g_min_stack_oppidx)
@@ -617,6 +635,7 @@ int ged_get_min_oppidx_real(void)
 		return gpufreq_get_opp_num(TARGET_DEFAULT) - 1;
 }
 
+unsigned int ged_get_opp_num(void);
 unsigned int ged_get_opp_num(void)
 {
 	if (is_dcs_enable() && g_async_virtual_table_support)
@@ -631,6 +650,7 @@ unsigned int ged_get_opp_num(void)
 		return gpufreq_get_opp_num(TARGET_DEFAULT);
 }
 
+unsigned int ged_get_opp_num_real(void);
 unsigned int ged_get_opp_num_real(void)
 {
 	if (g_async_virtual_table_support && g_min_stack_oppidx)
@@ -641,6 +661,7 @@ unsigned int ged_get_opp_num_real(void)
 		return gpufreq_get_opp_num(TARGET_DEFAULT);
 }
 
+unsigned int ged_get_power_by_idx(int oppidx);
 unsigned int ged_get_power_by_idx(int oppidx)
 {
 	if (oppidx < 0 || oppidx >= g_working_oppnum)
@@ -655,6 +676,7 @@ unsigned int ged_get_power_by_idx(int oppidx)
 	return g_working_table[oppidx].power;
 }
 
+int ged_get_oppidx_by_freq(unsigned int freq);
 int ged_get_oppidx_by_freq(unsigned int freq)
 {
 	int i = 0;
@@ -677,6 +699,7 @@ int ged_get_oppidx_by_freq(unsigned int freq)
 	return (i > g_max_working_oppidx) ? i : g_max_working_oppidx;
 }
 
+int ged_get_oppidx_by_stack_freq(unsigned int freq);
 int ged_get_oppidx_by_stack_freq(unsigned int freq)
 {
 	int i = 0;
@@ -691,21 +714,25 @@ int ged_get_oppidx_by_stack_freq(unsigned int freq)
 	return (i > g_max_working_oppidx) ? i : g_max_working_oppidx;
 }
 
+unsigned int ged_get_leakage_power(unsigned int volt);
 unsigned int ged_get_leakage_power(unsigned int volt)
 {
 	return gpufreq_get_leakage_power(TARGET_DEFAULT, volt);
 }
 
+unsigned int ged_get_dynamic_power(unsigned int freq, unsigned int volt);
 unsigned int ged_get_dynamic_power(unsigned int freq, unsigned int volt)
 {
 	return gpufreq_get_dynamic_power(TARGET_DEFAULT, freq, volt);
 }
 
+int ged_get_cur_limit_idx_ceil(void);
 int ged_get_cur_limit_idx_ceil(void)
 {
 	return gpufreq_get_cur_limit_idx(TARGET_DEFAULT, GPUPPM_CEILING);
 }
 
+int ged_get_cur_limit_idx_floor(void);
 int ged_get_cur_limit_idx_floor(void)
 {
 	int cur_floor = 0;
@@ -718,16 +745,19 @@ int ged_get_cur_limit_idx_floor(void)
 	return cur_floor;
 }
 
+unsigned int ged_get_cur_limiter_ceil(void);
 unsigned int ged_get_cur_limiter_ceil(void)
 {
 	return gpufreq_get_cur_limiter(TARGET_DEFAULT, GPUPPM_CEILING);
 }
 
+unsigned int ged_get_cur_limiter_floor(void);
 unsigned int ged_get_cur_limiter_floor(void)
 {
 	return gpufreq_get_cur_limiter(TARGET_DEFAULT, GPUPPM_FLOOR);
 }
 
+int ged_is_fix_dvfs(void);
 int ged_is_fix_dvfs(void)
 {
 	int cur_floor = 0;
@@ -747,6 +777,7 @@ int ged_is_fix_dvfs(void)
 	return 0;
 }
 
+int ged_set_limit_ceil(int limiter, int ceil);
 int ged_set_limit_ceil(int limiter, int ceil)
 {
 	if (ceil > g_min_working_oppidx)
@@ -760,6 +791,7 @@ int ged_set_limit_ceil(int limiter, int ceil)
 			LIMIT_POWERHAL, ceil, GPUPPM_KEEP_IDX);
 }
 
+int ged_set_limit_floor(int limiter, int floor);
 int ged_set_limit_floor(int limiter, int floor)
 {
 	if (floor > g_min_working_oppidx)
@@ -773,6 +805,7 @@ int ged_set_limit_floor(int limiter, int floor)
 			LIMIT_POWERHAL, GPUPPM_KEEP_IDX, floor);
 }
 
+void ged_set_ud_mask_bit(unsigned int ud_mask_bit);
 void ged_set_ud_mask_bit(unsigned int ud_mask_bit)
 {
 	mutex_lock(&g_ud_DCS_lock);
@@ -780,11 +813,13 @@ void ged_set_ud_mask_bit(unsigned int ud_mask_bit)
 	mutex_unlock(&g_ud_DCS_lock);
 }
 
+unsigned int ged_get_ud_mask_bit(void);
 unsigned int ged_get_ud_mask_bit(void)
 {
 	return g_ud_mask_bit;
 }
 
+int ged_gpufreq_commit(int oppidx, int commit_type, int *bCommited);
 int ged_gpufreq_commit(int oppidx, int commit_type, int *bCommited)
 {
 	int ret = GED_OK;
@@ -885,6 +920,7 @@ int ged_gpufreq_commit(int oppidx, int commit_type, int *bCommited)
 	return ret;
 }
 
+int ged_gpufreq_dual_commit(int gpu_oppidx, int stack_oppidx, int commit_type, int *bCommited);
 int ged_gpufreq_dual_commit(int gpu_oppidx, int stack_oppidx, int commit_type, int *bCommited)
 {
 	int ret = GED_OK;
@@ -1005,16 +1041,19 @@ int ged_gpufreq_dual_commit(int gpu_oppidx, int stack_oppidx, int commit_type, i
 	return ret;
 }
 
+unsigned int ged_gpufreq_bringup(void);
 unsigned int ged_gpufreq_bringup(void)
 {
 	return gpufreq_bringup();
 }
 
+unsigned int ged_gpufreq_get_power_state(void);
 unsigned int ged_gpufreq_get_power_state(void)
 {
 	return gpufreq_get_power_state();
 }
 
+unsigned int ged_gpufreq_get_dcs_sysram(void);
 unsigned int ged_gpufreq_get_dcs_sysram(void)
 {
 	// write min_core_num to sysram if dcs enable

@@ -9,6 +9,7 @@
 #define CREATE_TRACE_POINTS
 #include "musb_trace.h"
 
+void musb_dbg(struct musb *musb, const char *fmt, ...);
 void musb_dbg(struct musb *musb, const char *fmt, ...)
 {
 	struct va_format vaf;

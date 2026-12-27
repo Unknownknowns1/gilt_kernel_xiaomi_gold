@@ -742,6 +742,7 @@ int mtkfb_set_backlight_level(unsigned int level, unsigned int panel_ext_param,
 EXPORT_SYMBOL(mtkfb_set_backlight_level);
 
 
+int mtk_drm_set_conn_backlight_level(unsigned int conn_id, unsigned int level, unsigned int panel_ext_param, unsigned int cfg_flag);
 int mtk_drm_set_conn_backlight_level(unsigned int conn_id, unsigned int level,
 				unsigned int panel_ext_param, unsigned int cfg_flag)
 {
@@ -791,6 +792,7 @@ out:
 }
 EXPORT_SYMBOL(mtk_drm_set_conn_backlight_level);
 
+int mtk_drm_get_conn_obj_id_from_idx(unsigned int disp_idx, int flag);
 int mtk_drm_get_conn_obj_id_from_idx(unsigned int disp_idx, int flag)
 {
 	struct drm_encoder *encoder;
@@ -821,6 +823,7 @@ int mtk_drm_get_conn_obj_id_from_idx(unsigned int disp_idx, int flag)
 }
 EXPORT_SYMBOL(mtk_drm_get_conn_obj_id_from_idx);
 
+int mtkfb_set_spr_status(unsigned int en);
 int mtkfb_set_spr_status(unsigned int en)
 {
 	unsigned int ret;
@@ -844,6 +847,7 @@ int mtkfb_set_spr_status(unsigned int en)
 }
 EXPORT_SYMBOL(mtkfb_set_spr_status);
 
+unsigned int mtkfb_get_spr_type(void);
 unsigned int mtkfb_get_spr_type(void)
 {
 	unsigned int ret;
@@ -1003,6 +1007,7 @@ void mtk_disp_osc_ccci_callback(unsigned int en, unsigned int usrdata)
 }
 EXPORT_SYMBOL(mtk_disp_osc_ccci_callback);
 
+void display_enter_tui(void);
 void display_enter_tui(void)
 {
 	struct drm_crtc *crtc;
@@ -1024,6 +1029,7 @@ void display_enter_tui(void)
 EXPORT_SYMBOL(display_enter_tui);
 
 
+void display_exit_tui(void);
 void display_exit_tui(void)
 {
 	struct drm_crtc *crtc;
@@ -1044,6 +1050,7 @@ void display_exit_tui(void)
 }
 EXPORT_SYMBOL(display_exit_tui);
 
+unsigned int mtk_disp_get_pq_data(unsigned int info_idx);
 unsigned int mtk_disp_get_pq_data(unsigned int info_idx)
 {
 	struct drm_crtc *crtc;
@@ -1089,6 +1096,7 @@ unsigned int mtk_disp_get_pq_data(unsigned int info_idx)
 }
 EXPORT_SYMBOL(mtk_disp_get_pq_data);
 
+unsigned int mtk_disp_get_dsi_data_rate(unsigned int info_idx);
 unsigned int mtk_disp_get_dsi_data_rate(unsigned int info_idx)
 {
 	struct drm_crtc *crtc;
@@ -2657,6 +2665,7 @@ static void mtk_crtc_set_cm_tune_para(
 	//DDP_MUTEX_UNLOCK(&mtk_crtc->lock, __func__, __LINE__);
 }
 
+bool mtk_crtc_spr_tune_enable( unsigned int en);
 bool mtk_crtc_spr_tune_enable(
 	unsigned int en)
 {

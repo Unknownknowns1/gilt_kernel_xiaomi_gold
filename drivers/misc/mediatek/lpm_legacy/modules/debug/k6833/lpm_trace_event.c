@@ -92,6 +92,7 @@ u32 spm_resource_req_timer_ms;
  *}
  */
 
+ssize_t get_spm_resource_req_timer_enable(char *ToUserBuf , size_t sz, void *priv);
 ssize_t get_spm_resource_req_timer_enable(char *ToUserBuf
 		, size_t sz, void *priv)
 {
@@ -101,6 +102,7 @@ ssize_t get_spm_resource_req_timer_enable(char *ToUserBuf
 	return (bLen > sz) ? sz : bLen;
 }
 
+ssize_t set_spm_resource_req_timer_enable(char *ToUserBuf , size_t sz, void *priv);
 ssize_t set_spm_resource_req_timer_enable(char *ToUserBuf
 		, size_t sz, void *priv)
 {
@@ -123,12 +125,14 @@ static const struct mtk_lp_sysfs_op spm_resource_req_timer_enable_fops = {
 	.fs_write = set_spm_resource_req_timer_enable,
 };
 
+bool spm_is_md1_sleep(void);
 bool spm_is_md1_sleep(void)
 {
 	return !(plat_mmio_read(SRC_REQ_STA_0) & 0x3F);
 }
 EXPORT_SYMBOL(spm_is_md1_sleep);
 
+int lpm_trace_init(void);
 int __init lpm_trace_init(void)
 {
 	struct device_node *node = NULL;
@@ -147,6 +151,7 @@ int __init lpm_trace_init(void)
 	return 0;
 }
 
+void lpm_trace_deinit(void);
 void __exit lpm_trace_deinit(void)
 {
 }

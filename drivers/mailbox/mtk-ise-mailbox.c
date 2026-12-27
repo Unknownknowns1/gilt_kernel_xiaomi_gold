@@ -327,6 +327,7 @@ static void ise_ut(uint8_t service_id)
 		pr_info(PFX "%s: mtk ise mailbox pass\n", __func__);
 }
 
+ssize_t ise_dbg_write(struct file *file, const char __user *buffer, size_t count, loff_t *data);
 ssize_t ise_dbg_write(struct file *file, const char __user *buffer,
 	size_t count, loff_t *data)
 {

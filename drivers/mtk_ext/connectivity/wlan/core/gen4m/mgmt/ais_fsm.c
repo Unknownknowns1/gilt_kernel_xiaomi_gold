@@ -159,6 +159,7 @@ static void aisRestoreAllLink(struct ADAPTER *ad, struct AIS_FSM_INFO *ais);
  *******************************************************************************
  */
 
+void aisResetBssTranstionMgtParam(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void aisResetBssTranstionMgtParam(struct ADAPTER *prAdapter,
 			uint8_t ucBssIndex)
 {
@@ -176,6 +177,7 @@ void aisResetBssTranstionMgtParam(struct ADAPTER *prAdapter,
 }
 
 #if (CFG_SUPPORT_HE_ER == 1)
+uint8_t aisCheckPowerMatchERCondition(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc);
 uint8_t aisCheckPowerMatchERCondition(struct ADAPTER *prAdapter,
 	struct BSS_DESC *prBssDesc)
 {
@@ -196,6 +198,7 @@ uint8_t aisCheckPowerMatchERCondition(struct ADAPTER *prAdapter,
 	return ((txpwr - (AP_TX_POWER - icBeaconRSSI)) < -95);
 }
 
+bool aisCheckUsingERRate(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc);
 bool aisCheckUsingERRate(struct ADAPTER *prAdapter,
 	struct BSS_DESC *prBssDesc)
 {
@@ -326,6 +329,7 @@ void aisInitializeConnectionRsnInfo(struct ADAPTER *prAdapter,
 } /* end of aisInitializeConnectionRsnInfo() */
 
 #if CFG_SUPPORT_802_11K
+uint32_t aisSync11kCapabilities(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 uint32_t aisSync11kCapabilities(struct ADAPTER *prAdapter,
 				uint8_t ucBssIndex)
 {
@@ -350,6 +354,7 @@ uint32_t aisSync11kCapabilities(struct ADAPTER *prAdapter,
 }
 #endif
 
+void aisInitBssInfo(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, struct BSS_INFO *prAisBssInfo, uint8_t ucLinkIdx);
 void aisInitBssInfo(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo,
 	struct BSS_INFO *prAisBssInfo,
@@ -443,6 +448,7 @@ void aisInitBssInfo(struct ADAPTER *prAdapter,
 	LINK_INITIALIZE(&prAisBssInfo->rPmkidCache);
 }
 
+struct BSS_INFO *aisAllocBssInfo(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucLinkIdx);
 struct BSS_INFO *aisAllocBssInfo(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucLinkIdx)
 {
@@ -475,6 +481,7 @@ struct BSS_INFO *aisAllocBssInfo(struct ADAPTER *prAdapter,
 	return bss;
 }
 
+void aisFreeBssInfo(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucLinkIdx);
 void aisFreeBssInfo(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucLinkIdx)
 {
@@ -518,6 +525,7 @@ void aisFreeBssInfo(struct ADAPTER *prAdapter,
 		prAisFsmInfo->ucLinkNum);
 }
 
+void aisFreeAllBssInfo(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, uint8_t fgUninit);
 void aisFreeAllBssInfo(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo, uint8_t fgUninit)
 {
@@ -540,6 +548,7 @@ void aisFreeAllBssInfo(struct ADAPTER *prAdapter,
 	}
 }
 
+void aisFreeIesMem(struct ADAPTER *prAdapter, uint8_t ucBssIndex, uint8_t fgUninit);
 void aisFreeIesMem(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex, uint8_t fgUninit)
 {
@@ -2154,6 +2163,7 @@ void aisFsmRemoveRoamingRequest(
 	aisFsmClearRequest(prAdapter, AIS_REQUEST_ROAMING_CONNECT, ucBssIndex);
 }
 
+struct BSS_DESC *aisSearchBssDescByScore( struct ADAPTER *prAdapter, uint8_t ucBssIndex, struct BSS_DESC_SET *set);
 struct BSS_DESC *aisSearchBssDescByScore(
 	struct ADAPTER *prAdapter, uint8_t ucBssIndex,
 	struct BSS_DESC_SET *set)
@@ -2244,6 +2254,7 @@ uint8_t aisNeedTargetScan(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 		(postponing && trial < AIS_ROAMING_CONNECTION_TRIAL_LIMIT);
 }
 
+void aisFillBssInfoFromBssDesc(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, struct BSS_DESC_SET *prBssDescSet);
 void aisFillBssInfoFromBssDesc(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo,
 	struct BSS_DESC_SET *prBssDescSet)
@@ -2353,6 +2364,7 @@ void aisFillBssInfoFromBssDesc(struct ADAPTER *prAdapter,
 #endif /*CFG_SUPPORT_DBDC*/
 }
 
+uint8_t aisBssDescAllowed(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, struct BSS_DESC_SET *prBssDescSet);
 uint8_t aisBssDescAllowed(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo,
 	struct BSS_DESC_SET *prBssDescSet)
@@ -2403,6 +2415,7 @@ uint8_t aisBssDescAllowed(struct ADAPTER *prAdapter,
 }
 
 #if CFG_SUPPORT_ROAMING
+enum ENUM_AIS_STATE aisSearchHandleBadBssDesc(struct ADAPTER *prAdapter, struct BSS_DESC_SET *prBssDescSet, uint8_t ucBssIndex);
 enum ENUM_AIS_STATE aisSearchHandleBadBssDesc(struct ADAPTER *prAdapter,
 	struct BSS_DESC_SET *prBssDescSet, uint8_t ucBssIndex)
 {
@@ -2566,6 +2579,7 @@ uint8_t aisNeedMloScan(struct ADAPTER *prAdapter,
 }
 #endif
 
+enum ENUM_AIS_STATE aisSearchHandleBssDesc(struct ADAPTER *prAdapter, struct BSS_DESC_SET *prBssDescSet, uint8_t ucBssIndex);
 enum ENUM_AIS_STATE aisSearchHandleBssDesc(struct ADAPTER *prAdapter,
 	struct BSS_DESC_SET *prBssDescSet, uint8_t ucBssIndex)
 {
@@ -2782,6 +2796,7 @@ void aisCheckMultiStaStatus(struct ADAPTER *prAdapter,
 }
 #endif
 
+u_int8_t aisScanChannelFixed(struct ADAPTER *prAdapter, enum ENUM_BAND *prBand, uint8_t *pucPrimaryChannel, uint8_t ucBssIndex);
 u_int8_t aisScanChannelFixed(struct ADAPTER *prAdapter, enum ENUM_BAND *prBand,
 	uint8_t *pucPrimaryChannel, uint8_t ucBssIndex)
 {
@@ -2850,6 +2865,7 @@ static uint8_t aisFsmUpdateRsnSetting(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+void aisFsmSyncScanReq(struct ADAPTER *prAdapter, struct PARAM_SCAN_REQUEST_ADV *prScanRequestIn, uint8_t ucBssIndex);
 void aisFsmSyncScanReq(struct ADAPTER *prAdapter,
 	struct PARAM_SCAN_REQUEST_ADV *prScanRequestIn,
 	uint8_t ucBssIndex)
@@ -2862,6 +2878,7 @@ void aisFsmSyncScanReq(struct ADAPTER *prAdapter,
 	wlanClearScanningResult(prAdapter, ucBssIndex);
 }
 
+enum ENUM_AIS_STATE aisFsmHandleNextReq_NORMAL_TR(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucBssIndex);
 enum ENUM_AIS_STATE aisFsmHandleNextReq_NORMAL_TR(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucBssIndex)
 {
@@ -3442,6 +3459,7 @@ enum ENUM_AIS_STATE aisFsmStateSearchAction(
 	return AIS_STATE_LOOKING_FOR;
 }
 
+void aisFsmQueryCandidates(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void aisFsmQueryCandidates(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 {
 #if CFG_SUPPORT_802_11K
@@ -3475,6 +3493,7 @@ void aisFsmQueryCandidates(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 #endif
 }
 
+uint8_t aisFsmUpdateChannelList(uint8_t channel, enum ENUM_BAND eBand, uint8_t *bitmap, uint8_t *count, struct ESS_CHNL_INFO *info);
 uint8_t aisFsmUpdateChannelList(uint8_t channel, enum ENUM_BAND eBand,
 	uint8_t *bitmap, uint8_t *count, struct ESS_CHNL_INFO *info)
 {
@@ -3501,6 +3520,7 @@ uint8_t aisFsmUpdateChannelList(uint8_t channel, enum ENUM_BAND eBand,
 	return 1;
 }
 
+void aisFsmGetCurrentEssChnlList(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void aisFsmGetCurrentEssChnlList(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 {
 	struct BSS_DESC *prBssDesc = NULL;
@@ -3675,6 +3695,7 @@ updated:
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventScanDone(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventScanDone(struct ADAPTER *prAdapter,
 			    struct MSG_HDR *prMsgHdr)
 {
@@ -3828,6 +3849,7 @@ void aisFsmRunEventScanDone(struct ADAPTER *prAdapter,
 		aisFsmSteps(prAdapter, eNextState, ucBssIndex);
 }				/* end of aisFsmRunEventScanDone() */
 
+void aisFsmAddBlockList(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *ais, uint16_t u2DeauthReason);
 void aisFsmAddBlockList(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *ais, uint16_t u2DeauthReason)
 {
@@ -3869,6 +3891,7 @@ void aisFsmAddBlockList(struct ADAPTER *prAdapter,
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventAbort(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventAbort(struct ADAPTER *prAdapter,
 			 struct MSG_HDR *prMsgHdr)
 {
@@ -4195,6 +4218,7 @@ void aisFsmStateAbort(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventJoinComplete(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventJoinComplete(struct ADAPTER *prAdapter,
 				struct MSG_HDR *prMsgHdr)
 {
@@ -4248,6 +4272,7 @@ void aisRestoreBandIdx(struct ADAPTER *ad, struct BSS_INFO *prBssInfo)
 		prBssInfo->ucBssIndex, prBssInfo->eHwBandIdx);
 }
 
+void aisRestoreBssInfo(struct ADAPTER *ad, struct BSS_INFO *prBssInfo, struct BSS_DESC *prBssDesc, uint8_t ucLinkIndex);
 void aisRestoreBssInfo(struct ADAPTER *ad, struct BSS_INFO *prBssInfo,
 	struct BSS_DESC *prBssDesc, uint8_t ucLinkIndex)
 {
@@ -4377,6 +4402,7 @@ void aisRestoreAllLink(struct ADAPTER *ad, struct AIS_FSM_INFO *ais)
 #endif
 }
 
+u_int8_t aisHandleTemporaryReject(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec);
 u_int8_t aisHandleTemporaryReject(struct ADAPTER *prAdapter,
 			      struct STA_RECORD *prStaRec)
 {
@@ -4414,6 +4440,7 @@ u_int8_t aisHandleTemporaryReject(struct ADAPTER *prAdapter,
 #endif
 }
 
+uint8_t aisHandleJoinFailure(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, struct SW_RFB *prAssocRspSwRfb, uint8_t ucBssIndex);
 uint8_t aisHandleJoinFailure(struct ADAPTER *prAdapter,
 	struct STA_RECORD *prStaRec,
 	struct SW_RFB *prAssocRspSwRfb, uint8_t ucBssIndex)
@@ -4616,6 +4643,7 @@ uint8_t aisHandleJoinFailure(struct ADAPTER *prAdapter,
 }
 
 #if CFG_SUPPORT_ROAMING
+void aisFsmEnableRssiMonitor(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucEnable);
 void aisFsmEnableRssiMonitor(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo, uint8_t ucEnable)
 {
@@ -5058,6 +5086,7 @@ void aisFsmMergeIBSS(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventFoundIBSSPeer(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventFoundIBSSPeer(struct ADAPTER *prAdapter,
 				 struct MSG_HDR *prMsgHdr)
 {
@@ -5589,6 +5618,7 @@ void aisPostponedEventOfDisconnTimeout(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void aisUpdateBssInfoForJOIN(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, struct SW_RFB *prAssocRspSwRfb);
 void aisUpdateBssInfoForJOIN(struct ADAPTER *prAdapter,
 			     struct STA_RECORD *prStaRec,
 			     struct SW_RFB *prAssocRspSwRfb)
@@ -6081,6 +6111,7 @@ void aisUpdateBssInfoForMergeIBSS(struct ADAPTER *prAdapter,
  * @retval FALSE     Don't reply the Probe Response
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t aisValidateProbeReq(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb, uint8_t ucBssIndex, uint32_t *pu4ControlFlags);
 u_int8_t aisValidateProbeReq(struct ADAPTER *prAdapter,
 			     struct SW_RFB *prSwRfb,
 			     uint8_t ucBssIndex,
@@ -6136,6 +6167,7 @@ u_int8_t aisValidateProbeReq(struct ADAPTER *prAdapter,
 
 #endif /* CFG_SUPPORT_ADHOC */
 
+void aisFsmDisconnectAllBss(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo);
 void aisFsmDisconnectAllBss(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo)
 {
@@ -6157,6 +6189,7 @@ void aisFsmDisconnectAllBss(struct ADAPTER *prAdapter,
 	}
 }
 
+void aisFsmRemoveAllBssDesc(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo);
 void aisFsmRemoveAllBssDesc(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo)
 {
@@ -6431,6 +6464,7 @@ static void aisFsmRunEventScanDoneTimeOut(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventBGSleepTimeOut(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void aisFsmRunEventBGSleepTimeOut(struct ADAPTER *prAdapter,
 				  uintptr_t ulParamPtr)
 {
@@ -6513,6 +6547,7 @@ void aisFsmRunEventBGSleepTimeOut(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventIbssAloneTimeOut(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void aisFsmRunEventIbssAloneTimeOut(struct ADAPTER *prAdapter,
 				    uintptr_t ulParamPtr)
 {
@@ -6561,6 +6596,7 @@ void aisFsmRunEventIbssAloneTimeOut(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventJoinTimeout(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void aisFsmRunEventJoinTimeout(struct ADAPTER *prAdapter,
 			       uintptr_t ulParamPtr)
 {
@@ -6627,6 +6663,7 @@ void aisFsmRunEventJoinTimeout(struct ADAPTER *prAdapter,
 		aisFsmSteps(prAdapter, eNewState, ucBssIndex);
 }				/* end of aisFsmRunEventJoinTimeout() */
 
+void aisFsmRunEventDeauthTimeout(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void aisFsmRunEventDeauthTimeout(struct ADAPTER *prAdapter,
 				 uintptr_t ulParamPtr)
 {
@@ -6636,6 +6673,7 @@ void aisFsmRunEventDeauthTimeout(struct ADAPTER *prAdapter,
 }
 
 #if CFG_SUPPORT_DETECT_SECURITY_MODE_CHANGE
+void aisFsmRunEventSecModeChangeTimeout(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void aisFsmRunEventSecModeChangeTimeout(struct ADAPTER *prAdapter,
 					uintptr_t ulParamPtr)
 {
@@ -6650,6 +6688,7 @@ void aisFsmRunEventSecModeChangeTimeout(struct ADAPTER *prAdapter,
 #endif
 
 #if (CFG_SUPPORT_ML_RECONFIG == 1)
+void aisFsmRunApRemovalTimeout(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void aisFsmRunApRemovalTimeout(struct ADAPTER *prAdapter,
 					uintptr_t ulParamPtr)
 {
@@ -6708,6 +6747,7 @@ void aisFsmRunApRemovalTimeout(struct ADAPTER *prAdapter,
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmScanRequestAdv(struct ADAPTER *prAdapter, struct PARAM_SCAN_REQUEST_ADV *prRequestIn);
 void
 aisFsmScanRequestAdv(struct ADAPTER *prAdapter,
 		     struct PARAM_SCAN_REQUEST_ADV *prRequestIn)
@@ -6796,6 +6836,7 @@ aisFsmScanRequestAdv(struct ADAPTER *prAdapter,
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventChGrant(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventChGrant(struct ADAPTER *prAdapter,
 			   struct MSG_HDR *prMsgHdr)
 {
@@ -7016,6 +7057,7 @@ void aisFsmReleaseCh(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void aisBssBeaconTimeout(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void aisBssBeaconTimeout(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 
@@ -7143,6 +7185,7 @@ void aisHandleBeaconTimeout(struct ADAPTER *prAdapter,
 *         false	others
 */
 /*----------------------------------------------------------------------------*/
+uint8_t aisBeaconTimeoutFilterPolicy(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 uint8_t aisBeaconTimeoutFilterPolicy(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -7196,6 +7239,7 @@ void aisBssSecurityChanged(struct ADAPTER *prAdapter,
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void aisBssLinkDown(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void aisBssLinkDown(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -7304,6 +7348,7 @@ aisDeauthXmitCompleteBss(struct ADAPTER *prAdapter,
 
 }				/* end of aisDeauthXmitComplete() */
 
+uint32_t aisDeauthXmitComplete(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, enum ENUM_TX_RESULT_CODE rTxDoneStatus);
 uint32_t
 aisDeauthXmitComplete(struct ADAPTER *prAdapter,
 			struct MSDU_INFO *prMsduInfo,
@@ -7323,6 +7368,7 @@ aisDeauthXmitComplete(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRunEventRoamingDiscovery(struct ADAPTER *prAdapter, uint32_t u4ReqScan, uint8_t ucBssIndex);
 void aisFsmRunEventRoamingDiscovery(struct ADAPTER *prAdapter,
 	uint32_t u4ReqScan, uint8_t ucBssIndex)
 {
@@ -7463,6 +7509,7 @@ static enum ENUM_AIS_STATE aisSearchHandleReconnect(struct ADAPTER *ad,
 	return AIS_STATE_REQ_CHANNEL_JOIN;
 }
 
+void aisFsmRunEventRoamingRoam(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void aisFsmRunEventRoamingRoam(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 {
 	struct AIS_FSM_INFO *ais;
@@ -7505,6 +7552,7 @@ void aisFsmRunEventRoamingRoam(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 		aisFsmSteps(prAdapter, eNewState, ucBssIndex);
 }
 
+uint8_t aisCheckNeedDriverRoaming( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 uint8_t aisCheckNeedDriverRoaming(
 	struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 {
@@ -7627,6 +7675,7 @@ enum ENUM_AIS_STATE aisFsmRoamingScanResultsUpdate(struct ADAPTER *prAdapter,
  * @retval None
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmRoamingDisconnectPrevAP(struct ADAPTER *prAdapter, struct BSS_INFO *prAisBssInfo, struct STA_RECORD *prTargetStaRec);
 void aisFsmRoamingDisconnectPrevAP(struct ADAPTER *prAdapter,
 				   struct BSS_INFO *prAisBssInfo,
 				   struct STA_RECORD *prTargetStaRec)
@@ -7759,6 +7808,7 @@ void aisFsmRoamingDisconnectPrevAllAP(struct ADAPTER *prAdapter,
  * @retval None
  */
 /*----------------------------------------------------------------------------*/
+void aisUpdateBssInfoForRoamingAP(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, struct SW_RFB *prAssocRspSwRfb);
 void aisUpdateBssInfoForRoamingAP(struct ADAPTER *prAdapter,
 				  struct STA_RECORD *prStaRec,
 				  struct SW_RFB *prAssocRspSwRfb)
@@ -7959,6 +8009,7 @@ u_int8_t aisFsmClearRequest(struct ADAPTER *prAdapter,
  *         FALSE
  */
 /*----------------------------------------------------------------------------*/
+void aisFsmClearRequestForRrm(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void aisFsmClearRequestForRrm(struct ADAPTER *prAdapter,
 			     uint8_t ucBssIndex)
 {
@@ -8145,6 +8196,7 @@ void aisFsmFlushRequest(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 		cnmMemFree(prAdapter, prAisReq);
 }
 
+void aisFsmRunEventRemainOnChannel(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventRemainOnChannel(struct ADAPTER *prAdapter,
 				   struct MSG_HDR *prMsgHdr)
 {
@@ -8183,6 +8235,7 @@ void aisFsmRunEventRemainOnChannel(struct ADAPTER *prAdapter,
 	cnmMemFree(prAdapter, prMsgHdr);
 }
 
+void aisFsmRunEventCancelRemainOnChannel(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventCancelRemainOnChannel(struct ADAPTER *prAdapter,
 					 struct MSG_HDR *prMsgHdr)
 {
@@ -8381,6 +8434,7 @@ aisFunNeedOffchnlTx(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+void aisFsmRunEventMgmtFrameTx(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventMgmtFrameTx(struct ADAPTER *prAdapter,
 		struct MSG_HDR *prMsgHdr)
 {
@@ -8442,6 +8496,7 @@ exit:
 	cnmMemFree(prAdapter, prMsgHdr);
 }				/* aisFsmRunEventMgmtFrameTx */
 
+void aisFsmRunEventChannelTimeout(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void aisFsmRunEventChannelTimeout(struct ADAPTER *prAdapter,
 				  uintptr_t ulParamPtr)
 {
@@ -8488,6 +8543,7 @@ void aisFsmRunEventChannelTimeout(struct ADAPTER *prAdapter,
 	}
 }
 
+uint32_t aisFsmRunEventMgmtFrameTxDone(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, enum ENUM_TX_RESULT_CODE rTxDoneStatus);
 uint32_t
 aisFsmRunEventMgmtFrameTxDone(struct ADAPTER *prAdapter,
 			      struct MSDU_INFO *prMsduInfo,
@@ -8688,6 +8744,7 @@ aisFuncTxMgmtFrame(struct ADAPTER *prAdapter,
  * @retval none
  */
 /*----------------------------------------------------------------------------*/
+void aisFuncValidateRxActionFrame(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 void aisFuncValidateRxActionFrame(struct ADAPTER *prAdapter,
 				  struct SW_RFB *prSwRfb)
 {
@@ -8717,6 +8774,7 @@ void aisFuncValidateRxActionFrame(struct ADAPTER *prAdapter,
 }				/* aisFuncValidateRxActionFrame */
 
 /* Support AP Selection */
+void aisRefreshFWKBlocklist(struct ADAPTER *prAdapter);
 void aisRefreshFWKBlocklist(struct ADAPTER *prAdapter)
 {
 	struct AIS_BLOCKLIST_ITEM *prEntry = NULL;
@@ -8946,6 +9004,7 @@ void aisRemoveDeauthBlocklist(struct ADAPTER *prAdapter,
 }
 
 #if CFG_SUPPORT_802_11V_BTM_OFFLOAD
+void aisFsmRunEventBssTransition(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventBssTransition(struct ADAPTER *prAdapter,
 				 struct MSG_HDR *prMsgHdr)
 {
@@ -9199,6 +9258,7 @@ static uint64_t aisGetBssTermTsf(uint8_t *pucSubIe, uint8_t ucLength)
 }
 
 #if (CFG_SUPPORT_802_11BE_MLO == 1)
+uint8_t aisCollectNeighborMld(struct ADAPTER *prAdapter, struct NEIGHBOR_AP *prNeighborAP, uint8_t *pucSubIe, uint8_t ucLength);
 uint8_t aisCollectNeighborMld(struct ADAPTER *prAdapter,
 	struct NEIGHBOR_AP *prNeighborAP, uint8_t *pucSubIe, uint8_t ucLength)
 {
@@ -9263,6 +9323,7 @@ struct NEIGHBOR_AP *aisGetNeighborAPEntry(
 	return NULL;
 }
 
+uint32_t aisCollectNeighborAP(struct ADAPTER *prAdapter, uint8_t *pucApBuf, uint16_t u2ApBufLen, uint8_t ucValidInterval, uint8_t ucBssIndex);
 uint32_t aisCollectNeighborAP(struct ADAPTER *prAdapter, uint8_t *pucApBuf,
 			  uint16_t u2ApBufLen, uint8_t ucValidInterval,
 			  uint8_t ucBssIndex)
@@ -9385,6 +9446,7 @@ void aisResetNeighborApList(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 	DBGLOG(AIS, INFO, "reset done");
 }
 
+uint8_t aisCheckNeighborApValidity(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 uint8_t aisCheckNeighborApValidity(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -9414,6 +9476,7 @@ uint8_t aisCheckNeighborApValidity(struct ADAPTER *prAdapter,
 
 #endif
 
+void aisFsmRunEventCancelTxWait(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void aisFsmRunEventCancelTxWait(struct ADAPTER *prAdapter,
 		struct MSG_HDR *prMsgHdr)
 {
@@ -9558,6 +9621,7 @@ struct BSS_TRANSITION_MGT_PARAM *aisGetBTMParam(
 	return &aisGetAisSpecBssInfo(prAdapter, ucBssIndex)->rBTMParam;
 }
 
+struct BSS_INFO *aisGetConnectedBssInfo( struct ADAPTER *prAdapter);
 struct BSS_INFO *aisGetConnectedBssInfo(
 	struct ADAPTER *prAdapter) {
 
@@ -9588,17 +9652,20 @@ struct AIS_FSM_INFO *aisGetDefaultAisInfo(struct ADAPTER *prAdapter)
 	return prAdapter->rWifiVar.prDefaultAisFsmInfo;
 }
 
+struct AIS_LINK_INFO *aisGetDefaultLink(struct ADAPTER *prAdapter);
 struct AIS_LINK_INFO *aisGetDefaultLink(struct ADAPTER *prAdapter)
 {
 	return  &aisGetDefaultAisInfo(prAdapter)
 			->aprLinkInfo[AIS_MAIN_LINK_INDEX];
 }
 
+struct BSS_INFO *aisGetDefaultLinkBssInfo(struct ADAPTER *prAdapter);
 struct BSS_INFO *aisGetDefaultLinkBssInfo(struct ADAPTER *prAdapter)
 {
 	return	aisGetDefaultLink(prAdapter)->prBssInfo;
 }
 
+uint8_t aisGetDefaultLinkBssIndex(struct ADAPTER *prAdapter);
 uint8_t aisGetDefaultLinkBssIndex(struct ADAPTER *prAdapter)
 {
 	struct BSS_INFO *prBssInfo = aisGetDefaultLinkBssInfo(prAdapter);
@@ -9608,6 +9675,7 @@ uint8_t aisGetDefaultLinkBssIndex(struct ADAPTER *prAdapter)
 		prWifiVar->ucBssIdStartValue;
 }
 
+uint8_t aisGetLinkIndex(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 uint8_t aisGetLinkIndex(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -9623,6 +9691,7 @@ uint8_t aisGetLinkIndex(struct ADAPTER *prAdapter,
 	return AIS_MAIN_LINK_INDEX;
 }
 
+struct STA_RECORD *aisGetDefaultStaRecOfAP(struct ADAPTER *prAdapter);
 struct STA_RECORD *aisGetDefaultStaRecOfAP(struct ADAPTER *prAdapter)
 {
 	return	aisGetDefaultLinkBssInfo(prAdapter)->prStaRecOfAP;
@@ -9702,6 +9771,7 @@ struct BSS_DESC *aisGetLinkBssDesc(struct AIS_FSM_INFO *prAisFsmInfo,
 	return prAisFsmInfo->aprLinkInfo[ucLinkIdx].prTargetBssDesc;
 }
 
+uint8_t aisGetLinkNum(struct AIS_FSM_INFO *prAisFsmInfo);
 uint8_t aisGetLinkNum(struct AIS_FSM_INFO *prAisFsmInfo)
 {
 	uint8_t i, num = 0;
@@ -9767,6 +9837,7 @@ void aisDeactivateAllLink(struct ADAPTER *prAdapter,
 	}
 }
 
+struct AIS_LINK_INFO *aisGetLink(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 struct AIS_LINK_INFO *aisGetLink(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -9811,6 +9882,7 @@ struct STA_RECORD *aisGetTargetStaRec(
 	return aisGetLink(prAdapter, ucBssIndex)->prTargetStaRec;
 }
 
+void aisTargetBssSetConnected(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *ais);
 void aisTargetBssSetConnected(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *ais)
 {
@@ -9830,6 +9902,7 @@ void aisTargetBssSetConnected(struct ADAPTER *prAdapter,
 	}
 }
 
+void aisTargetBssSetConnecting(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *ais);
 void aisTargetBssSetConnecting(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *ais)
 {
@@ -9903,6 +9976,7 @@ struct TIMER *aisGetBTMDisassocTimer(
 	return &aisGetAisSpecBssInfo(prAdapter, ucBssIndex)->rBTMDisassocTimer;
 }
 
+struct TIMER *aisGetScanDoneTimer( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 struct TIMER *aisGetScanDoneTimer(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -9910,6 +9984,7 @@ struct TIMER *aisGetScanDoneTimer(
 	return &aisGetAisFsmInfo(prAdapter, ucBssIndex)->rScanDoneTimer;
 }
 
+enum ENUM_AIS_STATE aisGetCurrState( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 enum ENUM_AIS_STATE aisGetCurrState(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -9931,6 +10006,7 @@ struct GL_WPA_INFO *aisGetWpaInfo(
 	return &aisGetAisFsmInfo(prAdapter, ucBssIndex)->rWpaInfo;
 }
 
+u_int8_t aisGetWapiMode( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 u_int8_t aisGetWapiMode(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -9945,6 +10021,7 @@ enum ENUM_PARAM_AUTH_MODE aisGetAuthMode(
 	return aisGetConnSettings(prAdapter, ucBssIndex)->eAuthMode;
 }
 
+enum ENUM_PARAM_OP_MODE aisGetOPMode( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 enum ENUM_PARAM_OP_MODE aisGetOPMode(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -9952,6 +10029,7 @@ enum ENUM_PARAM_OP_MODE aisGetOPMode(
 	return aisGetConnSettings(prAdapter, ucBssIndex)->eOPMode;
 }
 
+enum ENUM_WEP_STATUS aisGetEncStatus( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 enum ENUM_WEP_STATUS aisGetEncStatus(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -9989,6 +10067,7 @@ struct PARAM_BSSID_EX *aisGetCurrBssId(
 	return &aisGetAisFsmInfo(prAdapter, ucBssIndex)->rCurrBssId;
 }
 
+uint8_t *aisGetCurrentApAddr( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 uint8_t *aisGetCurrentApAddr(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -9997,6 +10076,7 @@ uint8_t *aisGetCurrentApAddr(
 }
 
 #if CFG_SUPPORT_PASSPOINT
+struct HS20_INFO *aisGetHS20Info( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 struct HS20_INFO *aisGetHS20Info(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -10020,6 +10100,7 @@ struct RADIO_MEASUREMENT_REPORT_PARAMS *
 	return &aisGetAisFsmInfo(prAdapter, ucBssIndex)->rRmRepParams;
 }
 
+struct WMM_INFO *aisGetWMMInfo( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 struct WMM_INFO *aisGetWMMInfo(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -10032,6 +10113,7 @@ struct WMM_INFO *aisGetWMMInfo(
 }
 
 #ifdef CFG_SUPPORT_REPLAY_DETECTION
+struct GL_DETECT_REPLAY_INFO *aisGetDetRplyInfo( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 struct GL_DETECT_REPLAY_INFO *aisGetDetRplyInfo(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex) {
@@ -10064,6 +10146,7 @@ struct FT_EVENT_PARAMS *aisGetFtEventParam(
 }
 
 #if (CFG_SUPPORT_FILS_SK_OFFLOAD == 1)
+struct EAP_ERP_KEY *aisGetErpKey( struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 struct EAP_ERP_KEY *aisGetErpKey(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
@@ -10090,6 +10173,7 @@ const char *aisGetFsmState(enum ENUM_AIS_STATE eCurrentState)
 	return (uint8_t *) NULL;
 }
 
+u_int8_t addAxBlocklist(struct ADAPTER *prAdapter, uint8_t aucBSSID[], uint8_t ucBssIndex, uint8_t ucType);
 u_int8_t addAxBlocklist(struct ADAPTER *prAdapter,
 			     uint8_t aucBSSID[], uint8_t ucBssIndex,
 			     uint8_t ucType)
@@ -10126,6 +10210,7 @@ u_int8_t addAxBlocklist(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+u_int8_t queryAxBlocklist(struct ADAPTER *prAdapter, uint8_t aucBSSID[], uint8_t ucBssIndex, uint8_t ucType);
 u_int8_t queryAxBlocklist(struct ADAPTER *prAdapter,
 			     uint8_t aucBSSID[], uint8_t ucBssIndex,
 			     uint8_t ucType)
@@ -10198,6 +10283,7 @@ u_int8_t clearAxBlocklist(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+u_int8_t aisAddCusBlocklist(struct ADAPTER *prAdapter, struct PARAM_CUS_BLOCKLIST *prCusBlocklist, uint8_t ucBssIndex);
 u_int8_t aisAddCusBlocklist(struct ADAPTER *prAdapter,
 	struct PARAM_CUS_BLOCKLIST *prCusBlocklist, uint8_t ucBssIndex)
 {
@@ -10248,6 +10334,7 @@ u_int8_t aisAddCusBlocklist(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+u_int8_t aisQueryCusBlocklist(struct ADAPTER *prAdapter, uint8_t ucBssIndex, struct BSS_DESC *prBssDesc);
 u_int8_t aisQueryCusBlocklist(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex, struct BSS_DESC *prBssDesc)
 {
@@ -10373,6 +10460,7 @@ u_int8_t aisClearCusBlocklist(struct ADAPTER *prAdapter,
  *         FALSE
  */
 /*----------------------------------------------------------------------------*/
+void aisPreSuspendFlow(struct ADAPTER *prAdapter);
 void aisPreSuspendFlow(struct ADAPTER *prAdapter)
 {
 	struct GLUE_INFO *prGlueInfo = NULL;
@@ -10619,6 +10707,7 @@ static uint32_t aisScanGenMlScanReq(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+void aisScanAddRlmIEbyBand(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo, enum ENUM_BAND eBand, struct MSG_SCN_SCAN_REQ_V2 *prCmdScanReq);
 void aisScanAddRlmIEbyBand(struct ADAPTER *prAdapter,
 	struct BSS_INFO *prBssInfo, enum ENUM_BAND eBand,
 	struct MSG_SCN_SCAN_REQ_V2 *prCmdScanReq)
@@ -11017,6 +11106,7 @@ static void aisScanResetReq(struct PARAM_SCAN_REQUEST_ADV *prScanRequest)
 	prScanRequest->ucScanType = SCAN_TYPE_ACTIVE_SCAN;
 }
 
+u_int8_t aisUpdateInterfaceAddr(struct ADAPTER *prAdapter, struct AIS_FSM_INFO *prAisFsmInfo, uint8_t aucMacAddr[]);
 u_int8_t aisUpdateInterfaceAddr(struct ADAPTER *prAdapter,
 	struct AIS_FSM_INFO *prAisFsmInfo,
 	uint8_t aucMacAddr[])
@@ -11052,6 +11142,7 @@ u_int8_t aisUpdateInterfaceAddr(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+void aisFunFlushTxQueue(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec);
 void aisFunFlushTxQueue(struct ADAPTER *prAdapter,
 		struct STA_RECORD *prStaRec)
 {
@@ -11072,6 +11163,7 @@ void aisFunFlushTxQueue(struct ADAPTER *prAdapter,
 	}
 }
 
+void aisFunSwitchChannel(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo);
 void aisFunSwitchChannel(struct ADAPTER *prAdapter,
 				struct BSS_INFO *prBssInfo)
 {

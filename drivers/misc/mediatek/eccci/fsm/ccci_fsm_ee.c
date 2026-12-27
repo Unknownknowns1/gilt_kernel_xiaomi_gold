@@ -512,6 +512,7 @@ int fsm_check_ee_done(struct ccci_fsm_ee *ee_ctl, int timeout)
 	return 0;
 }
 
+int md_fsm_exp_info(unsigned int channel_id);
 int md_fsm_exp_info(unsigned int channel_id)
 {
 	struct ccci_modem *md;
@@ -557,6 +558,7 @@ int ccci_fsm_increase_devapc_dump_counter(void)
 	return (++ s_devapc_dump_counter);
 }
 
+void dump_md_info_in_devapc(struct ccci_modem *md);
 void dump_md_info_in_devapc(struct ccci_modem *md)
 {
 	unsigned char ccif_sram[CCCI_EE_SIZE_CCIF_SRAM] = { 0 };
@@ -606,6 +608,7 @@ void dump_md_info_in_devapc(struct ccci_modem *md)
 	}
 }
 
+void ccci_dump_md_in_devapc(char *user_info);
 void ccci_dump_md_in_devapc(char *user_info)
 {
 	struct ccci_modem *md = NULL;

@@ -184,6 +184,7 @@ static void mtk_cooler_backlight_unregister_ltf(void)
 }
 
 
+int mtk_cooler_backlight_init(void);
 int mtk_cooler_backlight_init(void)
 {
 	int err = 0;
@@ -201,6 +202,7 @@ err_unreg:
 	return err;
 }
 
+void mtk_cooler_backlight_exit(void);
 void mtk_cooler_backlight_exit(void)
 {
 	mtk_cooler_backlight_dprintk("exit\n");

@@ -100,6 +100,7 @@ static void disp_mdp_aal_start(struct mtk_ddp_comp *comp,
 	cmdq_pkt_write(handle, comp->cmdq_base, comp->regs_pa + DMDP_AAL_EN, 1, ~0);
 }
 
+void disp_mdp_aal_bypass(struct mtk_ddp_comp *comp, int bypass, int caller, struct cmdq_pkt *handle);
 void disp_mdp_aal_bypass(struct mtk_ddp_comp *comp, int bypass,
 	int caller, struct cmdq_pkt *handle)
 {
@@ -470,6 +471,7 @@ void disp_mdp_aal_dump(struct mtk_ddp_comp *comp)
 	mtk_cust_dump_reg(baddr, 0x4ec, 0x4f0, 0x528, 0x52c);
 }
 
+void disp_mdp_aal_regdump(struct mtk_ddp_comp *comp);
 void disp_mdp_aal_regdump(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dmdp_aal *dmdp_aal = comp_to_dmdp_aal(comp);
@@ -505,6 +507,7 @@ void disp_mdp_aal_regdump(struct mtk_ddp_comp *comp)
 	}
 }
 
+void disp_mdp_aal_init_data_update(struct mtk_ddp_comp *comp, const struct DISP_AAL_INITREG *init_regs);
 void disp_mdp_aal_init_data_update(struct mtk_ddp_comp *comp,
 		const struct DISP_AAL_INITREG *init_regs)
 {
@@ -517,6 +520,7 @@ void disp_mdp_aal_init_data_update(struct mtk_ddp_comp *comp,
 	dmdp_aal->primary_data->blk_cnt_y_end = init_regs->blk_cnt_y_end;
 }
 
+void disp_mdp_aal_set_valid(struct mtk_ddp_comp *comp, bool valid);
 void disp_mdp_aal_set_valid(struct mtk_ddp_comp *comp, bool valid)
 {
 	struct mtk_dmdp_aal *dmdp_aal = comp_to_dmdp_aal(comp);
@@ -680,6 +684,7 @@ struct platform_driver mtk_dmdp_aal_driver = {
 		},
 };
 
+unsigned int disp_mdp_aal_bypass_info(struct mtk_drm_crtc *mtk_crtc);
 unsigned int disp_mdp_aal_bypass_info(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct mtk_ddp_comp *comp;

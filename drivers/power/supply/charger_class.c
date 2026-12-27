@@ -442,6 +442,7 @@ int cs_dev_is_charging_done(struct charger_device *chg_dev, bool *done)
 }
 EXPORT_SYMBOL(cs_dev_is_charging_done);
 
+int cs_dev_set_cs_regVal(struct charger_device *chg_dev, int val);
 int cs_dev_set_cs_regVal(struct charger_device *chg_dev, int val)
 {
 	if (chg_dev != NULL && chg_dev->ops != NULL &&

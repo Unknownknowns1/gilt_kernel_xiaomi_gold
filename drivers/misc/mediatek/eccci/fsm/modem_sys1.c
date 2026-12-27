@@ -52,12 +52,14 @@
 struct ccci_modem *modem_sys;
 
 static bool (*s_spm_md_sleep_callback)(void);
+void ccci_set_spm_md_sleep_cb(bool (*spm_md_sleep_cb)(void));
 void ccci_set_spm_md_sleep_cb(bool (*spm_md_sleep_cb)(void))
 {
 	s_spm_md_sleep_callback = spm_md_sleep_cb;
 }
 EXPORT_SYMBOL(ccci_set_spm_md_sleep_cb);
 
+bool spm_is_md1_sleep_ccci(void);
 bool spm_is_md1_sleep_ccci(void)
 {
 	struct arm_smccc_res res;
@@ -79,6 +81,7 @@ bool spm_is_md1_sleep_ccci(void)
 		return 2; /* not support, no wait */
 }
 
+void wdt_enable_irq(struct ccci_modem *md);
 void wdt_enable_irq(struct ccci_modem *md)
 {
 	if (atomic_cmpxchg(&md->wdt_enabled, 0, 1) == 0) {
@@ -88,6 +91,7 @@ void wdt_enable_irq(struct ccci_modem *md)
 	}
 }
 
+void wdt_disable_irq(struct ccci_modem *md);
 void wdt_disable_irq(struct ccci_modem *md)
 {
 	if (atomic_cmpxchg(&md->wdt_enabled, 1, 0) == 1) {
@@ -248,6 +252,7 @@ static int md_cd_soft_stop(struct ccci_modem *md, unsigned int mode)
 	return md->hw_info->plat_ptr->soft_power_off(md, mode);
 }
 
+void md1_sleep_timeout_proc(struct ccci_modem *md);
 void md1_sleep_timeout_proc(struct ccci_modem *md)
 {
 	struct ccci_smem_region *mdccci_dbg =
@@ -831,6 +836,7 @@ int ccci_md_stop(unsigned int stop_type)
 	return md->ops->stop(md, stop_type);
 }
 
+int md_cd_vcore_config(unsigned int hold_req);
 int __weak md_cd_vcore_config(unsigned int hold_req)
 {
 	CCCI_NORMAL_LOG(0, TAG,"[ccci/dummy] %s is not supported!\n", __func__);
@@ -1077,6 +1083,7 @@ static void md_cd_sysfs_init(struct ccci_modem *md)
 			ccci_md_attr_parameter.attr.name, ret);
 }
 
+void ccci_hif_cldma_restore_reg(struct ccci_modem *md);
 void ccci_hif_cldma_restore_reg(struct ccci_modem *md)
 {
 }
@@ -1148,6 +1155,7 @@ struct ccci_modem *ccci_md_alloc(int private_size)
 	return md;
 }
 
+void ccci_md_config(struct ccci_modem *md);
 void ccci_md_config(struct ccci_modem *md)
 {
 	/* setup config */
@@ -1168,6 +1176,7 @@ void ccci_md_config(struct ccci_modem *md)
 	md->per_md_data.img_info[IMG_ARMV7].type = IMG_ARMV7;
 }
 
+int boot_md_show(char *buf, int size);
 int boot_md_show(char *buf, int size)
 {
 	int curr = 0;
@@ -1178,6 +1187,7 @@ int boot_md_show(char *buf, int size)
 	return curr;
 }
 
+int boot_md_store(void);
 int boot_md_store(void)
 {
 	return -EACCES;
@@ -1230,6 +1240,7 @@ static struct kobj_type ccci_md_ktype = {
 	.default_groups = ccci_md_default_groups,
 };
 
+void ccci_sysfs_add_md(void *kobj);
 void ccci_sysfs_add_md(void *kobj)
 {
 	ccci_sysfs_add_modem((void *)kobj, (void *)&ccci_md_ktype,

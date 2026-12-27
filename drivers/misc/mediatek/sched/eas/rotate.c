@@ -386,7 +386,7 @@ void rotat_task_stats(void __always_unused *data,
 }
 
 void rotat_task_newtask(void __always_unused *data,
-				struct task_struct *p, unsigned long clone_flags)
+				struct task_struct *p, u64 clone_flags)
 {
 	struct rot_task_struct *rts = &(mtk_task_get(p))->rot_task;
 

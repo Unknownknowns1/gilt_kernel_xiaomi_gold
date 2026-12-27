@@ -648,6 +648,7 @@ void nicMCRInit(struct ADAPTER *prAdapter)
 	/* 4 <0> Initial value */
 }
 
+void nicHifInit(struct ADAPTER *prAdapter);
 void nicHifInit(struct ADAPTER *prAdapter)
 {
 
@@ -775,6 +776,7 @@ void nicProcessAbnormalInterrupt(struct ADAPTER *prAdapter)
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void nicProcessFwOwnBackInterrupt(struct ADAPTER *prAdapter);
 void nicProcessFwOwnBackInterrupt(struct ADAPTER
 				  *prAdapter)
 {
@@ -2437,6 +2439,7 @@ void nicMldUpdateNetifTxTh(struct ADAPTER *prAdapter,
 	}
 }
 #else /* CFG_SUPPORT_802_11BE_MLO == 1 */
+void nicUpdateNetifTxTh(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo);
 void nicUpdateNetifTxTh(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prBssInfo)
 {
@@ -2454,6 +2457,7 @@ void nicUpdateNetifTxTh(struct ADAPTER *prAdapter,
 }
 #endif /* CFG_SUPPORT_802_11BE_MLO == 1 */
 
+void nicSetDefaultNetifTxTh(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo);
 void nicSetDefaultNetifTxTh(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prBssInfo)
 {
@@ -2498,6 +2502,7 @@ void nicSetDefaultNetifTxTh(struct ADAPTER *prAdapter,
 #endif /* CFG_ADJUST_NETIF_TH_BY_BAND */
 }
 
+void nicAdjustNetifTxTh(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo);
 void nicAdjustNetifTxTh(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prBssInfo)
 {
@@ -4218,6 +4223,7 @@ uint32_t nicSetAutoTxPower(struct ADAPTER *prAdapter,
  *         WLAN_STATUS_FAILURE
  */
 /*----------------------------------------------------------------------------*/
+uint32_t nicSetAutoTxPowerControl(struct ADAPTER *prAdapter, struct CMD_TX_PWR *prTxPwrParam);
 uint32_t nicSetAutoTxPowerControl(struct ADAPTER
 	*prAdapter, struct CMD_TX_PWR *prTxPwrParam)
 {
@@ -5813,6 +5819,7 @@ uint32_t nicUpdateRddTestMode(struct ADAPTER *prAdapter,
 }
 #endif
 #if CFG_ENABLE_WIFI_DIRECT
+void nicApplyP2pNetworkAddress(struct ADAPTER *prAdapter);
 void nicApplyP2pNetworkAddress(struct ADAPTER *prAdapter)
 {
 	uint8_t i, j;
@@ -5849,6 +5856,7 @@ void nicApplyP2pNetworkAddress(struct ADAPTER *prAdapter)
 
 }
 
+void nicApplyP2pNetworkFixAddress(struct ADAPTER *prAdapter);
 void nicApplyP2pNetworkFixAddress(struct ADAPTER *prAdapter)
 {
 	uint8_t i;
@@ -5966,6 +5974,7 @@ void nicApplyLinkAddress(struct ADAPTER *prAdapter,
 }
 
 #if 1
+uint8_t nicGetChipHwVer(void);
 uint8_t nicGetChipHwVer(void)
 {
 	return g_eco_info.ucHwVer;
@@ -5976,6 +5985,7 @@ uint8_t nicGetChipSwVer(void)
 	return g_eco_info.ucRomVer;
 }
 
+uint8_t nicGetChipFactoryVer(void);
 uint8_t nicGetChipFactoryVer(void)
 {
 	return g_eco_info.ucFactoryVer;
@@ -6300,6 +6310,7 @@ void nicUpdateWakeupStatistics(struct ADAPTER *prAdapter,
 
 #if CFG_SUPPORT_PKT_OFLD
 
+void nicRXDataModeConfig(struct ADAPTER *prAdapter);
 void nicRXDataModeConfig(struct ADAPTER *prAdapter)
 {
 	struct PARAM_CUSTOM_CHIP_CONFIG_STRUCT rChipConfigInfo = {0};

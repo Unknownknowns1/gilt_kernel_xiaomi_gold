@@ -78,6 +78,7 @@ static u_int8_t fgIsWaitForTxDone = FALSE;
  *******************************************************************************
  */
 
+uint8_t TdlsAllowedChannel( struct ADAPTER *pAd, struct BSS_INFO *bss);
 uint8_t TdlsAllowedChannel(
 	struct ADAPTER *pAd,
 	struct BSS_INFO *bss)

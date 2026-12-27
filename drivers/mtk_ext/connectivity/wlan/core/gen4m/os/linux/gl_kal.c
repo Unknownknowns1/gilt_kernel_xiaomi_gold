@@ -49,6 +49,7 @@
 #include <linux/tcp.h>
 #include <linux/ipv6.h>
 #include <net/ipv6.h>
+#include <net/gro.h>
 #include <net/sch_generic.h>
 #include <linux/skbuff.h>
 #include <linux/module.h>
@@ -483,6 +484,7 @@ uint32_t kalFirmwareSize(struct GLUE_INFO *prGlueInfo,
 	return WLAN_STATUS_SUCCESS;
 }
 
+void kalConstructDefaultFirmwarePrio(struct GLUE_INFO *prGlueInfo, uint8_t **apucNameTable, uint8_t **apucName, uint8_t *pucNameIdx, uint8_t ucMaxNameIdx);
 void
 kalConstructDefaultFirmwarePrio(struct GLUE_INFO
 				*prGlueInfo, uint8_t **apucNameTable,
@@ -2075,10 +2077,10 @@ static inline void napi_gro_flush_list(struct napi_struct *napi)
 {
 	napi_gro_flush(napi, false);
 #if KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE
-	if (napi->rx_count) {
-		netif_receive_skb_list(&napi->rx_list);
-		INIT_LIST_HEAD(&napi->rx_list);
-		napi->rx_count = 0;
+	if (napi->gro.rx_count) {
+		netif_receive_skb_list(&napi->gro.rx_list);
+		INIT_LIST_HEAD(&napi->gro.rx_list);
+		napi->gro.rx_count = 0;
 	}
 #endif
 }
@@ -2119,7 +2121,7 @@ void kal_gro_flush(struct ADAPTER *prAdapter)
 		DBGLOG_LIMITED(INIT, TRACE, "napi_gro_flush.\n");
 #if KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE
 		prGlueInfo->u4PendingFlushNum =
-			prGlueInfo->napi.rx_count;
+			prGlueInfo->napi.gro.rx_count;
 #else
 		prGlueInfo->u4PendingFlushNum = 0;
 #endif
@@ -2482,6 +2484,7 @@ int kalIndicateNetlink2User(struct GLUE_INFO *prGlueInfo, void *pvBuf,
 }
 #endif
 
+struct cfg80211_bss * kalInformConnectionBss(struct ADAPTER *prAdapter, struct ieee80211_channel *prChannel, uint8_t *arBssid, uint8_t ucBssIndex);
 struct cfg80211_bss * kalInformConnectionBss(struct ADAPTER *prAdapter,
 	struct ieee80211_channel *prChannel, uint8_t *arBssid,
 	uint8_t ucBssIndex)
@@ -2541,6 +2544,7 @@ struct LINK_INFO {
 	struct cfg80211_bss *bss;
 };
 
+uint32_t kalCollectLinkInfo(struct ADAPTER *prAdapter, struct LINK_INFO *link, uint8_t ucBssIndex);
 uint32_t kalCollectLinkInfo(struct ADAPTER *prAdapter,
 	struct LINK_INFO *link, uint8_t ucBssIndex)
 {
@@ -2699,6 +2703,7 @@ void kalReportFilsInfoAndAddRemoveKey(struct ADAPTER *prAdapter,
 }
 #endif /* CFG_SUPPORT_FILS_SK_OFFLOAD */
 
+uint32_t kalReportAllLinkInfo(struct ADAPTER *prAdapter, struct net_device *netdev, uint32_t eStatus, void *pvBuf, uint32_t u4BufLen, uint8_t ucBssIndex);
 uint32_t kalReportAllLinkInfo(struct ADAPTER *prAdapter,
 	struct net_device *netdev,
 	uint32_t eStatus, void *pvBuf,
@@ -2932,6 +2937,7 @@ uint32_t kalReportAllLinkInfo(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+void kalInformFtEvent(struct GLUE_INFO *prGlueInfo, uint8_t ucBssIndex);
 void kalInformFtEvent(struct GLUE_INFO *prGlueInfo, uint8_t ucBssIndex)
 {
 	struct ADAPTER *prAdapter;
@@ -4369,6 +4375,7 @@ uint32_t kalReadExtCfg(struct GLUE_INFO *prGlueInfo)
 }
 #endif
 
+u_int8_t kalIPv4FrameClassifier(struct GLUE_INFO *prGlueInfo, void *prPacket, uint8_t *pucIpHdr, struct TX_PACKET_INFO *prTxPktInfo);
 u_int8_t
 kalIPv4FrameClassifier(struct GLUE_INFO *prGlueInfo,
 		       void *prPacket, uint8_t *pucIpHdr,
@@ -4508,6 +4515,7 @@ kalIPv4FrameClassifier(struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
+u_int8_t kalIPv6FrameClassifier(struct GLUE_INFO *prGlueInfo, void *prPacket, uint8_t *pucIpv6Hdr, struct TX_PACKET_INFO *prTxPktInfo);
 u_int8_t
 kalIPv6FrameClassifier(struct GLUE_INFO *prGlueInfo,
 		       void *prPacket, uint8_t *pucIpv6Hdr,
@@ -4554,6 +4562,7 @@ kalIPv6FrameClassifier(struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
+u_int8_t kalArpFrameClassifier(struct GLUE_INFO *prGlueInfo, void *prPacket, uint8_t *pucIpHdr, struct TX_PACKET_INFO *prTxPktInfo);
 u_int8_t
 kalArpFrameClassifier(struct GLUE_INFO *prGlueInfo,
 		      void *prPacket, uint8_t *pucIpHdr,
@@ -4566,6 +4575,7 @@ kalArpFrameClassifier(struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
+u_int8_t kalTdlsFrameClassifier(struct GLUE_INFO *prGlueInfo, void *prPacket, uint8_t *pucIpHdr, struct TX_PACKET_INFO *prTxPktInfo);
 u_int8_t
 kalTdlsFrameClassifier(struct GLUE_INFO *prGlueInfo,
 		       void *prPacket, uint8_t *pucIpHdr,
@@ -4580,6 +4590,7 @@ kalTdlsFrameClassifier(struct GLUE_INFO *prGlueInfo,
 	return TRUE;
 }
 
+u_int8_t kalSecurityFrameClassifier(struct GLUE_INFO *prGlueInfo, void *prPacket, uint8_t *pucIpHdr, uint16_t u2EthType, uint8_t *aucLookAheadBuf, struct TX_PACKET_INFO *prTxPktInfo);
 u_int8_t
 kalSecurityFrameClassifier(struct GLUE_INFO *prGlueInfo,
 			   void *prPacket, uint8_t *pucIpHdr,
@@ -4927,6 +4938,7 @@ void kalOidClearance(struct GLUE_INFO *prGlueInfo)
 
 }
 
+void kalGetLocalTime(unsigned long long *sec, unsigned long *nsec);
 void kalGetLocalTime(unsigned long long *sec, unsigned long *nsec)
 {
 	if (sec != NULL && nsec != NULL) {
@@ -4998,6 +5010,7 @@ static int32_t kalThreadSchedRetrieve(struct task_struct *pThread,
  *	-1 : Kernel's schedstats feature not enabled
  *	-2 : pThread not yet initialized or invalid parameters
  */
+int32_t kalThreadSchedMark(struct task_struct *pThread, struct KAL_THREAD_SCHEDSTATS *pSchedstats);
 int32_t kalThreadSchedMark(struct task_struct *pThread,
 				struct KAL_THREAD_SCHEDSTATS *pSchedstats)
 {

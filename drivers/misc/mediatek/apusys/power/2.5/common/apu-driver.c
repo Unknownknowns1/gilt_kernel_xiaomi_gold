@@ -240,6 +240,7 @@ int8_t apusys_get_opp(enum DVFS_USER user)
 }
 EXPORT_SYMBOL(apusys_get_opp);
 
+void apu_power_reg_dump(void);
 void apu_power_reg_dump(void)
 {
 	//TODO
@@ -381,6 +382,7 @@ struct platform_driver apusys_power_driver = {
 	},
 };
 
+int apu_power_init(void);
 int apu_power_init(void)
 {
 	int ret = 0;
@@ -428,6 +430,7 @@ int apu_power_init(void)
 	return 0;
 }
 
+void apu_power_exit(void);
 void apu_power_exit(void)
 {
 	int ret = 0;

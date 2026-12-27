@@ -3809,6 +3809,7 @@ static struct SENSOR_FUNCTION_STRUCT sensor_func = {
 	close
 };
 
+UINT32 GC16B3_AAC_FRONT_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc);
 UINT32 GC16B3_AAC_FRONT_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc)
 {
 	/* Check Sensor status here */

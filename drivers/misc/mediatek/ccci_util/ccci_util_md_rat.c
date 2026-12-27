@@ -280,6 +280,7 @@ static unsigned int ccci_rat_str_to_bitmap(char str[])
 	return bitmap;
 }
 
+unsigned int mtk_ccci_get_md_img_cap(void);
 unsigned int mtk_ccci_get_md_img_cap(void)
 {
 	unsigned int value = 0;
@@ -325,6 +326,7 @@ EXPORT_SYMBOL(check_rat_at_md_img);
 static unsigned int s_md_rt_wm_id_bitmap;
 static unsigned int s_md_rt_wm_id;
 
+void set_soc_md_rt_rat(unsigned int bitmap, unsigned int id);
 void set_soc_md_rt_rat(unsigned int bitmap, unsigned int id)
 {
 	s_md_rt_wm_id_bitmap = bitmap;

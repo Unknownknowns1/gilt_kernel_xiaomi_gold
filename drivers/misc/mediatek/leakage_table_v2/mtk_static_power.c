@@ -37,6 +37,7 @@
 static struct sptab_s sptab[MTK_SPOWER_MAX];
 static char static_power_buf[128];
 
+int interpolate(int x1, int x2, int x3, int y1, int y2);
 int interpolate(int x1, int x2, int x3, int y1, int y2)
 {
 	if (x1 == x2)

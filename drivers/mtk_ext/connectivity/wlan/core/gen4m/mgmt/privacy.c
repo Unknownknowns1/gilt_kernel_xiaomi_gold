@@ -1405,6 +1405,7 @@ void secPostUpdateAddr(struct ADAPTER *prAdapter,
 }
 
 /* return the type of Eapol frame. */
+uint8_t *secGetEthBody(uint8_t *pucPkt);
 uint8_t *secGetEthBody(uint8_t *pucPkt)
 {
 	uint8_t *pucEthBody = NULL;

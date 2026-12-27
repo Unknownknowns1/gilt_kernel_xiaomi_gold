@@ -139,21 +139,25 @@ void xgf_trace(const char *fmt, ...)
 }
 EXPORT_SYMBOL(xgf_trace);
 
+int xgf_num_possible_cpus(void);
 int xgf_num_possible_cpus(void)
 {
 	return num_possible_cpus();
 }
 
+int xgf_get_task_wake_cpu(struct task_struct *t);
 int xgf_get_task_wake_cpu(struct task_struct *t)
 {
 	return t->wake_cpu;
 }
 
+int xgf_get_task_pid(struct task_struct *t);
 int xgf_get_task_pid(struct task_struct *t)
 {
 	return t->pid;
 }
 
+long xgf_get_task_state(struct task_struct *t);
 long xgf_get_task_state(struct task_struct *t)
 {
 	return t->__state;
@@ -169,6 +173,7 @@ static inline int xgf_is_enable(void)
 	return xgf_enable;
 }
 
+int xgf_atomic_read(int op);
 int xgf_atomic_read(int op)
 {
 	int ret = -1;
@@ -182,12 +187,14 @@ int xgf_atomic_read(int op)
 }
 EXPORT_SYMBOL(xgf_atomic_read);
 
+long long xgf_div64_s64(long long dividend, long long divisor);
 long long xgf_div64_s64(long long dividend, long long divisor)
 {
 	return (divisor != 0 ? div64_s64(dividend, divisor) : 0);
 }
 EXPORT_SYMBOL(xgf_div64_s64);
 
+long long xgf_div64_s64_rem(long long dividend, long long divisor);
 long long xgf_div64_s64_rem(long long dividend, long long divisor)
 {
 	long long tmp = 0, ret = 0;
@@ -202,24 +209,28 @@ long long xgf_div64_s64_rem(long long dividend, long long divisor)
 }
 EXPORT_SYMBOL(xgf_div64_s64_rem);
 
+long long xgf_div_s64(long long dividend, int divisor);
 long long xgf_div_s64(long long dividend, int divisor)
 {
 	return (divisor != 0 ? div_s64(dividend, divisor) : 0);
 }
 EXPORT_SYMBOL(xgf_div_s64);
 
+unsigned long long xgf_div64_u64(unsigned long long dividend, unsigned long long divisor);
 unsigned long long xgf_div64_u64(unsigned long long dividend, unsigned long long divisor)
 {
 	return (divisor != 0 ? div64_u64(dividend, divisor) : 0);
 }
 EXPORT_SYMBOL(xgf_div64_u64);
 
+unsigned long long xgf_div_u64(unsigned long long dividend, unsigned int divisor);
 unsigned long long xgf_div_u64(unsigned long long dividend, unsigned int divisor)
 {
 	return (divisor != 0 ? div_u64(dividend, divisor) : 0);
 }
 EXPORT_SYMBOL(xgf_div_u64);
 
+int xgf_get_process_id(int pid);
 int xgf_get_process_id(int pid)
 {
 	int process_id = 0;
@@ -238,6 +249,7 @@ int xgf_get_process_id(int pid)
 }
 EXPORT_SYMBOL(xgf_get_process_id);
 
+int xgf_check_main_sf_pid(int pid, int process_id);
 int xgf_check_main_sf_pid(int pid, int process_id)
 {
 	int ret = 1;
@@ -263,6 +275,7 @@ int xgf_check_main_sf_pid(int pid, int process_id)
 }
 EXPORT_SYMBOL(xgf_check_main_sf_pid);
 
+unsigned long long xgf_calculate_sqrt(unsigned long long x);
 unsigned long long xgf_calculate_sqrt(unsigned long long x)
 {
 	unsigned long long b, m, y = 0;
@@ -286,6 +299,7 @@ unsigned long long xgf_calculate_sqrt(unsigned long long x)
 }
 EXPORT_SYMBOL(xgf_calculate_sqrt);
 
+void *xgf_alloc(int size);
 void *xgf_alloc(int size)
 {
 	void *pvBuf = NULL;
@@ -299,6 +313,7 @@ void *xgf_alloc(int size)
 }
 EXPORT_SYMBOL(xgf_alloc);
 
+void *xgf_alloc_array(int num, int size);
 void *xgf_alloc_array(int num, int size)
 {
 	void *pvBuf = NULL;
@@ -309,12 +324,14 @@ void *xgf_alloc_array(int num, int size)
 }
 EXPORT_SYMBOL(xgf_alloc_array);
 
+void xgf_free(void *pvBuf);
 void xgf_free(void *pvBuf)
 {
 	kvfree(pvBuf);
 }
 EXPORT_SYMBOL(xgf_free);
 
+void xgf_ema2_systrace(int pid, unsigned long long bufID, unsigned long long xgf_ema_mse, unsigned long long xgf_ema2_mse);
 void xgf_ema2_systrace(int pid, unsigned long long bufID,
 	unsigned long long xgf_ema_mse, unsigned long long xgf_ema2_mse)
 {
@@ -323,6 +340,7 @@ void xgf_ema2_systrace(int pid, unsigned long long bufID,
 }
 EXPORT_SYMBOL(xgf_ema2_systrace);
 
+void xgf_ema2_dump_rho(long long *rho, long long *L, int n, char *buffer);
 void xgf_ema2_dump_rho(long long *rho, long long *L, int n, char *buffer)
 {
 	int i;
@@ -335,6 +353,7 @@ void xgf_ema2_dump_rho(long long *rho, long long *L, int n, char *buffer)
 }
 EXPORT_SYMBOL(xgf_ema2_dump_rho);
 
+void xgf_ema2_dump_info_frames(long long *L, int n, char *buffer);
 void xgf_ema2_dump_info_frames(long long *L, int n, char *buffer)
 {
 	int i;
@@ -487,6 +506,7 @@ static struct xgf_spid *xgf_add_spid(struct hlist_head *head)
 	return iter;
 }
 
+int set_xgf_spid_list(char *proc_name, char *thrd_name, int action);
 int set_xgf_spid_list(char *proc_name,
 		char *thrd_name, int action)
 {
@@ -888,6 +908,7 @@ static void xgf_wspid_list_add2prev(struct xgf_render_if *render)
 	}
 }
 
+int has_xgf_dep(pid_t tid);
 int has_xgf_dep(pid_t tid)
 {
 	struct xgf_dep *out_xd;
@@ -968,6 +989,7 @@ out:
 	return ret;
 }
 
+int fpsgo_fbt2xgf_get_dep_list(int pid, int count, struct fpsgo_loading *arr, unsigned long long bufID);
 int fpsgo_fbt2xgf_get_dep_list(int pid, int count,
 	struct fpsgo_loading *arr, unsigned long long bufID)
 {
@@ -1015,6 +1037,7 @@ int fpsgo_fbt2xgf_get_dep_list(int pid, int count,
 	return index;
 }
 
+int fpsgo_comp2xgf_get_dep_list(int pid, int count, int *arr, unsigned long long bufID);
 int fpsgo_comp2xgf_get_dep_list(int pid, int count,
 	int *arr, unsigned long long bufID)
 {
@@ -1116,6 +1139,7 @@ static void xgff_reset_render(struct xgff_frame *iter)
 	xgf_free(iter);
 }
 
+void xgf_reset_all_renders(void);
 void xgf_reset_all_renders(void)
 {
 	struct xgf_render_if *r_iter;
@@ -1144,6 +1168,7 @@ static void xgff_reset_all_renders(void)
 	mutex_unlock(&xgff_frames_lock);
 }
 
+int fpsgo_comp2xgf_do_recycle(void);
 int fpsgo_comp2xgf_do_recycle(void)
 {
 	int ret = 0;
@@ -1393,6 +1418,7 @@ out:
 	return ret;
 }
 
+void xgf_get_runtime(int tid, unsigned long long *runtime);
 void xgf_get_runtime(int tid, unsigned long long *runtime)
 {
 	struct task_struct *p;
@@ -1415,6 +1441,7 @@ void xgf_get_runtime(int tid, unsigned long long *runtime)
 }
 EXPORT_SYMBOL(xgf_get_runtime);
 
+int xgf_get_logical_tid(int rpid, int tgid, int *l_tid, unsigned long long prev_ts, unsigned long long last_ts);
 int xgf_get_logical_tid(int rpid, int tgid, int *l_tid,
 	unsigned long long prev_ts, unsigned long long last_ts)
 {
@@ -1559,6 +1586,7 @@ tsk_out:
 	return ret;
 }
 
+void fpsgo_comp2xgf_qudeq_notify(int pid, unsigned long long bufID, unsigned long long *raw_runtime, unsigned long long *run_time, unsigned long long *enq_running_time, unsigned long long def_start_ts, unsigned long long def_end_ts, unsigned long long t_dequeue_start, unsigned long long t_dequeue_end, unsigned long long t_enqueue_start, unsigned long long t_enqueue_end, int skip);
 void fpsgo_comp2xgf_qudeq_notify(int pid, unsigned long long bufID,
 	unsigned long long *raw_runtime, unsigned long long *run_time,
 	unsigned long long *enq_running_time,
@@ -1709,6 +1737,7 @@ out:
 	mutex_unlock(&xgf_main_lock);
 }
 
+int xgf_split_dep_name(int tgid, char *dep_name, int dep_num, int *out_tid_arr);
 int xgf_split_dep_name(int tgid, char *dep_name, int dep_num, int *out_tid_arr)
 {
 	char *thread_name = NULL, *remain_str = NULL;
@@ -1751,6 +1780,7 @@ int xgf_split_dep_name(int tgid, char *dep_name, int dep_num, int *out_tid_arr)
 	return index;
 }
 
+int fpsgo_other2xgf_set_dep_list(int tgid, int *rtid_arr, unsigned long long *bufID_arr, int rtid_num, char *specific_name, int specific_num, int action);
 int fpsgo_other2xgf_set_dep_list(int tgid, int *rtid_arr, unsigned long long *bufID_arr,
 	int rtid_num, char *specific_name, int specific_num, int action)
 {
@@ -1801,6 +1831,7 @@ out:
 	return ret;
 }
 
+int fpsgo_other2xgf_set_critical_tasks(int tgid, int rtid, unsigned long long bufID, int *dep_arr, int dep_num, int op);
 int fpsgo_other2xgf_set_critical_tasks(int tgid, int rtid, unsigned long long bufID,
 	int *dep_arr, int dep_num, int op)
 {
@@ -1843,6 +1874,7 @@ malloc_err:
 	return -ENOMEM;
 }
 
+void fpsgo_ctrl2xgf_magt_set_dep_list(int tgid, struct dep_and_prio *dep_arr, int dep_num, int action);
 void fpsgo_ctrl2xgf_magt_set_dep_list(int tgid, struct dep_and_prio *dep_arr, int dep_num, int action)
 {
 	int i;
@@ -1869,6 +1901,7 @@ void fpsgo_ctrl2xgf_magt_set_dep_list(int tgid, struct dep_and_prio *dep_arr, in
 	mutex_unlock(&xgf_main_lock);
 }
 
+int fpsgo_ktf2xgf_atomic_set(int op, int value);
 int fpsgo_ktf2xgf_atomic_set(int op, int value)
 {
 	int ret = 0;
@@ -1892,18 +1925,21 @@ int fpsgo_ktf2xgf_atomic_set(int op, int value)
 }
 EXPORT_SYMBOL(fpsgo_ktf2xgf_atomic_set);
 
+int get_cam_hal_pid_for_task_turbo(void);
 int get_cam_hal_pid_for_task_turbo(void)
 {
 	return cam_hal_pid;
 }
 EXPORT_SYMBOL(get_cam_hal_pid_for_task_turbo);
 
+int get_cam_server_pid_for_task_turbo(void);
 int get_cam_server_pid_for_task_turbo(void)
 {
 	return cam_server_pid;
 }
 EXPORT_SYMBOL(get_cam_server_pid_for_task_turbo);
 
+int fpsgo_ktf2xgf_add_delete_render_info(int mode, int pid, unsigned long long bufID);
 int fpsgo_ktf2xgf_add_delete_render_info(int mode, int pid, unsigned long long bufID)
 {
 	int ret = 0;
@@ -2605,6 +2641,7 @@ static void __nocfi xgf_tracing_unregister(void)
 	atomic_set(&fstb_event_buffer_idx, 0);
 }
 
+void fpsgo_comp2xgf_notify_boost(int boost_flag);
 void fpsgo_comp2xgf_notify_boost(int boost_flag)
 {
 	if (xgf_ko_is_ready() <= 0)
@@ -2618,6 +2655,7 @@ void fpsgo_comp2xgf_notify_boost(int boost_flag)
 	mutex_unlock(&xgf_main_lock);
 }
 
+void fpsgo_ctrl2xgf_switch_xgf(int val);
 void fpsgo_ctrl2xgf_switch_xgf(int val)
 {
 	mutex_lock(&xgf_main_lock);
@@ -2632,6 +2670,7 @@ void fpsgo_ctrl2xgf_switch_xgf(int val)
 		mutex_unlock(&xgf_main_lock);
 }
 
+int notify_xgf_ko_ready(void);
 int notify_xgf_ko_ready(void)
 {
 	int ret = 0;
@@ -2687,6 +2726,7 @@ static void clean_xgf_tp(void)
 	xgf_ko_ready = -1;
 }
 
+int init_xgf_ko(void);
 int __init init_xgf_ko(void)
 {
 	int i;
@@ -2708,6 +2748,7 @@ int __init init_xgf_ko(void)
 	return 0;
 }
 
+void fpsgo_ktf2xgf_test_collect_trace_event(int buffer, int cpu, int event, int data, int note, int state, unsigned long long ts, unsigned long long addr);
 void fpsgo_ktf2xgf_test_collect_trace_event(int buffer, int cpu, int event, int data,
 		int note, int state, unsigned long long ts, unsigned long long addr)
 {
@@ -3080,6 +3121,7 @@ out:
 
 static KOBJ_ATTR_RO(xgf_runtime);
 
+void fpsgo_ktf2xgf_fuzz_test_node(char *input_data, int op, int cmd);
 void fpsgo_ktf2xgf_fuzz_test_node(char *input_data, int op, int cmd)
 {
 	struct kobject *kobj = NULL;
@@ -3205,6 +3247,7 @@ out:
 }
 EXPORT_SYMBOL(fpsgo_ktf2xgf_fuzz_test_node);
 
+int init_xgf(void);
 int __init init_xgf(void)
 {
 	init_xgf_ko();
@@ -3238,6 +3281,7 @@ int __init init_xgf(void)
 	return 0;
 }
 
+int exit_xgf(void);
 int __exit exit_xgf(void)
 {
 	xgf_reset_all_renders();

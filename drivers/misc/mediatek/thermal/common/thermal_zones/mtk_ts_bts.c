@@ -1437,6 +1437,7 @@ static struct platform_driver mtk_thermal_bts_driver = {
 #endif /*CONFIG_DEVICE_MODULES_MEDIATEK_MT6577_AUXADC*/
 /* N17 code for HQ-296383 by liunianliang at 2023/05/17 end */
 
+int mtkts_bts_init(void);
 int mtkts_bts_init(void)
 {
 	int i;
@@ -1497,6 +1498,7 @@ int mtkts_bts_init(void)
 	return 0;
 }
 
+void mtkts_bts_exit(void);
 void mtkts_bts_exit(void)
 {
 	mtkts_bts_dprintk("[%s]\n", __func__);

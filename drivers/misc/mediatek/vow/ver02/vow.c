@@ -2329,6 +2329,7 @@ static int VowDrv_GetHWStatus(void)
 	return ret;
 }
 
+int VowDrv_EnableHW(int status);
 int VowDrv_EnableHW(int status)
 {
 	int ret = 0;
@@ -2362,6 +2363,7 @@ int VowDrv_EnableHW(int status)
 	return ret;
 }
 
+int VowDrv_ChangeStatus(void);
 int VowDrv_ChangeStatus(void)
 {
 	VowDrv_Wait_Queue_flag = 1;

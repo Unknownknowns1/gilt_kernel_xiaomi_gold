@@ -45,11 +45,13 @@ static int mtk_gaugestat_notify(struct mtk_battery *gm)
 /* ============================================================ */
 /* Customized function */
 /* ============================================================ */
+int get_customized_aging_factor(int orig_af);
 int get_customized_aging_factor(int orig_af)
 {
 	return (orig_af + 100);
 }
 
+int get_customized_d0_c_soc(int origin_d0_c_soc);
 int get_customized_d0_c_soc(int origin_d0_c_soc)
 {
 	int val;
@@ -58,6 +60,7 @@ int get_customized_d0_c_soc(int origin_d0_c_soc)
 	return val;
 }
 
+int get_customized_d0_v_soc(int origin_d0_v_soc);
 int get_customized_d0_v_soc(int origin_d0_v_soc)
 {
 	int val;
@@ -66,6 +69,7 @@ int get_customized_d0_v_soc(int origin_d0_v_soc)
 	return val;
 }
 
+int get_customized_uisoc(int origin_uisoc);
 int get_customized_uisoc(int origin_uisoc)
 {
 	int val;
@@ -75,6 +79,7 @@ int get_customized_uisoc(int origin_uisoc)
 	return val;
 }
 
+int fg_get_system_sec(void);
 int fg_get_system_sec(void)
 {
 	ktime_t ctime = 0;
@@ -86,6 +91,7 @@ int fg_get_system_sec(void)
 	return (int)tmp_time.tv_sec;
 }
 
+int fg_get_imix(struct mtk_battery *gm);
 int fg_get_imix(struct mtk_battery *gm)
 {
 	int imix = 1;
@@ -96,6 +102,7 @@ int fg_get_imix(struct mtk_battery *gm)
 	return imix;
 }
 
+int gauge_set_nag_en(struct mtk_battery *gm, int nafg_zcv_en);
 int gauge_set_nag_en(struct mtk_battery *gm, int nafg_zcv_en)
 {
 	if (gm->disableGM30)
@@ -112,6 +119,7 @@ int gauge_set_nag_en(struct mtk_battery *gm, int nafg_zcv_en)
 	return 0;
 }
 
+int gauge_get_average_current(struct mtk_battery *gm, bool *valid);
 int gauge_get_average_current(struct mtk_battery *gm, bool *valid)
 {
 	int iavg = 0;
@@ -134,6 +142,7 @@ int gauge_get_average_current(struct mtk_battery *gm, bool *valid)
 	return iavg;
 }
 
+void fg_cmd_check(struct mtk_battery *gm, struct afw_header *msg);
 void fg_cmd_check(struct mtk_battery *gm, struct afw_header *msg)
 {
 	while (msg->subcmd == 0 &&
@@ -146,6 +155,7 @@ void fg_cmd_check(struct mtk_battery *gm, struct afw_header *msg)
 	}
 }
 
+void fg_daemon_send_data(struct mtk_battery *gm, int cmd, char *rcv, char *ret, int hash);
 void fg_daemon_send_data(struct mtk_battery *gm,
 	int cmd, char *rcv, char *ret, int hash)
 {
@@ -352,6 +362,7 @@ void fg_daemon_send_data(struct mtk_battery *gm,
 
 }
 
+void fg_daemon_get_data(struct mtk_battery *gm, int cmd, char *rcv, char *ret);
 void fg_daemon_get_data(struct mtk_battery *gm, int cmd,
 	char *rcv, char *ret)
 {
@@ -521,6 +532,7 @@ void fg_daemon_get_data(struct mtk_battery *gm, int cmd,
 
 }
 
+void fg_ocv_query_soc(struct mtk_battery *gm, int ocv);
 void fg_ocv_query_soc(struct mtk_battery *gm, int ocv)
 {
 	if (ocv > 50000 || ocv <= 0)
@@ -535,6 +547,7 @@ void fg_ocv_query_soc(struct mtk_battery *gm, int ocv)
 		__func__, ocv);
 }
 
+void fg_custom_data_check(struct mtk_battery *gm);
 void fg_custom_data_check(struct mtk_battery *gm)
 {
 	struct fuel_gauge_custom_data *p;
@@ -567,6 +580,7 @@ void fg_custom_data_check(struct mtk_battery *gm)
 
 }
 
+void Intr_Number_to_Name(struct mtk_battery *gm, char *intr_name, unsigned int intr_no);
 void Intr_Number_to_Name(struct mtk_battery *gm, char *intr_name, unsigned int intr_no)
 {
 	int ret = 0;
@@ -694,6 +708,7 @@ void Intr_Number_to_Name(struct mtk_battery *gm, char *intr_name, unsigned int i
 		bm_err(gm, "[%s] something wrong %d\n", __func__, intr_no);
 }
 
+void exec_BAT_EC(struct mtk_battery *gm, int cmd, int param);
 void exec_BAT_EC(struct mtk_battery *gm, int cmd, int param)
 {
 	int i;
@@ -2355,6 +2370,7 @@ static ssize_t FG_daemon_disable_store(
 	return size;
 }
 
+int get_battery_current_now(struct mtk_battery *gm);
 int get_battery_current_now(struct mtk_battery *gm)
 {
 	int ret, curr_now = 0;
@@ -4710,6 +4726,7 @@ static void mtk_battery_daemon_handler(struct mtk_battery *gm, void *nl_data,
 	}
 }
 
+unsigned int TempConverBattThermistor(struct mtk_battery *gm, int temp);
 unsigned int TempConverBattThermistor(struct mtk_battery *gm, int temp)
 {
 	int RES1 = 0, RES2 = 0;
@@ -4753,6 +4770,7 @@ unsigned int TempConverBattThermistor(struct mtk_battery *gm, int temp)
 	return TBatt_R_Value;
 }
 
+unsigned int TempToBattVolt(struct mtk_battery *gm, int temp, int update);
 unsigned int TempToBattVolt(struct mtk_battery *gm, int temp, int update)
 {
 	unsigned int R_NTC = TempConverBattThermistor(gm, temp);
@@ -4874,6 +4892,7 @@ void fg_bat_temp_int_internal(struct mtk_battery *gm)
 #endif
 }
 
+void fg_bat_temp_int_sw_check(struct mtk_battery *gm);
 void fg_bat_temp_int_sw_check(struct mtk_battery *gm)
 {
 	int tmp = force_get_tbat(gm, true);
@@ -4904,6 +4923,7 @@ void fg_bat_temp_int_sw_check(struct mtk_battery *gm)
 	}
 }
 
+void fg_int_event(struct mtk_battery *gm, enum gauge_event evt);
 void fg_int_event(struct mtk_battery *gm, enum gauge_event evt)
 {
 	if (gm->is_probe_done == false) {
@@ -4946,6 +4966,7 @@ void sw_check_bat_plugout(struct mtk_battery *gm)
 /* ============================================================ */
 /* sw low battery interrupt handler */
 /* ============================================================ */
+void fg_update_sw_low_battery_check(unsigned int thd);
 void fg_update_sw_low_battery_check(unsigned int thd)
 {
 	int vbat = 0;
@@ -5386,6 +5407,7 @@ static irqreturn_t bat_temp_irq(int irq, void *data)
 /* ============================================================ */
 /* charge full interrupt handler */
 /* ============================================================ */
+void notify_fg_chr_full(struct mtk_battery *gm);
 void notify_fg_chr_full(struct mtk_battery *gm)
 {
 	ktime_t ctime = 0, dtime = 0, pre_time = 0;
@@ -5429,6 +5451,7 @@ static void sw_iavg_init(struct mtk_battery *gm)
 	bm_err(gm, "%s %d, current:%d\n", __func__, gm->sw_iavg, bat_current);
 }
 
+void fg_update_sw_iavg(struct mtk_battery *gm);
 void fg_update_sw_iavg(struct mtk_battery *gm)
 {
 	int fg_coulomb;
@@ -5475,6 +5498,7 @@ void fg_update_sw_iavg(struct mtk_battery *gm)
 
 }
 
+int wakeup_fg_daemon(struct mtk_battery *gm, unsigned int flow_state, int cmd, int para1);
 int wakeup_fg_daemon(struct mtk_battery *gm, unsigned int flow_state, int cmd, int para1)
 {
 	char intr_name[32];
@@ -5640,6 +5664,7 @@ static int irq_routine_thread(void *arg)
 	return 0;
 }
 
+void mtk_irq_thread_init(struct mtk_battery *gm);
 void mtk_irq_thread_init(struct mtk_battery *gm)
 {
 	struct irq_controller *irq_ctrl = &gm->irq_ctrl;
@@ -5650,6 +5675,7 @@ void mtk_irq_thread_init(struct mtk_battery *gm)
 	irq_ctrl->irq_flags = 0;
 }
 
+void fg_drv_update_daemon(struct mtk_battery *gm);
 void fg_drv_update_daemon(struct mtk_battery *gm)
 {
 
@@ -5694,6 +5720,7 @@ static void mtk_battery_shutdown(struct mtk_battery *gm)
 
 }
 
+void enable_bat_temp_det(struct mtk_battery *gm, bool en);
 void enable_bat_temp_det(struct mtk_battery *gm, bool en)
 {
 	gauge_set_property(gm, GAUGE_PROP_BAT_TEMP_FROZE_EN, !en);
@@ -5790,6 +5817,7 @@ static int mtk_battery_manager_send(struct mtk_battery *gm, enum manager_cmd cmd
 	return ret;
 }
 
+int mtk_battery_daemon_init(struct platform_device *pdev);
 int mtk_battery_daemon_init(struct platform_device *pdev)
 {
 	int ret = 0;

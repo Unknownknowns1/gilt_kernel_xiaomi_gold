@@ -15,6 +15,7 @@
 #include "mvpu25_handler.h"
 #include "mvpu25_ipi.h"
 
+int mvpu25_validation(void *hnd);
 int mvpu25_validation(void *hnd)
 {
 	int ret = 0;

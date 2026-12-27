@@ -10,6 +10,7 @@
 #include <gs/lpm_pwr_gs.h>
 #include <gs/v1/lpm_power_gs.h>
 
+int mt6833_pwr_gs_set(unsigned int type, const struct lpm_data *val);
 int mt6833_pwr_gs_set(unsigned int type, const struct lpm_data *val)
 {
 	int ret = 0;
@@ -126,6 +127,7 @@ struct lpm_gs_pmic *mt6833_pmic[] = {
 	NULL,
 };
 
+int mt6833_power_gs_pmic_user_attach(struct lpm_gs_pmic *p);
 int mt6833_power_gs_pmic_user_attach(struct lpm_gs_pmic *p)
 {
 	if (!p || !p->regulator)
@@ -179,6 +181,7 @@ struct lpm_gs_pmic_info mt6833_pmic_infos = {
 	.attach = mt6833_power_gs_pmic_user_attach,
 };
 
+int power_gs_init(void);
 int power_gs_init(void)
 {
 	lpm_callee_registry(&mt6833_pwr_gs_callee);
@@ -196,6 +199,7 @@ int power_gs_init(void)
 	return 0;
 }
 
+int power_gs_deinit(void);
 int power_gs_deinit(void)
 {
 	lpm_pwr_gs_common_deinit();

@@ -14,6 +14,7 @@ enum KIOXIA_DEFRAG {
 	DEFRAG_OPERATION_FAILURE = 0x04,
 };
 
+int kioxia_get_frag_level(struct ufscld_dev *cld, int *frag_level);
 int kioxia_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -35,6 +36,7 @@ int kioxia_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 	return 0;
 }
 
+int kioxia_cld_set_trigger(struct ufscld_dev *cld, u32 trigger);
 int kioxia_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -43,6 +45,7 @@ int kioxia_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 	return ufshcd_query_flag_retry(hba, UPIU_QUERY_OPCODE_SET_FLAG, (enum flag_idn)QUERY_FLAG_IDN_CLD_ENABLE, 0, &flag);
 }
 
+int kioxia_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger);
 int kioxia_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -62,6 +65,7 @@ static int kioxia_cld_get_defragprogress(struct ufscld_dev *cld, int *defragprog
 	return ret;
 }
 
+int kioxia_cld_operation_status(struct ufscld_dev *cld, int *op_status);
 int kioxia_cld_operation_status(struct ufscld_dev *cld, int *op_status)
 {
 	int ret = 0;

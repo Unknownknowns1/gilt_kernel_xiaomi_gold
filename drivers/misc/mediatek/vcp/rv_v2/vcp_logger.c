@@ -1174,6 +1174,7 @@ exit:
  * NOTE: this function may be blocked
  * @param vcp_core_id:  fill vcp id to get last log
  */
+void vcp_get_log(enum vcp_core_id vcp_id);
 void vcp_get_log(enum vcp_core_id vcp_id)
 {
 	pr_debug("[VCP] %s\n", __func__);
@@ -1189,6 +1190,7 @@ void vcp_get_log(enum vcp_core_id vcp_id)
  */
 #define CMP_SAFT_RANGE	176
 #define DEFAULT_IDX (last_log_info.vcp_log_buf_maxlen/3)
+char *vcp_pickup_log_for_aee(void);
 char *vcp_pickup_log_for_aee(void)
 {
 	char *last_log;

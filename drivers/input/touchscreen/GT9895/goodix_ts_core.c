@@ -701,6 +701,7 @@ static ssize_t goodix_ts_irq_info_show(struct device *dev,
  * @core_data: pointer to touch core data
  * return: 0 ok, <0 failed
  */
+int goodix_ts_power_on(struct goodix_ts_core *cd);
 int goodix_ts_power_on(struct goodix_ts_core *cd)
 {
 	int ret = 0;
@@ -722,6 +723,7 @@ int goodix_ts_power_on(struct goodix_ts_core *cd)
  * @core_data: pointer to touch core data
  * return: 0 ok, <0 failed
  */
+int goodix_ts_power_off(struct goodix_ts_core *cd);
 int goodix_ts_power_off(struct goodix_ts_core *cd)
 {
 	int ret;
@@ -1034,6 +1036,7 @@ static BLOCKING_NOTIFIER_HEAD(ts_notifier_list);
  * @nb: notifier block to callback on events
  *  see enum ts_notify_event in goodix_ts_core.h
  */
+int goodix_ts_register_notifier(struct notifier_block *nb);
 int goodix_ts_register_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_register(&ts_notifier_list, nb);
@@ -1044,6 +1047,7 @@ int goodix_ts_register_notifier(struct notifier_block *nb)
  * @nb: notifier block to callback on events
  *	see enum ts_notify_event in goodix_ts_core.h
  */
+int goodix_ts_unregister_notifier(struct notifier_block *nb);
 int goodix_ts_unregister_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_unregister(&ts_notifier_list, nb);
@@ -1789,6 +1793,7 @@ static int goodix_ts_input_dev_config(struct goodix_ts_core *core_data)
 	return 0;
 }
 
+void goodix_ts_input_dev_remove(struct goodix_ts_core *core_data);
 void goodix_ts_input_dev_remove(struct goodix_ts_core *core_data)
 {
 	if (!core_data->input_dev)
@@ -1797,6 +1802,7 @@ void goodix_ts_input_dev_remove(struct goodix_ts_core *core_data)
 	core_data->input_dev = NULL;
 }
 #ifdef GOODIX_TZ
+void thermal_zone_monitor(struct goodix_ts_bdata_tz *ts_tz);
 void thermal_zone_monitor(struct goodix_ts_bdata_tz *ts_tz)
 {
 	static int last_reset_temp = INT_MAX;
@@ -1957,6 +1963,7 @@ static int goodix_esd_notifier_callback(struct notifier_block *nb,
 /**
  * goodix_ts_esd_init - initialize esd protection
  */
+int goodix_ts_esd_init(struct goodix_ts_core *cd);
 int goodix_ts_esd_init(struct goodix_ts_core *cd)
 {
 	struct goodix_ic_info_misc *misc = &cd->ic_info.misc;
@@ -2302,6 +2309,7 @@ static int goodix_generic_noti_callback(struct notifier_block *self,
 	return 0;
 }
 
+int goodix_ts_stage2_init(struct goodix_ts_core *cd);
 int goodix_ts_stage2_init(struct goodix_ts_core *cd)
 {
 	int ret;

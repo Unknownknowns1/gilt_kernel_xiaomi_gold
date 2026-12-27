@@ -1880,6 +1880,7 @@ int init_pd_topology(void)
 }
 
 static long *mtk_em_api_data;
+long *get_mtk_em_api_data(void);
 long *get_mtk_em_api_data(void)
 {
 	mtk_em_api_data = kcalloc(4, sizeof(long), GFP_KERNEL);
@@ -1892,6 +1893,7 @@ long *get_mtk_em_api_data(void)
 EXPORT_SYMBOL(get_mtk_em_api_data);
 
 #define MALLOC_OFFSET 2
+void mtk_em_malloc(long *data);
 void mtk_em_malloc(long *data)
 {
 	int i = 0;
@@ -2068,6 +2070,7 @@ static int init_feature_status(void)
 	return 0;
 }
 
+int get_dpt_default_status(void);
 int get_dpt_default_status(void)
 {
 	return dpt_default_status;

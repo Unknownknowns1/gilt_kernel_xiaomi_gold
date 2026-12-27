@@ -66,6 +66,7 @@ static irqreturn_t mdla_irq_handler(int irq, void *dev_id)
 
 /* platform public function */
 
+int mdla_v1_0_irq_request(struct device *dev, int irqdesc_num);
 int mdla_v1_0_irq_request(struct device *dev, int irqdesc_num)
 {
 	int i;
@@ -110,6 +111,7 @@ err:
 	return -1;
 }
 
+void mdla_v1_0_irq_release(struct device *dev);
 void mdla_v1_0_irq_release(struct device *dev)
 {
 	int i;

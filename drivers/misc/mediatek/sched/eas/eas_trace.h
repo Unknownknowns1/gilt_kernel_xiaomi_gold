@@ -597,10 +597,10 @@ TRACE_EVENT(sched_rq_load,
 	),
 
 	TP_fast_assign(
-		__entry->nr_running = rq->nr_running;
-		__entry->h_nr_running = rq->h_nr_running;
-		__entry->idle_nr_running = rq->idle_nr_running;
-		__entry->idle_h_nr_running = rq->idle_h_nr_running;
+		__entry->nr_running = rq->nr_queued;
+		__entry->h_nr_running = rq->h_nr_runnable;
+		__entry->idle_nr_running = 0;
+		__entry->idle_h_nr_running = rq->h_nr_idle;
 		__entry->last_update_time = rq->avg.last_update_time;
 		__entry->load_sum = rq->avg.load_sum;
 		__entry->runnable_sum = rq->avg.load_sum;
@@ -630,6 +630,7 @@ TRACE_EVENT(sched_rq_load,
 );
 
 #ifdef CREATE_TRACE_POINTS
+int sched_cgroup_state_rt(struct task_struct *p, int subsys_id);
 int sched_cgroup_state_rt(struct task_struct *p, int subsys_id)
 {
 #ifdef CONFIG_CGROUPS

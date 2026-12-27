@@ -311,6 +311,7 @@ struct kobj_type *gt9896s_get_default_ktype(void)
 }
 EXPORT_SYMBOL_GPL(gt9896s_get_default_ktype);
 
+struct kobject *gt9896s_get_default_kobj(void);
 struct kobject *gt9896s_get_default_kobj(void)
 {
 	struct kobject *kobj = NULL;
@@ -1038,6 +1039,7 @@ EXPORT_SYMBOL(gt9896s_ts_register_notifier);
  * @nb: notifier block to callback on events
  *	see enum ts_notify_event in goodix_ts_core.h
  */
+int gt9896s_ts_unregister_notifier(struct notifier_block *nb);
 int gt9896s_ts_unregister_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_unregister(&ts_notifier_list, nb);
@@ -1476,6 +1478,7 @@ exit_pinctrl_put:
 	return r;
 }
 
+int gt9896s_ts_gpio_suspend(struct gt9896s_ts_core *core_data);
 int gt9896s_ts_gpio_suspend(struct gt9896s_ts_core *core_data)
 {
 	int r = 0;
@@ -1498,6 +1501,7 @@ err_suspend_pinctrl:
 	return r;
 }
 
+int gt9896s_ts_gpio_resume(struct gt9896s_ts_core *core_data);
 int gt9896s_ts_gpio_resume(struct gt9896s_ts_core *core_data)
 {
 	int r = 0;
@@ -1716,12 +1720,14 @@ static int gt9896s_ts_pen_dev_config(struct gt9896s_ts_core *core_data)
 	return 0;
 }
 
+void gt9896s_ts_input_dev_remove(struct gt9896s_ts_core *core_data);
 void gt9896s_ts_input_dev_remove(struct gt9896s_ts_core *core_data)
 {
 	input_unregister_device(core_data->input_dev);
 	core_data->input_dev = NULL;
 }
 
+void gt9896s_ts_pen_dev_remove(struct gt9896s_ts_core *core_data);
 void gt9896s_ts_pen_dev_remove(struct gt9896s_ts_core *core_data)
 {
 	input_unregister_device(core_data->pen_dev);
@@ -1908,6 +1914,7 @@ static void gt9896s_ts_tz_off(struct gt9896s_ts_core *core)
 	ts_info("tz off, tz work state %d", ret);
 }
 
+void thermal_zone_monitor(struct gt9896s_ts_bdata_tz *ts_tz);
 void thermal_zone_monitor(struct gt9896s_ts_bdata_tz *ts_tz)
 {
 	static int last_reset_temp = INT_MAX;
@@ -1973,6 +1980,7 @@ exit:
 	schedule_delayed_work(&ts_tz->tz_work, 2 * HZ);
 }
 
+void gt9896s_ts_tz_init(struct gt9896s_ts_core *core);
 void gt9896s_ts_tz_init(struct gt9896s_ts_core *core)
 {
 	struct gt9896s_ts_core_tz *ts_tz = &core->ts_core_tz;
@@ -2311,6 +2319,7 @@ static int gt9896s_generic_noti_callback(struct notifier_block *self,
  *}
  */
 
+int gt9896s_ts_stage2_init(struct gt9896s_ts_core *core_data);
 int gt9896s_ts_stage2_init(struct gt9896s_ts_core *core_data)
 {
 	int r;
@@ -2599,6 +2608,7 @@ int gt9896s_ts_core_init(void)
 }
 
 /* uninit module manually */
+int gt9896s_ts_core_release(struct gt9896s_ts_core *core_data);
 int gt9896s_ts_core_release(struct gt9896s_ts_core *core_data)
 {
 	ts_info("gt9896s core module removed");

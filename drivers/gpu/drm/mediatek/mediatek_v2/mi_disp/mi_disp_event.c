@@ -12,6 +12,7 @@
 #if IS_ENABLED(CONFIG_MIEV)
 #include <miev/mievent.h>
 
+const char *get_mievent_type_name(int event_type);
 const char *get_mievent_type_name(int event_type)
 {
 	switch (event_type) {
@@ -84,6 +85,7 @@ const char *get_mievent_type_name(int event_type)
 	}
 }
 
+unsigned int get_mievent_recovery_type(int event_type);
 unsigned int get_mievent_recovery_type(int event_type)
 {
 	switch (event_type) {

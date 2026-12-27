@@ -191,6 +191,7 @@ static int iWriteData_CAM_CAL(struct i2c_client *client,
 }
 #endif
 
+unsigned int Common_read_region(struct i2c_client *client, unsigned int addr, unsigned char *data, unsigned int size);
 unsigned int Common_read_region(struct i2c_client *client, unsigned int addr,
 				unsigned char *data, unsigned int size)
 {
@@ -207,6 +208,7 @@ unsigned int Common_read_region(struct i2c_client *client, unsigned int addr,
 	return ret;
 }
 
+unsigned int Common_write_region(struct i2c_client *client, unsigned int addr, unsigned char *data, unsigned int size);
 unsigned int Common_write_region(struct i2c_client *client, unsigned int addr,
 				unsigned char *data, unsigned int size)
 {

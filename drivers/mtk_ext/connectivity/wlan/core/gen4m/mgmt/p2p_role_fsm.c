@@ -24,6 +24,7 @@ static const char * const apucDebugP2pRoleState[P2P_ROLE_STATE_NUM] = {
 	"P2P_ROLE_STATE_WAIT_FOR_NEXT_REQ_CHNL",
 };
 
+const char *p2pRoleFsmGetFsmState(enum ENUM_P2P_ROLE_STATE eCurrentState);
 const char *p2pRoleFsmGetFsmState(enum ENUM_P2P_ROLE_STATE eCurrentState)
 {
 	if ((uint32_t)eCurrentState <
@@ -71,6 +72,7 @@ u_int8_t p2pRoleFsmNeedMlo(
 #endif
 }
 
+void p2pRoleFsmStaCsaUpdt(struct ADAPTER *prAdapter, struct LINK *prClientList, enum ENUM_BAND eBand);
 void
 p2pRoleFsmStaCsaUpdt(struct ADAPTER *prAdapter,
 		struct LINK *prClientList,
@@ -2611,6 +2613,7 @@ error:
 	cnmMemFree(prAdapter, prMsgHdr);
 }				/*p2pRoleFsmRunEventSetNewChannel*/
 
+void p2pCsaControlFlow(struct ADAPTER *prAdapter, struct BSS_INFO *prP2pBssInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void p2pCsaControlFlow(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prP2pBssInfo,
 		struct P2P_CHNL_REQ_INFO *prChnlReqInfo)
@@ -2968,6 +2971,7 @@ void p2pRoleFsmRunEventWaitNextReqChnlTimeout(struct ADAPTER *prAdapter,
 		P2P_ROLE_STATE_REQING_CHANNEL);
 } /* p2pRoleFsmRunEventWaitNextReqChnlTimeout */
 
+void p2pRoleFsmScanTargetBss(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, uint8_t ucChannelNum, enum ENUM_BAND eBand, struct P2P_SSID_STRUCT *prSsid);
 void
 p2pRoleFsmScanTargetBss(struct ADAPTER *prAdapter,
 		struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
@@ -3469,6 +3473,7 @@ exit:
 	cnmMemFree(prAdapter, prMsgHdr);
 }				/* p2pRoleFsmRunEventConnectionAbort */
 
+void p2pRoleFsmUpdateBssInfoForJOIN(struct ADAPTER *prAdapter, struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo, struct SW_RFB *prAssocRspSwRfb, struct STA_RECORD *prSetupStaRec);
 void p2pRoleFsmUpdateBssInfoForJOIN(struct ADAPTER *prAdapter,
 	struct P2P_ROLE_FSM_INFO *prP2pRoleFsmInfo,
 	struct SW_RFB *prAssocRspSwRfb,
@@ -5473,6 +5478,7 @@ static void trimAcsScanList(struct ADAPTER *prAdapter,
 	prMsgAcsRequest->u4NumChannel = u4NumChannel;
 }
 
+u_int8_t indicateApAcsOverwrite( struct ADAPTER *prAdapter, struct MSG_P2P_ACS_REQUEST *prMsgAcsRequest, struct P2P_ACS_REQ_INFO *prAcsReqInfo);
 u_int8_t indicateApAcsOverwrite(
 	struct ADAPTER *prAdapter,
 	struct MSG_P2P_ACS_REQUEST *prMsgAcsRequest,
@@ -5536,6 +5542,7 @@ u_int8_t indicateApAcsOverwrite(
 	return bOverwrite;
 }
 
+u_int8_t p2pIsBssInScanScope( struct ADAPTER *prAdapter, struct MSG_P2P_ACS_REQUEST *prMsgAcsRequest, uint8_t ucNumAliveNonSapBss, struct BSS_INFO **aprAliveNonSapBss);
 u_int8_t p2pIsBssInScanScope(
 	struct ADAPTER *prAdapter,
 	struct MSG_P2P_ACS_REQUEST *prMsgAcsRequest,

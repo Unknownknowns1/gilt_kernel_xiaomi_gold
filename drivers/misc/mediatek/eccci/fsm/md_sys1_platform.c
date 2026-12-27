@@ -108,6 +108,7 @@ EXPORT_SYMBOL(ccci_dump);
 #endif
 
 static void (*s_notify_flightmode)(bool on);
+void md_notify_flightmode_cb_register(void (*md_notify_flightmode_cb)(bool on));
 void md_notify_flightmode_cb_register(void (*md_notify_flightmode_cb)(bool on))
 {
 	s_notify_flightmode = md_notify_flightmode_cb;
@@ -179,6 +180,7 @@ static int md_cd_io_remap_md_side_register(struct ccci_modem *md)
 
 static void (*s_md_clock_src_callback)(u8 set);
 
+void ccci_set_spm_mdsrc_cb(void (*md_clock_src_cb)(u8 set));
 void ccci_set_spm_mdsrc_cb(void (*md_clock_src_cb)(u8 set))
 {
 	s_md_clock_src_callback = md_clock_src_cb;
@@ -750,6 +752,7 @@ static int md_cd_topclkgen_off(struct ccci_modem *md)
  * 2.wait sequencer done
  * 3.revert mux of sequencer to AOC1.0
  */
+int md1_revert_sequencer_setting(struct ccci_modem *md);
 int md1_revert_sequencer_setting(struct ccci_modem *md)
 {
 	void __iomem *reg = NULL;
@@ -1488,6 +1491,7 @@ static void md1_post_access_md_reg(struct ccci_modem *md)
 		reg_value);
 }
 
+void md1_pll_init_6739(struct ccci_modem *md);
 void md1_pll_init_6739(struct ccci_modem *md)
 {
 	struct md_sys1_info *md_info;
@@ -1580,6 +1584,7 @@ void md1_pll_init_6739(struct ccci_modem *md)
 	CCCI_BOOTUP_LOG(0, TAG, "pll init: end\n");
 }
 
+void md1_pll_init(struct ccci_modem *md);
 void md1_pll_init(struct ccci_modem *md)
 {
 	struct md_sys1_info *md_info;
@@ -1722,6 +1727,7 @@ static int md_cd_vcore_config_old (unsigned int hold_req)
 	return ret;
 }
 
+int md_cd_vcore_config(unsigned int hold_req);
 int md_cd_vcore_config(unsigned int hold_req)
 {
 	static int is_hold;

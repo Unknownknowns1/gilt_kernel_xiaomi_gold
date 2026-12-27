@@ -667,6 +667,7 @@ static struct platform_driver mtk_ts_pmic_driver = {
 		},
 };
 
+int mtktspmic_init(void);
 int mtktspmic_init(void)
 {
 	int ret;
@@ -679,6 +680,7 @@ int mtktspmic_init(void)
 	return 0;
 }
 
+void mtktspmic_exit(void);
 void  mtktspmic_exit(void)
 {
 	mtktspmic_info("[%s]\n", __func__);

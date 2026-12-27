@@ -258,6 +258,7 @@ struct kobj_type *goodix_get_default_ktype(void)
 }
 EXPORT_SYMBOL_GPL(goodix_get_default_ktype);
 
+struct kobject *goodix_get_default_kobj(void);
 struct kobject *goodix_get_default_kobj(void)
 {
 	struct kobject *kobj = NULL;
@@ -886,6 +887,7 @@ EXPORT_SYMBOL(goodix_ts_register_notifier);
  * @nb: notifier block to callback on events
  *	see enum ts_notify_event in goodix_ts_core.h
  */
+int goodix_ts_unregister_notifier(struct notifier_block *nb);
 int goodix_ts_unregister_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_unregister(&ts_notifier_list, nb);
@@ -1324,6 +1326,7 @@ exit_pinctrl_put:
 	return r;
 }
 
+int goodix_ts_gpio_suspend(struct goodix_ts_core *core_data);
 int goodix_ts_gpio_suspend(struct goodix_ts_core *core_data)
 {
 	int r = 0;
@@ -1346,6 +1349,7 @@ err_suspend_pinctrl:
 	return r;
 }
 
+int goodix_ts_gpio_resume(struct goodix_ts_core *core_data);
 int goodix_ts_gpio_resume(struct goodix_ts_core *core_data)
 {
 	int r = 0;
@@ -2253,6 +2257,7 @@ int goodix_ts_core_init(void)
 	return platform_driver_register(&goodix_ts_driver);
 }
 
+void goodix_ts_core_exit(void);
 void goodix_ts_core_exit(void)
 {
 	ts_info("Core layer exit");

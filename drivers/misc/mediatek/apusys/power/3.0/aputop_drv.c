@@ -370,6 +370,7 @@ void apu_top_3_exit(void)
 	platform_driver_unregister(&apu_top_drv);
 }
 
+uint32_t apu_boot_host(void);
 uint32_t apu_boot_host(void)
 {
 	struct aputop_func_param aputop;

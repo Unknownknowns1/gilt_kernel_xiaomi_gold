@@ -131,6 +131,7 @@ int sha_debug=0;
 /// @param[out] digest
 /// Pointer to result hash digest in byte order used by Maxim devices
 //
+void sha256_ComputeSHA256(char* message, short length, ushort skipconst, ushort reverse, char* digest);
 void sha256_ComputeSHA256(char* message, short length, ushort skipconst, ushort reverse, char* digest)
 {
    ushort bytes_per_block;

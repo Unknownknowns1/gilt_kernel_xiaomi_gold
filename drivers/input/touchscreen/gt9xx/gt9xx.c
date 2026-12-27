@@ -2089,6 +2089,7 @@ exit_free_client_data:
 	return ret;
 }
 
+void gtp_drv_remove(struct i2c_client *client);
 void gtp_drv_remove(struct i2c_client *client)
 {
 	struct goodix_ts_data *ts = i2c_get_clientdata(client);

@@ -550,6 +550,7 @@ struct hp_action_tbl cpu_dvfs_hp_action[] = {
 
 unsigned int nr_hp_action = ARRAY_SIZE(cpu_dvfs_hp_action);
 static int can_turbo;
+void mt_cpufreq_turbo_action(unsigned long action, unsigned int *cpus, enum mt_cpu_dvfs_id cluster_id);
 void mt_cpufreq_turbo_action(unsigned long action,
 	unsigned int *cpus, enum mt_cpu_dvfs_id cluster_id)
 {

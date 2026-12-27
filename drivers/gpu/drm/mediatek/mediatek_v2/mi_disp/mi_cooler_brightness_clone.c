@@ -106,6 +106,7 @@ static void mi_cooler_brightness_clone_unregister_ltf(void)
 	}
 }
 
+int mi_cooler_brightness_clone_init(struct mtk_dsi *display);
 int mi_cooler_brightness_clone_init(struct mtk_dsi *display)
 {
 	int err = 0;
@@ -125,6 +126,7 @@ err_unreg:
 
 EXPORT_SYMBOL(mi_cooler_brightness_clone_init);
 
+void mi_cooler_brightness_clone_exit(void);
 void mi_cooler_brightness_clone_exit(void)
 {
 	mi_cooler_brightness_clone_dprintk("exit\n");

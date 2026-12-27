@@ -292,6 +292,7 @@ void MTKGPUFreq_change_notify(u32 clk_idx, u32 gpufreq)
 #endif
 
 /* only work if CSF exit */
+void mtk_set_gpu_idle_time(unsigned int val);
 void mtk_set_gpu_idle_time(unsigned int val){
 #if MALI_USE_CSF && IS_ENABLED(CONFIG_MALI_MTK_GPU_IDLE_TEST)
 		struct kbase_device *kbdev;

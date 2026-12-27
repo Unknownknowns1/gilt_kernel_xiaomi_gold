@@ -7,6 +7,7 @@
 
 #if CFG_ENABLE_WIFI_DIRECT
 
+u_int8_t p2pDevStateInit_IDLE(struct ADAPTER *prAdapter, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, enum ENUM_P2P_DEV_STATE *peNextState);
 u_int8_t
 p2pDevStateInit_IDLE(struct ADAPTER *prAdapter,
 		struct P2P_CHNL_REQ_INFO *prChnlReqInfo,
@@ -96,11 +97,13 @@ p2pDevStateInit_IDLE(struct ADAPTER *prAdapter,
 	return fgIsTransition;
 }				/* p2pDevStateInit_IDLE */
 
+void p2pDevStateAbort_IDLE(struct ADAPTER *prAdapter);
 void p2pDevStateAbort_IDLE(struct ADAPTER *prAdapter)
 {
 	/* Currently Aobrt IDLE do nothing. */
 }				/* p2pDevStateAbort_IDLE */
 
+u_int8_t p2pDevStateInit_REQING_CHANNEL(struct ADAPTER *prAdapter, uint8_t ucBssIdx, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, enum ENUM_P2P_DEV_STATE *peNextState);
 u_int8_t
 p2pDevStateInit_REQING_CHANNEL(struct ADAPTER *prAdapter,
 	uint8_t ucBssIdx,
@@ -201,6 +204,7 @@ p2pDevStateInit_REQING_CHANNEL(struct ADAPTER *prAdapter,
 	return fgIsTransition;
 }				/* p2pDevStateInit_REQING_CHANNEL */
 
+void p2pDevStateAbort_REQING_CHANNEL(struct ADAPTER *prAdapter, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, enum ENUM_P2P_DEV_STATE eNextState);
 void
 p2pDevStateAbort_REQING_CHANNEL(struct ADAPTER *prAdapter,
 		struct P2P_CHNL_REQ_INFO *prChnlReqInfo,
@@ -237,6 +241,7 @@ p2pDevStateAbort_REQING_CHANNEL(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pDevStateAbort_REQING_CHANNEL */
 
+void p2pDevStateInit_CHNL_ON_HAND(struct ADAPTER *prAdapter, struct BSS_INFO *prP2pBssInfo, struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 void
 p2pDevStateInit_CHNL_ON_HAND(struct ADAPTER *prAdapter,
 		 struct BSS_INFO *prP2pBssInfo,
@@ -292,6 +297,7 @@ p2pDevStateInit_CHNL_ON_HAND(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pDevStateInit_CHNL_ON_HAND */
 
+void p2pDevStateAbort_CHNL_ON_HAND(struct ADAPTER *prAdapter, struct BSS_INFO *prP2pBssInfo, struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, enum ENUM_P2P_DEV_STATE eNextState);
 void
 p2pDevStateAbort_CHNL_ON_HAND(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prP2pBssInfo,
@@ -324,6 +330,7 @@ p2pDevStateAbort_CHNL_ON_HAND(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pDevStateAbort_CHNL_ON_HAND */
 
+void p2pDevStateInit_SCAN(struct ADAPTER *prAdapter, uint8_t ucBssIndex, struct P2P_SCAN_REQ_INFO *prScanReqInfo);
 void p2pDevStateInit_SCAN(struct ADAPTER *prAdapter,
 		uint8_t ucBssIndex,
 		struct P2P_SCAN_REQ_INFO *prScanReqInfo)
@@ -337,6 +344,7 @@ void p2pDevStateInit_SCAN(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pDevStateInit_CHNL_ON_HAND */
 
+void p2pDevStateAbort_SCAN(struct ADAPTER *prAdapter, struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo);
 void p2pDevStateAbort_SCAN(struct ADAPTER *prAdapter,
 		struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo)
 {
@@ -359,6 +367,7 @@ void p2pDevStateAbort_SCAN(struct ADAPTER *prAdapter,
 	} while (FALSE);
 }				/* p2pDevStateAbort_CHNL_ON_HAND */
 
+u_int8_t p2pDevStateInit_OFF_CHNL_TX(struct ADAPTER *prAdapter, struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, struct P2P_MGMT_TX_REQ_INFO *prP2pMgmtTxInfo, enum ENUM_P2P_DEV_STATE *peNextState);
 u_int8_t
 p2pDevStateInit_OFF_CHNL_TX(struct ADAPTER *prAdapter,
 		struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo,
@@ -429,6 +438,7 @@ p2pDevStateInit_OFF_CHNL_TX(struct ADAPTER *prAdapter,
 	return FALSE;
 }				/* p2pDevSateInit_OFF_CHNL_TX */
 
+void p2pDevStateAbort_OFF_CHNL_TX(struct ADAPTER *prAdapter, struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo, struct P2P_MGMT_TX_REQ_INFO *prP2pMgmtTxInfo, struct P2P_CHNL_REQ_INFO *prChnlReqInfo, enum ENUM_P2P_DEV_STATE eNextState);
 void
 p2pDevStateAbort_OFF_CHNL_TX(struct ADAPTER *prAdapter,
 		struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo,
@@ -447,6 +457,7 @@ p2pDevStateAbort_OFF_CHNL_TX(struct ADAPTER *prAdapter,
 			prChnlReqInfo);
 }				/* p2pDevSateAbort_OFF_CHNL_TX */
 
+void p2pComposeLoProbeRsp(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void p2pComposeLoProbeRsp(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 {
 	struct WLAN_BEACON_FRAME rProbeRspFrame;
@@ -566,6 +577,7 @@ void p2pComposeLoProbeRsp(struct ADAPTER *prAdapter, uint8_t ucBssIndex)
 	cnmMgtPktFree(prAdapter, prMgmtTxMsdu);
 }
 
+u_int8_t p2pDevStateInit_LISTEN_OFFLOAD( struct ADAPTER *prAdapter, struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo, struct P2P_LISTEN_OFFLOAD_INFO *pLoInfo);
 u_int8_t
 p2pDevStateInit_LISTEN_OFFLOAD(
 	struct ADAPTER *prAdapter,
@@ -638,6 +650,7 @@ p2pDevStateInit_LISTEN_OFFLOAD(
 	return FALSE;
 }
 
+void p2pDevStateAbort_LISTEN_OFFLOAD( struct ADAPTER *prAdapter, struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo, struct P2P_LISTEN_OFFLOAD_INFO *pLoInfo, enum ENUM_P2P_DEV_STATE eNextState);
 void p2pDevStateAbort_LISTEN_OFFLOAD(
 	struct ADAPTER *prAdapter,
 	struct P2P_DEV_FSM_INFO *prP2pDevFsmInfo,

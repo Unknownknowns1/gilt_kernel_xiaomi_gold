@@ -45,6 +45,7 @@ static wait_queue_head_t pin_event_wait;
 static spinlock_t pin_event_update_lock;
 static struct list_head user_list;
 
+void inject_pin_status_event(int pin_value, const char pin_name[]);
 void inject_pin_status_event(int pin_value, const char pin_name[])
 {
 	struct pin_event_user_ctrl *user_ctrl;

@@ -246,6 +246,7 @@ DECLARE_KOBJ_ATTR(gpu_regulator);
 DECLARE_KOBJ_ATTR(cpu_rg_dts);
 DECLARE_KOBJ_ATTR(gpu_rg_dts);
 
+void ms_ptpod(void);
 noinline void ms_ptpod(void)
 {
 	char *SOB, *EOB;

@@ -29,6 +29,7 @@ static unsigned int gpu_count;
 static unsigned int threshold;
 static struct proc_dir_entry *dir;
 
+void slog(const char *fmt, ...);
 void slog(const char *fmt, ...)
 {
 	struct va_format vaf;
@@ -237,6 +238,7 @@ static int slog_procfs_init(void)
 	return 0;
 }
 
+int mtk_slog_init(void);
 int mtk_slog_init(void)
 {
 #ifdef MODULE
@@ -248,6 +250,7 @@ int mtk_slog_init(void)
 	return 0;
 }
 
+void mtk_slog_exit(void);
 void mtk_slog_exit(void)
 {
 #ifdef MODULE

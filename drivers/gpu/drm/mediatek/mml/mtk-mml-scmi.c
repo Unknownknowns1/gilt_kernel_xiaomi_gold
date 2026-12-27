@@ -70,6 +70,7 @@ void mml_set_uid(void **mml_scmi)
 
 #else	/* !defined(MML_FPGA) && !IS_ENABLED(CONFIG_MTK_MML_LEGACY) */
 
+void mml_set_uid(void **mml_scmi);
 void mml_set_uid(void **mml_scmi)
 {
 }

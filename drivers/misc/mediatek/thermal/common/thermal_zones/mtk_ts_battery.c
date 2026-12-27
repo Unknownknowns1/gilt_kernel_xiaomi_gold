@@ -596,6 +596,7 @@ static const struct proc_ops mtkts_battery_fops = {
 	.proc_release = single_release,
 };
 
+int mtktsbattery_init(void);
 int mtktsbattery_init(void)
 {
 	int err = 0;
@@ -635,6 +636,7 @@ err_unreg:
 	return err;
 }
 
+void mtktsbattery_exit(void);
 void  mtktsbattery_exit(void)
 {
 	mtktsbattery_dprintk("[%s]\n", __func__);

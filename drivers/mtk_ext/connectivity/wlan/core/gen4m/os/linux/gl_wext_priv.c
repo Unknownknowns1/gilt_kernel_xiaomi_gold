@@ -525,6 +525,7 @@ int priv_support_ioctl(struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
+int __priv_set_int(struct net_device *prNetDev, struct iw_request_info *prIwReqInfo, union iwreq_data *prIwReqData, char *pcExtra);
 int
 __priv_set_int(struct net_device *prNetDev,
 	     struct iw_request_info *prIwReqInfo,
@@ -814,6 +815,7 @@ priv_set_int(struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
+int __priv_get_int(struct net_device *prNetDev, struct iw_request_info *prIwReqInfo, union iwreq_data *prIwReqData, char *pcExtra);
 int
 __priv_get_int(struct net_device *prNetDev,
 	     struct iw_request_info *prIwReqInfo,
@@ -1040,6 +1042,7 @@ priv_get_int(struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
+int __priv_get_ints(struct net_device *prNetDev, struct iw_request_info *prIwReqInfo, union iwreq_data *prIwReqData, char *pcExtra);
 int
 __priv_get_ints(struct net_device *prNetDev,
 	      struct iw_request_info *prIwReqInfo,
@@ -1135,6 +1138,7 @@ priv_get_ints(struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
+int __priv_set_struct(struct net_device *prNetDev, struct iw_request_info *prIwReqInfo, union iwreq_data *prIwReqData, char *pcExtra);
 int
 __priv_set_struct(struct net_device *prNetDev,
 		struct iw_request_info *prIwReqInfo,
@@ -1400,6 +1404,7 @@ priv_set_struct(struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
+int __priv_get_struct(struct net_device *prNetDev, struct iw_request_info *prIwReqInfo, union iwreq_data *prIwReqData, char *pcExtra);
 int
 __priv_get_struct(struct net_device *prNetDev,
 		struct iw_request_info *prIwReqInfo,
@@ -2473,6 +2478,7 @@ priv_get_ndis(struct net_device *prNetDev,
  *
  */
 /*----------------------------------------------------------------------------*/
+int __priv_ate_set(struct net_device *prNetDev, struct iw_request_info *prIwReqInfo, union iwreq_data *prIwReqData, char *pcExtra);
 int
 __priv_ate_set(struct net_device *prNetDev,
 	     struct iw_request_info *prIwReqInfo,
@@ -3325,6 +3331,7 @@ struct android_wifi_priv_cmd {
 };
 #endif /* CFG_ANDROID_AOSP_PRIV_CMD */
 
+int priv_driver_get_dbg_level(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_dbg_level(struct net_device
 			      *prNetDev, char *pcCommand, int i4TotalLen)
 {
@@ -3660,6 +3667,7 @@ static u_int8_t priv_driver_get_ldpc_info(
 		return prWtblTxConfig->fgLDPC;
 }
 
+int32_t priv_driver_rate_to_string(char *pcCommand, int i4TotalLen, uint8_t TxRx, struct PARAM_HW_WLAN_INFO *prHwWlanInfo);
 int32_t priv_driver_rate_to_string(char *pcCommand,
 				   int i4TotalLen, uint8_t TxRx,
 				   struct PARAM_HW_WLAN_INFO *prHwWlanInfo)
@@ -10342,6 +10350,7 @@ int priv_driver_set_chip_config(struct net_device *prNetDev,
 
 }				/* priv_driver_set_chip_config  */
 
+void priv_driver_get_chip_config_16(uint8_t *pucStartAddr, uint32_t u4Length, uint32_t u4Line, int i4TotalLen, int32_t i4BytesWritten, char *pcCommand);
 void
 priv_driver_get_chip_config_16(uint8_t *pucStartAddr, uint32_t u4Length,
 			       uint32_t u4Line, int i4TotalLen,
@@ -10372,6 +10381,7 @@ priv_driver_get_chip_config_16(uint8_t *pucStartAddr, uint32_t u4Length,
 }
 
 
+void priv_driver_get_chip_config_4(uint32_t *pu4StartAddr, uint32_t u4Length, uint32_t u4Line, int i4TotalLen, int32_t i4BytesWritten, char *pcCommand);
 void
 priv_driver_get_chip_config_4(uint32_t *pu4StartAddr, uint32_t u4Length,
 			      uint32_t u4Line, int i4TotalLen,
@@ -10521,6 +10531,7 @@ int priv_driver_get_chip_config(struct net_device *prNetDev,
 
 
 #if CFG_ENABLE_WIFI_DIRECT
+int priv_driver_set_ap_start_impl(struct net_device *prNetDev, char *pcCommand, int i4TotalLen, uint8_t fgIsRtnlLockAcquired);
 int priv_driver_set_ap_start_impl(struct net_device *prNetDev, char *pcCommand,
 	int i4TotalLen, uint8_t fgIsRtnlLockAcquired)
 {
@@ -11966,6 +11977,7 @@ int priv_driver_dfs_cac_stop(struct net_device *prNetDev,
 	return	i4BytesWritten;
 }
 
+int32_t _SetRddReport(struct net_device *prNetDev, uint8_t ucDbdcIdx);
 int32_t _SetRddReport(struct net_device *prNetDev,
 	uint8_t ucDbdcIdx)
 {
@@ -12032,6 +12044,7 @@ int priv_driver_rddreport(struct net_device *prNetDev,
 	return 0;
 }
 
+int32_t _SetRadarDetectMode( struct net_device *prNetDev, uint8_t ucRadarDetectMode);
 int32_t _SetRadarDetectMode(
 	struct net_device *prNetDev,
 	uint8_t ucRadarDetectMode)
@@ -12327,6 +12340,7 @@ int priv_driver_set_miracast(struct net_device *prNetDev,
 }
 #endif
 
+int parseValueInString( char **pcCommand, const char *acDelim, void *aucValue, int u4MaxLen);
 int parseValueInString(
 	char **pcCommand,
 	const char *acDelim,
@@ -12375,6 +12389,7 @@ int parseValueInString(
 }
 
 #if CFG_ENABLE_WIFI_DIRECT
+int priv_driver_set_ap_set_mac_acl(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ap_set_mac_acl(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -12484,6 +12499,7 @@ error:
 	return -1;
 }
 
+int priv_driver_set_ap_set_cfg(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ap_set_cfg(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -12560,6 +12576,7 @@ error:
 	return -1;
 }
 
+int priv_driver_set_ap_get_sta_list(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ap_get_sta_list(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -12617,6 +12634,7 @@ error:
 	return -1;
 }
 
+int priv_driver_set_ap_sta_disassoc(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ap_sta_disassoc(struct net_device *prNetDev,
 				  char *pcCommand, int i4TotalLen)
 {
@@ -12674,6 +12692,7 @@ int priv_driver_set_ap_sta_disassoc(struct net_device *prNetDev,
 error:
 	return -1;
 }
+int priv_driver_set_ap_nss(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ap_nss(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -12786,6 +12805,7 @@ error:
 	return -1;
 }
 
+int priv_driver_set_ap_bw(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ap_bw(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -12832,6 +12852,7 @@ error:
 	return -1;
 }
 
+int __priv_set_ap(struct net_device *prNetDev, struct iw_request_info *prIwReqInfo, union iwreq_data *prIwReqData, char *pcExtra);
 int
 __priv_set_ap(struct net_device *prNetDev,
 	struct iw_request_info *prIwReqInfo,
@@ -13000,6 +13021,7 @@ priv_set_ap(struct net_device *prNetDev,
 #endif /* CFG_ENABLE_WIFI_DIRECT */
 
 #if CFG_WOW_SUPPORT
+int priv_driver_set_wow(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_wow(struct net_device *prNetDev,
 			       char *pcCommand, int i4TotalLen)
 {
@@ -13041,6 +13063,7 @@ int priv_driver_set_wow(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_set_wow_enable(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_wow_enable(struct net_device *prNetDev,
 				      char *pcCommand, int i4TotalLen)
 {
@@ -13074,6 +13097,7 @@ int priv_driver_set_wow_enable(struct net_device *prNetDev,
 		return -1;
 }
 
+int priv_driver_set_wow_par(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_wow_par(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -13149,6 +13173,7 @@ int priv_driver_set_wow_par(struct net_device *prNetDev,
 
 }
 
+int priv_driver_set_wow_udpport(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_wow_udpport(struct net_device *prNetDev,
 				       char *pcCommand, int i4TotalLen)
 {
@@ -13239,6 +13264,7 @@ int priv_driver_set_wow_udpport(struct net_device *prNetDev,
 
 }
 
+int priv_driver_set_wow_tcpport(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_wow_tcpport(struct net_device *prNetDev,
 				       char *pcCommand, int i4TotalLen)
 {
@@ -13331,6 +13357,7 @@ int priv_driver_set_wow_tcpport(struct net_device *prNetDev,
 
 }
 
+int priv_driver_get_wow_port(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_wow_port(struct net_device *prNetDev,
 				    char *pcCommand, int i4TotalLen)
 {
@@ -13417,6 +13444,7 @@ int priv_driver_get_wow_port(struct net_device *prNetDev,
 
 }
 
+int priv_driver_get_wow_reason(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_wow_reason(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -13445,6 +13473,7 @@ int priv_driver_get_wow_reason(struct net_device *prNetDev,
 
 
 #if (CFG_SUPPORT_MDNS_OFFLOAD && CFG_SUPPORT_MDNS_OFFLOAD_TV)
+int priv_support_mdns_offload(struct net_device *prNetDev, struct ifreq *prReq, int i4Cmd);
 int priv_support_mdns_offload(struct net_device *prNetDev,
 		 struct ifreq *prReq,  int i4Cmd)
 {
@@ -13604,6 +13633,7 @@ uint8_t test_passthrough[5][100] = {
 		"_googlezone._tcp.local 5"
 		};
 
+int priv_driver_test_add_mdns_record(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_test_add_mdns_record(struct net_device *prNetDev,
 		 char *pcCommand,  int i4TotalLen)
 {
@@ -13654,6 +13684,7 @@ int priv_driver_test_add_mdns_record(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_add_mdns_record(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_add_mdns_record(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -13885,6 +13916,7 @@ static int priv_driver_del_passthtough(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_get_hitcounter(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_hitcounter(struct net_device *prNetDev,
 		 char *pcCommand,  int i4TotalLen)
 {
@@ -13916,6 +13948,7 @@ int priv_driver_get_hitcounter(struct net_device *prNetDev,
 	return hit;
 }
 
+int priv_driver_get_misscounter(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_misscounter(struct net_device *prNetDev,
 		 char *pcCommand,  int i4TotalLen)
 {
@@ -13985,6 +14018,7 @@ static int priv_driver_show_mdns_passthrough(struct net_device *prNetDev,
 }
 #endif
 
+int priv_driver_show_mdns_record(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_show_mdns_record(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -13997,6 +14031,7 @@ int priv_driver_show_mdns_record(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_enable_mdns_offload(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_enable_mdns_offload(struct net_device *prNetDev,
 			char *pcCommand, int i4TotalLen)
 {
@@ -14024,6 +14059,7 @@ int priv_driver_enable_mdns_offload(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_disable_mdns_offload(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_disable_mdns_offload(struct net_device *prNetDev,
 			char *pcCommand, int i4TotalLen)
 {
@@ -14052,6 +14088,7 @@ int priv_driver_disable_mdns_offload(struct net_device *prNetDev,
 
 }
 
+int priv_driver_set_mdns_wake_flag(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_mdns_wake_flag(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -14124,6 +14161,7 @@ static int priv_driver_enable_mdns_ipv6_wakeup(struct net_device *prNetDev,
 #endif /* #if CFG_SUPPORT_MDNS_OFFLOAD */
 #endif /* #if CFG_WOW_SUPPORT */
 
+int priv_driver_set_adv_pws(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_adv_pws(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -14157,6 +14195,7 @@ int priv_driver_set_adv_pws(struct net_device *prNetDev,
 		return -1;
 }
 
+int priv_driver_set_mdtim(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_mdtim(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -14206,6 +14245,7 @@ int priv_driver_set_mdtim(struct net_device *prNetDev,
 
 }
 
+int priv_driver_set_disablepartial(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_disablepartial(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -14252,6 +14292,7 @@ int priv_driver_set_disablepartial(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_set_suspend_mode(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_suspend_mode(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -14305,6 +14346,7 @@ int priv_driver_set_suspend_mode(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_set_bf(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_bf(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14348,6 +14390,7 @@ int priv_driver_set_bf(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_nss(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_nss(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14385,6 +14428,7 @@ int priv_driver_set_nss(struct net_device *prNetDev, char *pcCommand,
 }
 
 
+int priv_driver_set_amsdu_tx(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_amsdu_tx(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14430,6 +14474,7 @@ int priv_driver_set_amsdu_tx(struct net_device *prNetDev, char *pcCommand,
 }
 
 
+int priv_driver_set_amsdu_rx(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_amsdu_rx(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14474,6 +14519,7 @@ int priv_driver_set_amsdu_rx(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_ampdu_tx(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ampdu_tx(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14517,6 +14563,7 @@ int priv_driver_set_ampdu_tx(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_ampdu_rx(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ampdu_rx(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14558,6 +14605,7 @@ int priv_driver_set_ampdu_rx(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_tx_ampdu_num(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_tx_ampdu_num(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14627,6 +14675,7 @@ int priv_driver_set_tx_ampdu_num(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_tx_amsdu_num(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_tx_amsdu_num(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14684,6 +14733,7 @@ int priv_driver_set_tx_amsdu_num(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_qos(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_qos(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14723,6 +14773,7 @@ int priv_driver_set_qos(struct net_device *prNetDev, char *pcCommand,
 }
 
 #if (CFG_SUPPORT_802_11AX == 1)
+int priv_driver_muedca_override( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_muedca_override(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -14764,6 +14815,7 @@ int priv_driver_muedca_override(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_ehtmcsmap(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ehtmcsmap(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -14826,6 +14878,7 @@ int priv_driver_set_ehtmcsmap(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_mcsmap(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_mcsmap(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14877,6 +14930,7 @@ int priv_driver_set_mcsmap(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_ba_size(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ba_size(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -14939,6 +14993,7 @@ int priv_driver_set_ba_size(struct net_device *prNetDev, char *pcCommand,
  * \retval WLAN_STATUS_SUCCESS
  */
 /*----------------------------------------------------------------------------*/
+int priv_driver_set_trx_ba_size(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_trx_ba_size(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -15016,6 +15071,7 @@ int priv_driver_set_trx_ba_size(struct net_device *prNetDev,
 }
 
 /* This command is for sigma to disable TpTestMode. */
+int priv_driver_set_tp_test_mode(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_tp_test_mode(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -15054,6 +15110,7 @@ int priv_driver_set_tp_test_mode(struct net_device *prNetDev,
 }
 
 /* This command is for sigma to disable TxPPDU. */
+int priv_driver_set_tx_ppdu(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_tx_ppdu(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -15120,6 +15177,7 @@ int priv_driver_set_tx_ppdu(struct net_device *prNetDev, char *pcCommand,
 }
 
 /* This command is for sigma to disable LDPC capability. */
+int priv_driver_set_ldpc(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ldpc(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -15169,6 +15227,7 @@ int priv_driver_set_ldpc(struct net_device *prNetDev, char *pcCommand,
 }
 
 /* This command is for sigma to force tx amsdu. */
+int priv_driver_set_tx_force_amsdu(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_tx_force_amsdu(struct net_device *prNetDev,
 	char *pcCommand,
 	int i4TotalLen)
@@ -15217,6 +15276,7 @@ int priv_driver_set_tx_force_amsdu(struct net_device *prNetDev,
 }
 
 /* This command is for sigma to change OM CH BW. */
+int priv_driver_set_om_ch_bw(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_om_ch_bw(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -15266,6 +15326,7 @@ int priv_driver_set_om_ch_bw(struct net_device *prNetDev, char *pcCommand,
 }
 
 /* This command is for sigma to change OM RX NSS. */
+int priv_driver_set_om_rx_nss( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_om_rx_nss(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15313,6 +15374,7 @@ int priv_driver_set_om_rx_nss(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_om_tx_nss( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_om_tx_nss(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15361,6 +15423,7 @@ int priv_driver_set_om_tx_nss(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_om_mu_dis( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_om_mu_dis(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15409,6 +15472,7 @@ int priv_driver_set_om_mu_dis(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_om_mu_data_dis( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_om_mu_data_dis(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15454,6 +15518,7 @@ int priv_driver_set_om_mu_data_dis(
 }
 
 #if (CFG_SUPPORT_802_11BE == 1)
+int priv_driver_set_eht_om( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_eht_om(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15488,6 +15553,7 @@ int priv_driver_set_eht_om(
 }
 
 
+int priv_driver_set_eht_om_rx_nss_ext( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_eht_om_rx_nss_ext(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15527,6 +15593,7 @@ int priv_driver_set_eht_om_rx_nss_ext(
 
 	return i4BytesWritten;
 }
+int priv_driver_set_eht_om_ch_bw_ext( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_eht_om_ch_bw_ext(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15567,6 +15634,7 @@ int priv_driver_set_eht_om_ch_bw_ext(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_eht_om_tx_nsts_ext( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_eht_om_tx_nsts_ext(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15609,6 +15677,7 @@ int priv_driver_set_eht_om_tx_nsts_ext(
 
 #endif
 
+int priv_driver_set_tx_om_packet( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_tx_om_packet(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15675,6 +15744,7 @@ int priv_driver_set_tx_om_packet(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_tx_cck_1m_pwr( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_tx_cck_1m_pwr(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15732,6 +15802,7 @@ int priv_driver_set_tx_cck_1m_pwr(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_sr_enable( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_sr_enable(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15800,6 +15871,7 @@ int priv_driver_set_sr_enable(
 	return i4BytesWritten;
 }
 
+int priv_driver_get_sr_cap( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_sr_cap(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15883,6 +15955,7 @@ int priv_driver_get_sr_cap(
 	return i4BytesWritten;
 }
 
+int priv_driver_get_sr_ind( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_sr_ind(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -15963,6 +16036,7 @@ int priv_driver_get_sr_ind(
 	return i4BytesWritten;
 }
 
+int priv_driver_set_pp_rx(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_pp_rx(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -16008,6 +16082,7 @@ int priv_driver_set_pp_rx(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_rx_ctrl_to_muti_bss(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_rx_ctrl_to_muti_bss(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -16057,6 +16132,7 @@ int priv_driver_set_rx_ctrl_to_muti_bss(struct net_device *prNetDev,
 #endif /* CFG_SUPPORT_802_11AX == 1 */
 
 
+int priv_driver_get_sta_index(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_sta_index(struct net_device *prNetDev,
 				     char *pcCommand, int i4TotalLen)
 {
@@ -16098,6 +16174,7 @@ int priv_driver_get_sta_index(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_get_version(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_version(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -16125,6 +16202,7 @@ int priv_driver_get_version(struct net_device *prNetDev,
 }
 
 #if CFG_CHIP_RESET_HANG
+int priv_driver_set_rst_hang(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_rst_hang(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -16181,6 +16259,7 @@ int priv_driver_set_rst_hang(struct net_device *prNetDev,
 #endif
 
 #if CFG_SUPPORT_DBDC
+int priv_driver_set_dbdc(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_dbdc(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -16228,6 +16307,7 @@ int priv_driver_set_dbdc(struct net_device *prNetDev, char *pcCommand,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_sta1ss(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_sta1ss(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -16259,6 +16339,7 @@ int priv_driver_set_sta1ss(struct net_device *prNetDev, char *pcCommand,
 
 #endif /*CFG_SUPPORT_DBDC*/
 
+int priv_driver_get_mcu_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_mcu_info(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -16287,6 +16368,7 @@ int priv_driver_get_mcu_info(struct net_device *prNetDev,
 }
 
 #if (CFG_SUPPORT_DEBUG_SOP == 1)
+int priv_driver_get_sleep_dbg_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_sleep_dbg_info(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -16331,6 +16413,7 @@ int priv_driver_get_sleep_dbg_info(struct net_device *prNetDev,
 * \return the actual length of command result
 */
 /*----------------------------------------------------------------------------*/
+int priv_driver_get_ser_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_ser_info(struct net_device *prNetDev,
 				    char *pcCommand, int i4TotalLen)
 {
@@ -16551,6 +16634,7 @@ end:
 
 } /* priv_driver_get_ser_info */
 
+int priv_driver_get_emi_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_emi_info(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -16637,6 +16721,7 @@ exit:
 	return i4BytesWritten;
 }
 
+int priv_driver_query_thermal_temp(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_query_thermal_temp(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -16694,6 +16779,7 @@ exit:
 	return written;
 }
 
+int priv_driver_get_que_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_que_info(struct net_device *prNetDev,
 				    char *pcCommand, int i4TotalLen)
 {
@@ -16705,6 +16791,7 @@ int priv_driver_get_que_info(struct net_device *prNetDev,
 	return qmDumpQueueStatus(prGlueInfo->prAdapter, pcCommand, i4TotalLen);
 }
 
+int priv_driver_get_mem_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_mem_info(struct net_device *prNetDev,
 				    char *pcCommand, int i4TotalLen)
 {
@@ -16717,6 +16804,7 @@ int priv_driver_get_mem_info(struct net_device *prNetDev,
 				   i4TotalLen);
 }
 
+int priv_driver_get_hif_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_hif_info(struct net_device *prNetDev,
 				    char *pcCommand, int i4TotalLen)
 {
@@ -16728,6 +16816,7 @@ int priv_driver_get_hif_info(struct net_device *prNetDev,
 	return halDumpHifStatus(prGlueInfo->prAdapter, pcCommand, i4TotalLen);
 }
 
+int priv_driver_get_capab_rsdb(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_capab_rsdb(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -16765,6 +16854,7 @@ int priv_driver_get_capab_rsdb(struct net_device *prNetDev,
 
 }
 
+int priv_driver_get_cnm(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_cnm(struct net_device *prNetDev,
 			       char *pcCommand, int i4TotalLen)
 {
@@ -16993,6 +17083,7 @@ int priv_driver_get_cnm(struct net_device *prNetDev,
 	return i4BytesWritten;
 }				/* priv_driver_get_sw_ctrl */
 
+int priv_driver_get_ch_rank_list(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_ch_rank_list(struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
 {
@@ -17032,6 +17123,7 @@ int priv_driver_get_ch_rank_list(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_get_ch_dirtiness(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_ch_dirtiness(struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
 {
@@ -17073,6 +17165,7 @@ int priv_driver_get_ch_dirtiness(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_efuse_ops(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_efuse_ops(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -17250,6 +17343,7 @@ efuse_op_invalid:
 }
 
 #if defined(_HIF_SDIO) && (MTK_WCN_HIF_SDIO == 0)
+int priv_driver_cccr_ops(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_cccr_ops(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -17371,6 +17465,7 @@ cccr_op_invalid:
 #endif /* _HIF_SDIO && (MTK_WCN_HIF_SDIO == 0) */
 
 #if CFG_SUPPORT_ADVANCE_CONTROL
+int priv_driver_get_noise(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_noise(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -17416,6 +17511,7 @@ int priv_driver_get_noise(struct net_device *prNetDev,
 
 }				/* priv_driver_get_sw_ctrl */
 
+int priv_driver_set_pop(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_pop(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -17474,6 +17570,7 @@ int priv_driver_set_pop(struct net_device *prNetDev,
 }
 
 #if (CFG_SUPPORT_DYNAMIC_EDCCA == 1)
+int priv_driver_set_ed(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_ed(struct net_device *prNetDev,
 			      char *pcCommand, int i4TotalLen)
 {
@@ -17542,6 +17639,7 @@ int priv_driver_set_ed(struct net_device *prNetDev,
 
 }
 
+int priv_driver_get_ed(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_ed(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -17591,6 +17689,7 @@ int priv_driver_get_ed(struct net_device *prNetDev,
 }
 #endif /* CFG_SUPPORT_DYNAMIC_EDCCA */
 
+int priv_driver_set_pd(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_pd(struct net_device *prNetDev,
 			      char *pcCommand, int i4TotalLen)
 {
@@ -17661,6 +17760,7 @@ int priv_driver_set_pd(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_maxrfgain(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_maxrfgain(struct net_device *prNetDev,
 				     char *pcCommand, int i4TotalLen)
 {
@@ -17734,6 +17834,7 @@ int priv_driver_set_maxrfgain(struct net_device *prNetDev,
 #endif
 
 #if (CFG_SURVEY_DUMP_FULL_CHANNEL == 1)
+int priv_driver_get_survey_dump(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_survey_dump(struct net_device *prNetDev,
 				    char *pcCommand, int i4TotalLen)
 {
@@ -17811,6 +17912,7 @@ int priv_driver_get_survey_dump(struct net_device *prNetDev,
 }
 #endif
 
+int priv_driver_get_tp_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_tp_info(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -17824,6 +17926,7 @@ int priv_driver_get_tp_info(struct net_device *prNetDev,
 
 
 #if (CFG_SUPPORT_TWT == 1)
+int priv_driver_set_twtparams( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_twtparams(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -18607,6 +18710,7 @@ int priv_driver_set_twtparams(
 #endif
 
 #if (CFG_SUPPORT_802_11AX == 1)
+int priv_driver_set_smpsparams( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_smpsparams(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -18714,6 +18818,7 @@ int priv_driver_set_smpsparams(
 #endif
 
 #if (CFG_SUPPORT_802_11AX == 1)
+int priv_driver_set_pad_dur(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_pad_dur(struct net_device *prNetDev, char *pcCommand,
 			 int i4TotalLen)
 {
@@ -18760,6 +18865,7 @@ int priv_driver_set_pad_dur(struct net_device *prNetDev, char *pcCommand,
 #endif
 
 
+int priv_driver_get_wifi_type(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_wifi_type(struct net_device *prNetDev,
 				     char *pcCommand, int i4TotalLen)
 {
@@ -19273,6 +19379,7 @@ GET_MCS_INFO_OUTPUT_RX:
 	return i4BytesWritten;
 }
 
+int32_t priv_driver_get_mcs_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_get_mcs_info(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -19368,6 +19475,7 @@ out:
 #endif /* CFG_WIFI_GET_MCS_INFO */
 
 #if CFG_ENABLE_WIFI_DIRECT
+int priv_driver_set_p2p_ps(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_p2p_ps(struct net_device *prNetDev,
 				  char *pcCommand, int i4TotalLen)
 {
@@ -19441,6 +19549,7 @@ int priv_driver_set_p2p_ps(struct net_device *prNetDev,
 	return !(rStatus == WLAN_STATUS_SUCCESS);
 }
 
+int priv_driver_set_p2p_noa(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_p2p_noa(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -19528,6 +19637,7 @@ int priv_driver_set_p2p_noa(struct net_device *prNetDev,
 }
 #endif /* CFG_ENABLE_WIFI_DIRECT */
 
+int priv_driver_set_drv_ser(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_drv_ser(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -19567,6 +19677,7 @@ int priv_driver_set_drv_ser(struct net_device *prNetDev,
 }
 
 #ifdef UT_TEST_MODE
+int priv_driver_run_ut(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_run_ut(struct net_device *prNetDev,
 		       char *pcCommand, int i4TotalLen)
 {
@@ -19638,6 +19749,7 @@ int priv_driver_run_ut(struct net_device *prNetDev,
 }
 #endif /* UT_TEST_MODE */
 
+int priv_driver_set_amsdu_num(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_amsdu_num(struct net_device *prNetDev,
 				     char *pcCommand, int i4TotalLen)
 {
@@ -19683,6 +19795,7 @@ int priv_driver_set_amsdu_num(struct net_device *prNetDev,
 
 }
 
+int priv_driver_set_amsdu_size(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_amsdu_size(struct net_device *prNetDev,
 				      char *pcCommand, int i4TotalLen)
 {
@@ -19729,6 +19842,7 @@ int priv_driver_set_amsdu_size(struct net_device *prNetDev,
 }
 
 #if CFG_WMT_RESET_API_SUPPORT
+int priv_driver_trigger_whole_chip_reset( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_trigger_whole_chip_reset(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -19769,6 +19883,7 @@ int priv_driver_trigger_whole_chip_reset(
 	return i4BytesWritten;
 }
 
+int priv_driver_trigger_wfsys_reset( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_trigger_wfsys_reset(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -19809,6 +19924,7 @@ int priv_driver_trigger_wfsys_reset(
 #endif
 
 #if (CFG_SUPPORT_CONNAC2X == 1 || CFG_SUPPORT_CONNAC3X == 1)
+int priv_driver_get_uwtbl( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_uwtbl(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -19845,6 +19961,7 @@ int priv_driver_get_uwtbl(
 }
 #endif /* CFG_SUPPORT_CONNAC2X == 1 */
 
+int priv_driver_show_txd_info( struct net_device *prNetDev, char *pcCommand, int i4TotalLen );
 int priv_driver_show_txd_info(
 		struct net_device *prNetDev,
 		char *pcCommand,
@@ -19938,6 +20055,7 @@ int8_t *RxStatPerBand[] = {
 #endif
 };
 
+int32_t priv_driver_rx_stat_parser( uint8_t *dataptr, int i4TotalLen, char *pcCommand );
 int32_t priv_driver_rx_stat_parser(
 	uint8_t *dataptr,
 	int i4TotalLen,
@@ -20072,6 +20190,7 @@ int32_t priv_driver_rx_stat_parser(
 }
 #endif
 
+int priv_driver_run_hqa( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_run_hqa(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -20203,6 +20322,7 @@ int priv_driver_run_hqa(
 }
 
 #if (CFG_WLAN_ASSISTANT_NVRAM == 1)
+int priv_driver_get_nvram(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_nvram(struct net_device *prNetDev,
 			       char *pcCommand, int i4TotalLen)
 {
@@ -20285,6 +20405,7 @@ int priv_driver_get_nvram(struct net_device *prNetDev,
 
 }				/* priv_driver_get_nvram */
 
+int priv_driver_set_nvram(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_nvram(struct net_device *prNetDev, char *pcCommand,
 			int i4TotalLen)
 {
@@ -20344,6 +20465,7 @@ int priv_driver_set_nvram(struct net_device *prNetDev, char *pcCommand,
 }
 #endif
 
+int priv_driver_support_nvram( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_support_nvram(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -20390,6 +20512,7 @@ int priv_driver_support_nvram(
 	return (int32_t)u4Offset;
 }
 
+int priv_driver_thermal_protect_enable(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_thermal_protect_enable(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -20443,6 +20566,7 @@ int priv_driver_thermal_protect_enable(struct net_device *prNetDev,
 	return 1;
 }
 
+int priv_driver_thermal_protect_disable(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_thermal_protect_disable(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -20487,6 +20611,7 @@ int priv_driver_thermal_protect_disable(struct net_device *prNetDev,
 	return 1;
 }
 
+int priv_driver_thermal_protect_duty_cfg(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_thermal_protect_duty_cfg(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -20532,6 +20657,7 @@ int priv_driver_thermal_protect_duty_cfg(struct net_device *prNetDev,
 	return 1;
 }
 
+int priv_driver_thermal_protect_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_thermal_protect_info(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -20573,6 +20699,7 @@ int priv_driver_thermal_protect_info(struct net_device *prNetDev,
 	return 1;
 }
 
+int priv_driver_thermal_protect_duty_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_thermal_protect_duty_info(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -20615,6 +20742,7 @@ int priv_driver_thermal_protect_duty_info(struct net_device *prNetDev,
 	return 1;
 }
 
+int priv_driver_thermal_protect_state_act(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_thermal_protect_state_act(struct net_device *prNetDev,
 		char *pcCommand, int i4TotalLen)
 {
@@ -20663,6 +20791,7 @@ int priv_driver_thermal_protect_state_act(struct net_device *prNetDev,
 	return 1;
 }
 
+int priv_driver_get_hapd_channel( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_hapd_channel(
 	struct net_device *prNetDev,
 	char *pcCommand,
@@ -20708,6 +20837,7 @@ error:
 }
 
 #if (CFG_SUPPORT_802_11BE_EPCS == 1)
+int priv_driver_epcs_send(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_epcs_send(struct net_device *prNetDev, char *pcCommand,
 		int i4TotalLen)
 {
@@ -20754,6 +20884,7 @@ int priv_driver_epcs_send(struct net_device *prNetDev, char *pcCommand,
 #endif /* CFG_SUPPORT_802_11BE_EPCS */
 
 #if CFG_AP_80211KVR_INTERFACE
+int32_t MulAPAgentMontorSendMsg(uint16_t msgtype, void *pvmsgbuf, int32_t i4TotalLen);
 int32_t MulAPAgentMontorSendMsg(uint16_t msgtype,
 	void *pvmsgbuf, int32_t i4TotalLen)
 {
@@ -20793,6 +20924,7 @@ int32_t MulAPAgentMontorSendMsg(uint16_t msgtype,
 	return u4Ret;
 }
 
+int32_t priv_driver_MulAPAgent_bss_status_report( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_bss_status_report(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -20851,6 +20983,7 @@ error:
 	return -1;
 }
 
+int32_t priv_driver_MulAPAgent_bss_report_info( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_bss_report_info(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -20958,6 +21091,7 @@ error:
 	return -1;
 }
 
+int32_t priv_driver_MulAPAgent_sta_report_info( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_sta_report_info(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -21256,6 +21390,7 @@ exit:
 	return i4BytesWritten;
 }
 
+int32_t priv_driver_MulAPAgent_sta_measurement_control( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_sta_measurement_control(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -21371,6 +21506,7 @@ error:
 	return -1;
 }
 
+int32_t priv_driver_MulAPAgent_sta_measurement_info( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_sta_measurement_info(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -21470,6 +21606,7 @@ exit:
 	return i4BytesWritten;
 }
 
+int32_t priv_driver_MulAPAgent_set_allow_sta( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_set_allow_sta(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -21524,6 +21661,7 @@ exit:
 	return i4Ret;
 }
 
+int32_t priv_driver_MulAPAgent_set_block_sta( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_set_block_sta(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -21579,6 +21717,7 @@ exit:
 #endif /* CFG_AP_80211KVR_INTERFACE */
 
 #if CFG_AP_80211K_SUPPORT
+int32_t priv_driver_MulAPAgent_beacon_report_request( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_beacon_report_request(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -21775,6 +21914,7 @@ exit:
 }
 #endif /* CFG_AP_80211K_SUPPORT */
 #if CFG_AP_80211V_SUPPORT
+int32_t priv_driver_MulAPAgent_BTM_request( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int32_t priv_driver_MulAPAgent_BTM_request(
 					struct net_device *prNetDev,
 					char *pcCommand, int i4TotalLen)
@@ -21928,6 +22068,7 @@ exit:
 }
 #endif /* CFG_AP_80211V_SUPPORT */
 
+int priv_driver_get_sleep_cnt_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_sleep_cnt_info(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -21996,6 +22137,7 @@ end:
 	return i4BytesWritten;
 }
 
+int priv_driver_set_lp_keep_pwr_ctrl(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_lp_keep_pwr_ctrl(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -22170,6 +22312,7 @@ int32_t priv_driver_cmds(struct net_device *prNetDev, int8_t *pcCommand,
 } /* priv_driver_cmds */
 
 #ifdef CFG_ANDROID_AOSP_PRIV_CMD
+int android_private_support_driver_cmd(struct net_device *prNetDev, struct ifreq *prReq, int i4Cmd);
 int android_private_support_driver_cmd(struct net_device *prNetDev,
 	struct ifreq *prReq, int i4Cmd)
 {
@@ -22229,6 +22372,7 @@ FREE:
 }
 #endif /* CFG_ANDROID_AOSP_PRIV_CMD */
 
+int priv_support_driver_cmd(struct net_device *prNetDev, struct ifreq *prReq, int i4Cmd);
 int priv_support_driver_cmd(struct net_device *prNetDev,
 			    struct ifreq *prReq, int i4Cmd)
 {
@@ -22325,6 +22469,7 @@ exit:
 
 #if CFG_SUPPORT_DYNAMIC_PWR_LIMIT
 /* dynamic tx power control */
+int priv_driver_set_power_control(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_power_control(struct net_device *prNetDev,
 				  char *pcCommand, int i4TotalLen)
 {
@@ -22386,6 +22531,7 @@ int priv_driver_set_power_control(struct net_device *prNetDev,
 #endif
 
 #if CFG_MTK_WIFI_SW_WFDMA
+int priv_driver_set_sw_wfdma( struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_sw_wfdma(
 	struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
@@ -22443,6 +22589,7 @@ int priv_driver_set_sw_wfdma(
 #endif
 
 #if CFG_SUPPORT_CSI
+int priv_driver_set_csi(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_csi(struct net_device *prNetDev,
 			char *pcCommand, int i4TotalLen)
 {
@@ -22666,6 +22813,7 @@ out:
 #endif
 
 #if CFG_SUPPORT_RTT
+int priv_driver_set_rtt(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_rtt(struct net_device *prNetDev,
 			char *pcCommand, int i4TotalLen)
 {
@@ -22762,6 +22910,7 @@ out:
 
 
 #if (CFG_SUPPORT_POWER_THROTTLING == 1)
+int priv_driver_set_pwr_level(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_pwr_level(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -22796,6 +22945,7 @@ int priv_driver_set_pwr_level(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_set_pwr_temp(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_pwr_temp(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -22901,6 +23051,7 @@ static int priv_driver_iso_detect(struct GLUE_INFO *prGlueInfo,
 #endif
 
 /* Private Command for Coex Ctrl */
+int priv_driver_coex_ctrl(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_coex_ctrl(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -22994,6 +23145,7 @@ int priv_driver_coex_ctrl(struct net_device *prNetDev,
 }
 
 #if (CFG_WIFI_GET_DPD_CACHE == 1)
+int priv_driver_get_dpd_cache(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_dpd_cache(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -23053,6 +23205,7 @@ out:
 #endif /* CFG_WIFI_GET_DPD_CACHE */
 
 #if CFG_SUPPORT_PCIE_GEN_SWITCH
+int priv_driver_set_pcie_speed(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_pcie_speed(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -23103,6 +23256,7 @@ int priv_driver_set_pcie_speed(struct net_device *prNetDev,
 }
 #endif
 #if (CFG_SUPPORT_WIFI_6G_PWR_MODE == 1)
+int priv_driver_set_6g_pwr_mode(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_6g_pwr_mode(struct net_device *prNetDev, char *pcCommand,
 			int i4TotalLen)
 {
@@ -23148,6 +23302,7 @@ int priv_driver_set_6g_pwr_mode(struct net_device *prNetDev, char *pcCommand,
 #endif
 
 #if CFG_SUPPORT_WED_PROXY
+int priv_driver_set_wed_enable(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_wed_enable(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -23188,6 +23343,7 @@ int priv_driver_set_wed_enable(struct net_device *prNetDev,
 	return 0;
 }
 
+int priv_driver_get_drv_mcr_directly(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_drv_mcr_directly(struct net_device *prNetDev,
 				   char *pcCommand, int i4TotalLen)
 {
@@ -23246,6 +23402,7 @@ int priv_driver_get_drv_mcr_directly(struct net_device *prNetDev,
 
 }				/* priv_driver_get_drv_mcr */
 
+int priv_driver_set_drv_mcr_directly(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_drv_mcr_directly(struct net_device *prNetDev,
 				char *pcCommand,
 				int i4TotalLen)
@@ -23302,6 +23459,7 @@ int priv_driver_set_drv_mcr_directly(struct net_device *prNetDev,
 #endif /* CFG_SUPPORT_WED_PROXY */
 
 #if (CFG_SUPPORT_PWR_LMT_EMI == 1)
+int priv_driver_get_power_limit_emi_data(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_get_power_limit_emi_data(struct net_device *prNetDev,
 	char *pcCommand, int i4TotalLen)
 {
@@ -23348,6 +23506,7 @@ int priv_driver_get_power_limit_emi_data(struct net_device *prNetDev,
 }
 #endif /* CFG_SUPPORT_PWR_LMT_EMI == 1 */
 
+int priv_driver_show_tr_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_show_tr_info(struct net_device *prNetDev,
 			     char *pcCommand, int i4TotalLen)
 {
@@ -23365,6 +23524,7 @@ int priv_driver_show_tr_info(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_show_ple_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_show_ple_info(struct net_device *prNetDev,
 			      char *pcCommand, int i4TotalLen)
 {
@@ -23382,6 +23542,7 @@ int priv_driver_show_ple_info(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_show_pse_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_show_pse_info(struct net_device *prNetDev,
 			      char *pcCommand, int i4TotalLen)
 {
@@ -23399,6 +23560,7 @@ int priv_driver_show_pse_info(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_show_csr_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_show_csr_info(struct net_device *prNetDev,
 			      char *pcCommand, int i4TotalLen)
 {
@@ -23416,6 +23578,7 @@ int priv_driver_show_csr_info(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_show_dmasch_info(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_show_dmasch_info(struct net_device *prNetDev,
 				 char *pcCommand, int i4TotalLen)
 {
@@ -23434,6 +23597,7 @@ int priv_driver_show_dmasch_info(struct net_device *prNetDev,
 }
 
 #if CFG_SUPPORT_EASY_DEBUG
+int priv_driver_fw_param(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_fw_param(struct net_device *prNetDev,
 			 char *pcCommand, int i4TotalLen)
 {
@@ -23453,6 +23617,7 @@ int priv_driver_fw_param(struct net_device *prNetDev,
 #endif /* CFG_SUPPORT_EASY_DEBUG */
 
 #if (CFG_PCIE_GEN_SWITCH == 1)
+int priv_driver_set_genswitch(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_genswitch(struct net_device *prNetDev,
 			 char *pcCommand, int i4TotalLen)
 {
@@ -23474,6 +23639,7 @@ int priv_driver_set_genswitch(struct net_device *prNetDev,
 }
 #endif /* CFG_PCIE_GEN_SWITCH */
 
+int priv_driver_tspec_operation(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_tspec_operation(struct net_device *prNetDev,
 				char *pcCommand, int i4TotalLen)
 {
@@ -23491,6 +23657,7 @@ int priv_driver_tspec_operation(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_it_operation(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_it_operation(struct net_device *prNetDev,
 			     char *pcCommand, int i4TotalLen)
 {
@@ -23508,6 +23675,7 @@ int priv_driver_it_operation(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_fw_event(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_fw_event(struct net_device *prNetDev,
 			 char *pcCommand, int i4TotalLen)
 {
@@ -23525,6 +23693,7 @@ int priv_driver_fw_event(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_uapsd(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_uapsd(struct net_device *prNetDev,
 		      char *pcCommand, int i4TotalLen)
 {
@@ -23542,6 +23711,7 @@ int priv_driver_uapsd(struct net_device *prNetDev,
 	return i4BytesWritten;
 }
 
+int priv_driver_show_ahdbg(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_show_ahdbg(struct net_device *prNetDev,
 			   char *pcCommand, int i4TotalLen)
 {
@@ -23560,6 +23730,7 @@ int priv_driver_show_ahdbg(struct net_device *prNetDev,
 }
 
 #if (CFG_MTK_SUPPORT_LIGHT_MDDP == 1)
+void mddp_test_ch_switch_event(struct ADAPTER *prAd, char *pcCmd, int tLen, int32_t argc, int8_t *argv[]);
 void mddp_test_ch_switch_event(struct ADAPTER *prAd, char *pcCmd, int tLen,
 						  int32_t argc, int8_t *argv[])
 {
@@ -23623,6 +23794,7 @@ void mddp_test_ch_switch_event(struct ADAPTER *prAd, char *pcCmd, int tLen,
 		sizeof(struct EVENT_LTE_SAFE_CHN));
 }
 
+void mddp_test_get_acs_best_ch(struct ADAPTER *prAd, char *pcCmd, int tLen);
 void mddp_test_get_acs_best_ch(struct ADAPTER *prAd, char *pcCmd, int tLen)
 {
 	uint8_t ucRet = 0;
@@ -23637,6 +23809,7 @@ void mddp_test_get_acs_best_ch(struct ADAPTER *prAd, char *pcCmd, int tLen)
 		ucRet == 1 ? "PASS" : "FAILED", ucRet);
 }
 
+int priv_driver_set_mddp_test(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_set_mddp_test(struct net_device *prNetDev,
 			char *pcCommand, int i4TotalLen)
 {
@@ -23705,6 +23878,7 @@ int priv_driver_set_mddp_test(struct net_device *prNetDev,
 }
 #endif /* CFG_MTK_SUPPORT_LIGHT_MDDP */
 
+int priv_driver_dump_wfsys_cpupcr(struct net_device *prNetDev, char *pcCommand, int i4TotalLen);
 int priv_driver_dump_wfsys_cpupcr(struct net_device *prNetDev,
 				  char *pcCommand, int i4TotalLen)
 {

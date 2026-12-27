@@ -430,6 +430,7 @@ void ccci_hif_md_exception(unsigned int hif_flag, unsigned char stage)
 
 }
 
+void ccmni_md_state_notify(unsigned int state);
 void ccmni_md_state_notify(unsigned int state)
 {
 	unsigned int ccmni_idx = 0;

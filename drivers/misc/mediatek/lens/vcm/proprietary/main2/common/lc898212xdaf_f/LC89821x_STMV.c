@@ -196,6 +196,7 @@ static void ServoOn(void)
 	RegWriteA(0x87, 0x85);	/* Servo ON */
 }
 
+void LC898212XDAF_F_MONO_init(unsigned char Hall_Off, unsigned char Hall_Bias);
 void LC898212XDAF_F_MONO_init(unsigned char Hall_Off, unsigned char Hall_Bias)
 {
 	struct stSmvPar StSmvPar;
@@ -210,6 +211,7 @@ void LC898212XDAF_F_MONO_init(unsigned char Hall_Off, unsigned char Hall_Bias)
 	ServoOn();		/* Close loop ON */
 }
 
+unsigned char LC898212XDAF_F_MONO_moveAF(short SsSmvEnd);
 unsigned char LC898212XDAF_F_MONO_moveAF(short SsSmvEnd)
 {
 	return StmvTo(SsSmvEnd);

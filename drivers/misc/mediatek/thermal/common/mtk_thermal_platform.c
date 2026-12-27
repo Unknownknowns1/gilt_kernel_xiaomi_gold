@@ -396,6 +396,7 @@ static const struct proc_ops mtk_thermal_validation_fops = {
 
 
 /* Init */
+int mtk_thermal_platform_init(void);
 int  mtk_thermal_platform_init(void)
 {
 	int err = 0;
@@ -413,6 +414,7 @@ int  mtk_thermal_platform_init(void)
 }
 
 /* Exit */
+void mtk_thermal_platform_exit(void);
 void  mtk_thermal_platform_exit(void)
 {
 
@@ -508,6 +510,7 @@ EXPORT_SYMBOL(mtk_thermal_force_get_batt_temp);
 
 static unsigned int _thermal_scen;
 
+unsigned int mtk_thermal_set_user_scenarios(unsigned int mask);
 unsigned int mtk_thermal_set_user_scenarios(unsigned int mask)
 {
 	/* only one scen is handled now... */
@@ -520,6 +523,7 @@ unsigned int mtk_thermal_set_user_scenarios(unsigned int mask)
 }
 EXPORT_SYMBOL(mtk_thermal_set_user_scenarios);
 
+unsigned int mtk_thermal_clear_user_scenarios(unsigned int mask);
 unsigned int mtk_thermal_clear_user_scenarios(unsigned int mask)
 {
 	/* only one scen is handled now... */

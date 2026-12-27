@@ -214,6 +214,7 @@ void authAddIEChallengeText(struct ADAPTER *prAdapter,
 
 }				/* end of authAddIEChallengeText() */
 
+struct MSDU_INFO *authComposeAuthFrame(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, uint8_t ucBssIndex, struct SW_RFB *prFalseAuthSwRfb, uint16_t u2TransactionSeqNum, uint16_t u2StatusCode);
 struct MSDU_INFO *authComposeAuthFrame(struct ADAPTER *prAdapter,
 		  struct STA_RECORD *prStaRec,
 		  uint8_t ucBssIndex,

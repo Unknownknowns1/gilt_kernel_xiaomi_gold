@@ -131,6 +131,7 @@ static int flag_need_update;
  * @return: return 0 if success, otherwise return a negative number
  *          which contains the error code.
  */
+s32 gt1x_check_fs_mounted(char *path_name);
 s32 gt1x_check_fs_mounted(char *path_name)
 {
 	struct path root_path;
@@ -160,6 +161,7 @@ s32 gt1x_check_fs_mounted(char *path_name)
 
 MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");
 
+int gt1x_i2c_write_with_readback(u16 addr, u8 *buffer, int length);
 int gt1x_i2c_write_with_readback(u16 addr, u8 *buffer, int length)
 {
 	u8 buf[100] = {0};
@@ -177,6 +179,7 @@ int gt1x_i2c_write_with_readback(u16 addr, u8 *buffer, int length)
 
 #define getU32(a) ((u32)getUint((u8 *)(a), 4))
 #define getU16(a) ((u16)getUint((u8 *)(a), 2))
+u32 getUint(u8 *buffer, int len);
 u32 getUint(u8 *buffer, int len)
 {
 	u32 num = 0;
@@ -211,6 +214,7 @@ void gt1x_enter_update_mode(void)
 	gt1x_irq_disable();
 }
 
+int gt1x_update_prepare(char *filename);
 int gt1x_update_prepare(char *filename)
 {
 	int ret = 0;
@@ -301,11 +305,13 @@ int gt1x_update_prepare(char *filename)
  * @return: return a pointer pointed at the content of firmware
  *          if success, otherwise return NULL.
  */
+u8 *gt1x_get_fw_data(u32 offset, int length);
 u8 *gt1x_get_fw_data(u32 offset, int length)
 {
 	return &update_info.fw_data[offset];
 }
 
+int gt1x_check_firmware(void);
 int gt1x_check_firmware(void)
 {
 	u16 checksum;
@@ -398,6 +404,7 @@ int gt1x_check_firmware(void)
 }
 
 
+int gt1x_update_judge(void);
 int gt1x_update_judge(void)
 {
 	int ret;
@@ -456,6 +463,7 @@ int gt1x_update_judge(void)
 	return 0;
 }
 
+u16 gt1x_calc_checksum(u8 *fw, u32 length);
 u16 gt1x_calc_checksum(u8 *fw, u32 length)
 {
 	u32 i = 0;
@@ -469,6 +477,7 @@ u16 gt1x_calc_checksum(u8 *fw, u32 length)
 	return checksum;
 }
 
+int gt1x_recall_check(u8 *chk_src, u16 start_addr, u16 chk_length);
 int gt1x_recall_check(u8 *chk_src, u16 start_addr, u16 chk_length)
 {
 	u8 rd_buf[PACK_SIZE] = {0};
@@ -504,6 +513,7 @@ int gt1x_recall_check(u8 *chk_src, u16 start_addr, u16 chk_length)
 	return 0;
 }
 
+int gt1x_run_ss51_isp(u8 *ss51_isp, int length);
 int gt1x_run_ss51_isp(u8 *ss51_isp, int length)
 {
 	int ret;
@@ -587,6 +597,7 @@ int gt1x_run_ss51_isp(u8 *ss51_isp, int length)
 	return 0;
 }
 
+int gt1x_burn_subsystem(struct fw_subsystem_info *subsystem);
 int gt1x_burn_subsystem(struct fw_subsystem_info *subsystem)
 {
 	int block_len;
@@ -704,6 +715,7 @@ int gt1x_burn_subsystem(struct fw_subsystem_info *subsystem)
 }
 
 
+int gt1x_read_flash(u32 addr, int length);
 int gt1x_read_flash(u32 addr, int length)
 {
 	int wait_time;
@@ -750,6 +762,7 @@ int gt1x_read_flash(u32 addr, int length)
 	return 0;
 }
 
+int gt1x_check_subsystem_in_flash(struct fw_subsystem_info *subsystem);
 int gt1x_check_subsystem_in_flash(struct fw_subsystem_info *subsystem)
 {
 	int block_len;
@@ -794,6 +807,7 @@ int gt1x_check_subsystem_in_flash(struct fw_subsystem_info *subsystem)
 	return check_state;
 }
 
+void gt1x_update_cleanup(void);
 void gt1x_update_cleanup(void)
 {
 	if (update_info.buffer != NULL) {
@@ -926,6 +940,7 @@ int gt1x_update_firmware(char *filename)
 	return ret;
 }
 
+int __gt1x_hold_ss51_dsp_20(void);
 int __gt1x_hold_ss51_dsp_20(void)
 {
 	int ret = -1;
@@ -1032,6 +1047,7 @@ void gt1x_leave_update_mode(void)
 	gt1x_irq_enable();
 }
 
+void read_reg(u16 addr, int len);
 void read_reg(u16 addr, int len)
 {
 	int i;

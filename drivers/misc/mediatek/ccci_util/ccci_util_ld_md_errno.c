@@ -122,6 +122,7 @@ static const char * const errno_str[] = {
 	"LD_ERR_PLAT_MD1_NOT_RDY"
 };
 
+const char *ld_md_errno_to_str(int errno);
 const char *ld_md_errno_to_str(int errno)
 {
 	int tmp_idx;

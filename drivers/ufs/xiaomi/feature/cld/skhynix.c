@@ -3,6 +3,7 @@
 #define QUERY_ATTR_IDN_CLD_ENABLE 0x12
 #define QUERY_ATTR_IDN_CLD_LEVEL 0x13
 
+int sk_get_frag_level(struct ufscld_dev *cld, int *frag_level);
 int sk_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -25,6 +26,7 @@ int sk_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 	return 0;
 }
 
+int sk_cld_set_trigger(struct ufscld_dev *cld, u32 trigger);
 int sk_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -32,6 +34,7 @@ int sk_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 	return ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_WRITE_ATTR, (enum attr_idn)QUERY_ATTR_IDN_CLD_ENABLE, 0, 0, &trigger);
 }
 
+int sk_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger);
 int sk_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -39,6 +42,7 @@ int sk_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger)
 	return ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR, (enum attr_idn)QUERY_ATTR_IDN_CLD_ENABLE, 0, 0, trigger);
 }
 
+int sk_cld_operation_status(struct ufscld_dev *cld, int *op_status);
 int sk_cld_operation_status(struct ufscld_dev *cld, int *op_status)
 {
 	enum CLD_LEVEL frag_level;

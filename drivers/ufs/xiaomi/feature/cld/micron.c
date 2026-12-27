@@ -18,6 +18,7 @@ enum MICRON_DEFRAG {
 	DEFRAG_OPERATION_COMPLETED = 0x03,
 };
 
+int micron_get_frag_level(struct ufscld_dev *cld, int *frag_level);
 int micron_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -37,6 +38,7 @@ int micron_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 	return 0;
 }
 
+int micron_cld_set_trigger(struct ufscld_dev *cld, u32 trigger);
 int micron_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -46,6 +48,7 @@ int micron_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 		return ufshcd_query_flag_retry(hba, UPIU_QUERY_OPCODE_CLEAR_FLAG, (enum flag_idn)QUERY_FLAG_IDN_CLD_ENABLE, 0, NULL);
 }
 
+int micron_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger);
 int micron_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -60,6 +63,7 @@ static int micron_cld_get_defragprogress(struct ufscld_dev *cld, int *defragprog
 	return 0;
 }
 
+int micron_cld_operation_status(struct ufscld_dev *cld, int *op_status);
 int micron_cld_operation_status(struct ufscld_dev *cld, int *op_status)
 {
 	int ret = 0;

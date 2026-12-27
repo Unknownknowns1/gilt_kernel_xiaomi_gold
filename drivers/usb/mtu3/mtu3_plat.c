@@ -657,6 +657,7 @@ static int ssusb_offload_get_mode(struct ssusb_offload *offload)
 		return SSUSB_OFFLOAD_MODE_NONE;
 }
 
+int ssusb_offload_register(struct ssusb_offload *offload);
 int ssusb_offload_register(struct ssusb_offload *offload)
 {
 	struct device_node *node;
@@ -701,6 +702,7 @@ err:
 }
 EXPORT_SYMBOL_GPL(ssusb_offload_register);
 
+int ssusb_offload_unregister(struct ssusb_offload *offload);
 int ssusb_offload_unregister(struct ssusb_offload *offload)
 {
 	struct ssusb_mtk *ssusb = offload->ssusb;

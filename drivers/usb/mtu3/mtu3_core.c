@@ -1047,7 +1047,7 @@ static irqreturn_t mtu3_irq(int irq, void *data)
 		tmp = mtu3_readl(mtu->mac_base, U3D_COMMON_USB_INTR);
 		tmp &= mtu3_readl(mtu->mac_base, U3D_COMMON_USB_INTR_ENABLE);
 		mtu3_writel(mtu->mac_base, U3D_COMMON_USB_INTR, tmp);
-		spin_unlock_irqrestore(&mtu->lock, flags);
+		spin_unlock_bh(&mtu->lock);
 		return IRQ_HANDLED;
 	}
 
@@ -1056,7 +1056,7 @@ static irqreturn_t mtu3_irq(int irq, void *data)
 		tmp = mtu3_readl(mtu->mac_base, U3D_EPISR);
 		tmp &= mtu3_readl(mtu->mac_base, U3D_EPIER);
 		mtu3_writel(mtu->mac_base, U3D_EPISR, tmp);
-		spin_unlock_irqrestore(&mtu->lock, flags);
+		spin_unlock_bh(&mtu->lock);
 		return IRQ_HANDLED;
 	}
 
@@ -1065,7 +1065,7 @@ static irqreturn_t mtu3_irq(int irq, void *data)
 		tmp = mtu3_readl(mtu->mac_base, U3D_QISAR0);
 		tmp &= mtu3_readl(mtu->mac_base, U3D_QIER0);
 		mtu3_writel(mtu->mac_base, U3D_QISAR0, tmp);
-		spin_unlock_irqrestore(&mtu->lock, flags);
+		spin_unlock_bh(&mtu->lock);
 		return IRQ_HANDLED;
 	}
 
@@ -1074,7 +1074,7 @@ static irqreturn_t mtu3_irq(int irq, void *data)
 		tmp = mtu3_readl(mtu->mac_base, U3D_LTSSM_INTR);
 		tmp &= mtu3_readl(mtu->mac_base, U3D_LTSSM_INTR_ENABLE);
 		mtu3_writel(mtu->mac_base, U3D_LTSSM_INTR, tmp);
-		spin_unlock_irqrestore(&mtu->lock, flags);
+		spin_unlock_bh(&mtu->lock);
 		return IRQ_HANDLED;
 	}
 

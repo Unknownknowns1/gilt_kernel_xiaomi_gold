@@ -396,6 +396,7 @@ unsigned short docrc16(unsigned short data)
 ///
 /// @endinternal
 ///
+int standard_cmd_flow(unsigned char *write_buf, int write_len, int delay_ms, int expect_read_len, unsigned char *read_buf, int *read_len);
 int standard_cmd_flow(unsigned char *write_buf, int write_len,
 		      int delay_ms, int expect_read_len,
 		      unsigned char *read_buf, int *read_len)
@@ -560,6 +561,7 @@ static void ConfigureDS28E30Parameters(void)
 ///  DS_TRUE - certificate valid @n
 ///  DS_FALSE - certificate not valid
 ///
+int verifyECDSACertificateOfDevice(unsigned char *sig_r, unsigned char *sig_s, unsigned char *pub_key_x, unsigned char *pub_key_y, unsigned char *SLAVE_ROMID, unsigned char *SLAVE_MANID, unsigned char *system_level_pub_key_x, unsigned char *system_level_pub_key_y);
 int verifyECDSACertificateOfDevice(unsigned char *sig_r,
 				   unsigned char *sig_s,
 				   unsigned char *pub_key_x,

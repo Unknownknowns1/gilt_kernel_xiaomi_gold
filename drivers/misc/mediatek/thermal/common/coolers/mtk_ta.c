@@ -55,6 +55,7 @@ static int mtkts_ta_debug_log;
 /* ************************************ */
 /* Weak functions */
 /* ************************************ */
+int get_image_sensor_state(void);
 int __attribute__ ((weak))
 get_image_sensor_state(void)
 {
@@ -520,6 +521,7 @@ static void tsta_create_fs(void)
 	}
 }
 
+int ta_init(void);
 int ta_init(void)
 {
 	/*add by willcai for the userspace  to kernelspace*/

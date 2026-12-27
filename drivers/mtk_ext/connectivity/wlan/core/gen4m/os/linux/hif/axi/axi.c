@@ -172,6 +172,7 @@ out:
 	return ret;
 }
 
+int hifAxiRemove(void);
 int hifAxiRemove(void)
 {
 	struct mt66xx_hif_driver_data *prDriverData;
@@ -472,6 +473,7 @@ static int mtk_axi_suspend(struct platform_device *pdev,
 	return 0;
 }
 
+int mtk_axi_resume(struct platform_device *pdev);
 int mtk_axi_resume(struct platform_device *pdev)
 {
 	return 0;
@@ -780,6 +782,7 @@ void glBusFreeIrq(void *pvData, void *pvCookie)
 #endif
 }
 
+u_int8_t glIsReadClearReg(uint32_t u4Address);
 u_int8_t glIsReadClearReg(uint32_t u4Address)
 {
 	return TRUE;

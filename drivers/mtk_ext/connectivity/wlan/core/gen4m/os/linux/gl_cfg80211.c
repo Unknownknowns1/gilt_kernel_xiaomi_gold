@@ -1393,6 +1393,7 @@ void mtk_cfg80211_abort_scan(struct wiphy *wiphy,
 		DBGLOG(REQ, ERROR, "wlanoidAbortScan fail 0x%x\n", rStatus);
 }
 
+int wlanParseAkmSuites(uint32_t *au4AkmSuites, uint32_t u4AkmSuitesCount, uint32_t u4WpaVersion, enum ENUM_PARAM_AUTH_MODE *prAuthMode, uint32_t *pu4AkmSuite, struct IEEE_802_11_MIB *prMib);
 int wlanParseAkmSuites(uint32_t *au4AkmSuites, uint32_t u4AkmSuitesCount,
 	uint32_t u4WpaVersion, enum ENUM_PARAM_AUTH_MODE *prAuthMode,
 	uint32_t *pu4AkmSuite, struct IEEE_802_11_MIB *prMib)
@@ -2420,6 +2421,7 @@ int mtk_cfg80211_set_power_mgmt(struct wiphy *wiphy,
 	return 0;
 }
 
+void wlanParsePmksa(struct cfg80211_pmksa *pmksa, struct PARAM_PMKID *param, uint8_t ucBssIndex);
 void wlanParsePmksa(struct cfg80211_pmksa *pmksa,
 	struct PARAM_PMKID *param, uint8_t ucBssIndex)
 {
@@ -2970,6 +2972,7 @@ int _mtk_cfg80211_mgmt_tx_via_data_path(
 	return i4Rslt;
 }
 #endif
+int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev, struct ieee80211_channel *chan, bool offchan, unsigned int wait, const u8 *buf, size_t len, bool no_cck, bool dont_wait_for_ack, u64 *cookie);
 int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
 		struct wireless_dev *wdev, struct ieee80211_channel *chan,
 		bool offchan, unsigned int wait, const u8 *buf, size_t len,
@@ -3707,6 +3710,7 @@ nla_put_failure:
 	return -EFAULT;
 }
 
+int mtk_cfg80211_testmode_get_link_detection(struct wiphy *wiphy, struct wireless_dev *wdev, void *data, int len, struct GLUE_INFO *prGlueInfo);
 int
 mtk_cfg80211_testmode_get_link_detection(struct wiphy
 		*wiphy,
@@ -5950,6 +5954,7 @@ int testmode_force_mrc(struct wiphy *wiphy,
 }
 
 #if CFG_SUPPORT_LLW_SCAN
+uint32_t wlanoidSetScanParam(struct ADAPTER *prAdapter, void *pvSetBuffer, uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen);
 uint32_t wlanoidSetScanParam(struct ADAPTER *prAdapter,
 			    void *pvSetBuffer,
 			    uint32_t u4SetBufferLen,
@@ -6016,6 +6021,7 @@ uint32_t wlanoidSetScanParam(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint32_t wlanoidSetLatencyCrtData(struct ADAPTER *prAdapter, void *pvSetBuffer, uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen);
 uint32_t wlanoidSetLatencyCrtData(struct ADAPTER *prAdapter,
 			    void *pvSetBuffer,
 			    uint32_t u4SetBufferLen,
@@ -6395,6 +6401,7 @@ int mtk_IsP2PNetDevice(struct GLUE_INFO *prGlueInfo,
 }
 
 #if CFG_ENABLE_WIFI_DIRECT && CFG_ENABLE_WIFI_DIRECT_CFG_80211
+int mtk_IsP2PGoNetDevice( struct GLUE_INFO *prGlueInfo, struct net_device *dev);
 int mtk_IsP2PGoNetDevice(
 	struct GLUE_INFO *prGlueInfo,
 	struct net_device *dev)
@@ -6445,6 +6452,7 @@ int mtk_IsP2PGoNetDevice(
  *
  */
 /*----------------------------------------------------------------------------*/
+int mtk_init_sta_role(struct ADAPTER *prAdapter, struct net_device *ndev);
 int mtk_init_sta_role(struct ADAPTER *prAdapter,
 		      struct net_device *ndev)
 {
@@ -6482,6 +6490,7 @@ int mtk_init_sta_role(struct ADAPTER *prAdapter,
  *
  */
 /*----------------------------------------------------------------------------*/
+int mtk_uninit_sta_role(struct ADAPTER *prAdapter, struct net_device *ndev);
 int mtk_uninit_sta_role(struct ADAPTER *prAdapter,
 			struct net_device *ndev)
 {
@@ -6583,6 +6592,7 @@ void mtk_uninit_monitor_role(struct wiphy *wiphy,
  *
  */
 /*----------------------------------------------------------------------------*/
+int mtk_init_ap_role(struct GLUE_INFO *prGlueInfo, struct net_device *ndev);
 int mtk_init_ap_role(struct GLUE_INFO *prGlueInfo,
 		     struct net_device *ndev)
 {
@@ -6648,6 +6658,7 @@ int mtk_init_ap_role(struct GLUE_INFO *prGlueInfo,
  *
  */
 /*----------------------------------------------------------------------------*/
+uint32_t mtk_oid_uninit_ap_role(struct ADAPTER *prAdapter, void *pvSetBuffer, uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen);
 uint32_t
 mtk_oid_uninit_ap_role(struct ADAPTER *prAdapter, void *pvSetBuffer,
 	uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen)
@@ -6694,6 +6705,7 @@ mtk_oid_uninit_ap_role(struct ADAPTER *prAdapter, void *pvSetBuffer,
 
 }
 
+int mtk_uninit_ap_role(struct GLUE_INFO *prGlueInfo, struct net_device *ndev);
 int mtk_uninit_ap_role(struct GLUE_INFO *prGlueInfo,
 		       struct net_device *ndev)
 {
@@ -6824,8 +6836,14 @@ static void mtk_vif_destructor(struct net_device *dev)
 #if KERNEL_VERSION(4, 1, 0) <= CFG80211_VERSION_CODE
 struct wireless_dev *mtk_cfg80211_add_iface(struct wiphy *wiphy,
 		const char *name, unsigned char name_assign_type,
+		enum nl80211_iftype type, u32 *flags, struct vif_params *params);
+struct wireless_dev *mtk_cfg80211_add_iface(struct wiphy *wiphy,
+		const char *name, unsigned char name_assign_type,
 		enum nl80211_iftype type, u32 *flags, struct vif_params *params)
 #else
+struct wireless_dev *mtk_cfg80211_add_iface(struct wiphy *wiphy,
+		const char *name,
+		enum nl80211_iftype type, u32 *flags, struct vif_params *params);
 struct wireless_dev *mtk_cfg80211_add_iface(struct wiphy *wiphy,
 		const char *name,
 		enum nl80211_iftype type, u32 *flags, struct vif_params *params)

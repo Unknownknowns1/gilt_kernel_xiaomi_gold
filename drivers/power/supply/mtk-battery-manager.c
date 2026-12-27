@@ -44,6 +44,7 @@ struct tag_bootmode {
 	u32 boottype;
 };
 
+struct mtk_battery_manager *get_mtk_battery_manager(void);
 struct mtk_battery_manager *get_mtk_battery_manager(void)
 {
 	static struct mtk_battery_manager *bm;
@@ -69,6 +70,7 @@ struct mtk_battery_manager *get_mtk_battery_manager(void)
 /* ============================================================ */
 /* power supply: battery */
 /* ============================================================ */
+int check_cap_level(int uisoc);
 int check_cap_level(int uisoc)
 {
 	if (uisoc >= 100)
@@ -85,6 +87,7 @@ int check_cap_level(int uisoc)
 		return POWER_SUPPLY_CAPACITY_LEVEL_UNKNOWN;
 }
 
+int next_waketime(int polling);
 int next_waketime(int polling)
 {
 	if (polling <= 0)
@@ -519,7 +522,7 @@ static int bm_shutdown_event_handler(struct mtk_battery_manager *bm)
 
 }
 
-static enum alarmtimer_restart power_misc_kthread_bm_timer_func(
+static void power_misc_kthread_bm_timer_func(
 	struct alarm *alarm, ktime_t now)
 {
 	struct shutdown_controller *info =
@@ -531,10 +534,9 @@ static enum alarmtimer_restart power_misc_kthread_bm_timer_func(
 	info->timeout |= 0x1 << BATTERY_MANAGER;
 	spin_unlock_irqrestore(&info->slock, flags);
 	wake_up_power_misc(info);
-	return ALARMTIMER_NORESTART;
 }
 
-static enum alarmtimer_restart power_misc_kthread_gm2_timer_func(
+static void power_misc_kthread_gm2_timer_func(
 	struct alarm *alarm, ktime_t now)
 {
 	struct shutdown_controller *info =
@@ -546,10 +548,9 @@ static enum alarmtimer_restart power_misc_kthread_gm2_timer_func(
 	info->timeout |= 0x1 << BATTERY_SLAVE;
 	spin_unlock_irqrestore(&info->slock, flags);
 	wake_up_power_misc(info);
-	return ALARMTIMER_NORESTART;
 }
 
-static enum alarmtimer_restart power_misc_kthread_gm1_timer_func(
+static void power_misc_kthread_gm1_timer_func(
 	struct alarm *alarm, ktime_t now)
 {
 	struct shutdown_controller *info =
@@ -561,7 +562,6 @@ static enum alarmtimer_restart power_misc_kthread_gm1_timer_func(
 	info->timeout |= 0x1 << BATTERY_MAIN;
 	spin_unlock_irqrestore(&info->slock, flags);
 	wake_up_power_misc(info);
-	return ALARMTIMER_NORESTART;
 }
 
 
@@ -666,6 +666,7 @@ static int power_misc_routine_thread(void *arg)
 	return 0;
 }
 
+void mtk_power_misc_init(struct mtk_battery_manager *bm, struct shutdown_controller *sdc);
 void mtk_power_misc_init(struct mtk_battery_manager *bm, struct shutdown_controller *sdc)
 {
 	mutex_init(&sdc->lock);
@@ -698,6 +699,7 @@ void mtk_power_misc_init(struct mtk_battery_manager *bm, struct shutdown_control
 }
 
 
+void bm_check_bootmode(struct device *dev, struct mtk_battery_manager *bm);
 void bm_check_bootmode(struct device *dev,
 	struct mtk_battery_manager *bm)
 {
@@ -842,6 +844,7 @@ static int battery_manager_routine_thread(void *arg)
 	return 0;
 }
 
+void battery_manager_routine_wakeup(struct mtk_battery_manager *bm);
 void battery_manager_routine_wakeup(struct mtk_battery_manager *bm)
 {
 	unsigned long flags;
@@ -855,6 +858,7 @@ void battery_manager_routine_wakeup(struct mtk_battery_manager *bm)
 }
 
 #ifdef BM_USE_HRTIMER
+enum hrtimer_restart battery_manager_thread_hrtimer_func(struct hrtimer *timer);
 enum hrtimer_restart battery_manager_thread_hrtimer_func(struct hrtimer *timer)
 {
 	struct mtk_battery_manager *bm;
@@ -865,6 +869,7 @@ enum hrtimer_restart battery_manager_thread_hrtimer_func(struct hrtimer *timer)
 	return HRTIMER_NORESTART;
 }
 
+void battery_manager_thread_hrtimer_init(struct mtk_battery_manager *bm);
 void battery_manager_thread_hrtimer_init(struct mtk_battery_manager *bm)
 {
 	ktime_t ktime;
@@ -1318,7 +1323,7 @@ static int bs_psy_get_property(struct power_supply *psy,
 		break;
 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
 		if (IS_ERR_OR_NULL(bs_data->chg_psy)) {
-			bs_data->chg_psy = devm_power_supply_get_by_phandle(
+			bs_data->chg_psy = devm_power_supply_get_by_reference(
 				bm->dev, "charger");
 			pr_err("%s retry to get chg_psy\n", __func__);
 		}
@@ -1973,7 +1978,7 @@ static int mtk_bm_probe(struct platform_device *pdev)
 	bm_custom_init_from_header(bm);
 	bm_custom_init_from_dts(pdev, bm);
 
-	psy = devm_power_supply_get_by_phandle(&pdev->dev,
+	psy = devm_power_supply_get_by_reference(&pdev->dev,
 								 "gauge1");
 
 	if (psy == NULL || IS_ERR(psy)) {
@@ -1988,7 +1993,7 @@ static int mtk_bm_probe(struct platform_device *pdev)
 		} else
 			pr_err("[%s]gauge1 is not rdy\n", __func__);
 	}
-	psy = devm_power_supply_get_by_phandle(&pdev->dev,
+	psy = devm_power_supply_get_by_reference(&pdev->dev,
 								 "gauge2");
 
 	if (psy == NULL || IS_ERR(psy)) {

@@ -169,6 +169,7 @@ put_back_event:
 	return ret;
 }
 
+int mi_disp_ioctl_get_version(struct disp_feature_client *client, void *data);
 int mi_disp_ioctl_get_version(struct disp_feature_client *client, void *data)
 {
 	struct disp_feature *df = client->df;

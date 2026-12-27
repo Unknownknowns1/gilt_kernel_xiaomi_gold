@@ -49,6 +49,7 @@ static int __init dbg_late_initcall(void)
 late_initcall_sync(dbg_late_initcall);
 #endif
 
+int dbg_init(void);
 int __init dbg_init(void)
 {
 	int ret = 0;
@@ -80,6 +81,7 @@ dbg_init_fail:
 	return -EAGAIN;
 }
 
+void dbg_exit(void);
 void __exit dbg_exit(void)
 {
 #if IS_ENABLED(CONFIG_MTK_LPM_GS_DUMP_SUPPORT)

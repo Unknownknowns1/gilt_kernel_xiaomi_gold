@@ -381,6 +381,7 @@ static const char *dhcp_msg(uint32_t u4DhcpTypeOpt)
 	return "";
 }
 
+void statsParseICMPInfo(void *pvPacket, uint8_t *pucIcmp, uint8_t eventType, uint16_t u2IpId, uint16_t u2SSN);
 void statsParseICMPInfo(void *pvPacket, uint8_t *pucIcmp, uint8_t eventType,
 			uint16_t u2IpId, uint16_t u2SSN)
 {
@@ -444,6 +445,7 @@ static void statsParseDNSInfo(void *pvPacket, struct UDP_HEADER *prUdp,
 	}
 }
 
+void statsParseUDPInfo(void *pvPacket, uint8_t *pucUdp, uint8_t eventType, uint16_t u2IpId, uint16_t u2SSN);
 void statsParseUDPInfo(void *pvPacket, uint8_t *pucUdp, uint8_t eventType,
 		       uint16_t u2IpId, uint16_t u2SSN)
 {
@@ -861,6 +863,7 @@ static void statsParseIPV6Info(void *pvPacket, uint8_t *pucIPv6,
 	}
 }
 
+void statsLogData(uint8_t eventType, enum WAKE_DATA_TYPE wakeType);
 void statsLogData(uint8_t eventType, enum WAKE_DATA_TYPE wakeType)
 {
 	if (eventType == EVENT_TX)
@@ -1154,6 +1157,7 @@ statsCgsGetAirLatLen(struct GLUE_INFO *prGlueInfo)
 	return sizeof(struct STATS_CGS_LAT_STAT_T);
 }
 
+uint32_t stateGetTlvTag(struct STATS_TLV_MAP_T *apfnTbl, uint32_t u4TargetTag, uint32_t u4MaxTagNum);
 uint32_t
 stateGetTlvTag(struct STATS_TLV_MAP_T *apfnTbl, uint32_t u4TargetTag,
 	uint32_t u4MaxTagNum)

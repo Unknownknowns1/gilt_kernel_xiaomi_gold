@@ -1993,7 +1993,7 @@ static const struct file_operations gf_fops = {
 
 /*-------------------------------------------------------------------------*/
 
-static int gf_spi_read_bytes(struct gf_device *gf_dev, u16 addr, u32 data_len,
+int gf_spi_read_bytes(struct gf_device *gf_dev, u16 addr, u32 data_len,
 		      u8 *rx_buf)
 {
 	struct spi_message msg;

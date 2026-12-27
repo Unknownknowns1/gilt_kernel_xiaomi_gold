@@ -295,6 +295,7 @@ static int lpm_topology_init(void)
 	return 0;
 }
 
+void lpm_cpuidle_state_init(void);
 void lpm_cpuidle_state_init(void)
 {
 	int ret = 0;

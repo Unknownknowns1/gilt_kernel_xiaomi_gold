@@ -38,6 +38,7 @@ struct misight_mievent *cdev_tevent_alloc(unsigned int eventid)
 }
 EXPORT_SYMBOL_GPL(cdev_tevent_alloc);
 
+int get_integer_size(long number);
 int get_integer_size(long number)
 {
 	int num_count = 0;

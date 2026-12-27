@@ -388,6 +388,7 @@ DBG_FOPS_RO(mnoc_int_sta_dump);
 
 struct dentry *mnoc_dbg_root;
 
+int create_debugfs(struct dentry *root);
 int create_debugfs(struct dentry *root)
 {
 	int ret = 0;
@@ -424,6 +425,7 @@ out:
 	return ret;
 }
 
+void remove_debugfs(void);
 void remove_debugfs(void)
 {
 	debugfs_remove_recursive(mnoc_dbg_root);

@@ -24,6 +24,7 @@
 
 static struct fm_file_read_data g_file_read_data;
 
+int file_read_thread(void *arg);
 int file_read_thread(void *arg)
 {
 	struct fm_file_read_data *data = (struct fm_file_read_data *)arg;

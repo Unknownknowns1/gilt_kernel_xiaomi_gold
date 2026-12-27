@@ -160,6 +160,7 @@ void fbt_set_global_sbe_dy_enhance(int cur_pid, int cur_dy_enhance)
 	global_sbe_dy_enhance_max_pid = cur_pid;
 }
 
+void fpsgo_set_affnity_on_rescue(int pid, int r_cpu_mask);
 void fpsgo_set_affnity_on_rescue(int pid, int r_cpu_mask)
 {
 	if (fbt_set_affinity(pid, r_cpu_mask))
@@ -1701,6 +1702,7 @@ void fbt_del_ux(struct render_info *info)
 }
 
 #if IS_ENABLED(CONFIG_ARM64)
+int updata_smart_launch_capacity_tb(void);
 int updata_smart_launch_capacity_tb(void)
 {
 #if IS_ENABLED(CONFIG_MTK_CPUFREQ_SUGOV_EXT)
@@ -1725,6 +1727,7 @@ static inline int abs_f(int value)
 	return value < 0 ? -value : value;
 }
 
+int findBestFitNumTabIdx(int *numbers, int size, int target);
 int findBestFitNumTabIdx(int *numbers, int size, int target)
 {
 	int idx = 0;
@@ -1749,6 +1752,7 @@ int findBestFitNumTabIdx(int *numbers, int size, int target)
 	return idx;
 }
 
+int fpsgo_notify_smart_launch_algorithm(int feedback_time, int target_time, int pre_opp, int ration);
 int fpsgo_notify_smart_launch_algorithm(int feedback_time, int target_time,
 			int pre_opp, int ration)
 {
@@ -1802,6 +1806,7 @@ int fpsgo_notify_smart_launch_algorithm(int feedback_time, int target_time,
 	return next_opp;
 }
 
+int init_smart_launch_capacity_tb(int cluster_num);
 int init_smart_launch_capacity_tb(int cluster_num)
 {
 	struct cpufreq_policy *policy;
@@ -1829,6 +1834,7 @@ int init_smart_launch_capacity_tb(int cluster_num)
 }
 #endif
 
+void init_smart_launch_engine(void);
 void init_smart_launch_engine(void)
 {
 #if IS_ENABLED(CONFIG_ARM64)
@@ -1848,6 +1854,7 @@ void init_smart_launch_engine(void)
 #endif
 }
 
+void destroy_smart_launch_capinfo(void);
 void destroy_smart_launch_capinfo(void)
 {
 #if IS_ENABLED(CONFIG_ARM64)

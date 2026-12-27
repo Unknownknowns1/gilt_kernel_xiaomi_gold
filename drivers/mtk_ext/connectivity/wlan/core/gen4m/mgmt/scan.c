@@ -299,6 +299,7 @@ struct BSS_DESC *scanSearchBssDescByBssid(struct ADAPTER *prAdapter,
  * @return   TRUE if the bit of the given bitmap is set, FALSE otherwise
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t scanIsBitSet(uint32_t bit, uint32_t bitMap[], uint32_t bitMapSize);
 u_int8_t scanIsBitSet(uint32_t bit, uint32_t bitMap[],
 		uint32_t bitMapSize)
 {
@@ -355,6 +356,7 @@ u_int8_t scan6gPscIsBitSet(uint32_t bit, uint32_t bitMap[],
  * @return   void
  */
 /*----------------------------------------------------------------------------*/
+void scanSetBit(uint32_t bit, uint32_t bitMap[], uint32_t bitMapSize);
 void scanSetBit(uint32_t bit, uint32_t bitMap[], uint32_t bitMapSize)
 {
 	if (bit >= bitMapSize * BITS_OF_BYTE) {
@@ -1469,6 +1471,7 @@ void scanRemoveConnFlagOfBssDescByBssid(struct ADAPTER *prAdapter,
 	}
 }	/* end of scanRemoveConnectionFlagOfBssDescByBssid() */
 
+uint8_t scanCopySSID(uint8_t *pucIE, struct PARAM_SSID *prSsid);
 uint8_t scanCopySSID(uint8_t *pucIE, struct PARAM_SSID *prSsid)
 {
 	uint8_t ucSSIDChar = '\0';
@@ -1664,6 +1667,7 @@ void scanParseMldIE(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc,
 #endif /* CFG_SUPPORT_802_11BE_MLO */
 
 #if (CFG_SUPPORT_WIFI_RNR == 1)
+void scanHandleRnrSsid(struct NEIGHBOR_AP_PARAM *prScanParam, struct SCAN_PARAM *prAdapterScanParam, struct BSS_DESC *prBssDesc, uint8_t ucBssidNum);
 void scanHandleRnrSsid(struct NEIGHBOR_AP_PARAM *prScanParam,
 	struct SCAN_PARAM *prAdapterScanParam,
 	struct BSS_DESC *prBssDesc, uint8_t ucBssidNum)
@@ -1715,6 +1719,7 @@ void scanHandleRnrSsid(struct NEIGHBOR_AP_PARAM *prScanParam,
 	}
 }
 
+void scanHandleRnrShortSsid( struct NEIGHBOR_AP_PARAM *prScanParam, struct NEIGHBOR_AP_INFO_FIELD *prNeighborAPInfoField, uint8_t ucTbttInfoCnt, uint8_t ucShortSsidOffset, uint8_t ucBssidNum);
 void scanHandleRnrShortSsid(
 	struct NEIGHBOR_AP_PARAM *prScanParam,
 	struct NEIGHBOR_AP_INFO_FIELD *prNeighborAPInfoField,
@@ -1775,6 +1780,7 @@ void scanHandleRnrShortSsid(
 #endif
 }
 
+uint8_t scanGetRnrChannel( struct NEIGHBOR_AP_INFO_FIELD *prNeighborAPInfoField);
 uint8_t scanGetRnrChannel(
 	struct NEIGHBOR_AP_INFO_FIELD *prNeighborAPInfoField)
 {
@@ -1809,6 +1815,7 @@ uint8_t scanGetRnrChannel(
 	return ucRnrChNum;
 }
 
+uint8_t scanProcessRnrChannel(uint8_t ucRnrChNum, uint8_t ucOpClass, struct SCAN_INFO *prScanInfo, struct NEIGHBOR_AP_PARAM *prScanParam, struct SCAN_PARAM *prAdapterScanParam);
 uint8_t scanProcessRnrChannel(uint8_t ucRnrChNum,
 	uint8_t ucOpClass,
 	struct SCAN_INFO *prScanInfo,
@@ -1870,6 +1877,7 @@ uint8_t scanProcessRnrChannel(uint8_t ucRnrChNum,
 	return ucHasSameCh;
 }
 
+uint8_t scanValidRnrTbttInfo(uint16_t u2TbttInfoLength);
 uint8_t scanValidRnrTbttInfo(uint16_t u2TbttInfoLength)
 {
 	uint8_t ucValidInfo;
@@ -1893,6 +1901,7 @@ uint8_t scanValidRnrTbttInfo(uint16_t u2TbttInfoLength)
 	return ucValidInfo;
 }
 
+uint8_t scanSearchBssidInCurrentList( struct SCAN_INFO *prScanInfo, uint8_t aucBSSID[], struct NEIGHBOR_AP_PARAM *prCurScanParam, uint8_t ucNewLink);
 uint8_t scanSearchBssidInCurrentList(
 	struct SCAN_INFO *prScanInfo, uint8_t aucBSSID[],
 	struct NEIGHBOR_AP_PARAM *prCurScanParam, uint8_t ucNewLink)
@@ -1924,6 +1933,7 @@ uint8_t scanSearchBssidInCurrentList(
 	return FALSE;
 }
 
+uint8_t scanRnrChnlIsNeedScan(struct ADAPTER *prAdapter, uint8_t ucRnrChNum, uint8_t ucOpClass);
 uint8_t scanRnrChnlIsNeedScan(struct ADAPTER *prAdapter,
 	uint8_t ucRnrChNum, uint8_t ucOpClass)
 {
@@ -1982,6 +1992,7 @@ uint8_t scanRnrChnlIsNeedScan(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+uint8_t scanIsNeedRnrScan(struct ADAPTER *prAdapter, struct SCAN_INFO *prScanInfo);
 uint8_t scanIsNeedRnrScan(struct ADAPTER *prAdapter,
 	struct SCAN_INFO *prScanInfo)
 {
@@ -2009,6 +2020,7 @@ uint8_t scanIsNeedRnrScan(struct ADAPTER *prAdapter,
  * @return   NULL, if has no space.
  */
 /*----------------------------------------------------------------------------*/
+void scanParsingRnrElement(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc, uint8_t *pucIE);
 void scanParsingRnrElement(struct ADAPTER *prAdapter,
 	struct BSS_DESC *prBssDesc, uint8_t *pucIE)
 {
@@ -2522,6 +2534,7 @@ static void scanFreeBssDesc(struct ADAPTER *prAdapter,
 		FALSE);
 }
 
+void scanSetChannelAndRCPI(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb, enum ENUM_BAND eHwBand, uint8_t ucIeDsChannelNum, uint8_t ucIeHtChannelNum, struct BSS_DESC *prBssDesc);
 void scanSetChannelAndRCPI(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb,
 	enum ENUM_BAND eHwBand, uint8_t ucIeDsChannelNum,
 	uint8_t ucIeHtChannelNum, struct BSS_DESC *prBssDesc)
@@ -2615,6 +2628,7 @@ void scanSetChannelAndRCPI(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb,
 	}
 }
 
+void scanParseExtCapIE(uint8_t *pucIE, struct BSS_DESC *prBssDesc);
 void scanParseExtCapIE(uint8_t *pucIE, struct BSS_DESC *prBssDesc)
 {
 	struct IE_EXT_CAP *prExtCap = NULL;
@@ -4232,6 +4246,7 @@ uint32_t scanAddScanResult(struct ADAPTER *prAdapter,
 
 }	/* end of scanAddScanResult() */
 
+u_int8_t scanCheckBssIsLegal(struct ADAPTER *prAdapter, struct BSS_DESC *prBssDesc);
 u_int8_t scanCheckBssIsLegal(struct ADAPTER *prAdapter,
 			     struct BSS_DESC *prBssDesc)
 {

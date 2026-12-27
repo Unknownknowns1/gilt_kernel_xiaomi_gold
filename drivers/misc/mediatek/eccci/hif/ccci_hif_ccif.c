@@ -1102,6 +1102,7 @@ static int md_ccif_start_queue(unsigned char hif_id,
 #define PCCIF_ACK (0x14)
 #define PCCIF_CHDATA (0x100)
 #define PCCIF_SRAM_SIZE (512)
+void ccci_reset_ccif_hw(int ccif_id, void __iomem *baseA, void __iomem *baseB, struct md_ccif_ctrl *ccif_ctrl);
 void ccci_reset_ccif_hw(int ccif_id, void __iomem *baseA,
 	void __iomem *baseB, struct md_ccif_ctrl *ccif_ctrl)
 {
@@ -1794,6 +1795,7 @@ static int ccif_hif_hw_init(struct device *dev, struct md_ccif_ctrl *ccif_ctrl)
 
 }
 
+int ccci_ccif_hif_init(struct platform_device *pdev, unsigned char hif_id);
 int ccci_ccif_hif_init(struct platform_device *pdev, unsigned char hif_id)
 {
 	int i, ret;
@@ -1846,6 +1848,7 @@ int ccci_ccif_hif_init(struct platform_device *pdev, unsigned char hif_id)
 	return 0;
 }
 
+int ccci_hif_ccif_probe(struct platform_device *pdev);
 int ccci_hif_ccif_probe(struct platform_device *pdev)
 {
 	int ret;

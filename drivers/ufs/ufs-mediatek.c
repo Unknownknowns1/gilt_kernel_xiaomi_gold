@@ -75,8 +75,7 @@ static void _ufs_mtk_clk_scale(struct ufs_hba *hba, bool scale_up);
 static const struct ufs_dev_quirk ufs_mtk_dev_fixups[] = {
 	{ .wmanufacturerid = UFS_ANY_VENDOR,
 	  .model = UFS_ANY_MODEL,
-	  .quirk = UFS_DEVICE_QUIRK_DELAY_AFTER_LPM |
-		UFS_DEVICE_QUIRK_DELAY_BEFORE_LPM },
+	  .quirk = UFS_DEVICE_QUIRK_DELAY_BEFORE_LPM },
 	{ .wmanufacturerid = UFS_VENDOR_SKHYNIX,
 	  .model = "H9HQ21AFAMZDAR",
 	  .quirk = UFS_DEVICE_QUIRK_SUPPORT_EXTENDED_FEATURES },
@@ -990,6 +989,7 @@ static void ufs_mtk_trace_vh_compl_command(void *data, struct ufs_hba *hba, stru
 	ufs_mtk_btag_compl_command(hba, lrbp);
 }
 
+void ufs_mtk_trace_vh_check_int_errors(void *data, struct ufs_hba *hba, bool queue_eh_work);
 void ufs_mtk_trace_vh_check_int_errors(void *data, struct ufs_hba *hba, bool queue_eh_work)
 {
 	/* Disable UIC Error intr since eh work is scheduled */
@@ -1755,6 +1755,7 @@ static bool ufs_mtk_pmc_via_fastauto(struct ufs_hba *hba,
 	return true;
 }
 
+void ufs_mtk_adjust_sync_length(struct ufs_hba *hba);
 void ufs_mtk_adjust_sync_length(struct ufs_hba *hba)
 {
 	int i;
@@ -2045,15 +2046,17 @@ static int ufs_mtk_device_reset(struct ufs_hba *hba)
 	return 0;
 }
 
+static atomic_t ufs_mtk_scsi_block_reqs_cnt = ATOMIC_INIT(0);
+
 static void ufs_mtk_scsi_unblock_requests(struct ufs_hba *hba)
 {
-	if (atomic_dec_and_test(&hba->scsi_block_reqs_cnt))
+	if (atomic_dec_and_test(&ufs_mtk_scsi_block_reqs_cnt))
 		scsi_unblock_requests(hba->host);
 }
 
 static void ufs_mtk_scsi_block_requests(struct ufs_hba *hba)
 {
-	if (atomic_inc_return(&hba->scsi_block_reqs_cnt) == 1)
+	if (atomic_inc_return(&ufs_mtk_scsi_block_reqs_cnt) == 1)
 		scsi_block_requests(hba->host);
 }
 
@@ -2196,7 +2199,7 @@ rpm:
 	}
 
 	/* Start change power mode */
-	err = ufshcd_config_pwr_mode(hba, &pwr_info);
+	err = ufshcd_config_pwr_mode(hba, &pwr_info, UFSHCD_PMC_POLICY_DONT_FORCE);
 	if (err) {
 		dev_err(hba->dev, "%s: Failed setting power mode, err = %d\n",
 				__func__, err);
@@ -2697,14 +2700,13 @@ static void ufs_mtk_fixup_dev_quirks(struct ufs_hba *hba)
 		host->caps |= UFS_MTK_CAP_BROKEN_VCC | UFS_MTK_CAP_ALLOW_VCCQX_LPM;
 
 	if (ufs_mtk_is_broken_vcc(hba) && hba->vreg_info.vcc &&
-	    (hba->dev_quirks & UFS_DEVICE_QUIRK_DELAY_AFTER_LPM)) {
+	    (hba->dev_quirks & UFS_DEVICE_QUIRK_DELAY_BEFORE_LPM)) {
 		hba->vreg_info.vcc->always_on = true;
 		/*
 		 * VCC will be kept always-on thus we don't
 		 * need any delay during regulator operations
 		 */
-		hba->dev_quirks &= ~(UFS_DEVICE_QUIRK_DELAY_BEFORE_LPM |
-			UFS_DEVICE_QUIRK_DELAY_AFTER_LPM);
+		hba->dev_quirks &= ~UFS_DEVICE_QUIRK_DELAY_BEFORE_LPM;
 	}
 
 	ufs_mtk_vreg_fix_vcc(hba);

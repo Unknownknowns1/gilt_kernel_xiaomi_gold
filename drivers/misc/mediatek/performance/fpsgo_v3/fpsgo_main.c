@@ -861,6 +861,7 @@ static int fpsgo_wait_fstb_active(void)
 	return fpsgo_ctrl2fstb_wait_fstb_active();
 }
 
+bool get_cam_status_for_task_turbo(void);
 bool get_cam_status_for_task_turbo(void)
 {
 	return cam_status;

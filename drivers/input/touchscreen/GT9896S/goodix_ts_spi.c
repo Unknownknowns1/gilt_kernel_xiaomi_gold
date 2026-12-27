@@ -410,6 +410,7 @@ static int gt9896s_parse_dt(struct device_node *node,
  * @len: bytes to read
  * return: 0 - read ok, < 0 - spi transter error
  */
+int gt9896s_spi_read(struct gt9896s_ts_device *dev, unsigned int addr, unsigned char *data, unsigned int len);
 int gt9896s_spi_read(struct gt9896s_ts_device *dev, unsigned int addr,
 	unsigned char *data, unsigned int len)
 {
@@ -454,6 +455,7 @@ int gt9896s_spi_read(struct gt9896s_ts_device *dev, unsigned int addr,
  * @len: bytes to write
  * return: 0 - write ok; < 0 - spi transter error.
  */
+int gt9896s_spi_write(struct gt9896s_ts_device *dev, unsigned int addr, unsigned char *data, unsigned int len);
 int gt9896s_spi_write(struct gt9896s_ts_device *dev, unsigned int addr,
 		unsigned char *data, unsigned int len)
 {
@@ -490,6 +492,7 @@ int gt9896s_spi_write(struct gt9896s_ts_device *dev, unsigned int addr,
  * @ts_dev: pointer to device data
  * return: 0 - init ok, < 0 - init failed
  */
+int gt9896s_reset_ic_init(struct gt9896s_ts_device *ts_dev);
 int gt9896s_reset_ic_init(struct gt9896s_ts_device *ts_dev)
 {
 	u8 reg_val = 0;
@@ -613,6 +616,7 @@ static void gt9896s_cmd_init(struct gt9896s_ts_device *dev,
  * @cmd: pointer to command struct which cotain command data
  * Returns 0 - succeed,<0 - failed
  */
+int gt9896s_send_command(struct gt9896s_ts_device *dev, struct gt9896s_ts_cmd *cmd);
 int gt9896s_send_command(struct gt9896s_ts_device *dev, struct gt9896s_ts_cmd *cmd)
 {
 	int ret;
@@ -1050,6 +1054,7 @@ exit:
  * @dev: pointer to touch device
  * Returns 0 - succeed,<0 - failed
  */
+int gt9896s_hw_reset(struct gt9896s_ts_device *dev);
 int gt9896s_hw_reset(struct gt9896s_ts_device *dev)
 {
 	u8 data[2] = {0x00};

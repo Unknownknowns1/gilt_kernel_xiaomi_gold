@@ -3411,6 +3411,7 @@ static void msdc_ops_init_card(struct mmc_host *mmc, struct mmc_card *card)
 	host->is_skip_hs200_tune = 0;
 }
 
+void msdc_set_bad_card_and_remove(struct msdc_host *host);
 void msdc_set_bad_card_and_remove(struct msdc_host *host)
 {
 	struct mmc_host *mmc = mmc_from_priv(host);
@@ -3472,6 +3473,7 @@ end:
 }
 
 //int sdcard_hw_reset(struct mmc_host *mmc)
+int sdcard_hw_reset(struct mmc_card *card);
 int sdcard_hw_reset(struct mmc_card *card)
 {
 	struct mmc_host *mmc = card->host;
@@ -3503,6 +3505,7 @@ int sdcard_hw_reset(struct mmc_card *card)
 	return ret;
 }
 
+int msdc_data_timeout_cont_chk(struct msdc_host *host);
 int msdc_data_timeout_cont_chk(struct msdc_host *host)
 {
 	if ((host->id == MSDC_SD) &&
@@ -3522,6 +3525,7 @@ int msdc_data_timeout_cont_chk(struct msdc_host *host)
  * HS card
  *    50MHz --> 25MHz --> 12.5MHz --> 6.25MHz
  */
+int sdcard_reset_tuning(struct mmc_host *mmc);
 int sdcard_reset_tuning(struct mmc_host *mmc)
 {
 	struct msdc_host *host = mmc_priv(mmc);
@@ -4219,6 +4223,7 @@ static int msdc_of_clock_parse(struct platform_device *pdev,
 }
 #endif
 
+void msdc_sd_power_off(struct msdc_host *host);
 void msdc_sd_power_off(struct msdc_host *host)
 {
 	struct mmc_host *mmc = mmc_from_priv(host);
@@ -4420,8 +4425,6 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	if (ret)
 		goto host_free;
 
-	mmc->cqe_recovery_reset_always = 1;
-
 	host->base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(host->base)) {
 		ret = PTR_ERR(host->base);
@@ -4535,7 +4538,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	}
 
 	if (!(mmc->caps & MMC_CAP_NONREMOVABLE) &&
-	    !mmc_can_gpio_cd(mmc) &&
+	    !mmc_host_can_gpio_cd(mmc) &&
 	    host->dev_comp->use_internal_cd) {
 		/*
 		 * Is removable but no GPIO declared, so

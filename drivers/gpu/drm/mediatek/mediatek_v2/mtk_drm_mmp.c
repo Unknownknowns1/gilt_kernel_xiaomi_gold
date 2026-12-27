@@ -20,6 +20,7 @@ static struct DRM_MMP_Events g_DRM_MMP_Events;
 static struct CRTC_MMP_Events g_CRTC_MMP_Events[MMP_CRTC_NUM];
 
 /* need to update if add new mmp_event in DRM_MMP_Events */
+void init_drm_mmp_event(void);
 void init_drm_mmp_event(void)
 {
 	int i;
@@ -151,6 +152,7 @@ void init_drm_mmp_event(void)
 }
 
 /* need to update if add new mmp_event in CRTC_MMP_Events */
+void init_crtc_mmp_event(void);
 void init_crtc_mmp_event(void)
 {
 	int i = 0;

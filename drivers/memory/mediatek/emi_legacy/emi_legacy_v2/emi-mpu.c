@@ -491,6 +491,7 @@ EXPORT_SYMBOL(mtk_emimpu_clear_protection);
  *
  * Return 0 for success, -EINVAL for fail
  */
+int mtk_emimpu_prehandle_register(emimpu_pre_handler bypass_func);
 int mtk_emimpu_prehandle_register(emimpu_pre_handler bypass_func)
 {
 	struct emi_mpu *mpu;

@@ -57,6 +57,7 @@ static unsigned int prev_freq[CM_MGR_CPU_CLUSTER];
 static int cm_mgr_init_done;
 static int cm_mgr_idx = -1;
 
+u32 cm_mgr_get_perfs_mt6833(int num);
 u32 cm_mgr_get_perfs_mt6833(int num)
 {
 	if (num < 0 || num >= cm_mgr_get_num_perf())
@@ -125,6 +126,7 @@ static void cm_mgr_perf_timeout_timer_fn(struct timer_list *timer)
 #define PERF_TIME 100
 
 static ktime_t perf_now;
+void cm_mgr_perf_platform_set_status_mt6833(int enable);
 void cm_mgr_perf_platform_set_status_mt6833(int enable)
 {
 	unsigned long expires;
@@ -271,6 +273,7 @@ static void cm_mgr_perf_platform_set_force_status(int enable)
 			debounce_times_perf_down_force_local_get());
 }
 
+void cm_mgr_perf_set_status_mt6833(int enable);
 void cm_mgr_perf_set_status_mt6833(int enable)
 {
 	if (cm_mgr_get_disable_fb() == 1 && cm_mgr_get_blank_status() == 1)
@@ -285,6 +288,7 @@ void cm_mgr_perf_set_status_mt6833(int enable)
 }
 EXPORT_SYMBOL_GPL(cm_mgr_perf_set_status_mt6833);
 
+void cm_mgr_perf_set_force_status_mt6833(int enable);
 void cm_mgr_perf_set_force_status_mt6833(int enable)
 {
 	if (enable != cm_mgr_get_perf_force_enable()) {
@@ -295,6 +299,7 @@ void cm_mgr_perf_set_force_status_mt6833(int enable)
 }
 EXPORT_SYMBOL_GPL(cm_mgr_perf_set_force_status_mt6833);
 
+void check_cm_mgr_status_mt6833(unsigned int cluster, unsigned int freq, unsigned int idx);
 void check_cm_mgr_status_mt6833(unsigned int cluster, unsigned int freq,
 		unsigned int idx)
 {

@@ -122,6 +122,7 @@ static void vb2_dc_finish(void *buf_priv)
 /*        callbacks for MMAP buffers         */
 /*********************************************/
 
+void vb2_dc_put(void *buf_priv);
 void vb2_dc_put(void *buf_priv)
 {
 	struct vb2_dc_buf *buf = buf_priv;
@@ -140,6 +141,7 @@ void vb2_dc_put(void *buf_priv)
 	kfree(buf);
 }
 
+void *vb2_dc_alloc(struct vb2_buffer *vb, struct device *dev, unsigned long size);
 void *vb2_dc_alloc(struct vb2_buffer *vb, struct device *dev, unsigned long size)
 {
 	struct vb2_dc_buf *buf;
@@ -382,6 +384,7 @@ static struct sg_table *vb2_dc_get_base_sgt(struct vb2_dc_buf *buf)
 	return sgt;
 }
 
+struct dma_buf *vb2_dc_get_dmabuf(struct vb2_buffer *vb, void *buf_priv, unsigned long flags);
 struct dma_buf *vb2_dc_get_dmabuf(struct vb2_buffer *vb, void *buf_priv, unsigned long flags)
 {
 	struct vb2_dc_buf *buf = buf_priv;
@@ -596,6 +599,7 @@ fail_buf:
 /*       callbacks for DMABUF buffers        */
 /*********************************************/
 
+int vb2_dc_map_dmabuf(void *mem_priv);
 int vb2_dc_map_dmabuf(void *mem_priv)
 {
 	struct vb2_dc_buf *buf = mem_priv;
@@ -643,6 +647,7 @@ int vb2_dc_map_dmabuf(void *mem_priv)
 	return 0;
 }
 
+void vb2_dc_unmap_dmabuf(void *mem_priv);
 void vb2_dc_unmap_dmabuf(void *mem_priv)
 {
 	struct vb2_dc_buf *buf = mem_priv;
@@ -668,6 +673,7 @@ void vb2_dc_unmap_dmabuf(void *mem_priv)
 	buf->dma_sgt = NULL;
 }
 
+void vb2_dc_detach_dmabuf(void *mem_priv);
 void vb2_dc_detach_dmabuf(void *mem_priv)
 {
 	struct vb2_dc_buf *buf = mem_priv;
@@ -681,6 +687,7 @@ void vb2_dc_detach_dmabuf(void *mem_priv)
 	kfree(buf);
 }
 
+void *vb2_dc_attach_dmabuf(struct vb2_buffer *vb, struct device *dev, struct dma_buf *dbuf, unsigned long size);
 void *vb2_dc_attach_dmabuf(struct vb2_buffer *vb, struct device *dev, struct dma_buf *dbuf,
 			unsigned long size)
 {
@@ -770,6 +777,7 @@ EXPORT_SYMBOL_GPL(vb2_dpe_dma_contig_memops_isp6);
  * (see vb2_dpe_dma_contig_set_max_seg_size_isp6() function).
  * It should be called from device drivers on driver remove.
  */
+void vb2_dpe_dma_contig_clear_max_seg_size_isp6(struct device *dev);
 void vb2_dpe_dma_contig_clear_max_seg_size_isp6(struct device *dev)
 {
 	kfree(dev->dma_parms);

@@ -113,6 +113,7 @@ static char *chg_cmdline = __chg_cmdline;
 /*N17 code for HQ-291625 by miaozhichao at 2023/04/28 start*/
 static void usbpd_mi_vdm_received_cb(struct mtk_charger *pinfo, struct tcp_ny_cvdm cvdm);
 /*N17 code for HQ-291625 by miaozhichao at 2023/04/28 end*/
+const char *chg_get_cmd(void);
 const char *chg_get_cmd(void)
 {
 	struct device_node *of_chosen = NULL;
@@ -339,6 +340,7 @@ bool is_disable_charger(struct mtk_charger *info)
 		return false;
 }
 
+int _mtk_enable_charging(struct mtk_charger *info, bool en);
 int _mtk_enable_charging(struct mtk_charger *info,
 	bool en)
 {
@@ -348,6 +350,7 @@ int _mtk_enable_charging(struct mtk_charger *info,
 	return false;
 }
 
+int mtk_charger_notifier(struct mtk_charger *info, int event);
 int mtk_charger_notifier(struct mtk_charger *info, int event)
 {
 	return srcu_notifier_call_chain(&info->evt_nh, event, NULL);
@@ -1753,6 +1756,7 @@ static const struct proc_ops mtk_chg_en_safety_timer_fops = {
 	.proc_write = mtk_chg_en_safety_timer_write,
 };
 
+int sc_get_sys_time(void);
 int sc_get_sys_time(void)
 {
 	struct rtc_time tm_android = {0};
@@ -1768,6 +1772,7 @@ int sc_get_sys_time(void)
 	return timep;
 }
 
+int sc_get_left_time(int s, int e, int now);
 int sc_get_left_time(int s, int e, int now)
 {
 	if (e >= s) {
@@ -1782,6 +1787,7 @@ int sc_get_left_time(int s, int e, int now)
 	return 0;
 }
 
+char *sc_solToStr(int s);
 char *sc_solToStr(int s)
 {
 	switch (s) {
@@ -1817,6 +1823,7 @@ int smart_batt_get_diff_fv(void)
 EXPORT_SYMBOL(smart_batt_get_diff_fv);
 
 
+int smart_charging(struct mtk_charger *info);
 int smart_charging(struct mtk_charger *info)
 {
 	int time_to_target = 0;
@@ -1944,6 +1951,7 @@ void sc_select_charging_current(struct mtk_charger *info, struct charger_data *p
 	}
 }
 
+void sc_init(struct smartcharging *sc);
 void sc_init(struct smartcharging *sc)
 {
 	sc->enable = false;
@@ -3496,7 +3504,7 @@ static int charger_pm_event(struct notifier_block *notifier,
 }
 #endif /* CONFIG_PM */
 
-static enum alarmtimer_restart
+static void
 	mtk_charger_alarm_timer_func(struct alarm *alarm, ktime_t now)
 {
 	struct mtk_charger *info =
@@ -3507,8 +3515,6 @@ static enum alarmtimer_restart
 	} else {
 		__pm_stay_awake(info->charger_wakelock);
 	}
-
-	return ALARMTIMER_NORESTART;
 }
 
 static void mtk_charger_init_timer(struct mtk_charger *info)
@@ -3672,6 +3678,7 @@ _out:
 	return ret;
 }
 
+void mtk_charger_get_atm_mode(struct mtk_charger *info);
 void mtk_charger_get_atm_mode(struct mtk_charger *info)
 {
 	char atm_str[64] = {0};
@@ -4093,6 +4100,7 @@ static void mtk_charger_external_power_changed(struct power_supply *psy)
 	_wake_up_charger(info);
 }
 
+int notify_adapter_event(struct notifier_block *notifier, unsigned long evt, void *val);
 int notify_adapter_event(struct notifier_block *notifier,
 			unsigned long evt, void *val)
 {
@@ -4257,6 +4265,7 @@ static void usbpd_mi_vdm_received_cb(struct mtk_charger *pinfo, struct tcp_ny_cv
 }
 
 /*N17 code for HQ-291625 by miaozhichao at 2023/04/28 end*/
+int chg_alg_event(struct notifier_block *notifier, unsigned long event, void *data);
 int chg_alg_event(struct notifier_block *notifier,
 			unsigned long event, void *data)
 {

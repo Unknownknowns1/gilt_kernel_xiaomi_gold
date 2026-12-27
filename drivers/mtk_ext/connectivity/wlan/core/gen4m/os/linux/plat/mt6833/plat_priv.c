@@ -82,6 +82,7 @@ int32_t kalCheckTputLoad(struct ADAPTER *prAdapter,
 	       TRUE : FALSE;
 }
 
+void kalSetTaskUtilMinPct(int pid, unsigned int min);
 void kalSetTaskUtilMinPct(int pid, unsigned int min)
 {
 #if KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE
@@ -138,6 +139,7 @@ struct wlan_policy {
 };
 #endif
 
+void kalSetCpuFreq(int32_t freq);
 void kalSetCpuFreq(int32_t freq)
 {
 #if KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE
@@ -204,6 +206,7 @@ void kalSetCpuFreq(int32_t freq)
 #endif
 }
 
+void kalSetDramBoost(struct ADAPTER *prAdapter, int32_t iLv);
 void kalSetDramBoost(struct ADAPTER *prAdapter, int32_t iLv)
 {
 #if KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE

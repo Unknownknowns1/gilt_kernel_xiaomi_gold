@@ -51,6 +51,7 @@ int __init lpm_trace_parsing(struct device_node *parent)
 	return 0;
 }
 
+size_t lpm_trace_sysram_read(unsigned long offset, void *buf, size_t sz);
 size_t lpm_trace_sysram_read(unsigned long offset,
 					 void *buf, size_t sz)
 {
@@ -67,6 +68,7 @@ size_t lpm_trace_sysram_read(unsigned long offset,
 	return rSz;
 }
 
+size_t lpm_trace_sysram_wrtie(unsigned long offset, const void *buf, size_t sz);
 size_t lpm_trace_sysram_wrtie(unsigned long offset,
 					 const void *buf, size_t sz)
 {

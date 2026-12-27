@@ -1420,6 +1420,7 @@ static struct platform_driver mtktscharger_driver = {
 
 #endif /*CONFIG_DEVICE_MODULES_MEDIATEK_MT6577_AUXADC*/
 
+int mtktscharger_init(void);
 int mtktscharger_init(void)
 {
 	int i;
@@ -1492,6 +1493,7 @@ err_unreg:
 }
 
 
+void mtktscharger_exit(void);
 void mtktscharger_exit(void)
 {
 	mtktscharger_dprintk("%s\n", __func__);

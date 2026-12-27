@@ -902,6 +902,7 @@ mtk_ccu_sanity_check(struct rproc *rproc, const struct firmware *fw)
 }
 
 #if IS_ENABLED(CONFIG_MTK_AEE_IPANIC)
+void get_ccu_mrdump_buffer(unsigned long *vaddr, unsigned long *size);
 void get_ccu_mrdump_buffer(unsigned long *vaddr, unsigned long *size)
 {
 

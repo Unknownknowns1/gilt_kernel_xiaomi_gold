@@ -59,6 +59,7 @@ static struct mddp_f_dev_netif mddp_f_lan_dev[MDDP_MAX_LAN_DEV_NUM];
 static int mddp_f_wan_dev_cnt_g;
 static struct mddp_f_dev_netif mddp_f_wan_dev[MDDP_MAX_WAN_DEV_NUM];
 
+struct net_device *mddp_f_is_support_lan_dev(int ifindex);
 struct net_device *mddp_f_is_support_lan_dev(int ifindex)
 {
 	int i;
@@ -74,6 +75,7 @@ struct net_device *mddp_f_is_support_lan_dev(int ifindex)
 	return NULL;
 }
 
+struct net_device *mddp_f_is_support_wan_dev(int ifindex);
 struct net_device *mddp_f_is_support_wan_dev(int ifindex)
 {
 	int i;
@@ -133,6 +135,7 @@ int mddp_f_dev_to_netif_id(struct net_device *netdev)
 	return -1;
 }
 
+int mddp_f_data_usage_wan_dev_name_to_id(char *dev_name);
 int mddp_f_data_usage_wan_dev_name_to_id(char *dev_name)
 {
 	int i;
@@ -147,6 +150,7 @@ int mddp_f_data_usage_wan_dev_name_to_id(char *dev_name)
 	return -1;
 }
 
+bool mddp_f_dev_add_lan_dev(char *dev_name, int netif_id);
 bool mddp_f_dev_add_lan_dev(char *dev_name, int netif_id)
 {
 	struct net_device *dev;
@@ -185,6 +189,7 @@ bool mddp_f_dev_add_lan_dev(char *dev_name, int netif_id)
 	return true;
 }
 
+bool mddp_f_dev_add_wan_dev(char *dev_name);
 bool mddp_f_dev_add_wan_dev(char *dev_name)
 {
 	struct net_device *dev;
@@ -228,6 +233,7 @@ bool mddp_f_dev_add_wan_dev(char *dev_name)
 	return true;
 }
 
+void mddp_f_dev_del_lan_dev(char *dev_name);
 void mddp_f_dev_del_lan_dev(char *dev_name)
 {
 	int i;
@@ -262,6 +268,7 @@ void mddp_f_dev_del_lan_dev(char *dev_name)
 			mddp_f_lan_dev_cnt_g);
 }
 
+void mddp_f_dev_del_wan_dev(char *dev_name);
 void mddp_f_dev_del_wan_dev(char *dev_name)
 {
 	int i;
@@ -296,6 +303,7 @@ void mddp_f_dev_del_wan_dev(char *dev_name)
 			mddp_f_wan_dev_cnt_g);
 }
 
+bool mddp_f_dev_is_wan_lan_dev(void);
 bool mddp_f_dev_is_wan_lan_dev(void)
 {
 	bool exist = false;

@@ -57,6 +57,7 @@ static unsigned long g_u4AvailableInfo;
 
 
 
+void GPU_Loading(unsigned char cnt, unsigned int *value);
 noinline void GPU_Loading(unsigned char cnt, unsigned int *value)
 {
 	switch (cnt) {
@@ -225,16 +226,19 @@ struct metdevice met_gpu = {
 /* so, change the gpu-dvfs implementation to dwork */
 static struct delayed_work gpu_dvfs_dwork;
 
+void GPU_DVFS(unsigned int curFreq);
 noinline void GPU_DVFS(unsigned int curFreq)
 {
 	MET_TRACE("%u\n", curFreq);
 }
 
+void GPU_OPP_IDX(int curOppIdx, int floorIdx, int ceilingIdx);
 noinline void GPU_OPP_IDX(int curOppIdx, int floorIdx, int ceilingIdx)
 {
 	MET_TRACE("%d,%d,%d\n", curOppIdx, floorIdx, ceilingIdx);
 }
 
+void GPU_OPP_LIMITER(unsigned int floorLimiter, unsigned int ceilingLimiter);
 noinline void GPU_OPP_LIMITER(unsigned int floorLimiter, unsigned int ceilingLimiter)
 {
 	MET_TRACE("%u,%u\n", floorLimiter, ceilingLimiter);
@@ -527,6 +531,7 @@ static struct GPU_PMU *pmu_list;
 unsigned int *pmu_value;
 
 
+void GPU_PMU_RAW( unsigned long long stamp, int cpu);
 noinline void GPU_PMU_RAW(
 	unsigned long long stamp,
 	int cpu)

@@ -835,6 +835,7 @@ static kal_uint32 set_test_pattern_mode(kal_bool enable)
   	return 0;
   }
 
+unsigned int sc202cs_sunny2_read_otp(void);
   unsigned int sc202cs_sunny2_read_otp(void)
   {
   	int ret = 0;
@@ -851,6 +852,7 @@ static kal_uint32 set_test_pattern_mode(kal_bool enable)
   	return ret;
   }
 
+unsigned int sc202cs_sunny2_read_otp_info(struct i2c_client *client, unsigned int addr, unsigned char *data, unsigned int size);
   unsigned int sc202cs_sunny2_read_otp_info(struct i2c_client *client,
   		 unsigned int addr, unsigned char *data, unsigned int size)
   {
@@ -1822,6 +1824,7 @@ static struct SENSOR_FUNCTION_STRUCT sensor_func = {
     close
 };
 
+UINT32 SC202CS_SUNNY2_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT **pfFunc);
 UINT32 SC202CS_SUNNY2_MIPI_RAW_SensorInit(struct SENSOR_FUNCTION_STRUCT  **pfFunc)
 {
     /* To Do : Check Sensor status here */

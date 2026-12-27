@@ -580,6 +580,7 @@ int ComputeSHA256(u8* message, int length, u32 skipconst, u32 reverse, u8* diges
    return (UCL_OK);
 }
 
+int __API__ ucl_sia256(u8 *hash, u8 *data, u32 data_byteLen);
 int __API__ ucl_sia256(u8 *hash, u8 *data, u32 data_byteLen)
 {
 //----------------------------------------------------------------------

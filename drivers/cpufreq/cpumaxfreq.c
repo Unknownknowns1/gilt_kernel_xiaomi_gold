@@ -30,15 +30,17 @@ static const struct proc_ops cpumaxfreq_fops = {
 static int __init cpumaxfreq_init(void)
 {
 	int cpu;
-	struct cpufreq_policy policy;
+	struct cpufreq_policy *policy;
 	entry = proc_create("cpumaxfreq", 0444 /* read only*/,
 		NULL /* parent dir */, &cpumaxfreq_fops);
 	printk(KERN_INFO "%s,entry: %u kHz\n", __func__, cpumaxfreq);
 	for_each_possible_cpu(cpu) {
-		if (cpufreq_get_policy(&policy, cpu))
+		policy = cpufreq_cpu_get(cpu);
+		if (!policy)
 			continue;
-		if (policy.cpuinfo.max_freq > cpumaxfreq)
-			cpumaxfreq = policy.cpuinfo.max_freq;
+		if (policy->cpuinfo.max_freq > cpumaxfreq)
+			cpumaxfreq = policy->cpuinfo.max_freq;
+		cpufreq_cpu_put(policy);
 	}
 	printk(KERN_INFO "%s,end: %u kHz\n", __func__, cpumaxfreq);
 	return 0;

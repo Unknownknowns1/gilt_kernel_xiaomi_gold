@@ -840,6 +840,7 @@ static const struct proc_ops tzdctm_drc_cfg_fops = {
 	.proc_release = single_release,
 };
 
+int mtkts_dctm_init(void);
 int mtkts_dctm_init(void)
 {
 	int i = 0;
@@ -894,6 +895,7 @@ int mtkts_dctm_init(void)
 	return 0;
 }
 
+void mtkts_dctm_exit(void);
 void  mtkts_dctm_exit(void)
 {
 	mtkts_dctm_dprintk("[%s]\n", __func__);

@@ -87,6 +87,7 @@ static void cpu_cluster_freq_tbl_init(void)
 	s_cluster_freq_rdy = 1;
 }
 
+void mtk_ccci_qos_cpu_cluster_freq_update(int freq[], unsigned int num);
 void mtk_ccci_qos_cpu_cluster_freq_update(int freq[], unsigned int num)
 {
 	unsigned int min_num = s_cluster_num > num ? num : s_cluster_num;
@@ -118,6 +119,7 @@ void mtk_ccci_qos_cpu_cluster_freq_update(int freq[], unsigned int num)
 static struct device_node *np_node;
 static struct icc_path *net_icc_path;
 
+void mtk_ccci_qos_dram_update(int lvl);
 void mtk_ccci_qos_dram_update(int lvl)
 {
 	static int curr_lvl = -1;
@@ -171,6 +173,7 @@ static void qos_dram_init(struct device *dev)
 	}
 }
 
+void mtk_ccci_md_spd_qos_init(void *dev);
 void mtk_ccci_md_spd_qos_init(void *dev)
 {
 	cpu_cluster_freq_tbl_init();

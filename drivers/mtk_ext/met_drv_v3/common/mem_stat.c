@@ -52,6 +52,7 @@ int vm_event_counters_enable;
 unsigned long *vm_status;
 static struct delayed_work dwork;
 
+void memstat(unsigned int cnt, unsigned int *value);
 noinline void memstat(unsigned int cnt, unsigned int *value)
 {
 	// MET_GENERAL_PRINT(MET_TRACE, cnt, value);
@@ -136,6 +137,7 @@ static void wq_get_memstat(struct work_struct *work)
 		memstat(total_event_amount-1, stat_val);
 }
 
+void met_memstat_polling(unsigned long long stamp, int cpu);
 void met_memstat_polling(unsigned long long stamp, int cpu)
 {
 	schedule_delayed_work(&dwork, 0);

@@ -430,6 +430,7 @@ OUT:
 }
 #endif
 
+void mt_irq_dump_status(unsigned int irq);
 void mt_irq_dump_status(unsigned int irq)
 {
 	char *buf = kmalloc(PAGE_SIZE, GFP_ATOMIC);

@@ -1760,6 +1760,7 @@ struct DOMAIN_INFO_ENTRY *rlmDomainGetDomainInfo(struct ADAPTER *prAdapter)
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void rlmDomainGetChnlList_V2(struct ADAPTER *prAdapter, enum ENUM_BAND eSpecificBand, u_int8_t fgNoDfs, uint8_t ucMaxChannelNum, uint8_t *pucNumOfChannel, struct RF_CHANNEL_INFO *paucChannelList);
 void
 rlmDomainGetChnlList_V2(struct ADAPTER *prAdapter,
 			enum ENUM_BAND eSpecificBand, u_int8_t fgNoDfs,
@@ -1985,6 +1986,7 @@ void rlmDomainGetChnlListFromOpClass(struct ADAPTER *prAdapter,
  * \return none
  */
 /*----------------------------------------------------------------------------*/
+void rlmDomainGetDfsChnls_V2(struct ADAPTER *prAdapter, uint8_t ucMaxChannelNum, uint8_t *pucNumOfChannel, struct RF_CHANNEL_INFO *paucChannelList);
 void rlmDomainGetDfsChnls_V2(struct ADAPTER *prAdapter,
 			  uint8_t ucMaxChannelNum, uint8_t *pucNumOfChannel,
 			  struct RF_CHANNEL_INFO *paucChannelList)
@@ -2186,6 +2188,7 @@ static void rlmSetEd_EU(struct ADAPTER *prAdapter, uint32_t u4CountryCode)
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void rlmDomainSendDomainInfoCmd_V2(struct ADAPTER *prAdapter);
 void rlmDomainSendDomainInfoCmd_V2(struct ADAPTER *prAdapter)
 {
 #if (CFG_SUPPORT_SINGLE_SKU == 1)
@@ -2460,6 +2463,7 @@ void rlmDomainSendPassiveScanInfoCmd(struct ADAPTER *prAdapter)
  *         FALSE Illegal channel for current regulatory domain
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t rlmDomainIsLegalChannel_V2(struct ADAPTER *prAdapter, enum ENUM_BAND eBand, uint8_t ucChannel);
 u_int8_t rlmDomainIsLegalChannel_V2(struct ADAPTER *prAdapter,
 				    enum ENUM_BAND eBand,
 				    uint8_t ucChannel)
@@ -2593,6 +2597,7 @@ u_int8_t rlmDomainIsLegalChannel(struct ADAPTER *prAdapter,
 	return FALSE;
 }
 
+u_int8_t rlmDomainIsLegalDfsChannel_V2(struct ADAPTER *prAdapter, enum ENUM_BAND eBand, uint8_t ucChannel);
 u_int8_t rlmDomainIsLegalDfsChannel_V2(struct ADAPTER *prAdapter,
 		enum ENUM_BAND eBand, uint8_t ucChannel)
 {
@@ -3124,6 +3129,7 @@ rlmDomainSetCountry(struct ADAPTER *prAdapter, uint8_t fgNeedHoldRtnlLock)
 		fgNeedHoldRtnlLock);
 }
 
+uint8_t rlmDomainTxPwrLimitGetTableVersion( uint8_t *pucBuf, uint32_t u4BufLen);
 uint8_t rlmDomainTxPwrLimitGetTableVersion(
 	uint8_t *pucBuf, uint32_t u4BufLen)
 {
@@ -3166,6 +3172,7 @@ uint8_t rlmDomainTxPwrLimitGetTableVersion(
  * \retval FALSE Failure.
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t rlmDomainTxPwrLimitGetCountryRange( uint32_t u4CountryCode, uint8_t *pucBuf, uint32_t u4BufLen, uint32_t *pu4CountryStart, uint32_t *pu4CountryEnd);
 u_int8_t rlmDomainTxPwrLimitGetCountryRange(
 	uint32_t u4CountryCode, uint8_t *pucBuf, uint32_t u4BufLen,
 	uint32_t *pu4CountryStart, uint32_t *pu4CountryEnd)
@@ -3213,6 +3220,7 @@ u_int8_t rlmDomainTxPwrLimitGetCountryRange(
 	return TRUE;
 }
 
+u_int8_t rlmDomainTxPwrLimitSearchSection(const char *pSectionName, uint8_t *pucBuf, uint32_t *pu4Pos, uint32_t u4BufEnd);
 u_int8_t rlmDomainTxPwrLimitSearchSection(const char *pSectionName,
 	uint8_t *pucBuf, uint32_t *pu4Pos, uint32_t u4BufEnd)
 {
@@ -3245,6 +3253,7 @@ u_int8_t rlmDomainTxPwrLimitSearchSection(const char *pSectionName,
 	return TRUE;
 }
 
+u_int8_t rlmDomainTxPwrLimitSectionEnd(uint8_t *pucBuf, const char *pSectionName, uint32_t *pu4Pos, uint32_t u4BufEnd);
 u_int8_t rlmDomainTxPwrLimitSectionEnd(uint8_t *pucBuf,
 	const char *pSectionName, uint32_t *pu4Pos, uint32_t u4BufEnd)
 {
@@ -3288,6 +3297,7 @@ u_int8_t rlmDomainTxPwrLimitSectionEnd(uint8_t *pucBuf,
 	return TRUE;
 }
 
+int8_t rlmDomainTxPwrLimitGetChIdx( struct TX_PWR_LIMIT_DATA *pTxPwrLimit, uint8_t ucChannel);
 int8_t rlmDomainTxPwrLimitGetChIdx(
 	struct TX_PWR_LIMIT_DATA *pTxPwrLimit, uint8_t ucChannel)
 {
@@ -3305,6 +3315,7 @@ int8_t rlmDomainTxPwrLimitGetChIdx(
 	return -1;
 }
 
+u_int8_t rlmDomainTxPwrLimitIsTxBfBackoffSection( uint8_t ucVersion, uint8_t ucSectionIdx);
 u_int8_t rlmDomainTxPwrLimitIsTxBfBackoffSection(
 	uint8_t ucVersion, uint8_t ucSectionIdx)
 {
@@ -3313,6 +3324,7 @@ u_int8_t rlmDomainTxPwrLimitIsTxBfBackoffSection(
 
 	return FALSE;
 }
+u_int8_t rlmDomainTxPwrLimitLoadChannelSetting( uint8_t ucVersion, uint8_t *pucBuf, uint32_t *pu4Pos, uint32_t u4BufEnd, struct TX_PWR_LIMIT_DATA *pTxPwrLimit, uint8_t ucSectionIdx);
 u_int8_t rlmDomainTxPwrLimitLoadChannelSetting(
 	uint8_t ucVersion, uint8_t *pucBuf, uint32_t *pu4Pos, uint32_t u4BufEnd,
 	struct TX_PWR_LIMIT_DATA *pTxPwrLimit, uint8_t ucSectionIdx)
@@ -3463,6 +3475,7 @@ u_int8_t rlmDomainTxPwrLimitLoadChannelSetting(
 	return TRUE;
 }
 
+void rlmDomainTxPwrLimitRemoveComments( uint8_t *pucBuf, uint32_t u4BufLen);
 void rlmDomainTxPwrLimitRemoveComments(
 	uint8_t *pucBuf, uint32_t u4BufLen)
 {
@@ -3487,6 +3500,7 @@ void rlmDomainTxPwrLimitRemoveComments(
 	}
 }
 
+u_int8_t rlmDomainTxPwrLimitLoad( uint8_t *prFileName, struct ADAPTER *prAdapter, uint8_t *pucBuf, uint32_t u4BufLen, uint8_t ucVersion, uint32_t u4CountryCode, struct TX_PWR_LIMIT_DATA *pTxPwrLimitData);
 u_int8_t rlmDomainTxPwrLimitLoad(
 	uint8_t *prFileName,
 	struct ADAPTER *prAdapter, uint8_t *pucBuf, uint32_t u4BufLen,
@@ -3551,6 +3565,7 @@ u_int8_t rlmDomainTxPwrLimitLoad(
 	return TRUE;
 }
 
+void rlmDomainTxPwrLimitSetChValues( uint8_t ucVersion, struct CMD_CHANNEL_POWER_LIMIT_V2 *pCmd, struct CHANNEL_TX_PWR_LIMIT *pChTxPwrLimit);
 void rlmDomainTxPwrLimitSetChValues(
 	uint8_t ucVersion,
 	struct CMD_CHANNEL_POWER_LIMIT_V2 *pCmd,
@@ -3632,6 +3647,7 @@ void rlmDomainTxPwrLimitSetChValues(
 	}
 }
 
+void rlmDomainTxPwrLimitPerRateSetChValues( uint8_t ucVersion, struct CMD_TXPOWER_CHANNEL_POWER_LIMIT_PER_RATE *pCmd, struct CHANNEL_TX_PWR_LIMIT *pChTxPwrLimit);
 void rlmDomainTxPwrLimitPerRateSetChValues(
 	uint8_t ucVersion,
 	struct CMD_TXPOWER_CHANNEL_POWER_LIMIT_PER_RATE *pCmd,
@@ -3669,6 +3685,7 @@ void rlmDomainTxPwrLimitPerRateSetChValues(
 	}
 }
 
+void rlmDomainTxPwrLimitSetValues( uint8_t ucVersion, struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT_V2 *pSetCmd, struct TX_PWR_LIMIT_DATA *pTxPwrLimit);
 void rlmDomainTxPwrLimitSetValues(
 	uint8_t ucVersion,
 	struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT_V2 *pSetCmd,
@@ -3698,6 +3715,7 @@ void rlmDomainTxPwrLimitSetValues(
 	}
 }
 
+void rlmDomainTxPwrLimitPerRateSetValues( uint8_t ucVersion, struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *pSetCmd, struct TX_PWR_LIMIT_DATA *pTxPwrLimit);
 void rlmDomainTxPwrLimitPerRateSetValues(
 	uint8_t ucVersion,
 	struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *pSetCmd,
@@ -3729,6 +3747,7 @@ void rlmDomainTxPwrLimitPerRateSetValues(
 	}
 }
 
+u_int8_t rlmDomainTxPwrLimitLoadFromFile( uint8_t *prFileName, struct ADAPTER *prAdapter, uint8_t **pucConfigBuf, uint32_t *pu4ConfigReadLen);
 u_int8_t rlmDomainTxPwrLimitLoadFromFile(
 	uint8_t *prFileName,
 	struct ADAPTER *prAdapter,
@@ -3769,6 +3788,7 @@ error:
 	return bRet;
 }
 
+u_int8_t rlmDomainGetTxPwrLimit( uint8_t *prFileName, uint32_t country_code, uint8_t *pucVersion, struct GLUE_INFO *prGlueInfo, struct TX_PWR_LIMIT_DATA *pTxPwrLimitData);
 u_int8_t rlmDomainGetTxPwrLimit(
 	uint8_t *prFileName,
 	uint32_t country_code,
@@ -3858,6 +3878,7 @@ rlmDomainCheckPowerLimitValid(
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void rlmDomainCheckCountryPowerLimitTable(struct ADAPTER *prAdapter);
 void rlmDomainCheckCountryPowerLimitTable(struct ADAPTER *prAdapter)
 {
 #if (CFG_SUPPORT_PWR_LMT_EMI == 1)
@@ -4010,6 +4031,7 @@ void rlmDomainCheckCountryPowerLimitTable(struct ADAPTER *prAdapter)
  * @return (u2TableIndex) : if  0xFFFF -> No Table Match
  */
 /*----------------------------------------------------------------------------*/
+uint16_t rlmDomainPwrLimitDefaultTableDecision(struct ADAPTER *prAdapter, uint16_t u2CountryCode);
 uint16_t rlmDomainPwrLimitDefaultTableDecision(struct ADAPTER *prAdapter,
 					       uint16_t u2CountryCode)
 {
@@ -4096,6 +4118,7 @@ uint16_t rlmDomainPwrLimitDefaultTableDecision(struct ADAPTER *prAdapter,
  */
 /*----------------------------------------------------------------------------*/
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+void rlmDomainGetStartEndIdx(enum ENUM_PWR_LIMIT_TYPE eType, uint8_t *pu1StartIdx, uint8_t *pu1EndIdx);
 void
 rlmDomainGetStartEndIdx(enum ENUM_PWR_LIMIT_TYPE eType,
 		uint8_t *pu1StartIdx, uint8_t *pu1EndIdx)
@@ -4213,6 +4236,7 @@ rlmDomainGetStartEndIdx(enum ENUM_PWR_LIMIT_TYPE eType,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void rlmDomainGetSubBandDefPwrIdx(enum ENUM_PWR_LMT_SUBBAND eSubBandIdx, uint8_t *pu1SubBandPwrIdx);
 void
 rlmDomainGetSubBandDefPwrIdx(enum ENUM_PWR_LMT_SUBBAND eSubBandIdx,
 	uint8_t *pu1SubBandPwrIdx)
@@ -4270,6 +4294,7 @@ rlmDomainGetSubBandDefPwrIdx(enum ENUM_PWR_LMT_SUBBAND eSubBandIdx,
  */
 /*----------------------------------------------------------------------------*/
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+void rlmDomainBuildCmdByDefaultTable(struct ADAPTER *prAdapter, struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd, uint16_t u2DefaultTableIndex);
 void
 rlmDomainBuildCmdByDefaultTable(struct ADAPTER *prAdapter,
 	struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd,
@@ -4997,6 +5022,7 @@ rlmDomainBuildCmdByDefaultTable(struct ADAPTER *prAdapter,
 #endif /*#if (CFG_SUPPORT_PWR_LMT_EMI == 0)*/
 
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+void rlmDomainCopyFromConfigTable(struct CMD_CHANNEL_POWER_LIMIT *prCmdPwrLimit, struct COUNTRY_POWER_LIMIT_TABLE_CONFIGURATION *prPwrLimitConfig);
 void rlmDomainCopyFromConfigTable(struct CMD_CHANNEL_POWER_LIMIT *prCmdPwrLimit,
 	struct COUNTRY_POWER_LIMIT_TABLE_CONFIGURATION *prPwrLimitConfig)
 {
@@ -5121,6 +5147,7 @@ static void rlmDomainCompareFromConfigTable(int8_t *prPwrLmt,
  */
 /*----------------------------------------------------------------------------*/
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+void rlmDomainBuildCmdByConfigTable(struct ADAPTER *prAdapter, struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd);
 void rlmDomainBuildCmdByConfigTable(struct ADAPTER *prAdapter,
 			struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd)
 {
@@ -5596,6 +5623,7 @@ void rlmDomainBuildCmdByConfigTable(struct ADAPTER *prAdapter,
 
 #if (CFG_SUPPORT_SINGLE_SKU == 1)
 #if (CFG_SUPPORT_SINGLE_SKU_6G == 1)
+struct TX_PWR_LIMIT_DATA * rlmDomainInitTxPwrLimitData_6G(struct ADAPTER *prAdapter);
 struct TX_PWR_LIMIT_DATA *
 rlmDomainInitTxPwrLimitData_6G(struct ADAPTER *prAdapter)
 {
@@ -5659,6 +5687,7 @@ rlmDomainInitTxPwrLimitData_6G(struct ADAPTER *prAdapter)
 }
 #endif /* #if (CFG_SUPPORT_SINGLE_SKU_6G == 1) */
 
+struct TX_PWR_LIMIT_DATA * rlmDomainInitTxPwrLimitData(struct ADAPTER *prAdapter);
 struct TX_PWR_LIMIT_DATA *
 rlmDomainInitTxPwrLimitData(struct ADAPTER *prAdapter)
 {
@@ -5732,6 +5761,7 @@ rlmDomainInitTxPwrLimitData(struct ADAPTER *prAdapter)
 	return pTxPwrLimitData;
 }
 
+void rlmDomainSendTxPwrLimitCmd(struct ADAPTER *prAdapter, uint8_t ucVersion, struct TX_PWR_LIMIT_DATA *pTxPwrLimitData);
 void
 rlmDomainSendTxPwrLimitCmd(struct ADAPTER *prAdapter,
 	uint8_t ucVersion,
@@ -5876,6 +5906,7 @@ error:
 }
 
 #if (CFG_SUPPORT_SINGLE_SKU_6G == 1)
+void rlmDomainTxPwrLimitSendPerRateCmd_6G( struct ADAPTER *prAdapter, struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *prCmd );
 void rlmDomainTxPwrLimitSendPerRateCmd_6G(
 	struct ADAPTER *prAdapter,
 	struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *prCmd
@@ -5966,6 +5997,7 @@ void rlmDomainTxPwrLimitSendPerRateCmd_6G(
 }
 #endif /* #if (CFG_SUPPORT_SINGLE_SKU_6G == 1) */
 
+u_int32_t rlmDomainInitTxPwrLimitPerRateCmd( struct ADAPTER *prAdapter, struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *prCmd[], uint32_t prCmdSize[]);
 u_int32_t rlmDomainInitTxPwrLimitPerRateCmd(
 	struct ADAPTER *prAdapter,
 	struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *prCmd[],
@@ -6032,6 +6064,7 @@ u_int32_t rlmDomainInitTxPwrLimitPerRateCmd(
 	return WLAN_STATUS_SUCCESS;
 }
 
+void rlmDomainTxPwrLimitSendPerRateCmd( struct ADAPTER *prAdapter, struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *prCmd[] );
 void rlmDomainTxPwrLimitSendPerRateCmd(
 	struct ADAPTER *prAdapter,
 	struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE *prCmd[]
@@ -6126,6 +6159,7 @@ void rlmDomainTxPwrLimitSendPerRateCmd(
 	}
 }
 
+u_int32_t rlmDomainInitTxBfBackoffCmd( struct ADAPTER *prAdapter, struct CMD_TXPWR_TXBF_SET_BACKOFF **prCmd );
 u_int32_t rlmDomainInitTxBfBackoffCmd(
 	struct ADAPTER *prAdapter,
 	struct CMD_TXPWR_TXBF_SET_BACKOFF **prCmd
@@ -6180,6 +6214,7 @@ u_int32_t rlmDomainInitTxBfBackoffCmd(
 	return WLAN_STATUS_SUCCESS;
 }
 
+void rlmDomainTxPwrTxBfBackoffSetValues( uint8_t ucVersion, struct CMD_TXPWR_TXBF_SET_BACKOFF *prTxBfBackoffCmd, struct TX_PWR_LIMIT_DATA *pTxPwrLimitData);
 void rlmDomainTxPwrTxBfBackoffSetValues(
 	uint8_t ucVersion,
 	struct CMD_TXPWR_TXBF_SET_BACKOFF *prTxBfBackoffCmd,
@@ -6225,6 +6260,7 @@ void rlmDomainTxPwrTxBfBackoffSetValues(
 
 }
 
+void rlmDomainTxPwrSendTxBfBackoffCmd( struct ADAPTER *prAdapter, struct CMD_TXPWR_TXBF_SET_BACKOFF *prCmd);
 void rlmDomainTxPwrSendTxBfBackoffCmd(
 	struct ADAPTER *prAdapter,
 	struct CMD_TXPWR_TXBF_SET_BACKOFF *prCmd)
@@ -6250,6 +6286,7 @@ void rlmDomainTxPwrSendTxBfBackoffCmd(
 }
 
 #if (CFG_SUPPORT_SINGLE_SKU_6G == 1)
+void rlmDomainSendTxPwrLimitPerRateCmd_6G(struct ADAPTER *prAdapter, uint8_t ucVersion, struct TX_PWR_LIMIT_DATA *pTxPwrLimitData, enum ENUM_TX_POWER_LIMIT_PER_RATE_CMD_FORMAT_T eLimitType );
 void
 rlmDomainSendTxPwrLimitPerRateCmd_6G(struct ADAPTER *prAdapter,
 	uint8_t ucVersion,
@@ -6311,6 +6348,7 @@ rlmDomainSendTxPwrLimitPerRateCmd_6G(struct ADAPTER *prAdapter,
 }
 #endif /* #if (CFG_SUPPORT_SINGLE_SKU_6G == 1) */
 
+void rlmDomainSendTxPwrLimitPerRateCmd(struct ADAPTER *prAdapter, uint8_t ucVersion, struct TX_PWR_LIMIT_DATA *pTxPwrLimitData, enum ENUM_TX_POWER_LIMIT_PER_RATE_CMD_FORMAT_T eLimitType);
 void
 rlmDomainSendTxPwrLimitPerRateCmd(struct ADAPTER *prAdapter,
 	uint8_t ucVersion,
@@ -6345,6 +6383,7 @@ error:
 				prTxPwrLimitPerRateCmdSize[band_idx]);
 }
 
+void rlmDomainSendTxBfBackoffCmd(struct ADAPTER *prAdapter, uint8_t ucVersion, struct TX_PWR_LIMIT_DATA *pTxPwrLimitData);
 void
 rlmDomainSendTxBfBackoffCmd(struct ADAPTER *prAdapter,
 	uint8_t ucVersion,
@@ -6369,6 +6408,7 @@ error:
 }
 #endif/*CFG_SUPPORT_SINGLE_SKU*/
 
+void rlmDomainSendPwrLimitCmd_V2(struct ADAPTER *prAdapter);
 void rlmDomainSendPwrLimitCmd_V2(struct ADAPTER *prAdapter)
 {
 #if (CFG_SUPPORT_SINGLE_SKU == 1)
@@ -6560,6 +6600,7 @@ error:
 #if CFG_SUPPORT_DYNAMIC_PWR_LIMIT
 /* dynamic tx power control: begin ********************************************/
 
+char *txPwrGetString(char **pcContent, char *delim);
 char *txPwrGetString(char **pcContent, char *delim)
 {
 	char *result = NULL;
@@ -6575,6 +6616,7 @@ char *txPwrGetString(char **pcContent, char *delim)
 	return result;
 }
 
+uint32_t txPwrParseNumber(char **pcContent, char *delim, uint8_t *op, int8_t *value);
 uint32_t txPwrParseNumber(char **pcContent, char *delim, uint8_t *op,
 			  int8_t *value) {
 	u_int8_t fgIsNegtive = FALSE;
@@ -6615,6 +6657,7 @@ uint32_t txPwrParseNumber(char **pcContent, char *delim, uint8_t *op,
 }
 
 #if CFG_SUPPORT_DYNAMIC_PWR_LIMIT_ANT_TAG
+void txPwrParseTagDump(struct TX_PWR_CTRL_ELEMENT *pRecord);
 void txPwrParseTagDump(struct TX_PWR_CTRL_ELEMENT *pRecord)
 {
 	uint32_t i = 0, j = 0;
@@ -6646,6 +6689,7 @@ void txPwrParseTagDump(struct TX_PWR_CTRL_ELEMENT *pRecord)
 	}
 }
 
+int32_t txPwrParseAntCfgParaBand( char *pContent, uint8_t *pucNum, uint8_t *pucStart, uint8_t *pucEnd);
 int32_t txPwrParseAntCfgParaBand(
 	char *pContent,
 	uint8_t *pucNum,
@@ -6694,6 +6738,7 @@ int32_t txPwrParseAntCfgParaBand(
 	return WLAN_STATUS_SUCCESS;
 };
 
+int32_t txPwrParseAntCfgParaChain( char *pContent, uint8_t *pucNum, uint8_t *pucStart, uint8_t *pucEnd);
 int32_t txPwrParseAntCfgParaChain(
 	char *pContent,
 	uint8_t *pucNum,
@@ -6742,6 +6787,7 @@ int32_t txPwrParseAntCfgParaChain(
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint32_t txPwrGetAntTagInitVal( uint8_t ucTag, int8_t *picInitVal);
 uint32_t txPwrGetAntTagInitVal(
 	uint8_t ucTag,
 	int8_t *picInitVal)
@@ -6781,6 +6827,7 @@ uint32_t txPwrGetAntTagInitVal(
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint32_t txPwrStoreSettingToList( struct TX_PWR_CTRL_ELEMENT *pRecord, enum ENUM_POWER_ANT_TAG eTag, uint8_t ucBandIdx, uint8_t ucAntIdx, int8_t icPwrSetting);
 uint32_t txPwrStoreSettingToList(
 	struct TX_PWR_CTRL_ELEMENT *pRecord,
 	enum ENUM_POWER_ANT_TAG eTag,
@@ -6839,6 +6886,7 @@ uint32_t txPwrStoreSettingToList(
 	return WLAN_STATUS_SUCCESS;
 }
 
+int32_t txPwrGetAntCfgType( uint8_t ucChainNum, uint8_t ucBandNum, enum ENUM_PWR_LMT_CHAIN_CFG_TYPE *peType );
 int32_t txPwrGetAntCfgType(
 	uint8_t ucChainNum,
 	uint8_t ucBandNum,
@@ -6885,6 +6933,7 @@ int32_t txPwrGetAntCfgType(
 	return 0;
 }
 
+int32_t txPwrParseAntCfgParaPwr( char *pcCurrent, struct TX_PWR_CTRL_ELEMENT *pRecord, enum ENUM_POWER_ANT_TAG eTag, enum ENUM_PWR_LMT_CHAIN_CFG_TYPE eCfgType, uint8_t ucChainNum, uint8_t ucBandNum, uint8_t ucTotalNum, uint8_t ucChainStart, uint8_t ucChainEnd, uint8_t ucBandStart, uint8_t ucBandEnd);
 int32_t txPwrParseAntCfgParaPwr(
 	char *pcCurrent,
 	struct TX_PWR_CTRL_ELEMENT *pRecord,
@@ -7027,6 +7076,7 @@ int32_t txPwrParseAntCfgParaPwr(
 
 	return 0;
 }
+int32_t txPwrParseTagChainCfg( char *pcStart, char *pcEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord, enum ENUM_POWER_ANT_TAG eTag);
 int32_t txPwrParseTagChainCfg(
 	char *pcStart, char *pcEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord,
@@ -7128,6 +7178,7 @@ int32_t txPwrParseTagChainCfg(
 	return 0;
 }
 
+int32_t txPwrParseTagChainComp( char *pcStart, char *pcEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseTagChainComp(
 	char *pcStart, char *pcEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord) {
@@ -7137,6 +7188,7 @@ int32_t txPwrParseTagChainComp(
 
 }
 
+int32_t txPwrParseTagChainAbs( char *pcStart, char *pcEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseTagChainAbs(
 	char *pcStart, char *pcEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord) {
@@ -7146,6 +7198,7 @@ int32_t txPwrParseTagChainAbs(
 
 }
 
+int32_t txPwrParseTagXXXT( char *pStart, char *pEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord, enum ENUM_POWER_ANT_TAG eTag);
 int32_t txPwrParseTagXXXT(
 	char *pStart, char *pEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord,
@@ -7265,6 +7318,7 @@ int32_t txPwrParseTagXXXT(
 	return 0;
 }
 
+int32_t txPwrParseTagMimo1T( char *pStart, char *pEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseTagMimo1T(
 	char *pStart, char *pEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord) {
@@ -7272,6 +7326,7 @@ int32_t txPwrParseTagMimo1T(
 		cTagParaNum, pRecord, POWER_ANT_MIMO_1T);
 }
 
+int32_t txPwrParseTagMimo2T( char *pStart, char *pEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseTagMimo2T(
 	char *pStart, char *pEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord){
@@ -7279,6 +7334,7 @@ int32_t txPwrParseTagMimo2T(
 		cTagParaNum, pRecord, POWER_ANT_MIMO_2T);
 }
 
+int32_t txPwrParseTagAllT( char *pStart, char *pEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseTagAllT(
 	char *pStart, char *pEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord){
@@ -7286,6 +7342,7 @@ int32_t txPwrParseTagAllT(
 		cTagParaNum, pRecord, POWER_ANT_ALL_T);
 }
 
+int32_t txPwrParseTagAllT6G( char *pStart, char *pEnd, uint8_t cTagParaNum, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseTagAllT6G(
 	char *pStart, char *pEnd, uint8_t cTagParaNum,
 	struct TX_PWR_CTRL_ELEMENT *pRecord){
@@ -7388,6 +7445,7 @@ int32_t txPwrParseTagAllT6G(
 	return 0;
 }
 
+int32_t txPwrParseTag(char *pTagStart, char *pTagEnd, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseTag(char *pTagStart, char *pTagEnd,
 	struct TX_PWR_CTRL_ELEMENT *pRecord) {
 	uint8_t i = 0;
@@ -7443,6 +7501,7 @@ int32_t txPwrParseTag(char *pTagStart, char *pTagEnd,
 	return -1;
 }
 
+int32_t txPwrOnPreParseAppendTag( struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrOnPreParseAppendTag(
 	struct TX_PWR_CTRL_ELEMENT *pRecord) {
 
@@ -7478,6 +7537,7 @@ int32_t txPwrOnPreParseAppendTag(
 }
 
 
+int32_t txPwrParseAppendTag(char *pcStart, char *pcEnd, struct TX_PWR_CTRL_ELEMENT *pRecord);
 int32_t txPwrParseAppendTag(char *pcStart,
 	char *pcEnd, struct TX_PWR_CTRL_ELEMENT *pRecord) {
 
@@ -7555,6 +7615,7 @@ int32_t txPwrParseAppendTag(char *pcStart,
 	return 0;
 }
 #endif
+void txPwrOperate(enum ENUM_TX_POWER_CTRL_TYPE eCtrlType, int8_t *operand1, int8_t *operand2);
 void txPwrOperate(enum ENUM_TX_POWER_CTRL_TYPE eCtrlType,
 		  int8_t *operand1, int8_t *operand2)
 {
@@ -7579,6 +7640,7 @@ void txPwrOperate(enum ENUM_TX_POWER_CTRL_TYPE eCtrlType,
 }
 
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+uint32_t txPwrArbitrator(enum ENUM_TX_POWER_CTRL_TYPE eCtrlType, void *pvBuf, struct TX_PWR_CTRL_CHANNEL_SETTING *prChlSetting, enum ENUM_PWR_LIMIT_TYPE eType);
 uint32_t txPwrArbitrator(enum ENUM_TX_POWER_CTRL_TYPE eCtrlType,
 			 void *pvBuf,
 			 struct TX_PWR_CTRL_CHANNEL_SETTING *prChlSetting,
@@ -7719,6 +7781,7 @@ uint32_t txPwrArbitrator(enum ENUM_TX_POWER_CTRL_TYPE eCtrlType,
 #endif /*#if (CFG_SUPPORT_PWR_LMT_EMI == 0)*/
 
 #if CFG_SUPPORT_DYNAMIC_PWR_LIMIT_ANT_TAG
+uint8_t txPwrIsAntTagSet( struct TX_PWR_CTRL_ELEMENT *prCurElement, enum ENUM_POWER_ANT_TAG tag);
 uint8_t txPwrIsAntTagSet(
 	struct TX_PWR_CTRL_ELEMENT *prCurElement,
 	enum ENUM_POWER_ANT_TAG tag) {
@@ -7764,6 +7827,7 @@ uint8_t txPwrIsAntTagSet(
 	return 0;
 }
 
+uint8_t txPwrIsAntTagNeedApply( struct TX_PWR_CTRL_ELEMENT *prCurElement);
 uint8_t txPwrIsAntTagNeedApply(
 	struct TX_PWR_CTRL_ELEMENT *prCurElement)
 {
@@ -7787,6 +7851,7 @@ uint8_t txPwrIsAntTagNeedApply(
 	return 0;
 }
 
+uint32_t txPwrCheckPwrAntNum( enum ENUM_POWER_ANT_TAG tag, uint8_t u1Num);
 uint32_t txPwrCheckPwrAntNum(
 	enum ENUM_POWER_ANT_TAG tag, uint8_t u1Num)
 {
@@ -7800,6 +7865,7 @@ uint32_t txPwrCheckPwrAntNum(
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint32_t txPwrApplyAntChainCfg( uint8_t u1Idx, enum ENUM_POWER_ANT_TAG tag, uint8_t u1BandNum, uint8_t u1AntNum, struct CMD_CHANNEL_POWER_LIMIT_ANT *prCmdPwrAnt, struct TX_PWR_CTRL_ELEMENT *prCurElem);
 uint32_t txPwrApplyAntChainCfg(
 	uint8_t u1Idx,
 	enum ENUM_POWER_ANT_TAG tag,
@@ -7855,6 +7921,7 @@ uint32_t txPwrApplyAntChainCfg(
 	return u1Idx;
 }
 
+uint32_t txPwrApplyPwrAnt( uint8_t u1Idx, enum ENUM_POWER_ANT_TAG tag, uint8_t u1BandNum, uint8_t u1AntNum, struct CMD_CHANNEL_POWER_LIMIT_ANT *prCmdPwrAnt, struct TX_PWR_CTRL_ELEMENT *prCurElem);
 uint32_t txPwrApplyPwrAnt(
 	uint8_t u1Idx,
 	enum ENUM_POWER_ANT_TAG tag,
@@ -7896,6 +7963,7 @@ uint32_t txPwrApplyPwrAnt(
 	return u1Idx;
 }
 
+uint32_t txPwrApplyPwrAnt6G( uint8_t u1Idx, enum ENUM_POWER_ANT_TAG tag, uint8_t u1BandNum, uint8_t u1AntNum, struct CMD_CHANNEL_POWER_LIMIT_ANT *prCmdPwrAnt, struct TX_PWR_CTRL_ELEMENT *prCurElem);
 uint32_t txPwrApplyPwrAnt6G(
 	uint8_t u1Idx,
 	enum ENUM_POWER_ANT_TAG tag,
@@ -7934,6 +8002,7 @@ uint32_t txPwrApplyPwrAnt6G(
 	return u1Idx;
 }
 
+uint32_t txPwrApplyOneSettingPwrAnt( struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd, struct TX_PWR_CTRL_ELEMENT *prCurElement);
 uint32_t txPwrApplyOneSettingPwrAnt(
 	struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd,
 	struct TX_PWR_CTRL_ELEMENT *prCurElement)
@@ -8023,6 +8092,7 @@ uint32_t txPwrApplyOneSettingPwrAnt(
 #endif /* CFG_SUPPORT_DYNAMIC_PWR_LIMIT_ANT_TAG */
 
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+uint32_t txPwrApplyOneSetting(struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd, struct TX_PWR_CTRL_ELEMENT *prCurElement, uint8_t *bandedgeParam);
 uint32_t txPwrApplyOneSetting(struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd,
 			      struct TX_PWR_CTRL_ELEMENT *prCurElement,
 			      uint8_t *bandedgeParam)
@@ -8327,6 +8397,7 @@ uint32_t txPwrCtrlApplyAntPowerSettings(struct ADAPTER *prAdapter,
 }
 
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+uint32_t txPwrCtrlApplySettings(struct ADAPTER *prAdapter, struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd, uint8_t *bandedgeParam);
 uint32_t txPwrCtrlApplySettings(struct ADAPTER *prAdapter,
 			struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd,
 			uint8_t *bandedgeParam)
@@ -8356,6 +8427,7 @@ uint32_t txPwrCtrlApplySettings(struct ADAPTER *prAdapter,
 }
 #endif /*#if (CFG_SUPPORT_PWR_LMT_EMI == 0)*/
 
+uint32_t txPwrCfgParsingRateTag(char *pcContTmp, uint8_t count);
 uint32_t txPwrCfgParsingRateTag(char *pcContTmp, uint8_t count)
 {
 	uint8_t u1Result;
@@ -8560,6 +8632,7 @@ static void txPwrCtrlSetSingleRatePwrLimit(
 
 }
 
+struct TX_PWR_CTRL_ELEMENT *txPwrCtrlStringToStruct(char *pcContent, u_int8_t fgSkipHeader);
 struct TX_PWR_CTRL_ELEMENT *txPwrCtrlStringToStruct(char *pcContent,
 						    u_int8_t fgSkipHeader)
 {
@@ -9382,6 +9455,7 @@ clearLabel:
 }
 
 /* filterType: 0:no filter, 1:fgEnable is TRUE */
+int txPwrCtrlListSize(struct ADAPTER *prAdapter, uint8_t filterType);
 int txPwrCtrlListSize(struct ADAPTER *prAdapter, uint8_t filterType)
 {
 	struct LINK_ENTRY *prCur, *prNext;
@@ -9482,6 +9556,7 @@ void txPwrCtrlShowList(struct ADAPTER *prAdapter, uint8_t filterType,
  * if index is 0, deletion only according name
  * if index >= 1, deletion according name and index
  */
+void _txPwrCtrlDeleteElement(struct ADAPTER *prAdapter, uint8_t *name, uint32_t index, struct LINK *prTxPwrCtrlList);
 void _txPwrCtrlDeleteElement(struct ADAPTER *prAdapter,
 			     uint8_t *name,
 			     uint32_t index,
@@ -9521,6 +9596,7 @@ void _txPwrCtrlDeleteElement(struct ADAPTER *prAdapter,
 	}
 }
 
+void txPwrCtrlDeleteElement(struct ADAPTER *prAdapter, uint8_t *name, uint32_t index, enum ENUM_TX_POWER_CTRL_LIST_TYPE eListType);
 void txPwrCtrlDeleteElement(struct ADAPTER *prAdapter,
 			    uint8_t *name,
 			    uint32_t index,
@@ -9537,6 +9613,7 @@ void txPwrCtrlDeleteElement(struct ADAPTER *prAdapter,
 					&prAdapter->rTxPwr_DynamicList);
 }
 
+struct TX_PWR_CTRL_ELEMENT *_txPwrCtrlFindElement(struct ADAPTER *prAdapter, uint8_t *name, uint32_t index, u_int8_t fgCheckIsApplied, struct LINK *prTxPwrCtrlList);
 struct TX_PWR_CTRL_ELEMENT *_txPwrCtrlFindElement(struct ADAPTER *prAdapter,
 				 uint8_t *name, uint32_t index,
 				 u_int8_t fgCheckIsApplied,
@@ -9567,6 +9644,7 @@ struct TX_PWR_CTRL_ELEMENT *_txPwrCtrlFindElement(struct ADAPTER *prAdapter,
 	return NULL;
 }
 
+struct TX_PWR_CTRL_ELEMENT *txPwrCtrlFindElement(struct ADAPTER *prAdapter, uint8_t *name, uint32_t index, u_int8_t fgCheckIsApplied, enum ENUM_TX_POWER_CTRL_LIST_TYPE eListType);
 struct TX_PWR_CTRL_ELEMENT *txPwrCtrlFindElement(struct ADAPTER *prAdapter,
 				 uint8_t *name, uint32_t index,
 				 u_int8_t fgCheckIsApplied,
@@ -9585,6 +9663,7 @@ struct TX_PWR_CTRL_ELEMENT *txPwrCtrlFindElement(struct ADAPTER *prAdapter,
 				     prTxPwrCtrlList);
 }
 
+void txPwrCtrlAddElement(struct ADAPTER *prAdapter, struct TX_PWR_CTRL_ELEMENT *prElement);
 void txPwrCtrlAddElement(struct ADAPTER *prAdapter,
 			 struct TX_PWR_CTRL_ELEMENT *prElement)
 {
@@ -9606,6 +9685,7 @@ void txPwrCtrlAddElement(struct ADAPTER *prAdapter,
 	}
 }
 
+void txPwrCtrlFileBufToList(struct ADAPTER *prAdapter, uint8_t *pucFileBuf);
 void txPwrCtrlFileBufToList(struct ADAPTER *prAdapter, uint8_t *pucFileBuf)
 {
 	struct TX_PWR_CTRL_ELEMENT *prNewElement;
@@ -9638,6 +9718,7 @@ void txPwrCtrlFileBufToList(struct ADAPTER *prAdapter, uint8_t *pucFileBuf)
 	txPwrCtrlShowList(prAdapter, 0, "config list, after loading cfg file");
 }
 
+void txPwrCtrlGlobalVariableToList(struct ADAPTER *prAdapter);
 void txPwrCtrlGlobalVariableToList(struct ADAPTER *prAdapter)
 {
 	struct TX_PWR_CTRL_ELEMENT *pcElement;
@@ -9676,6 +9757,7 @@ void txPwrCtrlGlobalVariableToList(struct ADAPTER *prAdapter)
 			  "config list, after loadding global variables");
 }
 
+void txPwrCtrlCfgFileToList(struct ADAPTER *prAdapter);
 void txPwrCtrlCfgFileToList(struct ADAPTER *prAdapter)
 {
 	uint8_t *pucConfigBuf = NULL;
@@ -9695,6 +9777,7 @@ void txPwrCtrlCfgFileToList(struct ADAPTER *prAdapter)
 		       "no txpowerctrl.cfg or file is empty\n");
 }
 
+void txPwrCtrlLoadConfig(struct ADAPTER *prAdapter);
 void txPwrCtrlLoadConfig(struct ADAPTER *prAdapter)
 {
 	/* 1. add records from global tx power ctrl setting into cfg list */
@@ -9709,6 +9792,7 @@ void txPwrCtrlLoadConfig(struct ADAPTER *prAdapter)
 #endif
 }
 
+void txPwrCtrlInit(struct ADAPTER *prAdapter);
 void txPwrCtrlInit(struct ADAPTER *prAdapter)
 {
 #if (CFG_SUPPORT_PWR_LMT_EMI == 1)
@@ -9760,6 +9844,7 @@ void txPwrCtrlInit(struct ADAPTER *prAdapter)
 	LINK_INITIALIZE(&prAdapter->rTxPwr_DynamicList);
 }
 
+void txPwrCtrlUninit(struct ADAPTER *prAdapter);
 void txPwrCtrlUninit(struct ADAPTER *prAdapter)
 {
 	struct LINK_ENTRY *prCur, *prNext;
@@ -9807,6 +9892,7 @@ void txPwrCtrlUninit(struct ADAPTER *prAdapter)
 #endif /* CFG_SUPPORT_DYNAMIC_PWR_LIMIT */
 
 #if (CFG_SUPPORT_PWR_LMT_EMI == 0)
+void rlmDomainShowPwrLimitPerCh(char *message, struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd);
 void rlmDomainShowPwrLimitPerCh(char *message,
 	struct CMD_SET_COUNTRY_CHANNEL_POWER_LIMIT *prCmd)
 {
@@ -11088,6 +11174,7 @@ err:
  * \return value : void
  */
 /*----------------------------------------------------------------------------*/
+uint32_t rlmDomain6GPwrModeUpdate( struct ADAPTER *prAdapter, uint8_t ucBssIndex, enum ENUM_PWR_MODE_6G_TYPE e6GPwrModeBss);
 uint32_t rlmDomain6GPwrModeUpdate(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex,
@@ -11206,6 +11293,7 @@ static uint32_t rlmDomainGetSubBandIdx(enum ENUM_BAND eBand,
  * \return value : Enum of 6G Power mode
  */
 /*----------------------------------------------------------------------------*/
+uint8_t rlmDomain6GPwrModeDecision( struct ADAPTER *prAdapter, uint8_t fgIsHE6GPresent, uint8_t uc6GHeRegInfo);
 uint8_t rlmDomain6GPwrModeDecision(
 	struct ADAPTER *prAdapter,
 	uint8_t fgIsHE6GPresent,
@@ -11256,6 +11344,7 @@ uint8_t rlmDomain6GPwrModeDecision(
  *                 Fail    : WLAN_STATUS_INVALID_DATA
  */
 /*----------------------------------------------------------------------------*/
+uint32_t rlmDomain6GPwrModeCountrySupportChk( enum ENUM_BAND eBand, uint8_t ucCenterCh, uint16_t u2CountryCode, enum ENUM_PWR_MODE_6G_TYPE e6GPwrMode, uint8_t *pfgSupport);
 uint32_t rlmDomain6GPwrModeCountrySupportChk(
 	enum ENUM_BAND eBand,
 	uint8_t ucCenterCh,
@@ -11437,6 +11526,7 @@ enum regd_state rlmDomainGetCtrlState(void)
 }
 
 
+void rlmDomainResetActiveChannel(void);
 void rlmDomainResetActiveChannel(void)
 {
 	g_mtk_regd_control.n_channel_active_2g = 0;
@@ -11444,6 +11534,7 @@ void rlmDomainResetActiveChannel(void)
 	g_mtk_regd_control.n_channel_active_6g = 0;
 }
 
+void rlmDomainAddActiveChannel(u8 band);
 void rlmDomainAddActiveChannel(u8 band)
 
 {
@@ -11471,16 +11562,19 @@ u8 rlmDomainGetActiveChannelCount(u8 band)
 		return 0;
 }
 
+struct CMD_DOMAIN_CHANNEL *rlmDomainGetActiveChannels(void);
 struct CMD_DOMAIN_CHANNEL *rlmDomainGetActiveChannels(void)
 {
 	return g_mtk_regd_control.channels;
 }
 
+void rlmDomainSetDefaultCountryCode(void);
 void rlmDomainSetDefaultCountryCode(void)
 {
 	g_mtk_regd_control.alpha2 = COUNTRY_CODE_WW;
 }
 
+void rlmDomainResetCtrlInfo(u_int8_t force);
 void rlmDomainResetCtrlInfo(u_int8_t force)
 {
 	if ((g_mtk_regd_control.state == REGD_STATE_UNDEFINED) ||
@@ -11502,6 +11596,7 @@ u_int8_t rlmDomainIsUsingLocalRegDomainDataBase(void)
 #endif
 }
 
+bool rlmDomainIsSameCountryCode(char *alpha2, u8 size_of_alpha2);
 bool rlmDomainIsSameCountryCode(char *alpha2, u8 size_of_alpha2)
 {
 	u8 idx;
@@ -11524,26 +11619,31 @@ void rlmDomainSetCountryCode(char *alpha2, u8 size_of_alpha2)
 	g_mtk_regd_control.alpha2 = rlmDomainAlpha2ToU32(alpha2, max);
 }
 
+void rlmDomainSetDfsRegion(u8 dfs_region);
 void rlmDomainSetDfsRegion(u8 dfs_region)
 {
 	g_mtk_regd_control.dfs_region = dfs_region;
 }
 
+u8 rlmDomainGetDfsRegion(void);
 u8 rlmDomainGetDfsRegion(void)
 {
 	return g_mtk_regd_control.dfs_region;
 }
 
+void rlmDomainSetDfsDbdcBand(enum ENUM_MBMC_BN eDBDCBand);
 void rlmDomainSetDfsDbdcBand(enum ENUM_MBMC_BN eDBDCBand)
 {
 	g_mtk_regd_control.eDBDCBand = eDBDCBand;
 }
 
+enum ENUM_MBMC_BN rlmDomainGetDfsDbdcBand(void);
 enum ENUM_MBMC_BN rlmDomainGetDfsDbdcBand(void)
 {
 	return g_mtk_regd_control.eDBDCBand;
 }
 
+void rlmDomainSetTempCountryCode(char *alpha2, u8 size_of_alpha2);
 void rlmDomainSetTempCountryCode(char *alpha2, u8 size_of_alpha2)
 {
 	u8 idx, max;
@@ -11559,6 +11659,7 @@ void rlmDomainSetTempCountryCode(char *alpha2, u8 size_of_alpha2)
 
 }
 
+enum regd_state rlmDomainStateTransition( enum regd_state request_state);
 enum regd_state rlmDomainStateTransition(
 				enum regd_state request_state)
 {
@@ -11743,6 +11844,7 @@ const void *rlmDomainSearchRegdomainFromLocalDataBase(
 }
 
 
+const void *rlmDomainGetLocalDefaultRegd(void);
 const void *rlmDomainGetLocalDefaultRegd(void)
 {
 #if (CFG_SUPPORT_SINGLE_SKU_LOCAL_DB == 1)
@@ -11756,11 +11858,13 @@ struct GLUE_INFO *rlmDomainGetGlueInfo(void)
 	return g_mtk_regd_control.pGlueInfo;
 }
 
+bool rlmDomainIsEfuseUsed(void);
 bool rlmDomainIsEfuseUsed(void)
 {
 	return g_mtk_regd_control.isEfuseCountryCodeUsed;
 }
 
+uint8_t rlmDomainGetChannelBw(enum ENUM_BAND eBand, uint8_t channelNum);
 uint8_t rlmDomainGetChannelBw(enum ENUM_BAND eBand, uint8_t channelNum)
 {
 	uint32_t ch_idx = 0, start_idx = 0, end_idx = 0;
@@ -11924,6 +12028,7 @@ uint8_t rlmDomainGetChannelBw(enum ENUM_BAND eBand, uint8_t channelNum)
 }
 #endif
 
+uint32_t rlmDomainExtractSingleSkuInfoFromFirmware(struct ADAPTER *prAdapter, uint8_t *pucEventBuf);
 uint32_t rlmDomainExtractSingleSkuInfoFromFirmware(struct ADAPTER *prAdapter,
 						   uint8_t *pucEventBuf)
 {
@@ -11957,6 +12062,7 @@ uint32_t rlmDomainExtractSingleSkuInfoFromFirmware(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+void rlmDomainSendInfoToFirmware(struct ADAPTER *prAdapter);
 void rlmDomainSendInfoToFirmware(struct ADAPTER *prAdapter)
 {
 #if (CFG_SUPPORT_SINGLE_SKU == 1)
@@ -11968,6 +12074,7 @@ void rlmDomainSendInfoToFirmware(struct ADAPTER *prAdapter)
 #endif
 }
 
+enum ENUM_CHNL_EXT rlmSelectSecondaryChannelType(struct ADAPTER *prAdapter, enum ENUM_BAND band, u8 primary_ch);
 enum ENUM_CHNL_EXT rlmSelectSecondaryChannelType(struct ADAPTER *prAdapter,
 						 enum ENUM_BAND band,
 						 u8 primary_ch)
@@ -12026,6 +12133,7 @@ enum ENUM_CHNL_EXT rlmSelectSecondaryChannelType(struct ADAPTER *prAdapter,
 	return eSCO;
 }
 
+void rlmDomainOidSetCountry(struct ADAPTER *prAdapter, char *country, uint8_t size_of_country, uint8_t fgNeedHoldRtnlLock);
 void rlmDomainOidSetCountry(struct ADAPTER *prAdapter,
 	char *country,
 	uint8_t size_of_country,
@@ -12070,6 +12178,7 @@ u32 rlmDomainGetCountryCode(void)
 #endif
 }
 
+void rlmDomainAssert(u_int8_t cond);
 void rlmDomainAssert(u_int8_t cond)
 {
 	/* bypass this check because single sku is not enable */
@@ -12092,6 +12201,7 @@ void rlmDomainU32ToAlpha(uint32_t u4CountryCode, char *pcAlpha)
 }
 #if 0
 #if (CFG_SUPPORT_SINGLE_SKU == 1)
+void rlm_get_alpha2(char *alpha2);
 void rlm_get_alpha2(char *alpha2)
 {
 	rlmDomainU32ToAlpha(g_mtk_regd_control.alpha2, alpha2);
@@ -12188,6 +12298,7 @@ uint32_t txPwrCtrlApplyDynPwrSetting(struct ADAPTER *prAdapter,
 	return 0;
 }
 
+bool rlmDomainPwrLmtEmiStatusCtrl(struct ADAPTER *prAdapter, enum ENUM_TX_PWR_EMI_STATUS_ACTION action);
 bool rlmDomainPwrLmtEmiStatusCtrl(struct ADAPTER *prAdapter,
 	enum ENUM_TX_PWR_EMI_STATUS_ACTION action)
 {
@@ -12263,15 +12374,18 @@ bool rlmDomainPwrLmtEmiStatusCtrl(struct ADAPTER *prAdapter,
 	return ret;
 }
 
+void rlmDoaminSetPwrLmtNewDataFlag(struct ADAPTER *prAdapter, bool en);
 void rlmDoaminSetPwrLmtNewDataFlag(struct ADAPTER *prAdapter, bool en)
 {
 	prAdapter->fgPwrLmtCacheExist = en;
 }
+bool rlmDoaminGetPwrLmtNewDataFlag(struct ADAPTER *prAdapter);
 bool rlmDoaminGetPwrLmtNewDataFlag(struct ADAPTER *prAdapter)
 {
 	return prAdapter->fgPwrLmtCacheExist;
 }
 
+void rlmDomainConnectionNotifiey( struct ADAPTER *prAdapter, enum ENUM_CONNECTION_NOTIFIED_REASON reason);
 void rlmDomainConnectionNotifiey(
 	struct ADAPTER *prAdapter,
 	enum ENUM_CONNECTION_NOTIFIED_REASON reason)
@@ -12282,6 +12396,7 @@ void rlmDomainConnectionNotifiey(
 		rlmDomainPwrLmtCNMReqChNotify(prAdapter);
 }
 
+bool rlmDomainIsFWInReadEmiDataProcess(struct ADAPTER *prAdapter);
 bool rlmDomainIsFWInReadEmiDataProcess(struct ADAPTER *prAdapter)
 {
 	return rlmDomainPwrLmtEmiStatusCtrl(
@@ -12473,6 +12588,7 @@ static enum ENUM_BAND rlmDomainConvertRFBandEnum(
 		return BAND_NULL;
 }
 
+void rlmDomainPatchPwrLimitType(void);
 void rlmDomainPatchPwrLimitType(void)
 {
 	PWR_LMT_2G_INFO_REGISTER(
@@ -12516,6 +12632,7 @@ void rlmDomainSendCachePwrLmtData(struct ADAPTER *prAdapter)
 	}
 
 }
+void rlmDomainPowerLimitEmiEvent(struct ADAPTER *prAdapter, uint8_t *pucEventBuf);
 void rlmDomainPowerLimitEmiEvent(struct ADAPTER *prAdapter,
 		uint8_t *pucEventBuf)
 {
@@ -12535,6 +12652,7 @@ void rlmDomainPowerLimitEmiEvent(struct ADAPTER *prAdapter,
 
 }
 
+void rlmDomainSendPwrLimitEmiInfo(struct ADAPTER *prAdapter, struct CMD_EMI_POWER_LIMIT_FORMAT *prTxPwrEmiFormat);
 void rlmDomainSendPwrLimitEmiInfo(struct ADAPTER *prAdapter,
 	struct CMD_EMI_POWER_LIMIT_FORMAT *prTxPwrEmiFormat)
 {
@@ -12789,6 +12907,7 @@ static void rlmDomainDumpPwrLimitEmiPayload(
 
 }
 
+int32_t rlmDomainReadPwrLimitEmiData( struct ADAPTER *prAdapter, char *pcCommand, int32_t i4TotalLen, uint32_t u4RFBand, uint32_t u4Channel );
 int32_t rlmDomainReadPwrLimitEmiData(
 	struct ADAPTER *prAdapter,
 	char *pcCommand,
@@ -12890,6 +13009,7 @@ int32_t rlmDomainReadPwrLimitEmiData(
 	return i4BytesWritten;
 }
 
+void rlmDomainApplyDynPwrSetting( struct ADAPTER *prAdapter);
 void rlmDomainApplyDynPwrSetting(
 	struct ADAPTER *prAdapter)
 {
@@ -12928,6 +13048,7 @@ void rlmDomainApplyDynPwrSetting(
 	}
 }
 
+void rlmDomainDumpAllPwrLmtData( char *message, struct ADAPTER *prAdapter);
 void rlmDomainDumpAllPwrLmtData(
 	char *message,
 	struct ADAPTER *prAdapter)
@@ -12956,6 +13077,7 @@ void rlmDomainDumpAllPwrLmtData(
 	}
 }
 
+void rlmDomainSetPwrLimitHeader( struct ADAPTER *prAdapter);
 void rlmDomainSetPwrLimitHeader(
 	struct ADAPTER *prAdapter)
 {
@@ -12991,6 +13113,7 @@ void rlmDomainSetPwrLimitHeader(
 	}
 }
 
+void rlmDomainSetPwrLimitPayload(struct ADAPTER *prAdapter);
 void rlmDomainSetPwrLimitPayload(struct ADAPTER *prAdapter)
 {
 	struct SET_COUNTRY_CHANNEL_POWER_LIMIT **prPwrLimit =
@@ -13042,6 +13165,7 @@ void rlmDomainSetPwrLimitPayload(struct ADAPTER *prAdapter)
 	}
 }
 
+uint8_t *rlmDomainPwrLmtGetMatchCountryCode( struct ADAPTER *prAdapter, uint16_t u2CountryCode);
 uint8_t *rlmDomainPwrLmtGetMatchCountryCode(
 	struct ADAPTER *prAdapter,
 	uint16_t u2CountryCode)
@@ -13071,6 +13195,7 @@ uint8_t *rlmDomainPwrLmtGetMatchCountryCode(
 	return pu1PwrLmtCountryCode;
 }
 
+void rlmDomainSendAntPowerSetting(struct ADAPTER *prAdapter);
 void rlmDomainSendAntPowerSetting(struct ADAPTER *prAdapter)
 {
 #if CFG_SUPPORT_DYNAMIC_PWR_LIMIT_ANT_TAG
@@ -13135,6 +13260,7 @@ err:
 #endif /*CFG_SUPPORT_DYNAMIC_PWR_LIMIT_ANT_TAG*/
 }
 
+void rlmDomainSetPwrLimitCountryCode( struct ADAPTER *prAdapter, uint8_t *pu1PwrLmtCountryCode);
 void rlmDomainSetPwrLimitCountryCode(
 	struct ADAPTER *prAdapter,
 	uint8_t *pu1PwrLmtCountryCode)

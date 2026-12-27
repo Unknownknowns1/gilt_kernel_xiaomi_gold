@@ -172,10 +172,12 @@ static struct miscdevice mcupm_log_device = {
 	.fops = &mcupm_log_file_ops
 };
 
+int mcupm_sysfs_create_file(struct device_attribute *attr);
 int mcupm_sysfs_create_file(struct device_attribute *attr)
 {
 	return device_create_file(mcupm_log_device.this_device, attr);
 }
+int mcupm_sysfs_init(void);
 int mcupm_sysfs_init(void)
 {
 	int ret;
@@ -254,6 +256,7 @@ static ssize_t mcupm_mobile_log_store(struct device *kobj,
 
 DEVICE_ATTR_RW(mcupm_mobile_log);
 
+unsigned int mcupm_logger_init(phys_addr_t start, phys_addr_t limit);
 unsigned int mcupm_logger_init(phys_addr_t start, phys_addr_t limit)
 {
 	unsigned int last_ofs;
@@ -295,6 +298,7 @@ error:
 	return 0;
 }
 
+int mcupm_logger_init_done(void);
 int mcupm_logger_init_done(void)
 {
 	int ret;

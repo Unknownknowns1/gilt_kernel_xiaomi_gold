@@ -504,12 +504,14 @@ static struct platform_driver mt6359vgpu_driver = {
 		},
 };
 
+int mt6359vgpu_init(void);
 int mt6359vgpu_init(void)
 {
 	platform_driver_register(&mt6359vgpu_driver);
 	return 0;
 }
 
+void mt6359vgpu_exit(void);
 void mt6359vgpu_exit(void)
 {
 	mt6359vgpu_unregister_thermal();

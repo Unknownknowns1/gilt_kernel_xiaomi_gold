@@ -141,6 +141,7 @@ struct PARAM_CUSTOM_P2P_SET_STRUCT {
 typedef int32_t(*set_p2p_mode) (struct net_device *netdev, struct PARAM_CUSTOM_P2P_SET_STRUCT p2pmode);
 
 static set_p2p_mode pf_set_p2p_mode;
+void register_set_p2p_mode_handler(set_p2p_mode handler);
 void register_set_p2p_mode_handler(set_p2p_mode handler)
 {
 	WIFI_INFO_FUNC("(pid %d) register set p2p mode handler %p\n", current->pid, handler);
@@ -149,6 +150,7 @@ void register_set_p2p_mode_handler(set_p2p_mode handler)
 EXPORT_SYMBOL(register_set_p2p_mode_handler);
 
 static void (*pf_set_wifi_test_mode_fwdl)(const int);
+void register_set_wifi_test_mode_fwdl_handler(void (*handler)(const int));
 void register_set_wifi_test_mode_fwdl_handler(void (*handler)(const int))
 {
 	pf_set_wifi_test_mode_fwdl = handler;
@@ -157,12 +159,14 @@ EXPORT_SYMBOL(register_set_wifi_test_mode_fwdl_handler);
 
 typedef uint8_t (*is_wifi_in_test_mode) (struct net_device *netdev);
 static is_wifi_in_test_mode pf_is_wifi_in_test_mode;
+void register_is_wifi_in_test_mode_handler(is_wifi_in_test_mode handler);
 void register_is_wifi_in_test_mode_handler(is_wifi_in_test_mode handler)
 {
 	pf_is_wifi_in_test_mode = handler;
 }
 EXPORT_SYMBOL(register_is_wifi_in_test_mode_handler);
 
+void update_driver_loaded_status(uint8_t loaded);
 void update_driver_loaded_status(uint8_t loaded)
 {
 	WIFI_INFO_FUNC("update_driver_loaded_status: %d\n", loaded);
@@ -191,12 +195,14 @@ static int atoh(const char *str, uint32_t *hval)
 	return 0;
 }
 
+void set_low_latency_mode(const char *mode);
 void set_low_latency_mode(const char *mode)
 {
 	atoh(mode, &low_latency_mode);
 	WIFI_INFO_FUNC("LLM : %d\n", low_latency_mode);
 }
 
+uint32_t get_low_latency_mode(void);
 uint32_t get_low_latency_mode(void)
 {
 	WIFI_INFO_FUNC("LLM : %d\n", low_latency_mode);
@@ -204,11 +210,13 @@ uint32_t get_low_latency_mode(void)
 }
 EXPORT_SYMBOL(get_low_latency_mode);
 
+void set_wifi_standalone_log_mode(const int mode);
 void set_wifi_standalone_log_mode(const int mode)
 {
 	wifi_standalone_log_mode = mode;
 }
 
+uint32_t get_wifi_standalone_log_mode(void);
 uint32_t get_wifi_standalone_log_mode(void)
 {
 	return wifi_standalone_log_mode;
@@ -260,6 +268,7 @@ uint8_t get_whole_chip_rst_status(void)
 EXPORT_SYMBOL(get_whole_chip_rst_status);
 #endif
 
+int32_t update_wr_mtx_down_up_status(uint8_t ucDownUp, uint8_t ucIsBlocking);
 int32_t update_wr_mtx_down_up_status(uint8_t ucDownUp, uint8_t ucIsBlocking)
 {
 	if (ucDownUp == 0) {
@@ -288,6 +297,7 @@ enum ENUM_WLAN_DRV_BUF_TYPE_T {
 typedef uint8_t(*file_buf_handler)(void *ctx, const char __user *buf, uint16_t length);
 static file_buf_handler buf_handler[BUF_TYPE_NUM];
 static void *buf_handler_ctx[BUF_TYPE_NUM];
+void register_file_buf_handler(file_buf_handler handler, void *handler_ctx, uint8_t ucType);
 void register_file_buf_handler(file_buf_handler handler, void *handler_ctx, uint8_t ucType)
 {
 	if (ucType < BUF_TYPE_NUM) {
@@ -311,6 +321,7 @@ EXPORT_SYMBOL(register_file_buf_handler);
  *  Receiving RESET_START message
  */
 /*-----------------------------------------------------------------*/
+int32_t wifi_reset_start(void);
 int32_t wifi_reset_start(void)
 {
 	struct net_device *netdev = NULL;
@@ -348,6 +359,7 @@ EXPORT_SYMBOL(wifi_reset_start);
  *  Receiving RESET_END/RESET_END_FAIL message
  */
 /*-----------------------------------------------------------------*/
+int32_t wifi_reset_end(enum ENUM_RESET_STATUS status);
 int32_t wifi_reset_end(enum ENUM_RESET_STATUS status)
 {
 	struct net_device *netdev = NULL;
@@ -638,6 +650,7 @@ static int32_t wifi_conv_to_printable_str(uint32_t size, int8_t *src, int8_t *de
 	return write_byte;
 }
 
+ssize_t WIFI_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos);
 ssize_t WIFI_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
 {
 	int32_t retval = -EIO;

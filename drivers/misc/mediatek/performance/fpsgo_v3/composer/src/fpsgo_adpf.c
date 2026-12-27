@@ -59,6 +59,7 @@ static void fpsgo_do_adpf_hint(struct work_struct *work)
 	kfree(iter);
 }
 
+int fpsgo_receive_adpf_hint(struct _SESSION *session);
 int fpsgo_receive_adpf_hint(struct _SESSION *session)
 {
 	int i;

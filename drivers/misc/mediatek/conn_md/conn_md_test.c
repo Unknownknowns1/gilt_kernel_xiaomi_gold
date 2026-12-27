@@ -15,6 +15,7 @@ struct conn_md_bridge_ops g_ops;
 
 static int conn_md_test_rx_cb(struct ipc_ilm *ilm);
 
+int conn_md_test(void);
 int conn_md_test(void)
 {
 #define PACKAGE_SIZE 100

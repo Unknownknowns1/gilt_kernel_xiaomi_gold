@@ -366,6 +366,7 @@ static void cpuqos_v3_kick_task(struct task_struct *p, int pd)
  * Return: 0: success,
  *        -1: perf mode is disable / group_id is not exist.
  */
+int set_group_pd(int group_id, int pd);
 int set_group_pd(int group_id, int pd)
 {
 	int css_id = -1;
@@ -414,6 +415,7 @@ EXPORT_SYMBOL_GPL(set_group_pd);
  * Return: 0: success,
 	   -1: perf mode is disable / p is not exist.
  */
+int set_task_pd(int pid, int pd);
 int set_task_pd(int pid, int pd)
 {
 	struct task_struct *p;
@@ -766,7 +768,7 @@ static void cpuqos_v3_hook_switch(void __always_unused *data,
 }
 
 static void cpuqos_v3_task_newtask(void __always_unused *data,
-				struct task_struct *p, unsigned long clone_flags)
+				struct task_struct *p, u64 clone_flags)
 {
 	struct cpuqos_task_struct *cqts = &(mtk_task_get(p))->cpuqos_task;
 

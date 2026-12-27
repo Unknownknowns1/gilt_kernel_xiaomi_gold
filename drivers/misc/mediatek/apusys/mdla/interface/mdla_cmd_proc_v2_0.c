@@ -72,6 +72,7 @@ static void mdla_cmd_ut_prepare_v2_0(struct ioctl_run_cmd *cd,
 	ce->queue_t = 0;
 }
 
+int mdla_cmd_run_sync_v2_0(struct mdla_run_cmd_sync *cmd_data, struct mdla_dev *mdla_info, struct apusys_cmd_handle *apusys_hd, uint32_t priority);
 int mdla_cmd_run_sync_v2_0(struct mdla_run_cmd_sync *cmd_data,
 			   struct mdla_dev *mdla_info,
 			   struct apusys_cmd_handle *apusys_hd,
@@ -195,6 +196,7 @@ out:
 	return ret;
 }
 
+int mdla_cmd_ut_run_sync_v2_0(void *run_cmd, void *wait_cmd, struct mdla_dev *mdla_info);
 int mdla_cmd_ut_run_sync_v2_0(void *run_cmd, void *wait_cmd,
 			      struct mdla_dev *mdla_info)
 {

@@ -2338,6 +2338,7 @@ static void assignPmfFlag(struct STA_RECORD *prStaRec,
  * \note The setting buffer PARAM_KEY_T, which is set by NDIS, is unpacked.
  */
 /*----------------------------------------------------------------------------*/
+uint32_t wlanSetAddKeyImpl(struct ADAPTER *prAdapter, void *pvSetBuffer, uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen, uint8_t fgIsOID);
 uint32_t
 wlanSetAddKeyImpl(struct ADAPTER *prAdapter, void *pvSetBuffer,
 		uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen,
@@ -3046,6 +3047,7 @@ wlanoidSetRemoveKey(struct ADAPTER *prAdapter,
 				pu4SetInfoLen, TRUE);
 }				/* wlanoidSetRemoveKey */
 
+uint32_t wlanSetRemoveKeyImpl(struct ADAPTER *prAdapter, void *pvSetBuffer, uint32_t u4SetBufferLen, uint32_t *pu4SetInfoLen, uint8_t fgIsOid);
 uint32_t
 wlanSetRemoveKeyImpl(struct ADAPTER *prAdapter,
 		    void *pvSetBuffer, uint32_t u4SetBufferLen,

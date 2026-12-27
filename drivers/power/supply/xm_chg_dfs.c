@@ -52,6 +52,7 @@ static struct xm_chg_dfx_evt dfx_evt_cond[] = {
 	CHG_DFX_EVT_DECLARE(TBAT_COLD, false, false, 3),
 };
 
+void mievent_upload(int miev_code, char *miev_param, int para_cnt);
 void mievent_upload(int miev_code, char *miev_param, int para_cnt)
 {
 	char buffer[128] = {0};
@@ -463,6 +464,7 @@ static int chg_dfs_cm_notifier_call(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
+void handle_evt_cond_check_work(struct work_struct *work);
 void handle_evt_cond_check_work(struct work_struct *work)
 {
 	struct delayed_work *dwork = to_delayed_work(work);

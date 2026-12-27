@@ -46,6 +46,7 @@ static signed short Hall_Max =
 static signed short Hall_Min =
 	0xA800; /* Please read MACRO position from EEPROM or OTP */
 
+int s4AF_ReadReg_LC898212XDAF_F(u8 *a_pSendData, u16 a_sizeSendData, u8 *a_pRecvData, u16 a_sizeRecvData, u16 i2cId);
 int s4AF_ReadReg_LC898212XDAF_F(u8 *a_pSendData, u16 a_sizeSendData,
 				u8 *a_pRecvData, u16 a_sizeRecvData, u16 i2cId)
 {
@@ -72,6 +73,7 @@ int s4AF_ReadReg_LC898212XDAF_F(u8 *a_pSendData, u16 a_sizeSendData,
 	return 0;
 }
 
+int s4AF_WriteReg_LC898212XDAF_F(u8 *a_pSendData, u16 a_sizeSendData, u16 i2cId);
 int s4AF_WriteReg_LC898212XDAF_F(u8 *a_pSendData, u16 a_sizeSendData, u16 i2cId)
 {
 	int i4RetValue = 0;

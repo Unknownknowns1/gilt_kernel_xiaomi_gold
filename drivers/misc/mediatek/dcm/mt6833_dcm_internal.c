@@ -311,6 +311,7 @@ static int dcm_mcsi_is_on(void)
 
 	return ret;
 }
+int dcm_mcsi(int on);
 int dcm_mcsi(int on)
 {
 	return 0;

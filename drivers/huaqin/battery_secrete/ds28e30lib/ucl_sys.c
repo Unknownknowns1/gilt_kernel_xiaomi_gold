@@ -51,6 +51,7 @@
 
 __API__ int hash_size[MAX_HASH_FUNCTIONS];
 
+int __API__ ucl_init(void);
 int __API__ ucl_init(void)
 {
 #ifdef HASH_SHA256

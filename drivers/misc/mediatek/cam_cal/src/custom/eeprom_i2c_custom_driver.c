@@ -94,6 +94,7 @@ static int custom_read_region(struct i2c_client *client,
 
 
 
+unsigned int Custom_read_region(struct i2c_client *client, unsigned int addr, unsigned char *data, unsigned int size);
 unsigned int Custom_read_region(struct i2c_client *client, unsigned int addr,
 				unsigned char *data, unsigned int size)
 {

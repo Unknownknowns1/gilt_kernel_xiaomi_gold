@@ -78,6 +78,7 @@ static struct cdev *bat_cali_cdev;
 
 
 
+void mtk_battery_netlink_handler(struct sk_buff *skb);
 void __attribute__ ((weak))
 	mtk_battery_netlink_handler(struct sk_buff *skb)
 {
@@ -265,6 +266,7 @@ static int reg_to_current(struct mtk_gauge *gauge,
 /* ============================================================ */
 /* pmic control end*/
 /* ============================================================ */
+u8 get_rtc_spare0_fg_value(struct mtk_gauge *gauge);
 u8 get_rtc_spare0_fg_value(struct mtk_gauge *gauge)
 {
 	struct nvmem_cell *cell;
@@ -290,6 +292,7 @@ u8 get_rtc_spare0_fg_value(struct mtk_gauge *gauge)
 	return data;
 }
 
+void set_rtc_spare0_fg_value(struct mtk_gauge *gauge, u8 val);
 void set_rtc_spare0_fg_value(struct mtk_gauge *gauge, u8 val)
 {
 	struct nvmem_cell *cell;
@@ -308,6 +311,7 @@ void set_rtc_spare0_fg_value(struct mtk_gauge *gauge, u8 val)
 		bm_err(gauge->gm, "[%s] write rtc cell fail\n", __func__);
 }
 
+u8 get_rtc_spare_fg_value(struct mtk_gauge *gauge);
 u8 get_rtc_spare_fg_value(struct mtk_gauge *gauge)
 {
 	struct nvmem_cell *cell;
@@ -334,6 +338,7 @@ u8 get_rtc_spare_fg_value(struct mtk_gauge *gauge)
 	return data;
 }
 
+void set_rtc_spare_fg_value(struct mtk_gauge *gauge, u8 val);
 void set_rtc_spare_fg_value(struct mtk_gauge *gauge, u8 val)
 {
 	struct nvmem_cell *cell;
@@ -507,6 +512,7 @@ static void fgauge_set_nafg_intr_internal(struct mtk_gauge *gauge,
 
 }
 
+int nafg_zcv_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int zcv);
 int nafg_zcv_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int zcv)
 {
@@ -514,6 +520,7 @@ int nafg_zcv_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int zcv_current_get(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int *zcv_current);
 int zcv_current_get(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int *zcv_current)
 {
@@ -569,6 +576,7 @@ int zcv_current_get(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int nafg_c_dltv_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int c_dltv_mv);
 int nafg_c_dltv_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int c_dltv_mv)
 {
@@ -605,6 +613,7 @@ static int get_nafg_vbat(struct mtk_gauge *gauge)
 	return nag_vbat_mv;
 }
 
+int nafg_vbat_get(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int *vbat);
 int nafg_vbat_get(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int *vbat)
 {
@@ -612,6 +621,7 @@ int nafg_vbat_get(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int bat_plugout_en_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int val);
 int bat_plugout_en_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int val)
 {
@@ -688,6 +698,7 @@ static void fgauge_set_zcv_intr_internal(
 		fg_zcv_car_thr_h_reg, fg_zcv_car_thr_l_reg);
 }
 
+int zcv_intr_threshold_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int zcv_avg_current);
 int zcv_intr_threshold_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int zcv_avg_current)
 {
@@ -706,6 +717,7 @@ int zcv_intr_threshold_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int zcv_intr_en_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int en);
 int zcv_intr_en_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int en)
 {
@@ -743,12 +755,14 @@ int zcv_intr_en_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int soff_reset_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int en);
 int soff_reset_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int en)
 {
 	return 0;
 }
 
+int ncar_reset_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int val);
 int ncar_reset_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int val)
 {
@@ -767,6 +781,7 @@ int ncar_reset_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int nafg_check_corner(struct mtk_gauge *gauge);
 int nafg_check_corner(struct mtk_gauge *gauge)
 {
 	int nag_vbat = 0;
@@ -826,6 +841,7 @@ int nafg_check_corner(struct mtk_gauge *gauge)
 	return 0;
 }
 
+int event_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int event);
 int event_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int event)
 {
@@ -835,6 +851,7 @@ int event_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int bat_tmp_ht_threshold_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int threshold);
 int bat_tmp_ht_threshold_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int threshold)
 {
@@ -852,6 +869,7 @@ int bat_tmp_ht_threshold_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int en_bat_tmp_ht_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int en);
 int en_bat_tmp_ht_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int en)
 {
@@ -914,6 +932,7 @@ int en_bat_tmp_ht_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int bat_tmp_lt_threshold_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int threshold);
 int bat_tmp_lt_threshold_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int threshold)
 {
@@ -931,6 +950,7 @@ int bat_tmp_lt_threshold_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int en_bat_tmp_lt_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int en);
 int en_bat_tmp_lt_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int en)
 {
@@ -992,6 +1012,7 @@ int en_bat_tmp_lt_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int bat_cycle_intr_threshold_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int threshold);
 int bat_cycle_intr_threshold_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int threshold)
 {
@@ -1049,6 +1070,7 @@ int bat_cycle_intr_threshold_set(struct mtk_gauge *gauge,
 
 }
 
+int fgauge_get_time(struct mtk_gauge *gauge_dev, unsigned int *ptime);
 int fgauge_get_time(struct mtk_gauge *gauge_dev, unsigned int *ptime)
 {
 	unsigned int time_29_16, time_15_00, ret_time;
@@ -1140,12 +1162,14 @@ static int instant_current(struct mtk_gauge *gauge)
 	return dvalue;
 }
 
+void read_fg_hw_info_current_1(struct mtk_gauge *gauge_dev);
 void read_fg_hw_info_current_1(struct mtk_gauge *gauge_dev)
 {
 	gauge_dev->fg_hw_info.current_1 =
 		instant_current(gauge_dev);
 }
 
+void read_fg_hw_info_current_2(struct mtk_gauge *gauge_dev);
 void read_fg_hw_info_current_2(struct mtk_gauge *gauge_dev)
 {
 	long long fg_current_2_reg;
@@ -1448,6 +1472,7 @@ static signed int fg_set_iavg_intr(struct mtk_gauge *gauge_dev, void *data)
 	return 0;
 }
 
+void read_fg_hw_info_ncar(struct mtk_gauge *gauge_dev);
 void read_fg_hw_info_ncar(struct mtk_gauge *gauge_dev)
 {
 	unsigned int uvalue32_NCAR = 0;
@@ -1631,6 +1656,7 @@ static int coulomb_get(struct mtk_gauge *gauge,
 	return 0;
 }
 
+int hw_info_set(struct mtk_gauge *gauge_dev, struct mtk_gauge_sysfs_field_info *attr, int en);
 int hw_info_set(struct mtk_gauge *gauge_dev,
 	struct mtk_gauge_sysfs_field_info *attr, int en)
 {
@@ -1699,6 +1725,7 @@ int hw_info_set(struct mtk_gauge *gauge_dev,
 	return 0;
 }
 
+int nafg_en_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int val);
 int nafg_en_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int val)
 {
@@ -1838,6 +1865,7 @@ static int calculate_car_tune(struct mtk_gauge *gauge)
 	return 0;
 }
 
+int info_set(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int val);
 int info_set(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int val)
 {
@@ -1861,6 +1889,7 @@ int info_set(struct mtk_gauge *gauge,
 	return ret;
 }
 
+int info_get(struct mtk_gauge *gauge, struct mtk_gauge_sysfs_field_info *attr, int *val);
 int info_get(struct mtk_gauge *gauge,
 	struct mtk_gauge_sysfs_field_info *attr, int *val)
 {
@@ -3245,6 +3274,7 @@ static int vbat_lt_set(struct mtk_gauge *gauge,
 	return 0;
 }
 
+void dump_nag(struct mtk_gauge *gauge);
 void dump_nag(struct mtk_gauge *gauge)
 {
 	int nag[12];
@@ -3514,6 +3544,7 @@ static int mt6359_gauge_resume(struct platform_device *pdev)
 }
 
 
+signed int battery_meter_meta_tool_cali_car_tune(struct mtk_battery *gm, int meta_current);
 signed int battery_meter_meta_tool_cali_car_tune(struct mtk_battery *gm,
 	int meta_current)
 {

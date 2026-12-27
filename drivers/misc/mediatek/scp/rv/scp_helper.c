@@ -1665,6 +1665,7 @@ static int create_files(void)
 
 #if SCP_RESERVED_MEM && defined(CONFIG_OF_RESERVED_MEM)
 #define SCP_MEM_RESERVED_KEY "mediatek,reserve-memory-scp_share"
+int scp_reserve_mem_of_init(struct reserved_mem *rmem);
 int scp_reserve_mem_of_init(struct reserved_mem *rmem)
 {
 	pr_usrdebug("[SCP]%s %pa %pa\n", __func__, &rmem->base, &rmem->size);
@@ -2080,6 +2081,7 @@ unsigned int scp_set_reset_status(void)
 
 /******************************************************************************
  *****************************************************************************/
+void print_clk_registers(void);
 void print_clk_registers(void)
 {
 	void __iomem *cfg = scpreg.cfg;
@@ -2167,6 +2169,7 @@ void scp_reset_wait_timeout(void)
  * and should not be called in interrupt context
  * @param ws:   work struct
  */
+void scp_sys_reset_ws(struct work_struct *ws);
 void scp_sys_reset_ws(struct work_struct *ws)
 {
 	struct scp_work_struct *sws = container_of(ws
@@ -2342,6 +2345,7 @@ void scp_send_thermal_wq(enum SCP_THERMAL_TYPE type)
 }
 EXPORT_SYMBOL_GPL(scp_send_thermal_wq);
 
+void scp_sys_thermal_ws(struct work_struct *ws);
 void scp_sys_thermal_ws(struct work_struct *ws)
 {
 	struct scp_work_struct *sws = container_of(ws
@@ -2388,6 +2392,7 @@ int scp_check_resource(void)
 }
 
 #if SCP_RECOVERY_SUPPORT
+void scp_region_info_init(void);
 void scp_region_info_init(void)
 {
 	/*get scp loader/firmware info from scp sram*/
@@ -2400,6 +2405,7 @@ void scp_region_info_init(void)
 void scp_region_info_init(void) {}
 #endif
 
+void scp_recovery_init(void);
 void scp_recovery_init(void)
 {
 #if SCP_RECOVERY_SUPPORT
@@ -3397,6 +3403,7 @@ static struct platform_driver mtk_scpsys_device = {
 	},
 };
 
+int notify_scp_semaphore_event(struct notifier_block *nb, unsigned long event, void *v);
 int notify_scp_semaphore_event(struct notifier_block *nb,
 			       unsigned long event, void *v)
 {

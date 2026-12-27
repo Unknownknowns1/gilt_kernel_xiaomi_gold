@@ -13,6 +13,7 @@ static struct base_remap br;
 #define DEBUG_BUF_SIZE 2048
 static char buf[DEBUG_BUF_SIZE] = { 0 };
 static struct lpm_gs_dcm_info_inst lpm_gs_clks;
+void __iomem *_get_virt_base_from_table(unsigned int pa);
 void __iomem *_get_virt_base_from_table(unsigned int pa)
 {
 	unsigned int k;
@@ -27,6 +28,7 @@ void __iomem *_get_virt_base_from_table(unsigned int pa)
 	return io_base;
 }
 /* Check phys addr is existed in table or not */
+bool _is_exist_in_phys_to_virt_table(unsigned int pa);
 bool _is_exist_in_phys_to_virt_table(unsigned int pa)
 {
 	unsigned int k;
@@ -37,6 +39,7 @@ bool _is_exist_in_phys_to_virt_table(unsigned int pa)
 				return true;
 	return false;
 }
+unsigned int mt_power_gs_base_remap_init(char *scenario, char *pmic_name, const unsigned int *pmic_gs, unsigned int pmic_gs_len);
 unsigned int mt_power_gs_base_remap_init(char *scenario, char *pmic_name,
 			 const unsigned int *pmic_gs, unsigned int pmic_gs_len)
 {
@@ -83,6 +86,7 @@ static bool _is_pmic_addr(unsigned int addr)
 {
 	return (addr >> 16) ? 0 : 1;
 }
+unsigned int _golden_read_reg(unsigned int addr);
 unsigned int _golden_read_reg(unsigned int addr)
 {
 	unsigned int reg_val;
@@ -143,6 +147,7 @@ static void mt_power_gs_clk_compare(char *pmic_name,
 	if (dump_cnt % PER_LINE_TO_PRINT)
 		pr_notice("%s", buf);
 }
+int lpm_gs_clk_cmp_init(void *data);
 int lpm_gs_clk_cmp_init(void *data)
 {
 	int i __maybe_unused = 0, ret = 0, idx = 0;
@@ -170,6 +175,7 @@ int lpm_gs_clk_cmp_init(void *data)
 	lpm_gs_clks.info = _info;
 	return 0;
 }
+int __lpm_gs_clk_cmp(unsigned int flag, unsigned int type, int user);
 int __lpm_gs_clk_cmp(unsigned int flag, unsigned int type, int user)
 {
 	int i __maybe_unused = 0, is_found;
@@ -186,10 +192,12 @@ int __lpm_gs_clk_cmp(unsigned int flag, unsigned int type, int user)
 	}
 	return 0;
 }
+int lpm_gs_clk_cmp(int user);
 int lpm_gs_clk_cmp(int user)
 {
 	return __lpm_gs_clk_cmp(0, 0, user);
 }
+int lpm_gs_clk_cmp_by_type(int user, unsigned int type);
 int lpm_gs_clk_cmp_by_type(int user, unsigned int type)
 {
 	return __lpm_gs_clk_cmp(LPM_GS_CMP_SEARCH, type, user);
@@ -199,11 +207,13 @@ struct lpm_gs_cmp lpm_gs_cmp_clk = {
 	.cmp = lpm_gs_clk_cmp,
 	.cmp_by_type = lpm_gs_clk_cmp_by_type,
 };
+int lpm_gs_dump_dcm_init(void);
 int lpm_gs_dump_dcm_init(void)
 {
 	lpm_pwr_gs_compare_register(LPM_GS_CMP_CLK, &lpm_gs_cmp_clk);
 	return 0;
 }
+void lpm_gs_dump_dcm_deinit(void);
 void lpm_gs_dump_dcm_deinit(void)
 {
 	lpm_pwr_gs_compare_unregister(LPM_GS_CMP_CLK);

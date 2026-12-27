@@ -263,6 +263,7 @@ static int DrvPwrDn2 = 1;
 static int DrvPwrDn3 = 1;
 #endif
 
+void AF_PowerDown(void);
 void AF_PowerDown(void)
 {
 	if (g_pstAF_I2Cclient != NULL) {

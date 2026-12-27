@@ -1100,6 +1100,7 @@ uint8_t rsnAuthModeRsn(enum ENUM_PARAM_AUTH_MODE eAuthMode)
 	       eAuthMode == AUTH_MODE_FILS;
 }
 
+uint8_t rsnIsKeyMgmtForWpa3(struct ADAPTER *ad, uint32_t u4AkmSuite, uint8_t bssidx, struct BSS_DESC *prBss, uint8_t fgCheckH2E);
 uint8_t rsnIsKeyMgmtForWpa3(struct ADAPTER *ad,
 	uint32_t u4AkmSuite,
 	uint8_t bssidx,
@@ -1123,6 +1124,7 @@ uint8_t rsnIsKeyMgmtForWpa3(struct ADAPTER *ad,
 		return (fgIsOWE || fgIsSAE);
 }
 
+uint8_t rsnIsKeyMgmtFor6g(struct ADAPTER *ad, uint32_t u4AkmSuite, uint8_t bssidx, struct BSS_DESC *prBss);
 uint8_t rsnIsKeyMgmtFor6g(struct ADAPTER *ad,
 	uint32_t u4AkmSuite,
 	uint8_t bssidx,
@@ -1174,6 +1176,7 @@ uint8_t rsnIsKeyMgmtForEht(struct ADAPTER *ad,
 	return FALSE;
 }
 
+void rsnMatchCipherSuite(struct RSN_INFO *prBssRsnInfo, enum ENUM_WEP_STATUS eEncStatus, uint32_t *pu4PairwiseCipher, uint32_t *pu4GroupCipher);
 void rsnMatchCipherSuite(struct RSN_INFO *prBssRsnInfo,
 	enum ENUM_WEP_STATUS eEncStatus, uint32_t *pu4PairwiseCipher,
 	uint32_t *pu4GroupCipher)
@@ -1858,6 +1861,7 @@ void rsnGenerateWpaNoneIE(struct ADAPTER *prAdapter,
 }				/* rsnGenerateWpaNoneIE */
 
 #if CFG_ENABLE_WIFI_DIRECT
+uint32_t _addWPAIE_impl(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo);
 uint32_t _addWPAIE_impl(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo)
 {
@@ -1910,6 +1914,7 @@ uint32_t _addWPAIE_impl(struct ADAPTER *prAdapter,
 }
 
 
+uint32_t _addRSNIE_impl(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo);
 uint32_t _addRSNIE_impl(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo)
 {
@@ -2682,6 +2687,7 @@ static void rsnMicErrorSendMsg(struct ADAPTER *prAdapter,
  * \return (none)
  */
 /*----------------------------------------------------------------------------*/
+void rsnGenMicErrorEvent(struct ADAPTER *prAdapter, struct STA_RECORD *prSta, u_int8_t fgFlags);
 void rsnGenMicErrorEvent(struct ADAPTER *prAdapter,
 	struct STA_RECORD *prSta, u_int8_t fgFlags)
 {
@@ -3722,6 +3728,7 @@ static u_int8_t rsnCheckWpaRsnInfo(struct BSS_INFO *prBss,
 	return FALSE;
 }
 
+u_int8_t rsnCheckSecurityModeChanged( struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo, struct BSS_DESC *prBssDesc);
 u_int8_t rsnCheckSecurityModeChanged(
 			struct ADAPTER *prAdapter,
 			struct BSS_INFO *prBssInfo,
@@ -3951,6 +3958,7 @@ void rsnPmfGenerateTimeoutIE(struct ADAPTER *prAdapter,
  *      Called by: AAA module, Handle by Sa Query timeout
  */
 /*----------------------------------------------------------------------------*/
+uint8_t rsnApCheckSaQueryTimeout(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec);
 uint8_t rsnApCheckSaQueryTimeout(struct ADAPTER
 				 *prAdapter, struct STA_RECORD *prStaRec)
 {
@@ -4018,6 +4026,7 @@ uint8_t rsnApCheckSaQueryTimeout(struct ADAPTER
  *      Called by: AAA module, Handle TX SAQ request
  */
 /*----------------------------------------------------------------------------*/
+void rsnApStartSaQueryTimer(struct ADAPTER *prAdapter, uintptr_t ulParamPtr);
 void rsnApStartSaQueryTimer(struct ADAPTER *prAdapter,
 			    uintptr_t ulParamPtr)
 {
@@ -4150,6 +4159,7 @@ void rsnApStartSaQuery(struct ADAPTER *prAdapter,
  *      Called by: AAA module, stop TX SAQ if receive correct SAQ response
  */
 /*----------------------------------------------------------------------------*/
+void rsnApStopSaQuery(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec);
 void rsnApStopSaQuery(struct ADAPTER *prAdapter,
 		      struct STA_RECORD *prStaRec)
 {
@@ -4169,6 +4179,7 @@ void rsnApStopSaQuery(struct ADAPTER *prAdapter,
  *      Called by: AAA module, Handle Rx action request
  */
 /*----------------------------------------------------------------------------*/
+void rsnApSaQueryRequest(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 void rsnApSaQueryRequest(struct ADAPTER *prAdapter,
 			 struct SW_RFB *prSwRfb)
 {

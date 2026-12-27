@@ -2910,6 +2910,7 @@ out:
 }				/* end of mtk_wcn_hif_sdio_f0_writeb() */
 
 
+INT32 mtk_wcn_hif_sdio_drv_init(VOID);
 INT32 mtk_wcn_hif_sdio_drv_init(VOID)
 {
 	return hif_sdio_init();
@@ -2917,6 +2918,7 @@ INT32 mtk_wcn_hif_sdio_drv_init(VOID)
 }
 EXPORT_SYMBOL(mtk_wcn_hif_sdio_drv_init);
 
+VOID mtk_wcn_hif_sdio_driver_exit(VOID);
 VOID mtk_wcn_hif_sdio_driver_exit(VOID)
 {
 	return hif_sdio_exit();

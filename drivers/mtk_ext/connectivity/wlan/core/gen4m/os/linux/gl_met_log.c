@@ -41,6 +41,7 @@
  *                              F U N C T I O N S
  *******************************************************************************
  */
+void met_log_print_data(uint8_t *buffer, uint32_t size, uint32_t module_id, uint32_t project_id, uint32_t chip_id);
 void met_log_print_data(uint8_t *buffer, uint32_t size,
 	uint32_t module_id, uint32_t project_id, uint32_t chip_id)
 {
@@ -126,6 +127,7 @@ void met_log_print_data(uint8_t *buffer, uint32_t size,
 	}
 }
 
+void met_log_print_long_data(uint8_t *buffer, uint32_t size, uint32_t module_id, uint32_t project_id, uint32_t chip_id);
 void met_log_print_long_data(uint8_t *buffer, uint32_t size,
 	uint32_t module_id, uint32_t project_id, uint32_t chip_id)
 {
@@ -282,6 +284,7 @@ void met_log_print_long_data(uint8_t *buffer, uint32_t size,
 	}
 }
 
+int met_log_start(struct GLUE_INFO *prGlueInfo);
 int met_log_start(struct GLUE_INFO *prGlueInfo)
 {
 #ifdef CFG_MTK_CONNSYS_DEDICATED_LOG_PATH
@@ -331,6 +334,7 @@ int met_log_start(struct GLUE_INFO *prGlueInfo)
 	return 0;
 }
 
+int met_log_stop(struct GLUE_INFO *prGlueInfo);
 int met_log_stop(struct GLUE_INFO *prGlueInfo)
 {
 	DBGLOG(MET, INFO, "Stop MET log.\n");

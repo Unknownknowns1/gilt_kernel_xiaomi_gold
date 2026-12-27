@@ -62,6 +62,7 @@ static int get_reserved_cma_memory(struct device *dev)
 	return 0;
 }
 
+int ssheap_init(struct platform_device *pdev);
 int ssheap_init(struct platform_device *pdev)
 {
 	pr_info("%s:%d\n", __func__, __LINE__);
@@ -79,6 +80,7 @@ int ssheap_init(struct platform_device *pdev)
 	return 0;
 }
 
+void ssheap_exit(struct platform_device *pdev);
 void ssheap_exit(struct platform_device *pdev)
 {
 	pr_info("%s:%d\n", __func__, __LINE__);

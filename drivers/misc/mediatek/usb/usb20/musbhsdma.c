@@ -593,6 +593,7 @@ struct dma_controller *dma_controller_create
 	musb_readl(mbase,	\
 		   MUSB_HSDMA_CHANNEL_OFFSET(bchannel, MUSB_HSDMA_REAL_COUNT))
 
+u8 USB_DMA_status(u8 *pbDMAen, u8 *pbDMAdir);
 u8 USB_DMA_status(u8 *pbDMAen, u8 *pbDMAdir)
 {
 	u8 bchannel;
@@ -630,6 +631,7 @@ u8 USB_DMA_status(u8 *pbDMAen, u8 *pbDMAdir)
 EXPORT_SYMBOL(USB_DMA_status);
 
 
+u32 USB_DMA_address(u32 *len, u8 bchannel);
 u32 USB_DMA_address(u32 *len, u8 bchannel)
 {
 #if IS_ENABLED(CONFIG_OF)

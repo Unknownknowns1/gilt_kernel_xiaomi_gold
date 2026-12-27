@@ -667,6 +667,7 @@ static inline INT32 _stp_psm_stop_monitor(MTKSTP_PSM_T *stp_psm)
 	return STP_PSM_OPERATION_SUCCESS;
 }
 
+INT32 _stp_psm_hold_data(MTKSTP_PSM_T *stp_psm, const PUINT8 buffer, const UINT32 len, const UINT8 type);
 INT32
 _stp_psm_hold_data(MTKSTP_PSM_T *stp_psm, const PUINT8 buffer, const UINT32 len, const UINT8 type)
 {

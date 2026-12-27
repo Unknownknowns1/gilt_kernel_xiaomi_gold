@@ -78,6 +78,7 @@
 
 
 #if IS_ENABLED(CONFIG_MTK_CPU_MSSV)
+unsigned int cpumssv_get_state(void);
 __weak unsigned int cpumssv_get_state(void) { return 0; }
 #endif
 

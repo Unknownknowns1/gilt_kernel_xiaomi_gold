@@ -544,6 +544,7 @@ s32 gt1x_i2c_read_dbl_check(u16 addr, u8 *buffer, s32 len)
  * int trigger type
  * Return    <0: i2c failed, 0: i2c ok
  */
+s32 gt1x_get_info(void);
 s32 gt1x_get_info(void)
 {
 	u8 opr_buf[4] = { 0 };

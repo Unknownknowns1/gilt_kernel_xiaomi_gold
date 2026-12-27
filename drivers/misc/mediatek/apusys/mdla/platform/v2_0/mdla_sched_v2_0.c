@@ -254,6 +254,7 @@ static void mdla_restore_command_batch(struct command_entry *ce)
 /*
  * NOTE: sched->lock should be acquired by caller
  */
+void mdla_sched_preempt_ce(unsigned int core_id, struct command_entry *high_ce);
 void mdla_sched_preempt_ce(unsigned int core_id, struct command_entry *high_ce)
 {
 	struct mdla_scheduler *sched = mdla_get_device(core_id)->sched;
@@ -667,6 +668,7 @@ static void mdla_sched_complete_ce(u32 core_id)
 	sched->pro_ce = NULL;
 }
 
+int mdla_v2_0_sched_init(void);
 int mdla_v2_0_sched_init(void)
 {
 	struct mdla_scheduler *sched;
@@ -729,6 +731,7 @@ err:
 	return -ENOMEM;
 }
 
+void mdla_v2_0_sched_deinit(void);
 void mdla_v2_0_sched_deinit(void)
 {
 	int i;

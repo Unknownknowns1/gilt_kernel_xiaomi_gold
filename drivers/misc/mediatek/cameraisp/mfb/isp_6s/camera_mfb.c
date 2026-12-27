@@ -4846,7 +4846,7 @@ static struct notifier_block mfb_suspend_pm_notifier_func = {
  *
  ******************************************************************************/
 
-static int32_t MFB_ClockOnCallback(uint64_t engineFlag)
+static int32_t __maybe_unused MFB_ClockOnCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("MFB_ClockOnCallback"); */
 	/* LOG_DBG("+CmdqEn:%d", g_u4EnableClockCount); */
@@ -4855,7 +4855,7 @@ static int32_t MFB_ClockOnCallback(uint64_t engineFlag)
 	return 0;
 }
 
-static int32_t MFB_DumpCallback(uint64_t engineFlag, int level)
+static int32_t __maybe_unused MFB_DumpCallback(uint64_t engineFlag, int level)
 {
 	LOG_DBG("MFB_DumpCallback");
 	MSS_DumpReg();
@@ -4874,7 +4874,7 @@ int32_t MFB_ResetCallback(uint64_t engineFlag)
 	return 0;
 }
 
-static int32_t MFB_ClockOffCallback(uint64_t engineFlag)
+static int32_t __maybe_unused MFB_ClockOffCallback(uint64_t engineFlag)
 {
 	/* LOG_DBG("MFB_ClockOffCallback"); */
 	/* MFB_EnableClock(MFALSE); */

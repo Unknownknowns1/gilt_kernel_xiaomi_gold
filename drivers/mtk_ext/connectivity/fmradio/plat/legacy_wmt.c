@@ -348,6 +348,7 @@ signed int __weak mt6635_fm_rds_ops_unregister(struct fm_rds_interface *ri)
 	return -1;
 }
 
+void register_fw_ops_init(void);
 void register_fw_ops_init(void)
 {
 	struct fm_ext_interface *ei = &fm_wcn_ops.ei;
@@ -399,6 +400,7 @@ void register_fw_ops_init(void)
 	}
 }
 
+void register_fw_ops_uninit(void);
 void register_fw_ops_uninit(void)
 {
 }

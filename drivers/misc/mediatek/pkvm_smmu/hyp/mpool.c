@@ -249,6 +249,7 @@ void mpool_free(struct mpool *p, void *ptr)
  * allocation could not be found, the fallback will not be used even if there is
  * one.
  */
+void *mpool_alloc_contiguous_no_fallback(struct mpool *p, size_t count, size_t align);
 void *mpool_alloc_contiguous_no_fallback(struct mpool *p, size_t count,
 					 size_t align)
 {

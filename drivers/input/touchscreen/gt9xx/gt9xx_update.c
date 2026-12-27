@@ -263,6 +263,7 @@ static u8 gup_get_ic_fw_msg(struct i2c_client *client)
 	return SUCCESS;
 }
 
+s32 gup_enter_update_mode(struct i2c_client *client);
 s32 gup_enter_update_mode(struct i2c_client *client)
 {
 	s32 ret = -1;
@@ -326,6 +327,7 @@ s32 gup_enter_update_mode(struct i2c_client *client)
 	return ret;
 }
 
+void gup_leave_update_mode(struct i2c_client *client);
 void gup_leave_update_mode(struct i2c_client *client)
 {
 	struct goodix_ts_data *ts = i2c_get_clientdata(client);
@@ -1894,6 +1896,7 @@ static int gup_update_condition_check(struct goodix_ts_data *ts)
 
 	return 0;
 }
+s32 gup_update_proc(void *dir);
 s32 gup_update_proc(void *dir)
 {
 	s32 ret = 0;
@@ -2065,6 +2068,7 @@ file_fail:
 	}
 }
 
+u8 gup_init_update_proc(struct goodix_ts_data *ts);
 u8 gup_init_update_proc(struct goodix_ts_data *ts)
 {
 	struct task_struct *thread = NULL;

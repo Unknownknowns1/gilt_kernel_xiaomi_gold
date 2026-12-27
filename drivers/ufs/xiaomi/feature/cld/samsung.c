@@ -13,6 +13,7 @@
 #define CLD_WAIT_CLEAN_TIMES 20000
 static int cld_req_stat;
 
+int samsung_get_frag_level(struct ufscld_dev *cld, int *frag_level);
 int samsung_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -50,6 +51,7 @@ int samsung_get_frag_level(struct ufscld_dev *cld, int *frag_level)
 	return 0;
 }
 
+int samsung_cld_set_trigger(struct ufscld_dev *cld, u32 trigger);
 int samsung_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -67,6 +69,7 @@ int samsung_cld_set_trigger(struct ufscld_dev *cld, u32 trigger)
 	return ret;
 }
 
+int samsung_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger);
 int samsung_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger)
 {
 	struct ufs_hba *hba = cld->hba;
@@ -81,6 +84,7 @@ int samsung_cld_get_trigger(struct ufscld_dev *cld, u32 *trigger)
 	return ret;
 }
 
+int samsung_cld_operation_status(struct ufscld_dev *cld, int *op_status);
 int samsung_cld_operation_status(struct ufscld_dev *cld, int *op_status)
 {
 	enum CLD_LEVEL frag_level = CLD_LEV_NA;

@@ -205,6 +205,7 @@ int DW9814AF_SetI2Cclient(struct i2c_client *pstAF_I2Cclient,
 	return 1;
 }
 
+int DW9814AF_GetFileName(unsigned char *pFileName);
 int DW9814AF_GetFileName(unsigned char *pFileName)
 {
 	#if SUPPORT_GETTING_LENS_FOLDER_NAME

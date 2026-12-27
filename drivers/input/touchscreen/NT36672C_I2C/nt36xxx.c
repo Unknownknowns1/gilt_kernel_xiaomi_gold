@@ -725,6 +725,7 @@ int32_t nvt_check_fw_reset_state(enum RST_COMPLETE_STATE check_reset_state)
  * return:
  *	Executive outcomes. 0---success. -1---fail.
  *******************************************************/
+int32_t nvt_read_pid(void);
 int32_t nvt_read_pid(void)
 {
 	uint8_t buf[3] = {0};

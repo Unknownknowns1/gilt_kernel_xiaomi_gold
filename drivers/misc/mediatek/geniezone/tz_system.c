@@ -616,6 +616,7 @@ static int GZ_CopyMemFromBuffer(struct gz_syscall_cmd_param *param)
 }
 
 
+void GZ_RewriteParamMemAddr(struct gz_syscall_cmd_param *param);
 void GZ_RewriteParamMemAddr(struct gz_syscall_cmd_param *param)
 {
 	uint32_t type, size, offset = 0;
@@ -661,6 +662,7 @@ void GZ_RewriteParamMemAddr(struct gz_syscall_cmd_param *param)
 }
 
 
+void make_64_params_local(union MTEEC_PARAM *dst, uint32_t types);
 void make_64_params_local(union MTEEC_PARAM *dst, uint32_t types)
 {
 	int i;
@@ -768,6 +770,7 @@ __weak u32 teec_invoke_command(struct teec_session *session,
 }
 #endif
 
+TZ_RESULT _Gz_KreeServiceCall_body(KREE_SESSION_HANDLE handle, uint32_t command, uint32_t paramTypes, union MTEEC_PARAM param[4]);
 TZ_RESULT _Gz_KreeServiceCall_body(KREE_SESSION_HANDLE handle, uint32_t command,
 				   uint32_t paramTypes,
 				   union MTEEC_PARAM param[4])
@@ -853,6 +856,7 @@ TZ_RESULT _Gz_KreeServiceCall_body(KREE_SESSION_HANDLE handle, uint32_t command,
 	return 0;
 }
 
+TZ_RESULT _GzServiceCall_body(int32_t Fd, unsigned int cmd, struct gz_syscall_cmd_param *param, union MTEEC_PARAM origin[4]);
 TZ_RESULT _GzServiceCall_body(int32_t Fd, unsigned int cmd,
 			      struct gz_syscall_cmd_param *param,
 			      union MTEEC_PARAM origin[4])
@@ -1273,6 +1277,7 @@ struct platform_driver tz_system_driver = {
 	},
 };
 
+int tz_system_std_call32(u32 smcnr, u32 a0, u32 a1, u32 a2);
 int tz_system_std_call32(u32 smcnr, u32 a0, u32 a1, u32 a2)
 {
 	return trusty_std_call32(tz_system_dev->dev.parent,

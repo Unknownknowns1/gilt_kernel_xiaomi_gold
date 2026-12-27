@@ -25,56 +25,67 @@ static bool hw_preemption_en;
 static bool micro_p_en;
 static int prof_ver;
 
+u32 mdla_plat_get_core_num(void);
 u32 mdla_plat_get_core_num(void)
 {
 	return nr_core_ids;
 }
 
+u32 mdla_plat_get_polling_cmd_time(void);
 u32 mdla_plat_get_polling_cmd_time(void)
 {
 	return default_polling_cmd_done;
 }
 
+u32 mdla_plat_get_version(void);
 u32 mdla_plat_get_version(void)
 {
 	return mdla_ver;
 }
 
+bool mdla_plat_pwr_drv_ready(void);
 bool mdla_plat_pwr_drv_ready(void)
 {
 	return pwr_rdy;
 }
 
+bool mdla_plat_iommu_enable(void);
 bool mdla_plat_iommu_enable(void)
 {
 	return mmu_en;
 }
 
+bool mdla_plat_nn_pmu_support(void);
 bool mdla_plat_nn_pmu_support(void)
 {
 	return nn_pmu_en;
 }
 
+bool mdla_plat_sw_preemption_support(void);
 bool mdla_plat_sw_preemption_support(void)
 {
 	return sw_preemption_en;
 }
 
+bool mdla_plat_hw_preemption_support(void);
 bool mdla_plat_hw_preemption_support(void)
 {
 	return hw_preemption_en;
 }
 
+bool mdla_plat_micro_p_support(void);
 bool mdla_plat_micro_p_support(void)
 {
 	return micro_p_en;
 }
 
+int mdla_plat_get_prof_ver(void);
 int mdla_plat_get_prof_ver(void)
 {
 	return prof_ver;
 }
 
+int mdla_plat_init(struct platform_device *pdev);
 int mdla_plat_init(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -134,6 +145,7 @@ int mdla_plat_init(struct platform_device *pdev)
 	return drv->init(pdev);
 }
 
+void mdla_plat_deinit(struct platform_device *pdev);
 void mdla_plat_deinit(struct platform_device *pdev)
 {
 	struct mdla_plat_drv *drv;

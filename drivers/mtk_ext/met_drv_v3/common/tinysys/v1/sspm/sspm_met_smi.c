@@ -268,6 +268,7 @@ do { \
 #undef	KOBJ_ATTR_ITEM
 }
 
+void met_smi_delete(void);
 void met_smi_delete(void)
 {
 #define	KOBJ_ATTR_ITEM(attr_name) \

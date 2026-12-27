@@ -556,6 +556,7 @@ static void store_bw_value(const u32 comm_id, const u32 chnn_id,
 			MMQOS_DBG("bw_value_idx:%d, bw:%d", bw_value_idx, bw);
 }
 
+bool is_bw_value_changed(bool is_on);
 bool is_bw_value_changed(bool is_on)
 {
 	u32 *old_bw;
@@ -579,6 +580,7 @@ bool is_bw_value_changed(bool is_on)
 	return false;
 }
 
+void write_register(u32 offset, u32 value);
 void write_register(u32 offset, u32 value)
 {
 	if (log_level & (1U << log_bw))
@@ -593,6 +595,7 @@ void write_register(u32 offset, u32 value)
 	}
 }
 
+u32 read_register(u32 offset);
 u32 read_register(u32 offset)
 {
 	if (mmqos_state & VMMRC_ENABLE || mmqos_state & MMPC_ENABLE) {
@@ -637,6 +640,7 @@ static void stop_write_bw(void)
 		mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_MMQOS);
 }
 
+void clear_reg_value(bool is_on);
 void clear_reg_value(bool is_on)
 {
 	int i;
@@ -649,6 +653,7 @@ void clear_reg_value(bool is_on)
 	}
 }
 
+void set_channel_bw_reg_value(bool is_on);
 void set_channel_bw_reg_value(bool is_on)
 {
 	int i, reg_value_idx;
@@ -2784,6 +2789,7 @@ MODULE_PARM_DESC(w_hrt_ostdl, "Write HRT OSTDL Policy");
 
 u32 larb_port_ostdl;
 
+struct device *get_larb_dev(int larb_id);
 struct device *get_larb_dev(int larb_id)
 {
 	struct icc_onecell_data *icc_data;
@@ -2807,6 +2813,7 @@ struct device *get_larb_dev(int larb_id)
 	return NULL;
 }
 
+int mmqos_set_larb_port_ostdl(const char *val, const struct kernel_param *kp);
 int mmqos_set_larb_port_ostdl(const char *val, const struct kernel_param *kp)
 {
 	int result;
@@ -2852,6 +2859,7 @@ MODULE_PARM_DESC(ftrace_ena, "mmqos ftrace log");
 
 static int sid;
 static int bw_id;
+int mmqos_set_sid_bw_id(const char *val, const struct kernel_param *kp);
 int mmqos_set_sid_bw_id(const char *val, const struct kernel_param *kp)
 {
 	int result;
@@ -2874,6 +2882,7 @@ int mmqos_set_sid_bw_id(const char *val, const struct kernel_param *kp)
 	return 0;
 }
 
+int mmqos_check_channel_bw(char *val, const struct kernel_param *kp);
 int mmqos_check_channel_bw(char *val, const struct kernel_param *kp)
 {
 	int reg_id, bw;

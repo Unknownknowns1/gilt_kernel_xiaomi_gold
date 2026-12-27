@@ -54,6 +54,7 @@ static struct consys_dump_item g_conn_debug_dump[] = {
 	{ DUMP_ACT_WRITE,	0,	0x50,	0x0,	0x0},
 };
 
+INT32 dump_conn_debug_dump_mt6833(const char *trg_str);
 INT32 dump_conn_debug_dump_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_hif_host_csr",
@@ -80,6 +81,7 @@ static struct consys_dump_item g_conn_mcu_debug_flag[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_debug_flag_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_debug_flag_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_debug_flag",
@@ -106,6 +108,7 @@ static struct consys_dump_item g_conn_mcu_ahb_bus_hang_layer1[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_ahb_bus_hang_layer1_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_ahb_bus_hang_layer1_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_ahb_bus_hang_layer1",
@@ -131,6 +134,7 @@ static struct consys_dump_item g_conn_mcu_ahb_bus_hang_layer2[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_ahb_bus_hang_layer2_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_ahb_bus_hang_layer2_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_ahb_bus_hang_layer2",
@@ -156,6 +160,7 @@ static struct consys_dump_item g_conn_mcu_ahb_bus_hang_layer3[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_ahb_bus_hang_layer3_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_ahb_bus_hang_layer3_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_ahb_bus_hang_layer3",
@@ -181,6 +186,7 @@ static struct consys_dump_item g_conn_mcu_ahb_bus_hang_layer4[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_ahb_bus_hang_layer4_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_ahb_bus_hang_layer4_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_ahb_bus_hang_layer4",
@@ -238,6 +244,7 @@ static struct consys_dump_item g_conn_mcu_ahb_timeout_info[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_ahb_timeout_info_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_ahb_timeout_info_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_ahb_timeout_info",
@@ -291,6 +298,7 @@ static struct consys_dump_item g_conn_bus_hang_debug[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_bus_hang_debug_mt6833(const char *trg_str);
 INT32 dump_conn_bus_hang_debug_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_bus_hang_debug",
@@ -312,6 +320,7 @@ static struct consys_dump_item g_conn_mcu_apb_timeout_info[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_apb_timeout_info_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_apb_timeout_info_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_apb_timeout_info",
@@ -358,6 +367,7 @@ static struct consys_dump_item g_conn_apb_bus0_hang[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_apb_bus0_hang_mt6833(const char *trg_str);
 INT32 dump_conn_apb_bus0_hang_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_apb_bus0_hang",
@@ -404,6 +414,7 @@ static struct consys_dump_item g_conn_apb_bus1_hang[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_apb_bus1_hang_mt6833(const char *trg_str);
 INT32 dump_conn_apb_bus1_hang_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_apb_bus1_hang",
@@ -450,6 +461,7 @@ static struct consys_dump_item g_conn_apb_bus2_hang[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_apb_bus2_hang_mt6833(const char *trg_str);
 INT32 dump_conn_apb_bus2_hang_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_apb_bus2_hang",
@@ -464,6 +476,7 @@ static struct consys_dump_item g_conn_emi_ctrl_host_csr[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_emi_ctrl_host_csr_mt6833(const char *trg_str);
 INT32 dump_conn_emi_ctrl_host_csr_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_emi_ctrl_host_csr",
@@ -476,6 +489,7 @@ static struct consys_dump_item g_conn_mcu_confg_emi_ctrl[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_confg_emi_ctrl_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_confg_emi_ctrl_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_confg_emi_ctrl",
@@ -569,6 +583,7 @@ static struct consys_dump_item g_conn_mcu_pc_log[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_pc_log_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_pc_log_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_pc_log",
@@ -583,6 +598,7 @@ static struct consys_dump_item g_conn_mcu_cpu_probe[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_cpu_probe_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_cpu_probe_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_cpu_probe",
@@ -597,6 +613,7 @@ static struct consys_dump_item g_conn_mcu_ahb_probe[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_ahb_probe_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_ahb_probe_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_ahb_probe",
@@ -609,6 +626,7 @@ static struct consys_dump_item g_conn_mcu_idlm_prot_prob[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_idlm_prot_prob_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_idlm_prot_prob_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_idlm_prot_prob",
@@ -623,6 +641,7 @@ static struct consys_dump_item g_conn_mcu_wf_cmdbt_ram_prob[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_wf_cmdbt_ram_prob_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_wf_cmdbt_ram_prob_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_wf_cmdbt_ram_prob",
@@ -637,6 +656,7 @@ static struct consys_dump_item g_conn_mcu_pda_dbg_flag[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_pda_dbg_flag_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_pda_dbg_flag_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_pda_dbg_flag",
@@ -651,6 +671,7 @@ static struct consys_dump_item g_conn_mcu_sysram_prb[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_sysram_prb_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_sysram_prb_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_sysram_prb",
@@ -689,6 +710,7 @@ static struct consys_dump_item g_conn_mcu_confg[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_confg_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_confg_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_confg",
@@ -707,6 +729,7 @@ static struct consys_dump_item g_conn_mcu_i_eidlm[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_i_eidlm_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_i_eidlm_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_i_eidlm",
@@ -721,6 +744,7 @@ static struct consys_dump_item g_conn_mcu_dma[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_dma_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_dma_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_dma",
@@ -735,6 +759,7 @@ static struct consys_dump_item g_conn_mcu_tcm_prob[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_tcm_prob_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_tcm_prob_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_tcm_prob",
@@ -749,6 +774,7 @@ static struct consys_dump_item g_conn_mcu_met_prob[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_met_prob_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_met_prob_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_met_prob",
@@ -774,6 +800,7 @@ static struct consys_dump_item g_conn_mcusys_n9[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcusys_n9_mt6833(const char *trg_str);
 INT32 dump_conn_mcusys_n9_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcusys_n9",
@@ -787,6 +814,7 @@ static struct consys_dump_item g_conn_mcu_uart_dbg_loop[] = {
 	{ DUMP_ACT_READ,	0,	0x104,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_uart_dbg_loop_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_uart_dbg_loop_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_uart_dbg_loop",
@@ -838,6 +866,7 @@ static struct consys_dump_item g_conn_cfg_on_Debug_Signal[] = {
 	{ DUMP_ACT_READ,	1,	0x240,	0x0,	0x0},
 };
 
+INT32 dump_conn_cfg_on_Debug_Signal_mt6833(const char *trg_str);
 INT32 dump_conn_cfg_on_Debug_Signal_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_cfg_on_Debug_Signal",
@@ -869,6 +898,7 @@ static struct consys_dump_item g_conn_cfg_on_register[] = {
 	{ DUMP_ACT_READ,	1,	0x534,	0x0,	0x0},
 };
 
+INT32 dump_conn_cfg_on_register_mt6833(const char *trg_str);
 INT32 dump_conn_cfg_on_register_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_cfg_on_register",
@@ -929,6 +959,7 @@ static struct consys_dump_item g_conn_cmdbt_debug_signal[] = {
 	{ DUMP_ACT_READ,	2,	0x2C,	0x0,	0x0},
 };
 
+INT32 dump_conn_cmdbt_debug_signal_mt6833(const char *trg_str);
 INT32 dump_conn_cmdbt_debug_signal_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_cmdbt_debug_signal",
@@ -940,6 +971,7 @@ static struct consys_dump_item g_conn_cmdbt_register[] = {
 	{ DUMP_ACT_READ,	3,	0x1C,	0x0,	0x0},
 };
 
+INT32 dump_conn_cmdbt_register_mt6833(const char *trg_str);
 INT32 dump_conn_cmdbt_register_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_cmdbt_register",
@@ -955,6 +987,7 @@ static struct consys_dump_item g_conn_emi_detect[] = {
 	{ DUMP_ACT_READ,	5,	0x4,	0x0,	0x0},
 };
 
+INT32 dump_conn_emi_detect_mt6833(const char *trg_str);
 INT32 dump_conn_emi_detect_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_emi_detect",
@@ -966,6 +999,7 @@ static struct consys_dump_item g_conn_cmdbt_debug[] = {
 	{ DUMP_ACT_READ,	6,	0x0,	0x0,	0x0},
 };
 
+INT32 dump_conn_cmdbt_debug_mt6833(const char *trg_str);
 INT32 dump_conn_cmdbt_debug_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_cmdbt_debug",
@@ -984,6 +1018,7 @@ static struct consys_dump_item g_conn_hif_reg_debug[] = {
 	{ DUMP_ACT_READ,	7,	0x24,	0x0,	0x0},
 };
 
+INT32 dump_conn_hif_reg_debug_mt6833(const char *trg_str);
 INT32 dump_conn_hif_reg_debug_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_hif_reg_debug",
@@ -1009,6 +1044,7 @@ static struct consys_dump_item g_conn_mcu_confg_bus_hang_reg[] = {
 	{ DUMP_ACT_READ,	8,	0x14,	0x0,	0x0},
 };
 
+INT32 dump_conn_mcu_confg_bus_hang_reg_mt6833(const char *trg_str);
 INT32 dump_conn_mcu_confg_bus_hang_reg_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_mcu_confg_bus_hang_reg",
@@ -1112,6 +1148,7 @@ static struct consys_dump_item g_wf_pdma_reg_debug[] = {
 	{ DUMP_ACT_READ,	9,	0x60,	0x0,	0x0},
 };
 
+INT32 dump_wf_pdma_reg_debug_mt6833(const char *trg_str);
 INT32 dump_wf_pdma_reg_debug_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "wf_pdma_reg_debug",
@@ -1135,6 +1172,7 @@ static struct consys_dump_item g_conn_to_EMI_bus_path[] = {
 	{ DUMP_ACT_READ,	14,	0x0,	0x0,	0x0},
 };
 
+INT32 dump_conn_to_EMI_bus_path_mt6833(const char *trg_str);
 INT32 dump_conn_to_EMI_bus_path_mt6833(const char *trg_str)
 {
 	return execute_dump_action(trg_str, "conn_to_EMI_bus_path",

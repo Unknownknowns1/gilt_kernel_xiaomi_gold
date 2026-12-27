@@ -913,6 +913,7 @@ static VOID mtk_wcn_stp_uart_exit(VOID)
 #endif
 }
 
+INT32 mtk_wcn_stp_uart_drv_init(VOID);
 INT32 mtk_wcn_stp_uart_drv_init(VOID)
 {
 	return mtk_wcn_stp_uart_init();
@@ -920,6 +921,7 @@ INT32 mtk_wcn_stp_uart_drv_init(VOID)
 }
 EXPORT_SYMBOL(mtk_wcn_stp_uart_drv_init);
 
+VOID mtk_wcn_stp_uart_drv_exit(VOID);
 VOID mtk_wcn_stp_uart_drv_exit(VOID)
 {
 	return mtk_wcn_stp_uart_exit();

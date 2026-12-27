@@ -930,6 +930,7 @@ void apupw_dbg_release_nodes(void)
 }
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
+int apupw_dbg_init(struct apusys_core_info *info);
 int apupw_dbg_init(struct apusys_core_info *info)
 {
 	/* creating apupw directory */
@@ -957,6 +958,7 @@ out:
 	return 0;
 }
 
+void apupw_dbg_exit(void);
 void apupw_dbg_exit(void)
 {
 	debugfs_remove(apupw_dbg.sym_link);

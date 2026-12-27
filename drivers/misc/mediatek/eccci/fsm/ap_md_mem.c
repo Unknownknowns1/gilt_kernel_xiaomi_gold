@@ -172,6 +172,7 @@ static struct ccci_smem_region md1_6295_cacheable[] = {
 };
 
 
+struct ccci_smem_region *get_smem_by_user_id( struct ccci_smem_region *regions, enum SMEM_USER_ID user_id);
 struct ccci_smem_region *get_smem_by_user_id(
 	struct ccci_smem_region *regions, enum SMEM_USER_ID user_id)
 {
@@ -364,6 +365,7 @@ static void ccci_get_ccb_raw_size(unsigned int *buf_size)
 
 }
 
+void ccci_md_config_layout_for_legacy(struct ccci_mem_layout *mem_layout);
 void ccci_md_config_layout_for_legacy(struct ccci_mem_layout *mem_layout)
 {
 	int dfd_size, size, i;
@@ -710,6 +712,7 @@ struct ccci_smem_region *ccci_md_get_smem_by_user_id(enum SMEM_USER_ID user_id)
 }
 EXPORT_SYMBOL(ccci_md_get_smem_by_user_id);
 
+void ccci_md_clear_smem(int first_boot);
 void ccci_md_clear_smem(int first_boot)
 {
 	struct ccci_smem_region *region = NULL;

@@ -41,6 +41,7 @@ static char *pin_name[SSPM_IPI_COUNT] = {
 };
 
 /* platform callback when ipi timeout */
+void sspm_ipi_timeout_cb(int ipi_id);
 void sspm_ipi_timeout_cb(int ipi_id)
 {
 	pr_info("Error: possible error IPI %d pin=%s\n",

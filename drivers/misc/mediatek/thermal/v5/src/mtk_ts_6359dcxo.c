@@ -495,12 +495,14 @@ static struct platform_driver mt6359dcxo_driver = {
 			.of_match_table = mt6359dcxo_of_match,
 		},
 };
+int mt6359dcxo_init(void);
 int mt6359dcxo_init(void)
 {
 	platform_driver_register(&mt6359dcxo_driver);
 	return 0;
 }
 
+void mt6359dcxo_exit(void);
 void mt6359dcxo_exit(void)
 {
 	mt6359dcxo_unregister_thermal();

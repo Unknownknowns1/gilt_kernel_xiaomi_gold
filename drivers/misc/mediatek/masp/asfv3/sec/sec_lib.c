@@ -8,6 +8,7 @@
 
 #define MOD                         "MASP"
 
+int masp_hal_sbc_enabled(void);
 int masp_hal_sbc_enabled(void)
 {
 	// LCOV_EXCL_START
@@ -15,6 +16,7 @@ int masp_hal_sbc_enabled(void)
 	// LCOV_EXCL_STOP
 }
 
+int masp_hal_get_sbc_checksum(unsigned int *pChecksum);
 int masp_hal_get_sbc_checksum(unsigned int *pChecksum)
 {
 	// LCOV_EXCL_START

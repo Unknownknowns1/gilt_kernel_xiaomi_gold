@@ -18,6 +18,7 @@ int lpm_platform_trace_get(int type, struct LPM_PLAT_TRACE *trace)
 }
 EXPORT_SYMBOL(lpm_platform_trace_get);
 
+int lpm_platform_init(void);
 int __init lpm_platform_init(void)
 {
 	struct device_node *devnp;

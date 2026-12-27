@@ -1151,6 +1151,7 @@ static void mm_dump_table_recursive_s2(struct mm_page_table *table,
 	}
 }
 
+void mm_ptable_dump_s2(struct mm_ptable *t);
 void mm_ptable_dump_s2(struct mm_ptable *t)
 {
 	int flags = 0;
@@ -1166,6 +1167,7 @@ void mm_ptable_dump_s2(struct mm_ptable *t)
 	}
 }
 
+uint64_t stage2_pte(struct mm_ptable *t, uint64_t ipa);
 uint64_t stage2_pte(struct mm_ptable *t, uint64_t ipa)
 {
 	struct mm_page_table *ptep = mm_page_table_from_pa(t->root);

@@ -167,6 +167,7 @@ static const struct of_device_id mnoc_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, mnoc_of_match);
 
+const struct of_device_id *mnoc_plat_get_device(void);
 const struct of_device_id *mnoc_plat_get_device(void)
 {
 	return mnoc_of_match;

@@ -245,6 +245,7 @@ static u_int8_t rrmAllMeasurementIssued(
 }
 
 #if (CFG_SUPPORT_ASSURANCE == 0)
+void rrmComposeRmRejectRep( struct ADAPTER *prAdapter, struct RADIO_MEASUREMENT_REPORT_PARAMS *prRep, uint8_t ucToken, uint8_t ucMeasType, uint8_t ucRejectMode, uint8_t ucBssIndex);
 void rrmComposeRmRejectRep(
 	struct ADAPTER *prAdapter,
 	struct RADIO_MEASUREMENT_REPORT_PARAMS *prRep,
@@ -266,6 +267,7 @@ void rrmComposeRmRejectRep(
 }
 #endif
 
+int rrmBeaconRepUpdateLastFrame(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 int rrmBeaconRepUpdateLastFrame(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -605,6 +607,7 @@ schedule_next:
 	}
 }
 
+u_int8_t rrmFillScanParam(struct ADAPTER *prAdapter, struct PARAM_SCAN_REQUEST_ADV *prParam, uint8_t ucBssIndex);
 u_int8_t rrmFillScanParam(struct ADAPTER *prAdapter,
 		struct PARAM_SCAN_REQUEST_ADV *prParam, uint8_t ucBssIndex)
 {
@@ -1468,6 +1471,7 @@ static void rrmHandleBeaconReqSubelem(
 	}
 }
 
+uint8_t rrmCheckReportId(uint8_t *ie, struct BCN_RM_PARAMS *data);
 uint8_t rrmCheckReportId(uint8_t *ie, struct BCN_RM_PARAMS *data)
 {
 	uint16_t i;
@@ -1491,6 +1495,7 @@ uint8_t rrmCheckReportId(uint8_t *ie, struct BCN_RM_PARAMS *data)
 	return FALSE;
 }
 
+int rrmBeaconRepAddFrameBody(struct BCN_RM_PARAMS *data, struct BSS_DESC *bss, uint8_t *buf, uint32_t buf_len, uint8_t **ies_buf, uint32_t *ie_len, int add_fixed);
 int rrmBeaconRepAddFrameBody(struct BCN_RM_PARAMS *data,
 				  struct BSS_DESC *bss, uint8_t *buf,
 				  uint32_t buf_len, uint8_t **ies_buf,
@@ -1573,6 +1578,7 @@ int rrmBeaconRepAddFrameBody(struct BCN_RM_PARAMS *data,
 	return old_ies_len != ies_len ? pos - buf : -EINVAL;
 }
 
+int rrmReportElem(struct RM_MEASURE_REPORT_ENTRY *reportEntry, uint8_t token, uint8_t mode, uint8_t type, const uint8_t *data, uint32_t data_len);
 int rrmReportElem(struct RM_MEASURE_REPORT_ENTRY *reportEntry,
 	uint8_t token, uint8_t mode, uint8_t type,
 	const uint8_t *data, uint32_t data_len)
@@ -1610,6 +1616,7 @@ int rrmReportElem(struct RM_MEASURE_REPORT_ENTRY *reportEntry,
 	return 0;
 }
 
+int rrmAddBeaconRepElem(struct ADAPTER *prAdapter, struct BCN_RM_PARAMS *data, struct BSS_DESC *bss, struct RM_MEASURE_REPORT_ENTRY *reportEntry, struct RM_BCN_REPORT *rep, uint8_t **ie, uint32_t *ie_len, uint8_t idx);
 int rrmAddBeaconRepElem(struct ADAPTER *prAdapter,
 			struct BCN_RM_PARAMS *data,
 			struct BSS_DESC *bss,

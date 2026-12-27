@@ -193,6 +193,7 @@ static struct platform_driver dvfsrc_debugfs_drv = {
 	},
 };
 
+int mtk_dvfsrc_debugfs_init(void);
 int __init mtk_dvfsrc_debugfs_init(void)
 {
 	s32 status;
@@ -205,6 +206,7 @@ int __init mtk_dvfsrc_debugfs_init(void)
 	return 0;
 }
 
+void mtk_dvfsrc_debugfs_exit(void);
 void __exit mtk_dvfsrc_debugfs_exit(void)
 {
 	platform_driver_unregister(&dvfsrc_debugfs_drv);

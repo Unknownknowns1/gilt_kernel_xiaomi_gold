@@ -567,6 +567,7 @@ static struct thermal_cooling_device_ops clnothings_ops = {
 };
 #endif
 
+int tsallts_init(void);
 int tsallts_init(void)
 {
 	int i, j;
@@ -699,6 +700,7 @@ static void tsallts_unregister_thermal(void)
 	}
 }
 
+void tsallts_exit(void);
 void tsallts_exit(void)
 {
 	tsallts_dprintk("[%s]\n", __func__);

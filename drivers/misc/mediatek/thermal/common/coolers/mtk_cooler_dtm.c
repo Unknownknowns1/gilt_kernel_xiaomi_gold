@@ -488,6 +488,7 @@ free_cl_dev_state:
 	return ret;
 }
 
+int mtk_cooler_dtm_init(void);
 int mtk_cooler_dtm_init(void)
 {
 	int err = 0, i;
@@ -527,6 +528,7 @@ int mtk_cooler_dtm_init(void)
 	return 0;
 }
 
+void mtk_cooler_dtm_exit(void);
 void  mtk_cooler_dtm_exit(void)
 {
 	int i;

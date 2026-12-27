@@ -1407,6 +1407,7 @@ void p2pDevFsmListenOffloadStart(
 	cnmMemFree(prAdapter, prMsgHdr);
 }
 
+void p2pDevFsmListenOffloadStopImpl( struct ADAPTER *prAdapter, uint32_t event);
 void p2pDevFsmListenOffloadStopImpl(
 	struct ADAPTER *prAdapter,
 	uint32_t event)

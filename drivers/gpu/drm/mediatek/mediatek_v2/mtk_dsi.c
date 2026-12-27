@@ -502,7 +502,7 @@ static int blank;
 struct mipi_dsi_device *dsi_panel_device;
 struct mtk_ddp_comp *g_output_comp;
 static struct delayed_work mtk_drm_suspend_delayed_work;
-static struct wakeup_source prim_panel_wakelock;
+static struct wakeup_source *prim_panel_wakelock;
 
 static struct drm_connector *dsi_to_connector(void *dsi)
 {
@@ -4923,7 +4923,7 @@ int mtk_drm_early_resume(int timeout)
 		return -ETIMEDOUT;
 	}
 	mutex_lock(&g_output_comp->panel_lock);
-	__pm_stay_awake(&prim_panel_wakelock);
+	__pm_stay_awake(prim_panel_wakelock);
 	connector = dsi_to_connector((void *)g_output_comp);
 	panel_event = 1;
 	pr_info("[XMFP]: %s panel_event=%d, dev_name = %s\n", __func__, panel_event,
@@ -4932,7 +4932,7 @@ int mtk_drm_early_resume(int timeout)
 	if (timeout > 0)
 		schedule_delayed_work(&mtk_drm_suspend_delayed_work, msecs_to_jiffies(timeout));
 	else
-		__pm_relax(&prim_panel_wakelock);
+		__pm_relax(prim_panel_wakelock);
 	mutex_unlock(&g_output_comp->panel_lock);
 	return ret;
 }
@@ -5857,11 +5857,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
 
 	if (dsi->panel) {
 		DDP_PROFILE("[PROFILE] %s panel init start\n", __func__);
-		if (((!dsi->doze_enabled && !dsi->pending_switch) || force_lcm_update)
-			&& drm_panel_prepare(dsi->panel)) {
-			DDPPR_ERR("failed to prepare the panel\n");
-			goto out;
-		}
+		if ((!dsi->doze_enabled && !dsi->pending_switch) || force_lcm_update)
+			drm_panel_prepare(dsi->panel);
 		CRTC_MMP_MARK(0, dsi_resume, 1, 1);
 #ifdef CONFIG_MI_DISP_ESD_CHECK
 		if (dsi->ddp_comp.mtk_crtc && dsi->ddp_comp.mtk_crtc->mi_esd_ctx) {
@@ -5966,10 +5963,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
 		mtk_dsi_start(dsi);
 
 	if (dsi->panel) {
-		if (!dsi->pending_switch && drm_panel_enable(dsi->panel)) {
-			DDPPR_ERR("failed to enable the panel\n");
-			goto err_dsi_power_off;
-		}
+		if (!dsi->pending_switch)
+			drm_panel_enable(dsi->panel);
 #ifdef CONFIG_MI_DISP_ESD_CHECK
 		if (!new_doze_state)
 			mi_disp_err_flag_esd_check_switch(&dsi->ddp_comp.mtk_crtc->base, true);
@@ -6011,12 +6006,6 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
 #endif
 
 out:
-	mtk_vidle_force_power_ctrl_by_cpu(false);
-	return;
-
-err_dsi_power_off:
-	mtk_dsi_stop(dsi);
-	mtk_dsi_poweroff(dsi);
 	mtk_vidle_force_power_ctrl_by_cpu(false);
 }
 
@@ -6128,10 +6117,7 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi, struct cmdq_pkt *cmdq_ha
 			mi_disp_err_flag_esd_check_switch(&dsi->ddp_comp.mtk_crtc->base, false);
 		}
 #endif
-		if (drm_panel_disable(dsi->panel)) {
-			DRM_ERROR("failed to disable the panel\n");
-			return;
-		}
+		drm_panel_disable(dsi->panel);
 	}
 	dsi->pending_switch = skip_panel_switch;
 
@@ -6179,8 +6165,7 @@ SKIP_WAIT_FRAME_DONE:
 	/* 3. turn off panel or set to doze mode */
 	if (dsi->panel) {
 		if ((!new_doze_state && !skip_panel_switch) || force_lcm_update) {
-			if (drm_panel_unprepare(dsi->panel))
-				DRM_ERROR("failed to unprepare the panel\n");
+			drm_panel_unprepare(dsi->panel);
 		} else if (new_doze_state && !dsi->doze_enabled) {
 			mtk_output_en_doze_switch(dsi);
 		}
@@ -6684,6 +6669,7 @@ static int mtk_dsi_connector_get_property(struct drm_connector *connector,
 
 
 
+struct drm_connector_state * mtk_dsi_connector_duplicate_state(struct drm_connector *connector);
 struct drm_connector_state *
 mtk_dsi_connector_duplicate_state(struct drm_connector *connector)
 {
@@ -6888,7 +6874,7 @@ static void mtk_drm_suspend_delayed_work_handle(struct work_struct *work)
 	pr_info("[XMFP]: %s panel_event=%d\n", __func__, panel_event);
 	sysfs_notify(&dsi_panel_device->dev.kobj, NULL, "panel_event");
 
-	__pm_relax(&prim_panel_wakelock);
+	__pm_relax(prim_panel_wakelock);
 	mutex_unlock(&g_output_comp->panel_lock);
 }
 
@@ -6942,9 +6928,7 @@ static int mtk_dsi_create_conn_enc(struct drm_device *drm, struct mtk_dsi *dsi)
 		mutex_init(&comp->panel_lock);
 		g_output_comp = comp;
 		atomic_set(&resume_pending, 0);
-		memset(&prim_panel_wakelock, 0, sizeof(*&prim_panel_wakelock));
-		prim_panel_wakelock.name = "prim_panel_wakelock";
-		wakeup_source_add(&prim_panel_wakelock);
+		prim_panel_wakelock = wakeup_source_register(NULL, "prim_panel_wakelock");
 		init_waitqueue_head(&resume_wait_q);
 		INIT_DELAYED_WORK(&mtk_drm_suspend_delayed_work, mtk_drm_suspend_delayed_work_handle);
 	}
@@ -6963,8 +6947,8 @@ static void mtk_dsi_destroy_conn_enc(struct mtk_dsi *dsi)
 	if (comp == g_output_comp) {
 		pr_info("%s destroy mtk ealry resume resources\n", __func__);
 		cancel_delayed_work_sync(&mtk_drm_suspend_delayed_work);
-		wakeup_source_remove(&prim_panel_wakelock);
-		__pm_relax(&prim_panel_wakelock);
+		wakeup_source_unregister(prim_panel_wakelock);
+		prim_panel_wakelock = NULL;
 	}
 
 	drm_encoder_cleanup(&dsi->encoder);
@@ -16436,10 +16420,8 @@ int Panel_Master_dsi_config_entry(struct drm_crtc *crtc,
 		Panel_Master_primary_display_config_dsi(dsi,
 			name, config_value);
 	} else if (!strcmp(name, "PM_DRIVER_IC_RESET") && (!config_value)) {
-		if (dsi->panel) {
-			if (drm_panel_prepare(dsi->panel))
-				DDPPR_ERR("failed to enable the panel\n");
-		}
+		if (dsi->panel)
+			drm_panel_prepare(dsi->panel);
 	}
 	/* enable esd check */
 	if (panel_connected)

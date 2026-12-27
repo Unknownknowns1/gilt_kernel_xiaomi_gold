@@ -410,6 +410,7 @@ static int _unregister_session_info(struct file *fp,
 	return ret;
 }
 
+int mtee_sdsp_enable(u32 on);
 int mtee_sdsp_enable(u32 on)
 {
 	if (IS_ERR_OR_NULL(tz_system_dev)) {

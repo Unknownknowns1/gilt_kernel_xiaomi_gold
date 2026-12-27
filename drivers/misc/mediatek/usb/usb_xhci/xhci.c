@@ -1405,6 +1405,7 @@ EXPORT_SYMBOL_GPL(xhci_get_endpoint_index_);
 /* The reverse operation to xhci_get_endpoint_index. Calculate the USB endpoint
  * address from the XHCI endpoint index.
  */
+unsigned int xhci_get_endpoint_address_(unsigned int ep_index);
 unsigned int xhci_get_endpoint_address_(unsigned int ep_index)
 {
 	unsigned int number = DIV_ROUND_UP(ep_index, 2);

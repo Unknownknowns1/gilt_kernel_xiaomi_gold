@@ -222,6 +222,7 @@ enum scp_ipi_status scp_legacy_ipi_init(void)
 	return SCP_IPI_DONE;
 }
 
+bool mbox_check_send_table(unsigned int id);
 bool mbox_check_send_table(unsigned int id)
 {
 	unsigned int i = 0;
@@ -233,6 +234,7 @@ bool mbox_check_send_table(unsigned int id)
 	return false;
 }
 
+bool mbox_check_recv_table(unsigned int id);
 bool mbox_check_recv_table(unsigned int id)
 {
 	unsigned int i = 0;
@@ -244,6 +246,7 @@ bool mbox_check_recv_table(unsigned int id)
 	return false;
 }
 
+void mbox_setup_pin_table(unsigned int mbox);
 void mbox_setup_pin_table(unsigned int mbox)
 {
 	int i, last_ofs = 0, last_idx = 0, last_slot = 0, last_sz = 0;
@@ -298,6 +301,7 @@ void mbox_setup_pin_table(unsigned int mbox)
 /*
  * API to dump wakeup reason for sensor ipi in detailed
  */
+void mt_print_scp_ipi_id(unsigned int mbox);
 void mt_print_scp_ipi_id(unsigned int mbox)
 {
 	unsigned int irq_status, i;

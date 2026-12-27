@@ -8,12 +8,14 @@
 
 #include "cmdq_sec_pkvm.h"
 
+s32 cmdq_sec_pkvm_allocate_shared_memory(struct cmdq_sec_pkvm_context *tee, const dma_addr_t MVABase, const u32 size);
 s32 cmdq_sec_pkvm_allocate_shared_memory(struct cmdq_sec_pkvm_context *tee,
 	const dma_addr_t MVABase, const u32 size)
 {
 	return 0;
 }
 
+s32 cmdq_sec_pkvm_get_reply(struct cmdq_sec_pkvm_context *tee);
 s32 cmdq_sec_pkvm_get_reply(struct cmdq_sec_pkvm_context *tee)
 {
 	cmdq_msg("%s rsp:%llx", __func__, tee->rsp);
@@ -23,6 +25,7 @@ s32 cmdq_sec_pkvm_get_reply(struct cmdq_sec_pkvm_context *tee)
 	return 0;
 }
 
+s32 cmdq_sec_pkvm_allocate_wsm(struct cmdq_sec_pkvm_context *tee, void **wsm_buffer, u32 size, void **wsm_buf_ex, u32 size_ex, void **wsm_buf_ex2, u32 size_ex2);
 s32 cmdq_sec_pkvm_allocate_wsm(struct cmdq_sec_pkvm_context *tee,
 	void **wsm_buffer, u32 size, void **wsm_buf_ex, u32 size_ex,
 	void **wsm_buf_ex2, u32 size_ex2)
@@ -45,6 +48,7 @@ s32 cmdq_sec_pkvm_allocate_wsm(struct cmdq_sec_pkvm_context *tee,
 	return 0;
 }
 
+s32 cmdq_sec_pkvm_free_wsm(struct cmdq_sec_pkvm_context *tee, void **wsm_buffer, void **wsm_buf_ex, void **wsm_buf_ex2);
 s32 cmdq_sec_pkvm_free_wsm(struct cmdq_sec_pkvm_context *tee,
 	void **wsm_buffer, void **wsm_buf_ex, void **wsm_buf_ex2)
 {
@@ -63,6 +67,7 @@ s32 cmdq_sec_pkvm_free_wsm(struct cmdq_sec_pkvm_context *tee,
 	return 0;
 }
 
+s32 cmdq_sec_pkvm_execute_session(struct cmdq_sec_pkvm_context *tee, u32 cmd, s32 timeout_ms, u32 thread_idx, u32 wait_cookie, s32 scenario_aee);
 s32 cmdq_sec_pkvm_execute_session(struct cmdq_sec_pkvm_context *tee,
 	u32 cmd, s32 timeout_ms, u32 thread_idx,
 	u32 wait_cookie, s32 scenario_aee)
@@ -82,6 +87,7 @@ s32 cmdq_sec_pkvm_execute_session(struct cmdq_sec_pkvm_context *tee,
 	return 0;
 }
 
+s32 cmdq_sec_pkvm_open_session(void);
 s32 cmdq_sec_pkvm_open_session(void)
 {
 	struct arm_smccc_res res;

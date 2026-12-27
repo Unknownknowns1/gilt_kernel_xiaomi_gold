@@ -151,6 +151,7 @@ static void _cpu_ctrl_systrace(int val, const char *fmt, ...)
 	trace_powerhal_cpu_freq_user_setting(buf);
 }
 
+char *perfmgr_copy_from_user_for_proc(const char __user *buffer, size_t count);
 char *perfmgr_copy_from_user_for_proc(const char __user *buffer, size_t count)
 {
 	char *buf = (char *)__get_free_page(GFP_USER);

@@ -442,6 +442,7 @@ void nicRxUninitialize(struct ADAPTER *prAdapter)
 #endif /* CFG_SUPPORT_RX_PAGE_POOL */
 }				/* end of nicRxUninitialize() */
 
+void nicRxFillSSN(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 void nicRxFillSSN(struct ADAPTER *prAdapter,
 	struct SW_RFB *prSwRfb)
 {
@@ -1826,6 +1827,7 @@ void nicRxDequeuePendingQueue(struct ADAPTER *prAdapter)
 }
 #endif /* CFG_QUEUE_RX_IF_CONN_NOT_READY */
 
+uint32_t nicRxProcessPacketToHost(struct ADAPTER *prAdapter, struct SW_RFB *prRetSwRfb);
 uint32_t nicRxProcessPacketToHost(struct ADAPTER *prAdapter,
 	struct SW_RFB *prRetSwRfb)
 {
@@ -3155,6 +3157,7 @@ uint32_t nicRxCopyRFB(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+u_int8_t isRfbFromSpared(struct RX_CTRL *prRxCtrl, struct SW_RFB *prSwRfb);
 u_int8_t isRfbFromSpared(struct RX_CTRL *prRxCtrl, struct SW_RFB *prSwRfb)
 {
 	return prSwRfb < prRxCtrl->prRxCached ||
@@ -3172,6 +3175,7 @@ u_int8_t isRfbFromSpared(struct RX_CTRL *prRxCtrl, struct SW_RFB *prSwRfb)
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+void __nicRxReturnRFB(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 void __nicRxReturnRFB(struct ADAPTER *prAdapter,
 		    struct SW_RFB *prSwRfb)
 {
@@ -3623,6 +3627,7 @@ uint32_t nicRxFlush(struct ADAPTER *prAdapter)
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint8_t nicIsActionFrameValid(struct SW_RFB *prSwRfb);
 uint8_t nicIsActionFrameValid(struct SW_RFB *prSwRfb)
 {
 	struct WLAN_ACTION_FRAME *prActFrame;

@@ -320,6 +320,7 @@ static void edma_sysfs_exit(void)
 	kobject_put(edma_kobj);
 }
 
+int edma_rv_setup(struct apusys_core_info *info);
 int edma_rv_setup(struct apusys_core_info *info)
 {
 	int ret;
@@ -344,6 +345,7 @@ exit:
 	return ret;
 }
 
+void edma_rv_shutdown(void);
 void edma_rv_shutdown(void)
 {
 	edma_sysfs_exit();

@@ -1014,6 +1014,7 @@ disable_pm:
 	return ret;
 }
 
+void xhci_mtk_halt_and_cleanup(struct xhci_hcd *xhci);
 void xhci_mtk_halt_and_cleanup(struct xhci_hcd *xhci)
 {
 	int i, j;

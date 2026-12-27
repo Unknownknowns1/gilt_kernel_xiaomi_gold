@@ -82,6 +82,7 @@ static int vbat_get(struct mtk_charger *info)
 }
 
 /*N17 code for dropfv by liluting at 2023/7/3 start*/
+void get_battaging_deltafv(struct mtk_charger *info, int cyclecount, int *fv_aging);
 void get_battaging_deltafv(struct mtk_charger *info, int cyclecount, int *fv_aging)
 {
 	int i = 0;
@@ -105,6 +106,7 @@ void get_battaging_deltafv(struct mtk_charger *info, int cyclecount, int *fv_agi
 	return;
 }
 
+void get_max_deltafv(struct mtk_charger *info, int cyclecount, int *deltaFv);
 void get_max_deltafv(struct mtk_charger *info, int cyclecount, int *deltaFv)
 {
 	int fv_aging;
@@ -117,6 +119,7 @@ void get_max_deltafv(struct mtk_charger *info, int cyclecount, int *deltaFv)
 	return;
 }
 
+void get_drop_floatvolatge(struct mtk_charger *info);
 void get_drop_floatvolatge(struct mtk_charger *info)
 {
 	int cyclecount = 0, deltafv = 0;

@@ -78,6 +78,7 @@ void write_ste(unsigned long long *st_entry, const unsigned long long *data)
 	dsb(sy);
 }
 
+void push_entry_to_cmdq(uint64_t *cmdq_entry, const uint64_t *cmd_dword);
 void push_entry_to_cmdq(uint64_t *cmdq_entry, const uint64_t *cmd_dword)
 {
 	if (!cmdq_entry) {

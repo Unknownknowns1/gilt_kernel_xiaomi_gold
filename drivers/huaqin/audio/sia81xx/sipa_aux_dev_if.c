@@ -24,6 +24,7 @@
 
 #include "sipa_common.h"
 
+unsigned int soc_sia81xx_get_aux_num( struct platform_device *pdev);
 unsigned int soc_sia81xx_get_aux_num(
 	struct platform_device *pdev)
 {
@@ -72,6 +73,7 @@ unsigned int soc_sia81xx_get_aux_num(
 }
 EXPORT_SYMBOL_GPL(soc_sia81xx_get_aux_num);
 
+unsigned int soc_sia81xx_get_codec_conf_num( struct platform_device *pdev);
 unsigned int soc_sia81xx_get_codec_conf_num(
 	struct platform_device *pdev)
 {
@@ -79,6 +81,7 @@ unsigned int soc_sia81xx_get_codec_conf_num(
 }
 EXPORT_SYMBOL_GPL(soc_sia81xx_get_codec_conf_num);
 
+int soc_sia81xx_init( struct platform_device *pdev, struct snd_soc_aux_dev *aux_dev, u32 aux_num, struct snd_soc_codec_conf *codec_conf, u32 conf_num);
 int soc_sia81xx_init(
 	struct platform_device *pdev,
 	struct snd_soc_aux_dev *aux_dev,
@@ -189,6 +192,7 @@ int soc_sia81xx_init(
 }
 EXPORT_SYMBOL_GPL(soc_sia81xx_init);
 
+int soc_sia81xx_deinit( struct platform_device *pdev, struct snd_soc_aux_dev *aux_dev, u32 aux_num, struct snd_soc_codec_conf *codec_conf, u32 conf_num);
 int soc_sia81xx_deinit(
 	struct platform_device *pdev,
 	struct snd_soc_aux_dev *aux_dev,
@@ -223,6 +227,7 @@ int soc_sia81xx_deinit(
 }
 EXPORT_SYMBOL_GPL(soc_sia81xx_deinit);
 
+int soc_aux_init_only_sia81xx( struct platform_device *pdev, struct snd_soc_card *card);
 int soc_aux_init_only_sia81xx(
 	struct platform_device *pdev,
 	struct snd_soc_card *card)
@@ -271,6 +276,7 @@ int soc_aux_init_only_sia81xx(
 }
 EXPORT_SYMBOL_GPL(soc_aux_init_only_sia81xx);
 
+int soc_aux_deinit_only_sia81xx( struct platform_device *pdev, struct snd_soc_card *card);
 int soc_aux_deinit_only_sia81xx(
 	struct platform_device *pdev,
 	struct snd_soc_card *card)
@@ -310,6 +316,7 @@ int soc_aux_deinit_only_sia81xx(
 EXPORT_SYMBOL_GPL(soc_aux_deinit_only_sia81xx);
 
 
+int soc_sia91xx_init( struct platform_device *pdev, struct snd_soc_codec_conf *codec_conf, u32 conf_num);
 int soc_sia91xx_init(
 	struct platform_device *pdev,
 	struct snd_soc_codec_conf *codec_conf,
@@ -374,6 +381,7 @@ int soc_sia91xx_init(
 }
 EXPORT_SYMBOL_GPL(soc_sia91xx_init);
 
+int soc_codec_conf_sia91xx( struct platform_device *pdev, struct snd_soc_card *card);
 int soc_codec_conf_sia91xx(
 	struct platform_device *pdev,
 	struct snd_soc_card *card)

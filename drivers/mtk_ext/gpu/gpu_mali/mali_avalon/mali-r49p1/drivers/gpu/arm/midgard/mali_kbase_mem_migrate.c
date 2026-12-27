@@ -41,7 +41,7 @@ module_param(kbase_page_migration_enabled, int, 0444);
 MODULE_PARM_DESC(kbase_page_migration_enabled,
 		 "Explicitly enable or disable page migration with 1 or 0 respectively.");
 
-#if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
+#if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE) && (KERNEL_VERSION(6, 15, 0) > LINUX_VERSION_CODE)
 static const struct movable_operations movable_ops;
 #endif
 
@@ -78,7 +78,9 @@ bool kbase_alloc_page_metadata(struct kbase_device *kbdev, struct page *p, dma_a
 	spin_lock_init(&page_md->migrate_lock);
 
 	lock_page(p);
-#if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
+#if (KERNEL_VERSION(6, 15, 0) <= LINUX_VERSION_CODE)
+	page_md->status = PAGE_MOVABLE_CLEAR(page_md->status);
+#elif (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
 	__SetPageMovable(p, &movable_ops);
 	page_md->status = PAGE_MOVABLE_SET(page_md->status);
 #else
@@ -154,7 +156,9 @@ static void kbase_free_pages_worker(struct work_struct *work)
 		lock_page(p);
 		page_md = kbase_page_private(p);
 		if (page_md && IS_PAGE_MOVABLE(page_md->status)) {
+#if (KERNEL_VERSION(6, 15, 0) > LINUX_VERSION_CODE)
 			__ClearPageMovable(p);
+#endif
 			page_md->status = PAGE_MOVABLE_CLEAR(page_md->status);
 		}
 		unlock_page(p);
@@ -194,6 +198,7 @@ void kbase_free_page_later(struct kbase_device *kbdev, struct page *p)
  * Return: 0 on migration success, or -EAGAIN for a later retry. Otherwise it's a failure
  *          and the migration is aborted.
  */
+#if (KERNEL_VERSION(6, 15, 0) > LINUX_VERSION_CODE)
 static int kbasep_migrate_page_pt_mapped(struct page *old_page, struct page *new_page)
 {
 	struct kbase_page_metadata *page_md = kbase_page_private(old_page);
@@ -629,6 +634,7 @@ static const struct address_space_operations kbase_address_space_ops = {
 	.putback_page = kbase_page_putback,
 };
 #endif
+#endif /* KERNEL_VERSION(6, 15, 0) > LINUX_VERSION_CODE */
 
 #if (KERNEL_VERSION(6, 0, 0) > LINUX_VERSION_CODE)
 void kbase_mem_migrate_set_address_space_ops(struct kbase_device *kbdev, struct file *const filp)
@@ -666,6 +672,7 @@ void kbase_mem_migrate_init(struct kbase_device *kbdev)
 	 * integer for a negative value to see if insmod parameter was
 	 * passed in at all (it will override the default negative value).
 	 */
+#if (KERNEL_VERSION(6, 15, 0) > LINUX_VERSION_CODE)
 	if (kbase_page_migration_enabled < 0) {
 		if (kbase_is_large_pages_enabled())
 			static_branch_inc(&page_migration_static_key);
@@ -675,6 +682,7 @@ void kbase_mem_migrate_init(struct kbase_device *kbdev)
 		if (kbase_page_migration_enabled)
 			static_branch_inc(&page_migration_static_key);
 	}
+#endif
 
 	spin_lock_init(&mem_migrate->free_pages_lock);
 	INIT_LIST_HEAD(&mem_migrate->free_pages_list);

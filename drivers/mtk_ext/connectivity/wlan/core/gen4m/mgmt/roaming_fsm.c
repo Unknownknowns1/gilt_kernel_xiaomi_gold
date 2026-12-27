@@ -79,6 +79,7 @@ static const char * const apucEvent[ROAMING_EVENT_NUM + 1] = {
  *******************************************************************************
  */
 
+uint32_t roamingFsmCheckTxFtActionFrame(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo);
 uint32_t roamingFsmCheckTxFtActionFrame(struct ADAPTER *prAdapter,
 			struct MSDU_INFO *prMsduInfo)
 {
@@ -148,6 +149,7 @@ static uint32_t roamingFtActionTxDone(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint32_t roamingFsmSendFtActionFrame(struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, struct BSS_DESC_SET *prRoamTarget);
 uint32_t roamingFsmSendFtActionFrame(struct ADAPTER *prAdapter,
 	struct STA_RECORD *prStaRec, struct BSS_DESC_SET *prRoamTarget)
 {
@@ -285,6 +287,7 @@ uint32_t roamingFsmSendFtActionFrame(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint32_t roamingFsmCheckRxFtActionFrameStatus(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb, uint16_t *pu2StatusCode);
 uint32_t roamingFsmCheckRxFtActionFrameStatus(struct ADAPTER *prAdapter,
 			   struct SW_RFB *prSwRfb, uint16_t *pu2StatusCode)
 {
@@ -378,6 +381,7 @@ uint32_t roamingFsmCheckRxFtActionFrameStatus(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+uint32_t roamingFsmProcessRxFtResponse(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 uint32_t roamingFsmProcessRxFtResponse(struct ADAPTER *prAdapter,
 				       struct SW_RFB *prSwRfb)
 {

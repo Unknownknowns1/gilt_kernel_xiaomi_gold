@@ -246,6 +246,7 @@ static void lt_cleanup(void)
 	lt_unlock(__func__);
 }
 
+int reg_loading_tracking_sp(void (*fn)(int loading, int mask_loading, u64 *per_cpu_idle_time, u64 *per_cpu_wall_time), unsigned long polling_ms, const struct cpumask *cpu_mask, const char *caller);
 int reg_loading_tracking_sp(void (*fn)(int loading, int mask_loading,
 		u64 *per_cpu_idle_time, u64 *per_cpu_wall_time), unsigned long polling_ms,
 	const struct cpumask *cpu_mask, const char *caller)
@@ -300,6 +301,7 @@ reg_loading_tracking_out:
 EXPORT_SYMBOL_GPL(reg_loading_tracking_sp);
 
 
+int unreg_loading_tracking_sp(void (*fn)(int loading, int mask_loading, u64 *per_cpu_idle_time, u64 *per_cpu_wall_time), const char *caller);
 int unreg_loading_tracking_sp(void (*fn)(int loading, int mask_loading,
 		u64 *per_cpu_idle_time, u64 *per_cpu_wall_time), const char *caller)
 {

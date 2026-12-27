@@ -90,6 +90,7 @@ static int mtkTTimer_getIndex(const char *name)
 	return index;
 }
 
+int mtkTTimer_register( const char *name, void (*start_timer) (void), void (*cancel_timer) (void));
 int mtkTTimer_register(
 const char *name, void (*start_timer) (void), void (*cancel_timer) (void))
 {
@@ -160,6 +161,7 @@ const char *name, void (*start_timer) (void), void (*cancel_timer) (void))
 	return 0;
 }
 
+int mtkTTimer_unregister(const char *name);
 int mtkTTimer_unregister(const char *name)
 {
 	int index;
@@ -293,11 +295,13 @@ struct notifier_block mtk_thermal_pm = {
 };
 
 
+void mtk_thermal_pm_exit(void);
 void  mtk_thermal_pm_exit(void)
 {
 	cpu_pm_unregister_notifier(&mtk_thermal_pm);
 }
 
+int mtk_thermal_pm_init(void);
 int  mtk_thermal_pm_init(void)
 {
 	int ret = 0;

@@ -79,6 +79,7 @@ static void filter_algo_init(struct moving_average *filter)
 	spin_unlock(&moving_average_lock);
 }
 
+void archcounter_timesync_init(uint8_t status);
 void archcounter_timesync_init(uint8_t status)
 {
 	if (status) {
@@ -88,12 +89,14 @@ void archcounter_timesync_init(uint8_t status)
 }
 EXPORT_SYMBOL_GPL(archcounter_timesync_init);
 
+u64 mtk_get_archcounter_time(u64 cyc);
 u64 mtk_get_archcounter_time(u64 cyc)
 {
 	return arch_counter_to_ns(cyc);
 }
 EXPORT_SYMBOL_GPL(mtk_get_archcounter_time);
 
+uint64_t archcounter_timesync_to_monotonic(uint64_t hwclock);
 uint64_t archcounter_timesync_to_monotonic(uint64_t hwclock)
 {
 	unsigned long flags = 0;
@@ -120,6 +123,7 @@ uint64_t archcounter_timesync_to_monotonic(uint64_t hwclock)
 }
 EXPORT_SYMBOL_GPL(archcounter_timesync_to_monotonic);
 
+uint64_t archcounter_timesync_to_boot(uint64_t hwclock);
 uint64_t archcounter_timesync_to_boot(uint64_t hwclock)
 {
 	unsigned long flags = 0;

@@ -2997,6 +2997,7 @@ ssize_t stp_sdio_rxdbg_write(struct file *filp, const char __user *buf, size_t c
  *
  * \retval 0 success
  */
+INT32 stp_sdio_rxdbg_setup(VOID);
 INT32 stp_sdio_rxdbg_setup(VOID)
 {
 	stp_sdio_rxdbg_cnt = 0;
@@ -3017,6 +3018,7 @@ INT32 stp_sdio_rxdbg_setup(VOID)
  *
  * \retval 0 success
  */
+INT32 stp_sdio_rxdbg_remove(VOID);
 INT32 stp_sdio_rxdbg_remove(VOID)
 {
 	if (gStpSdioRxDbgEntry != NULL)
@@ -3304,6 +3306,7 @@ ssize_t stp_sdio_own_write(struct file *filp, const char __user *buffer, size_t 
  *
  * \retval 0 success
  */
+INT32 stp_sdio_txdbg_setup(VOID);
 INT32 stp_sdio_txdbg_setup(VOID)
 {
 	gStpSdioTxDbgEntry = proc_create(STP_SDIO_TXDBG_PROCNAME, 0644, NULL, &stp_sdio_txdbg_fops);
@@ -3337,6 +3340,7 @@ INT32 stp_sdio_txdbg_setup(VOID)
  *
  * \retval 0 success
  */
+INT32 stp_sdio_txdbg_remove(VOID);
 INT32 stp_sdio_txdbg_remove(VOID)
 {
 	if (gStpSdioTxDbgEntry != NULL)
@@ -3356,6 +3360,7 @@ INT32 stp_sdio_txdbg_remove(VOID)
  *
  * \retval 0 success
  */
+INT32 stp_sdio_owndbg_setup(VOID);
 INT32 stp_sdio_owndbg_setup(VOID)
 {
 	gStpSdioOwnEntry = proc_create(STP_SDIO_OWNDBG_PROCNAME, 0644, NULL, &stp_sdio_own_fops);
@@ -3376,6 +3381,7 @@ INT32 stp_sdio_owndbg_setup(VOID)
  *
  * \retval 0 success
  */
+INT32 stp_sdio_owndbg_remove(VOID);
 INT32 stp_sdio_owndbg_remove(VOID)
 {
 	if (gStpSdioOwnEntry != NULL)
@@ -3594,6 +3600,7 @@ static VOID stp_sdio_exit(VOID)
 	/* will not be called after stp_sdio_exit()  ! */
 }
 
+INT32 mtk_wcn_stp_sdio_drv_init(VOID);
 INT32 mtk_wcn_stp_sdio_drv_init(VOID)
 {
 	return stp_sdio_init();
@@ -3601,6 +3608,7 @@ INT32 mtk_wcn_stp_sdio_drv_init(VOID)
 }
 EXPORT_SYMBOL(mtk_wcn_stp_sdio_drv_init);
 
+VOID mtk_wcn_stp_sdio_drv_exit(VOID);
 VOID mtk_wcn_stp_sdio_drv_exit(VOID)
 {
 	return stp_sdio_exit();

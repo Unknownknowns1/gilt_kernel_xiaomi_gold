@@ -605,6 +605,7 @@ static struct platform_driver pmic_keys_pdrv = {
 
 module_platform_driver(pmic_keys_pdrv);
 
+int ktf_mtk_pmic_kpd_test(char *str);
 int ktf_mtk_pmic_kpd_test(char *str)
 {
 	int ret = 0;

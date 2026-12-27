@@ -1812,7 +1812,7 @@ kalP2PGOStationUpdate(struct GLUE_INFO *prGlueInfo,
 #endif
 #endif
 
-		cfg80211_new_sta(prP2pGlueInfo->aprRoleHandler,
+		cfg80211_new_sta(prP2pGlueInfo->aprRoleHandler->ieee80211_ptr,
 			aucBssid,
 			&rStationInfo, GFP_KERNEL);
 	} else {
@@ -1847,7 +1847,7 @@ kalP2PGOStationUpdate(struct GLUE_INFO *prGlueInfo,
 #endif
 #endif
 
-			cfg80211_del_sta_sinfo(prP2pGlueInfo->aprRoleHandler,
+			cfg80211_del_sta_sinfo(prP2pGlueInfo->aprRoleHandler->ieee80211_ptr,
 				aucBssid, &rStationInfo, GFP_KERNEL);
 		}
 #if CFG_STAINFO_FEATURE
@@ -2887,6 +2887,7 @@ queue_ctrl:
 		netif_tx_stop_all_queues(prNetdevice);
 }
 
+void __kalP2pIndicateChnlSwitch(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo);
 void __kalP2pIndicateChnlSwitch(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prBssInfo)
 {

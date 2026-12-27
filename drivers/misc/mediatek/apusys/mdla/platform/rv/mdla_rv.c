@@ -474,6 +474,7 @@ void mdla_plat_up_init(void)
 }
 
 /* platform public functions */
+int mdla_rv_init(struct platform_device *pdev);
 int mdla_rv_init(struct platform_device *pdev)
 {
 	int i;
@@ -515,6 +516,7 @@ int mdla_rv_init(struct platform_device *pdev)
 	return 0;
 }
 
+void mdla_rv_deinit(struct platform_device *pdev);
 void mdla_rv_deinit(struct platform_device *pdev)
 {
 	dev_info(&pdev->dev, "%s()\n", __func__);

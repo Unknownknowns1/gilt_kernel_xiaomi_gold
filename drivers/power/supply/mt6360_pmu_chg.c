@@ -240,10 +240,12 @@ static const struct linear_range mt6360_chg_range[MT6360_RANGE_MAX] = {
 #define PHY_MODE_BC11_SET 1
 #define PHY_MODE_BC11_CLR 2
 
+void Charger_Detect_Init(void);
 void __attribute__ ((weak)) Charger_Detect_Init(void)
 {
 }
 
+void Charger_Detect_Release(void);
 void __attribute__ ((weak)) Charger_Detect_Release(void)
 {
 }
@@ -3642,7 +3644,7 @@ static int mt6360_pmu_chg_probe(struct platform_device *pdev)
 	mci->psy_desc.name = pdata->chg_name;
 
 	charger_cfg.drv_data = mci;
-	charger_cfg.of_node = pdev->dev.of_node;
+	charger_cfg.fwnode = dev_fwnode(&pdev->dev);
 	charger_cfg.supplied_to = mt6360_charger_supplied_to;
 	charger_cfg.num_supplicants = ARRAY_SIZE(mt6360_charger_supplied_to);
 	mci->psy = devm_power_supply_register(&pdev->dev,

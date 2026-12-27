@@ -1084,6 +1084,7 @@ uint32_t wlanImageSectionDownloadStage(struct ADAPTER *prAdapter,
  * @return (none)
  */
 /*----------------------------------------------------------------------------*/
+uint32_t wlanPatchSendSemaControl(struct ADAPTER *prAdapter, uint8_t *pucPatchStatus);
 uint32_t wlanPatchSendSemaControl(struct ADAPTER *prAdapter,
 	uint8_t *pucPatchStatus)
 {
@@ -1106,6 +1107,7 @@ exit:
 	return u4Status;
 }
 
+u_int8_t wlanPatchIsDownloaded(struct ADAPTER *prAdapter);
 u_int8_t wlanPatchIsDownloaded(struct ADAPTER *prAdapter)
 {
 	uint8_t ucPatchStatus = PATCH_STATUS_NO_SEMA_NEED_PATCH;
@@ -1788,6 +1790,7 @@ uint32_t wlanGetConnacTailerInfo(struct WIFI_VER_INFO *prVerInfo,
  */
 /*----------------------------------------------------------------------------*/
 
+uint32_t wlanDetectRamEntry(struct WIFI_VER_INFO *prVerInfo);
 uint32_t wlanDetectRamEntry(struct WIFI_VER_INFO
 			    *prVerInfo)
 {

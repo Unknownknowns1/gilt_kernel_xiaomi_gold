@@ -189,6 +189,7 @@ const uint8_t aes_sbox_enc[] = {
  *	   i++;
  *      end while
  */
+void AES_KeyExpansion( uint8_t Key[], uint32_t KeyLength, struct AES_CTX_STRUCT *paes_ctx);
 void AES_KeyExpansion(
 	uint8_t Key[],
 	uint32_t KeyLength,
@@ -299,6 +300,7 @@ void AES_KeyExpansion(
  *
  *      cipher block = state block;
  */
+void AES_Encrypt( uint8_t PlainBlock[], uint32_t PlainBlockSize, uint8_t Key[], uint32_t KeyLength, uint8_t CipherBlock[], uint32_t *CipherBlockSize);
 void AES_Encrypt(
 	uint8_t PlainBlock[],
 	uint32_t PlainBlockSize,
@@ -670,6 +672,7 @@ static void aes_gctr(
  * aes_gcm_ae - GCM-AE_K(IV, P, A)
  * OUT: tag
  */
+int aes_gcm_ae( uint8_t *aad, uint32_t aad_len, uint8_t *key, uint32_t key_len, uint8_t *nonce, uint32_t nonce_len, uint8_t *tag);
 int aes_gcm_ae(
 	uint8_t *aad,
 	uint32_t aad_len,

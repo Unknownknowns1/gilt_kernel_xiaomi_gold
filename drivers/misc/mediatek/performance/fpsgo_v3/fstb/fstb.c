@@ -709,6 +709,7 @@ static void fstb_check_app_time_info_status(int clear)
 	mutex_unlock(&fstb_app_time_info_lock);
 }
 
+void fstb_record_app_self_ctrl_time(int pid, unsigned long long bufID, unsigned long long *time_arr, int time_num, int max_num, int update, unsigned long long ts);
 void fstb_record_app_self_ctrl_time(int pid, unsigned long long bufID,
 	unsigned long long *time_arr, int time_num, int max_num, int update,
 	unsigned long long ts)
@@ -1087,12 +1088,14 @@ err:
 
 }
 
+int switch_process_fps_range(char *proc_name, int nr_level, struct fps_level *level);
 int switch_process_fps_range(char *proc_name,
 		int nr_level, struct fps_level *level)
 {
 	return switch_render_fps_range(proc_name, 0, nr_level, level);
 }
 
+int switch_thread_fps_range(pid_t pid, int nr_level, struct fps_level *level);
 int switch_thread_fps_range(pid_t pid, int nr_level, struct fps_level *level)
 {
 	return switch_render_fps_range(NULL, pid, nr_level, level);
@@ -1113,6 +1116,7 @@ void fpsgo_ctrl2fstb_dfrc_fps(int fps)
 	mutex_unlock(&fstb_lock);
 }
 
+void gpu_time_update(long long t_gpu, unsigned int cur_freq, unsigned int cur_max_freq, u64 ulID);
 void gpu_time_update(long long t_gpu, unsigned int cur_freq,
 		unsigned int cur_max_freq, u64 ulID)
 {
@@ -2128,6 +2132,7 @@ static int cmp_powerfps(const void *x1, const void *x2)
 	return 1;
 }
 
+void fstb_cal_powerhal_fps(void);
 void fstb_cal_powerhal_fps(void)
 {
 	struct FSTB_FRAME_INFO *iter;
@@ -2464,6 +2469,7 @@ int fpsgo_ktf2fstb_add_delete_render_info(int mode, int pid, unsigned long long 
 	return ret;
 }
 
+int fpsgo_ktf2fstb_test_fstb_hrtimer_info_update(int *tmp_tid, unsigned long long *tmp_ts, int tmp_num, int *i_tid, unsigned long long *i_latest_ts, unsigned long long *i_diff, int *i_idx, int *i_idle, int i_num, int *o_tid, unsigned long long *o_latest_ts, unsigned long long *o_diff, int *o_idx, int *o_idle, int o_num, int o_ret);
 int fpsgo_ktf2fstb_test_fstb_hrtimer_info_update(int *tmp_tid,
 	unsigned long long *tmp_ts, int tmp_num,
 	int *i_tid, unsigned long long *i_latest_ts, unsigned long long *i_diff,
@@ -3025,6 +3031,7 @@ static KOBJ_ATTR_WO(fstb_self_ctrl_fps_enable_by_pid);
 FSTB_SYSFS_WRITE_POLICY_CMD(notify_fstb_target_fps_by_pid, 1, min_fps_limit, dfps_ceiling);
 static KOBJ_ATTR_WO(notify_fstb_target_fps_by_pid);
 
+void fpsgo_ktf2fstb_fuzz_test_node(char *input_data, int op, int cmd);
 void fpsgo_ktf2fstb_fuzz_test_node(char *input_data, int op, int cmd)
 {
 	struct kobject *kobj = NULL;
@@ -3150,6 +3157,7 @@ out:
 }
 EXPORT_SYMBOL(fpsgo_ktf2fstb_fuzz_test_node);
 
+void init_fstb_callback(void);
 void init_fstb_callback(void)
 {
 	int i;

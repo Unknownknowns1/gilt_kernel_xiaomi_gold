@@ -150,6 +150,7 @@ static struct thermal_cooling_device_ops mtkclVR_FPS_ops = {
 	.set_cur_state = clVR_FPS_set_cur_state,
 };
 
+int mtk_cooler_VR_FPS_init(void);
 int mtk_cooler_VR_FPS_init(void)
 {
 	struct proc_dir_entry *cooler_dir = NULL;
@@ -176,6 +177,7 @@ int mtk_cooler_VR_FPS_init(void)
 	return 0;
 }
 
+void mtk_cooler_VR_FPS_exit(void);
 void mtk_cooler_VR_FPS_exit(void)
 {
 

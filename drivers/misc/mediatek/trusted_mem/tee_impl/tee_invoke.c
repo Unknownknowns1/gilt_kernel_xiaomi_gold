@@ -76,6 +76,7 @@ tee_directly_invoke_cmd_locked(struct trusted_driver_cmd_params *invoke_params)
 }
 #endif
 
+int tee_directly_invoke_cmd(struct trusted_driver_cmd_params *invoke_params);
 int tee_directly_invoke_cmd(struct trusted_driver_cmd_params *invoke_params)
 {
 	int ret = TMEM_OK;
@@ -96,6 +97,7 @@ int tee_directly_invoke_cmd(struct trusted_driver_cmd_params *invoke_params)
 #if IS_ENABLED(CONFIG_MTK_SEC_VIDEO_PATH_SUPPORT) || \
 	IS_ENABLED(CONFIG_TRUSTONIC_TEE_SUPPORT) || \
 	IS_ENABLED(CONFIG_MICROTRUST_TEE_SUPPORT)
+int secmem_fr_set_svp_region(u64 pa, u32 size, int remote_region_type);
 int secmem_fr_set_svp_region(u64 pa, u32 size, int remote_region_type)
 {
 	int ret = 0;
@@ -123,6 +125,7 @@ int secmem_fr_set_svp_region(u64 pa, u32 size, int remote_region_type)
 	return ret;
 }
 
+int secmem_fr_set_wfd_region(u64 pa, u32 size, int remote_region_type);
 int secmem_fr_set_wfd_region(u64 pa, u32 size, int remote_region_type)
 {
 	int ret = 0;
@@ -150,6 +153,7 @@ int secmem_fr_set_wfd_region(u64 pa, u32 size, int remote_region_type)
 	return ret;
 }
 
+int secmem_fr_set_prot_shared_region(u64 pa, u32 size, int remote_region_type);
 int secmem_fr_set_prot_shared_region(u64 pa, u32 size, int remote_region_type)
 {
 	int ret = 0;
@@ -177,6 +181,7 @@ int secmem_fr_set_prot_shared_region(u64 pa, u32 size, int remote_region_type)
 	return ret;
 }
 
+int secmem_fr_dump_info(void);
 int secmem_fr_dump_info(void)
 {
 	struct trusted_driver_cmd_params cmd_params = {0};
@@ -208,6 +213,7 @@ int secmem_set_mchunks_region(u64 pa, u32 size, int remote_region_type)
 #endif
 
 #if IS_ENABLED(CONFIG_MTK_SECURE_MEM_SUPPORT)
+int secmem_svp_dump_info(void);
 int secmem_svp_dump_info(void)
 {
 	struct trusted_driver_cmd_params cmd_params = {0};
@@ -216,6 +222,7 @@ int secmem_svp_dump_info(void)
 	return tee_directly_invoke_cmd(&cmd_params);
 }
 
+int secmem_dynamic_debug_control(bool enable_dbg);
 int secmem_dynamic_debug_control(bool enable_dbg)
 {
 	struct trusted_driver_cmd_params cmd_params = {0};
@@ -225,6 +232,7 @@ int secmem_dynamic_debug_control(bool enable_dbg)
 	return tee_directly_invoke_cmd(&cmd_params);
 }
 
+int secmem_force_hw_protection(void);
 int secmem_force_hw_protection(void)
 {
 	struct trusted_driver_cmd_params cmd_params = {0};
@@ -235,6 +243,7 @@ int secmem_force_hw_protection(void)
 #endif
 
 #if IS_ENABLED(CONFIG_MTK_WFD_SMEM_SUPPORT)
+int wfd_smem_dump_info(void);
 int wfd_smem_dump_info(void)
 {
 	struct trusted_driver_cmd_params cmd_params = {0};

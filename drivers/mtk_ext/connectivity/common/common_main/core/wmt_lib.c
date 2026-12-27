@@ -1819,6 +1819,7 @@ VOID wmt_lib_set_adie_workable(UINT32 workable)
 	atomic_set(&g_AdieWorkable, ((workable > 0) ? 1 : 0));
 }
 
+PUINT8 wmt_lib_def_patch_name(VOID);
 PUINT8 wmt_lib_def_patch_name(VOID)
 {
 	WMT_INFO_FUNC("wmt-lib: use default patch name (%s)\n", gDevWmt.cPatchName);
@@ -2152,6 +2153,7 @@ MTK_WCN_BOOL wmt_lib_btm_cb(MTKSTP_BTM_WMT_OP_T op)
 	return bRet;
 }
 
+MTK_WCN_BOOL wmt_cdev_rstmsg_snd(ENUM_WMTRSTMSG_TYPE_T msg);
 MTK_WCN_BOOL wmt_cdev_rstmsg_snd(ENUM_WMTRSTMSG_TYPE_T msg)
 {
 
@@ -2182,6 +2184,7 @@ MTK_WCN_BOOL wmt_cdev_rstmsg_snd(ENUM_WMTRSTMSG_TYPE_T msg)
 	return MTK_WCN_BOOL_TRUE;
 }
 
+VOID wmt_lib_state_init(VOID);
 VOID wmt_lib_state_init(VOID)
 {
 	/* UINT32 i = 0; */

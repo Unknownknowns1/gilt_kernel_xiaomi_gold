@@ -1162,8 +1162,6 @@ static int mtk_sec_heap_dma_buf_get_flags(struct dma_buf *dmabuf,
 }
 
 static const struct dma_buf_ops sec_buf_region_ops = {
-	/* one attachment can only map once */
-	.cache_sgt_mapping = 1,
 	.attach = mtk_sec_heap_attach,
 	.detach = mtk_sec_heap_detach,
 	.map_dma_buf = mtk_sec_heap_region_map_dma_buf,
@@ -1173,8 +1171,6 @@ static const struct dma_buf_ops sec_buf_region_ops = {
 };
 
 static const struct dma_buf_ops sec_buf_page_ops = {
-	/* one attachment can only map once */
-	.cache_sgt_mapping = 1,
 	.attach = mtk_sec_heap_attach,
 	.detach = mtk_sec_heap_detach,
 	.map_dma_buf = mtk_sec_heap_page_map_dma_buf,
@@ -1414,6 +1410,7 @@ static inline void set_pmm_msg_entry(uint32_t *pmm_msg, uint32_t index,
 	pmm_msg[index] = PMM_MSG_ENTRY(pa, order);
 }
 
+struct page *alloc_pmm_msg_v2(struct sg_table *table, struct ssheap_buf_info *ssheap, unsigned int max_order);
 struct page *alloc_pmm_msg_v2(struct sg_table *table,
 			      struct ssheap_buf_info *ssheap,
 			      unsigned int max_order)
@@ -1471,6 +1468,7 @@ free_buffer:
 	return NULL;
 }
 
+struct ssheap_buf_info *create_ssheap_by_sgtable(struct sg_table *table, unsigned long req_sz);
 struct ssheap_buf_info *create_ssheap_by_sgtable(struct sg_table *table,
 						 unsigned long req_sz)
 {

@@ -215,6 +215,7 @@ CCCI_ATTR(lk_md, 0444, &ccci_lk_load_md_show, NULL);
 /* If platform has special feature setting,
  * platform code will implemet this function
  */
+int ccci_get_plat_ft_inf(char buf[], int size);
 int __attribute__((weak)) ccci_get_plat_ft_inf(char buf[], int size)
 {
 	return (ssize_t)snprintf(buf, size, "ft_inf_ver:1");
@@ -397,6 +398,7 @@ int ccci_sysfs_add_modem(void *kobj, void *ktype,
 }
 EXPORT_SYMBOL(ccci_sysfs_add_modem);
 
+int ccci_common_sysfs_init(void);
 int ccci_common_sysfs_init(void)
 {
 	int ret = 0;

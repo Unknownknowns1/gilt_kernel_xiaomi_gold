@@ -106,6 +106,10 @@ static void ppm_lcmoff_switch(int onoff)
 	FUNC_EXIT(FUNC_LV_POLICY);
 }
 
+#ifndef FB_EVENT_BLANK
+#define FB_EVENT_BLANK 0x09
+#endif
+
 static int ppm_lcmoff_fb_notifier_callback(struct notifier_block *self,
 	unsigned long event, void *data)
 {

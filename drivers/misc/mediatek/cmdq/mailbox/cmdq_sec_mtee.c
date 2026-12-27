@@ -9,6 +9,7 @@
 
 static bool cmdq_mtee;
 
+void cmdq_sec_mtee_setup_context(struct cmdq_sec_mtee_context *tee);
 void cmdq_sec_mtee_setup_context(struct cmdq_sec_mtee_context *tee)
 {
 	static const char ta_uuid[32] = "com.mediatek.geniezone.cmdq";
@@ -25,6 +26,7 @@ void cmdq_sec_mtee_setup_context(struct cmdq_sec_mtee_context *tee)
 	cmdq_msg("%s a0:%#lx cmdq_mtee:%d", __func__, res.a0, cmdq_mtee);
 }
 
+s32 cmdq_sec_mtee_allocate_shared_memory(struct cmdq_sec_mtee_context *tee, const dma_addr_t MVABase, const u32 size);
 s32 cmdq_sec_mtee_allocate_shared_memory(struct cmdq_sec_mtee_context *tee,
 	const dma_addr_t MVABase, const u32 size)
 {
@@ -51,6 +53,7 @@ s32 cmdq_sec_mtee_allocate_shared_memory(struct cmdq_sec_mtee_context *tee,
 }
 
 
+s32 cmdq_sec_mtee_allocate_wsm(void **wsm_buffer, u32 size, void **wsm_buf_ex, u32 size_ex, void **wsm_buf_ex2, u32 size_ex2);
 s32 cmdq_sec_mtee_allocate_wsm(void **wsm_buffer, u32 size, void **wsm_buf_ex, u32 size_ex,
 	void **wsm_buf_ex2, u32 size_ex2)
 {
@@ -111,6 +114,7 @@ s32 cmdq_sec_mtee_allocate_wsm(void **wsm_buffer, u32 size, void **wsm_buf_ex, u
 
 
 
+s32 cmdq_sec_mtee_register_wsm(struct cmdq_sec_mtee_context *tee, void **wsm_buffer, u32 size, void **wsm_buf_ex, u32 size_ex, void **wsm_buf_ex2, u32 size_ex2);
 s32 cmdq_sec_mtee_register_wsm(struct cmdq_sec_mtee_context *tee,
 	void **wsm_buffer, u32 size, void **wsm_buf_ex, u32 size_ex,
 	void **wsm_buf_ex2, u32 size_ex2)
@@ -198,6 +202,7 @@ s32 cmdq_sec_mtee_register_wsm(struct cmdq_sec_mtee_context *tee,
 	return status;
 }
 
+s32 cmdq_sec_mtee_free_wsm(struct cmdq_sec_mtee_context *tee, void **wsm_buffer, void **wsm_buf_ex, void **wsm_buf_ex2);
 s32 cmdq_sec_mtee_free_wsm(struct cmdq_sec_mtee_context *tee,
 	void **wsm_buffer, void **wsm_buf_ex, void **wsm_buf_ex2)
 {
@@ -222,6 +227,7 @@ s32 cmdq_sec_mtee_free_wsm(struct cmdq_sec_mtee_context *tee,
 	return 0;
 }
 
+s32 cmdq_sec_mtee_open_session(struct cmdq_sec_mtee_context *tee, void *wsm_buffer);
 s32 cmdq_sec_mtee_open_session(struct cmdq_sec_mtee_context *tee,
 	void *wsm_buffer)
 {
@@ -250,6 +256,7 @@ s32 cmdq_sec_mtee_open_session(struct cmdq_sec_mtee_context *tee,
 	return status;
 }
 
+s32 cmdq_sec_mtee_close_session(struct cmdq_sec_mtee_context *tee);
 s32 cmdq_sec_mtee_close_session(struct cmdq_sec_mtee_context *tee)
 {
 	if (!cmdq_mtee) {
@@ -261,6 +268,7 @@ s32 cmdq_sec_mtee_close_session(struct cmdq_sec_mtee_context *tee)
 	return KREE_CloseSession(tee->pHandle);
 }
 
+s32 cmdq_sec_mtee_execute_session(struct cmdq_sec_mtee_context *tee, u32 cmd, s32 timeout_ms, bool share_mem_ex, bool share_mem_ex2);
 s32 cmdq_sec_mtee_execute_session(struct cmdq_sec_mtee_context *tee,
 	u32 cmd, s32 timeout_ms, bool share_mem_ex, bool share_mem_ex2)
 {

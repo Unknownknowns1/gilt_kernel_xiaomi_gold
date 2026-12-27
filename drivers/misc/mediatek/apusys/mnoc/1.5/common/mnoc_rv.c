@@ -179,6 +179,7 @@ static const struct kobj_attribute mnoc_log_lv_attr =
 		mnoc_rvlog_store);
 
 
+int mnoc_rv_setup(struct apusys_core_info *info);
 int mnoc_rv_setup(struct apusys_core_info *info)
 {
 	int ret = 0;
@@ -206,6 +207,7 @@ int mnoc_rv_setup(struct apusys_core_info *info)
 	return ret;
 }
 
+void mnoc_rv_clear(void);
 void mnoc_rv_clear(void)
 {
 	unregister_rpmsg_driver(&mnoc_rpmsg_driver);

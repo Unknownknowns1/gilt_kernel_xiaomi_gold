@@ -476,6 +476,7 @@ uint32_t nicTxResourceGetPseFreeCount(struct ADAPTER
  */
 /*----------------------------------------------------------------------------*/
 
+uint32_t nicTxAcquireResourcePLE(struct ADAPTER *prAdapter, uint8_t ucTC);
 uint32_t nicTxAcquireResourcePLE(struct ADAPTER
 				 *prAdapter, uint8_t ucTC)
 {
@@ -1404,6 +1405,7 @@ uint32_t nicTxMsduQueueMthread(struct ADAPTER *prAdapter)
 	return WLAN_STATUS_SUCCESS;
 }
 
+void nicTxMsduQueueByPrioBackTxPortQ(struct ADAPTER *prAdapter);
 void nicTxMsduQueueByPrioBackTxPortQ(struct ADAPTER *prAdapter)
 {
 	struct QUE qDataPort[MAX_BSSID_NUM][TC_NUM];
@@ -1795,6 +1797,7 @@ uint32_t nicTxGetMsduPendingCnt(struct ADAPTER
 
 #endif
 
+void nicTxComposeDescAppend(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, uint8_t *prTxDescBuffer);
 void nicTxComposeDescAppend(struct ADAPTER *prAdapter,
 			    struct MSDU_INFO *prMsduInfo,
 			    uint8_t *prTxDescBuffer)
@@ -1817,6 +1820,7 @@ void nicTxComposeDescAppend(struct ADAPTER *prAdapter,
  * @retval VOID
  */
 /*----------------------------------------------------------------------------*/
+void nicTxComposeDesc( struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, uint32_t u4TxDescLength, u_int8_t fgIsTemplate, uint8_t *prTxDescBuffer);
 void
 nicTxComposeDesc(
 	struct ADAPTER *prAdapter,
@@ -1898,6 +1902,7 @@ u_int8_t nicTxEnableLTO(struct ADAPTER *prAdapter,
 }
 #endif /* CFG_TX_CUSTOMIZE_LTO */
 
+u_int8_t nicTxIsTXDTemplateAllowed(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, struct STA_RECORD *prStaRec);
 u_int8_t nicTxIsTXDTemplateAllowed(struct ADAPTER
 				   *prAdapter, struct MSDU_INFO *prMsduInfo,
 				   struct STA_RECORD *prStaRec)
@@ -2193,6 +2198,7 @@ nicTxFillDataDesc(struct ADAPTER *prAdapter,
 	}
 }
 
+void nicTxCopyDesc(struct ADAPTER *prAdapter, uint8_t *pucTarTxDesc, uint8_t *pucSrcTxDesc, uint8_t *pucTxDescLength);
 void
 nicTxCopyDesc(struct ADAPTER *prAdapter,
 	      uint8_t *pucTarTxDesc, uint8_t *pucSrcTxDesc,
@@ -3688,6 +3694,7 @@ uint32_t nicTxInitResetResource(struct ADAPTER
 
 #endif
 
+u_int8_t nicTxProcessMngPacket(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo);
 u_int8_t nicTxProcessMngPacket(struct ADAPTER *prAdapter,
 			       struct MSDU_INFO *prMsduInfo)
 {
@@ -5424,6 +5431,7 @@ u_int8_t isNetAbsent(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo)
 #endif
 }
 
+u_int8_t nicIsEapolFrame(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo);
 u_int8_t nicIsEapolFrame(struct ADAPTER *prAdapter,
 			 struct MSDU_INFO *prMsduInfo)
 {

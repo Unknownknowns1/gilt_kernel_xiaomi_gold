@@ -3280,6 +3280,7 @@ s_int32 mt_op_get_tx_tone_pwr(
 	return SERV_STATUS_SUCCESS;
 }
 
+s_int32 mt_op_reset_recal_cnt( struct test_wlan_info *winfos );
 s_int32 mt_op_reset_recal_cnt(
 	struct test_wlan_info *winfos
 )

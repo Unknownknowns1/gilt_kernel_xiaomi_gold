@@ -241,6 +241,7 @@ static ssize_t ccci_log_read(struct file *file, char __user *buf,
 	return read_len;
 }
 
+unsigned int ccci_log_poll(struct file *fp, struct poll_table_struct *poll);
 unsigned int ccci_log_poll(struct file *fp, struct poll_table_struct *poll)
 {
 	unsigned int mask = 0;
@@ -740,6 +741,7 @@ _out:
 	return (ssize_t)has_read;
 }
 
+unsigned int ccci_dump_fops_poll(struct file *fp, struct poll_table_struct *poll);
 unsigned int ccci_dump_fops_poll(struct file *fp, struct poll_table_struct *poll)
 {
 	return POLLIN | POLLRDNORM;
@@ -865,6 +867,7 @@ static void ccci_dump_buffer_init(void)
 }
 
 /* functions will be called by external */
+int get_dump_buf_usage(char buf[], int size);
 int get_dump_buf_usage(char buf[], int size)
 {
 	int ret = 0;
@@ -1166,6 +1169,7 @@ int ccci_event_log_cpy(char buf[], int size)
 }
 
 
+void ccci_log_init(void);
 void ccci_log_init(void)
 {
 	struct proc_dir_entry *ccci_log_proc;

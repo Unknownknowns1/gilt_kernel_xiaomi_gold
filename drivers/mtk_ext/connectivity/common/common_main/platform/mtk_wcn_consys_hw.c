@@ -703,6 +703,7 @@ INT32 mtk_wcn_consys_sleep_info_restore(VOID)
 	return 0;
 }
 
+INT32 mtk_wcn_consys_hw_reg_ctrl(UINT32 on, UINT32 co_clock_type);
 INT32 mtk_wcn_consys_hw_reg_ctrl(UINT32 on, UINT32 co_clock_type)
 {
 	INT32 iRet = 0;

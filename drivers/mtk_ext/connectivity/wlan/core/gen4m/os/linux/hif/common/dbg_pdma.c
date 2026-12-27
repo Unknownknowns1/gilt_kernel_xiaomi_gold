@@ -219,6 +219,7 @@ static void halDumpTxHangLog(struct ADAPTER *prAdapter, uint32_t u4TokenId)
 		ucBssIndex, DBG_PLE_INT_REASON_MANUAL);
 }
 
+bool halCheckFullDump(struct ADAPTER *prAdapter);
 bool halCheckFullDump(struct ADAPTER *prAdapter)
 {
 	bool ret = FALSE;
@@ -1020,6 +1021,7 @@ void halCheckWfdmaHangForceRecvRx(struct ADAPTER *prAdapter)
 }
 #endif /* CFG_MTK_WIFI_FORCE_RECV_RX */
 
+void halCheckWfdmaHang(struct ADAPTER *prAdapter);
 void halCheckWfdmaHang(struct ADAPTER *prAdapter)
 {
 #if CFG_MTK_WIFI_WFDMA_WB
@@ -1030,6 +1032,7 @@ void halCheckWfdmaHang(struct ADAPTER *prAdapter)
 }
 
 
+void halCheckTxHang(struct ADAPTER *prAdapter);
 void halCheckTxHang(struct ADAPTER *prAdapter)
 {
 	struct HIF_STATS *prHifStats;

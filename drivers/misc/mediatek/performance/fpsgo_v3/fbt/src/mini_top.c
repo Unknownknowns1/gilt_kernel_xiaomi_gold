@@ -115,6 +115,7 @@ static enum hrtimer_restart mt_mini_top(struct hrtimer *timer)
 	return HRTIMER_NORESTART;
 }
 
+void getMaxTaskUtil(int tasks[], int utils[]);
 void getMaxTaskUtil(int tasks[], int utils[])
 {
 	int cpu;
@@ -702,6 +703,7 @@ void fpsgo_sched_nominate(pid_t *tid, int *util)
 /**
  * FBT (Frame Budget Tunner) supports
  */
+int fpsgo_fbt2minitop_start(int count, struct fpsgo_loading *fl);
 int fpsgo_fbt2minitop_start(int count, struct fpsgo_loading *fl)
 {
 	int i;
@@ -725,6 +727,7 @@ int fpsgo_fbt2minitop_start(int count, struct fpsgo_loading *fl)
 	return 0;
 }
 
+int fpsgo_fbt2minitop_end(void);
 int fpsgo_fbt2minitop_end(void)
 {
 	struct rb_node *n, *next;
@@ -750,6 +753,7 @@ int fpsgo_fbt2minitop_end(void)
 	return 0;
 }
 
+int fpsgo_fbt2minitop_query(int count, struct fpsgo_loading *fl);
 int fpsgo_fbt2minitop_query(int count, struct fpsgo_loading *fl)
 {
 	struct rb_node *n = minitop_root.rb_node;
@@ -794,6 +798,7 @@ int fpsgo_fbt2minitop_query(int count, struct fpsgo_loading *fl)
 	return 0;
 }
 
+int fpsgo_fbt2minitop_query_single(pid_t pid);
 int fpsgo_fbt2minitop_query_single(pid_t pid)
 {
 	struct rb_node *n = minitop_root.rb_node;

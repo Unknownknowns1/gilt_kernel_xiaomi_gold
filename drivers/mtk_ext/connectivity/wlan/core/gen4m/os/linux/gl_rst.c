@@ -245,6 +245,7 @@ u_int8_t kalIsResetOnEnd(void)
 #endif
 }
 
+void glResetOnEndUpdateFlag(u_int8_t reset_on_end);
 void glResetOnEndUpdateFlag(u_int8_t reset_on_end)
 {
 	DBGLOG(INIT, TRACE, "reset_on_end: %d\n", reset_on_end);
@@ -279,6 +280,7 @@ void glResetUpdateFlag(u_int8_t reset)
 #endif
 }
 
+void glResetCleanResetFlag(void);
 void glResetCleanResetFlag(void)
 {
 	glResetUpdateFlag(FALSE);
@@ -288,6 +290,7 @@ void glResetCleanResetFlag(void)
 #endif
 }
 
+u_int8_t glIsL0Resetting(void);
 u_int8_t glIsL0Resetting(void)
 {
 #if CFG_CHIP_RESET_SUPPORT
@@ -297,6 +300,7 @@ u_int8_t glIsL0Resetting(void)
 #endif
 }
 
+void glResetUpdateL0Flag(u_int8_t status);
 void glResetUpdateL0Flag(u_int8_t status)
 {
 	DBGLOG(INIT, TRACE, "L0 reset flag: %d\n", status);
@@ -694,6 +698,7 @@ uint32_t glResetSelectAction(struct ADAPTER *prAdapter)
 	return u4RstFlag;
 }
 
+uint32_t glResetTriggerImpl(struct ADAPTER *prAdapter, uint32_t u4RstFlag, const uint8_t *pucFile, uint32_t u4Line);
 uint32_t glResetTriggerImpl(struct ADAPTER *prAdapter,
 		uint32_t u4RstFlag, const uint8_t *pucFile, uint32_t u4Line)
 {
@@ -1738,6 +1743,7 @@ static u_int8_t glResetMsgHandler(enum ENUM_RST_MSG MsgBody)
 	return TRUE;
 }
 
+bool glRstCheckRstCriteria(void);
 bool glRstCheckRstCriteria(void)
 {
 	/*
@@ -1750,6 +1756,7 @@ bool glRstCheckRstCriteria(void)
 		return TRUE;
 }
 
+void glRstWholeChipRstParamInit(void);
 void glRstWholeChipRstParamInit(void)
 {
 	g_IsSubsysRstOverThreshold = FALSE;
@@ -2103,6 +2110,7 @@ u_int8_t kalIsWholeChipResetting(void)
 #endif
 }
 
+void glReset_timeinit(struct timespec64 *rNowTs, struct timespec64 *rLastTs);
 void glReset_timeinit(struct timespec64 *rNowTs, struct timespec64 *rLastTs)
 {
 	rNowTs->tv_sec = 0;
@@ -2111,6 +2119,7 @@ void glReset_timeinit(struct timespec64 *rNowTs, struct timespec64 *rLastTs)
 	rLastTs->tv_nsec = 0;
 }
 
+bool IsOverRstTimeThreshold( struct timespec64 *rNowTs, struct timespec64 *rLastTs);
 bool IsOverRstTimeThreshold(
 	struct timespec64 *rNowTs, struct timespec64 *rLastTs)
 {
@@ -2191,6 +2200,7 @@ void glResetWholeChipResetTrigger(char *pcReason)
 #endif
 }
 
+void glResetSubsysRstProcedure(struct RESET_STRUCT *rst, struct timespec64 *rNowTs, struct timespec64 *rLastTs, enum COREDUMP_SOURCE_TYPE coredump_source, enum _ENUM_CHIP_RESET_REASON_TYPE_T resetReason);
 void glResetSubsysRstProcedure(struct RESET_STRUCT *rst,
 	struct timespec64 *rNowTs,
 	struct timespec64 *rLastTs,

@@ -124,6 +124,7 @@ int lpm_dbg_plat_ops_register(struct lpm_dbg_plat_ops *lpm_dbg_plat_ops)
 EXPORT_SYMBOL(lpm_dbg_plat_ops_register);
 
 
+int lpm_issuer_func(int type, const char *prefix, void *data);
 int lpm_issuer_func(int type, const char *prefix, void *data)
 {
 	if (!_lpm_dbg_plat_ops.lpm_get_wakeup_status)
@@ -276,6 +277,7 @@ struct LPM_LOGGER_NODE {
 struct mtk_lp_sysfs_handle lpm_log_tm_node;
 struct LPM_LOGGER_NODE lpm_log_tm_interval;
 
+int lpm_logger_timer_debugfs_init(void);
 int lpm_logger_timer_debugfs_init(void)
 {
 	mtk_lpm_sysfs_sub_entry_add("logger", 0644,
@@ -290,6 +292,7 @@ int lpm_logger_timer_debugfs_init(void)
 	return 0;
 }
 
+int lpm_logger_init(void);
 int lpm_logger_init(void)
 {
 	struct device_node *node = NULL;
@@ -399,6 +402,7 @@ int lpm_logger_init(void)
 }
 EXPORT_SYMBOL(lpm_logger_init);
 
+void lpm_logger_deinit(void);
 void lpm_logger_deinit(void)
 {
 	struct device_node *node = NULL;

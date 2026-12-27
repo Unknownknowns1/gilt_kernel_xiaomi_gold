@@ -1034,6 +1034,7 @@ static BLOCKING_NOTIFIER_HEAD(ts_notifier_list);
  * @nb: notifier block to callback on events
  *  see enum ts_notify_event in goodix_ts_core.h
  */
+int goodix_ts_register_notifier(struct notifier_block *nb);
 int goodix_ts_register_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_register(&ts_notifier_list, nb);
@@ -1491,6 +1492,7 @@ static int goodix_ts_power_init(struct goodix_ts_core *core_data)
  * @core_data: pointer to touch core data
  * return: 0 ok, <0 failed
  */
+int goodix_ts_power_on(struct goodix_ts_core *cd);
 int goodix_ts_power_on(struct goodix_ts_core *cd)
 {
 	int ret = 0;
@@ -1512,6 +1514,7 @@ int goodix_ts_power_on(struct goodix_ts_core *cd)
  * @core_data: pointer to touch core data
  * return: 0 ok, <0 failed
  */
+int goodix_ts_power_off(struct goodix_ts_core *cd);
 int goodix_ts_power_off(struct goodix_ts_core *cd)
 {
 	int ret;
@@ -1839,6 +1842,7 @@ static int goodix_esd_notifier_callback(struct notifier_block *nb,
 /**
  * goodix_ts_esd_init - initialize esd protection
  */
+int goodix_ts_esd_init(struct goodix_ts_core *cd);
 int goodix_ts_esd_init(struct goodix_ts_core *cd)
 {
 	struct goodix_ic_info_misc *misc = &cd->ic_info.misc;

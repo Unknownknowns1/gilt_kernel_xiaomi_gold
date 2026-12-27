@@ -137,6 +137,7 @@ void ccci_drv1_dl_set_ao_frag_check_thres(void)
 	DPMA_WRITE_AO_DL(DPMAIF_AO_DL_RDY_CHK_FRG_THRES, value);
 }
 
+void ccci_drv3_ul_arb_en(unsigned char q_num, bool enable);
 void ccci_drv3_ul_arb_en(unsigned char q_num, bool enable)
 {
 	unsigned int ul_arb_en;
@@ -215,11 +216,13 @@ static unsigned int drv1_ul_get_rwidx(unsigned char q_num)
 	return DPMA_READ_AO_UL(DPMAIF_ULQ_STA0_n(q_num));
 }
 
+unsigned int drv1_ul_get_rdidx(unsigned char q_num);
 unsigned int drv1_ul_get_rdidx(unsigned char q_num)
 {
 	return DPMA_READ_PD_UL(DPMAIF_ULQ_STA0_n(q_num)) & 0x0000FFFF;
 }
 
+void ccci_drv1_mask_ul_que_interrupt(unsigned char q_num);
 void ccci_drv1_mask_ul_que_interrupt(unsigned char q_num)
 {
 	unsigned int ui_que_done_mask;

@@ -515,6 +515,7 @@ static int cldma_debug(unsigned char hif_id,
 
 #if TRAFFIC_MONITOR_INTERVAL
 //void md_cd_traffic_monitor_func(unsigned long data)
+void md_cd_traffic_monitor_func(struct timer_list *t);
 void md_cd_traffic_monitor_func(struct timer_list *t)
 {
 	int i;
@@ -1864,18 +1865,21 @@ static void cldma_tx_queue_init(struct md_cd_queue *queue)
 	spin_lock_init(&queue->txq_stop_start_lock);
 }
 
+void cldma_enable_irq(struct md_cd_ctrl *md_ctrl);
 void cldma_enable_irq(struct md_cd_ctrl *md_ctrl)
 {
 	if (atomic_cmpxchg(&md_ctrl->cldma_irq_enabled, 0, 1) == 0)
 		enable_irq(md_ctrl->cldma_irq_id);
 }
 
+void cldma_disable_irq(struct md_cd_ctrl *md_ctrl);
 void cldma_disable_irq(struct md_cd_ctrl *md_ctrl)
 {
 	if (atomic_cmpxchg(&md_ctrl->cldma_irq_enabled, 1, 0) == 1)
 		disable_irq(md_ctrl->cldma_irq_id);
 }
 
+void cldma_disable_irq_nosync(struct md_cd_ctrl *md_ctrl);
 void cldma_disable_irq_nosync(struct md_cd_ctrl *md_ctrl)
 {
 	if (atomic_cmpxchg(&md_ctrl->cldma_irq_enabled, 1, 0) == 1)
@@ -1891,6 +1895,7 @@ static void cldma_rx_worker_start(struct md_cd_ctrl *md_ctrl, int qno)
 
 }
 
+void md_cd_check_md_DCM(struct md_cd_ctrl *md_ctrl);
 void __weak md_cd_check_md_DCM(struct md_cd_ctrl *md_ctrl)
 {
 }
@@ -2030,6 +2035,7 @@ static void cldma_irq_work(struct work_struct *work)
 	cldma_irq_work_cb(md_ctrl);
 }
 
+void dump_emi_latency(void);
 void __weak dump_emi_latency(void)
 {
 	pr_notice("[ccci/dummy] %s is not supported!\n", __func__);
@@ -2341,6 +2347,7 @@ static int cldma_start(unsigned char hif_id)
 	return 0;
 }
 
+int md_cldma_allQreset_work(unsigned char hif_id);
 int md_cldma_allQreset_work(unsigned char hif_id)
 {
 	unsigned int SO_CFG;
@@ -3179,7 +3186,9 @@ static inline void md_cd_queue_struct_init(struct md_cd_queue *queue,
 #endif
 }
 
+#ifndef DMA_BIT_MASK
 #define DMA_BIT_MASK(n) (((n) == 64) ? ~0ULL : ((1ULL<<(n))-1))
+#endif
 static u64 s_cldma_dmamask = DMA_BIT_MASK(36);
 
 static int ccci_cldma_hif_init(struct platform_device *pdev,
@@ -3415,6 +3424,7 @@ static int md_cd_late_init(unsigned char hif_id)
 	return 0;
 }
 
+int ccci_hif_cldma_probe(struct platform_device *pdev);
 int ccci_hif_cldma_probe(struct platform_device *pdev)
 {
 	int ret;

@@ -112,6 +112,7 @@ struct gps_emi_dev *devobj;
 
 static struct semaphore fw_dl_mtx;
 
+int gps_emi_get_reserved_memory(struct device *dev);
 int gps_emi_get_reserved_memory(struct device *dev)
 {
 #ifdef MTK_GENERIC_HAL

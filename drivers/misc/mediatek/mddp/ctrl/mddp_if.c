@@ -104,6 +104,7 @@ void mddp_drv_detach(
 }
 EXPORT_SYMBOL(mddp_drv_detach);
 
+int32_t mddp_on_enable(enum mddp_app_type_e in_type);
 int32_t mddp_on_enable(enum mddp_app_type_e in_type)
 {
 	struct mddp_app_t      *app;
@@ -129,6 +130,7 @@ int32_t mddp_on_enable(enum mddp_app_type_e in_type)
 	return 0;
 }
 
+int32_t mddp_on_activate(enum mddp_app_type_e type, uint8_t *ul_dev_name, uint8_t *dl_dev_name);
 int32_t mddp_on_activate(enum mddp_app_type_e type,
 		uint8_t *ul_dev_name, uint8_t *dl_dev_name)
 {
@@ -174,6 +176,7 @@ int32_t mddp_on_activate(enum mddp_app_type_e type,
 	return 0;
 }
 
+int32_t mddp_on_deactivate(enum mddp_app_type_e type);
 int32_t mddp_on_deactivate(enum mddp_app_type_e type)
 {
 	struct mddp_app_t      *app;
@@ -201,6 +204,7 @@ int32_t mddp_on_deactivate(enum mddp_app_type_e type)
 	return 0;
 }
 
+int32_t mddp_on_disable(enum mddp_app_type_e in_type);
 int32_t mddp_on_disable(enum mddp_app_type_e in_type)
 {
 	struct mddp_app_t      *app;
@@ -231,6 +235,7 @@ int32_t mddp_on_disable(enum mddp_app_type_e in_type)
 	return 0;
 }
 
+int32_t mddp_on_get_offload_stats( enum mddp_app_type_e type, uint8_t *buf, uint32_t *buf_len);
 int32_t mddp_on_get_offload_stats(
 		enum mddp_app_type_e type,
 		uint8_t *buf,
@@ -257,6 +262,7 @@ int32_t mddp_on_get_offload_stats(
 	return 0;
 }
 
+int32_t mddp_on_set_data_limit( enum mddp_app_type_e type, uint8_t *buf, uint32_t buf_len);
 int32_t mddp_on_set_data_limit(
 		enum mddp_app_type_e type,
 		uint8_t *buf,
@@ -281,6 +287,7 @@ int32_t mddp_on_set_data_limit(
 	return ret;
 }
 
+int32_t mddp_on_set_warning_and_data_limit( enum mddp_app_type_e type, uint8_t *buf, uint32_t buf_len);
 int32_t mddp_on_set_warning_and_data_limit(
 		enum mddp_app_type_e type,
 		uint8_t *buf,
@@ -305,6 +312,7 @@ int32_t mddp_on_set_warning_and_data_limit(
 	return ret;
 }
 
+int32_t mddp_on_set_ct_value( enum mddp_app_type_e type, uint8_t *buf, uint32_t buf_len);
 int32_t mddp_on_set_ct_value(
 		enum mddp_app_type_e type,
 		uint8_t *buf,

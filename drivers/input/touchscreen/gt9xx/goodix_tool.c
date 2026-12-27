@@ -160,6 +160,7 @@ static void unregister_i2c_func(void)
 	dev_info(&gt_client->dev, "I2C function: unregister i2c transfer function!");
 }
 
+s32 init_wr_node(struct i2c_client *client);
 s32 init_wr_node(struct i2c_client *client)
 {
 	s32 i;
@@ -200,6 +201,7 @@ s32 init_wr_node(struct i2c_client *client)
 	return SUCCESS;
 }
 
+void uninit_wr_node(void);
 void uninit_wr_node(void)
 {
 	kfree(cmd_head.data);

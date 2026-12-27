@@ -18,6 +18,7 @@ static void __iomem *cpupm_mcusys_base_addr;
 static void __iomem *cpupm_syssram_base_addr;
 static struct pm_qos_request cpuidle_dbg_qos_req;
 
+int mtk_cpupm_mcusys_write(int ofs, unsigned int val);
 int mtk_cpupm_mcusys_write(int ofs, unsigned int val)
 {
 	if (!cpupm_mcusys_base_addr)
@@ -32,6 +33,7 @@ int mtk_cpupm_mcusys_write(int ofs, unsigned int val)
 	return 0;
 }
 
+unsigned int mtk_cpupm_mcusys_read(int ofs);
 unsigned int mtk_cpupm_mcusys_read(int ofs)
 {
 	if (!cpupm_mcusys_base_addr)
@@ -43,6 +45,7 @@ unsigned int mtk_cpupm_mcusys_read(int ofs)
 	return __raw_readl(cpupm_mcusys_base_addr + ofs);
 }
 
+int mtk_cpupm_syssram_write(int ofs, unsigned int val);
 int mtk_cpupm_syssram_write(int ofs, unsigned int val)
 {
 	if (!cpupm_syssram_base_addr)
@@ -57,6 +60,7 @@ int mtk_cpupm_syssram_write(int ofs, unsigned int val)
 	return 0;
 }
 
+unsigned int mtk_cpupm_syssram_read(int ofs);
 unsigned int mtk_cpupm_syssram_read(int ofs)
 {
 	if (!cpupm_syssram_base_addr)
@@ -68,16 +72,19 @@ unsigned int mtk_cpupm_syssram_read(int ofs)
 	return __raw_readl(cpupm_syssram_base_addr + ofs);
 }
 
+void mtk_cpupm_block(void);
 void mtk_cpupm_block(void)
 {
 	cpu_latency_qos_update_request(&cpuidle_dbg_qos_req, 2);
 }
 
+void mtk_cpupm_allow(void);
 void mtk_cpupm_allow(void)
 {
 	cpu_latency_qos_update_request(&cpuidle_dbg_qos_req, PM_QOS_DEFAULT_VALUE);
 }
 
+int mtk_cpupm_get_idle_state_count(int cpu);
 int mtk_cpupm_get_idle_state_count(int cpu)
 {
 	struct device_node *state_node, *cpu_node;
@@ -126,6 +133,7 @@ static void  mtk_cpupm_node_init(void)
 	}
 }
 
+int mtk_cpupm_dbg_init(void);
 int mtk_cpupm_dbg_init(void)
 {
 	cpu_latency_qos_add_request(&cpuidle_dbg_qos_req,
@@ -141,6 +149,7 @@ int mtk_cpupm_dbg_init(void)
 }
 EXPORT_SYMBOL(mtk_cpupm_dbg_init);
 
+void mtk_cpupm_dbg_exit(void);
 void mtk_cpupm_dbg_exit(void)
 {
 	mtk_cpuidle_status_exit();

@@ -1625,6 +1625,7 @@ static void mtk_i2c_dump_reg(struct mtk_i2c *i2c)
 			(readl(i2c->pdmabase + OFFSET_RX_4G_MODE)));
 }
 
+int scp_wake_request(struct i2c_adapter *adap);
 int scp_wake_request(struct i2c_adapter *adap)
 {
 	unsigned long flags;
@@ -1746,6 +1747,7 @@ err:
 }
 EXPORT_SYMBOL(scp_wake_request);
 
+int scp_wake_release(struct i2c_adapter *adap);
 int scp_wake_release(struct i2c_adapter *adap)
 {
 	unsigned long flags;

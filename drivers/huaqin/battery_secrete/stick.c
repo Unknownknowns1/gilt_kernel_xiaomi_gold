@@ -938,6 +938,7 @@ static void dump_timestamps(struct stick_device *sd)
 #endif				// READ_BYTE_USE_TIMESTAMPS
 }
 
+ssize_t stick_send_frame(struct stick_device *sd, uint8_t * buf, size_t frame_length);
 ssize_t stick_send_frame(struct stick_device *sd, uint8_t * buf,
 			 size_t frame_length)
 {
@@ -1038,6 +1039,7 @@ ssize_t stick_send_frame(struct stick_device *sd, uint8_t * buf,
 }
 
 // Buf must always be a 256bytes buffer at least.
+ssize_t stick_read_frame(struct stick_device * sd, uint8_t * buf);
 ssize_t stick_read_frame(struct stick_device * sd, uint8_t * buf)
 {
 	// read bytes from STICK, length is acquired during read.
@@ -1479,6 +1481,7 @@ static int stick_exit_hibernate_and_reset(struct stick_device *sd)
 
 static struct platform_device *stick_pdev = NULL;
 
+int stick_kernel_open(struct stick_device **psd, bool debug);
 int stick_kernel_open(struct stick_device **psd, bool debug)
 {
 	struct stick_device *sd;
@@ -1516,11 +1519,13 @@ int stick_kernel_open(struct stick_device **psd, bool debug)
 	return ret;
 }
 
+void stick_kernel_reset(struct stick_device *sd);
 void stick_kernel_reset(struct stick_device *sd)
 {
 	stick_cold_reset(sd);
 }
 
+int stick_kernel_release(struct stick_device *sd);
 int stick_kernel_release(struct stick_device *sd)
 {
 	int ret = 0;

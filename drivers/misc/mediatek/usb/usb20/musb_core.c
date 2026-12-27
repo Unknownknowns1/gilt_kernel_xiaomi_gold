@@ -1375,6 +1375,7 @@ static void gadget_stop(struct musb *musb)
 	}
 }
 
+void musb_flush_dma_transcation(struct musb *musb);
 void musb_flush_dma_transcation(struct musb *musb)
 {
 	int i = 0;
@@ -1482,6 +1483,7 @@ void musb_stop(struct musb *musb)
 }
 EXPORT_SYMBOL(musb_stop);
 
+void musb_shutdown(struct platform_device *pdev);
 void musb_shutdown(struct platform_device *pdev)
 {
 	struct musb *musb = dev_to_musb(&pdev->dev);
@@ -2364,8 +2366,11 @@ static void musb_free(struct musb *musb)
  */
 #if IS_ENABLED(CONFIG_OF)
 int musb_init_controller(struct device *dev, int nIrq,
+				void __iomem *ctrl, void __iomem *ctrlp);
+int musb_init_controller(struct device *dev, int nIrq,
 				void __iomem *ctrl, void __iomem *ctrlp)
 #else
+int musb_init_controller(struct device *dev, int nIrq, void __iomem *ctrl);
 int musb_init_controller(struct device *dev, int nIrq, void __iomem *ctrl)
 #endif
 {
@@ -3025,6 +3030,7 @@ static void spm_resource_req_usb(unsigned int user, unsigned int req_mask)
 }
 #endif
 
+void register_spm_resource_req_func(bool (*spm_resource_req_func)(unsigned int user, unsigned int req_mask));
 void register_spm_resource_req_func(bool (*spm_resource_req_func)(unsigned int user,
 								unsigned int req_mask))
 {
@@ -3646,6 +3652,7 @@ EXPORT_SYMBOL(usb_enable_clock);
 
 static struct delayed_work idle_work;
 
+void do_idle_work(struct work_struct *data);
 void do_idle_work(struct work_struct *data)
 {
 	struct musb *musb = mtk_musb;
@@ -3868,6 +3875,7 @@ EXPORT_SYMBOL(mt_usb_is_device);
 
 static struct delayed_work disconnect_check_work;
 static bool musb_hal_is_vbus_exist(void);
+void do_disconnect_check_work(struct work_struct *data);
 void do_disconnect_check_work(struct work_struct *data)
 {
 	bool vbus_exist = false;
@@ -3900,6 +3908,7 @@ void do_disconnect_check_work(struct work_struct *data)
 	DBG(1, "speed <%d>\n", musb->g.speed);
 	spin_unlock_irqrestore(&mtk_musb->lock, flags);
 }
+void trigger_disconnect_check_work(void);
 void trigger_disconnect_check_work(void)
 {
 	static int inited;
@@ -3940,6 +3949,7 @@ static bool cmode_effect_on(void)
 	return effect;
 }
 
+void do_connection_work(struct work_struct *data);
 void do_connection_work(struct work_struct *data)
 {
 	unsigned long flags = 0;
@@ -4113,6 +4123,7 @@ static void do_usb20_test_connect_work(struct work_struct *work)
 	test_connected = !test_connected;
 }
 
+void mt_usb_connect_test(int start);
 void mt_usb_connect_test(int start)
 {
 	static struct wakeup_source *dev_test_wakelock;
@@ -4291,6 +4302,7 @@ bool is_saving_mode(void)
 }
 EXPORT_SYMBOL(is_saving_mode);
 
+void usb_dump_debug_register(void);
 void usb_dump_debug_register(void)
 {
 	struct musb *musb = mtk_musb;
@@ -4789,6 +4801,7 @@ err0:
 	return ret;
 }
 
+int musb_remove(struct platform_device *pdev);
 int musb_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;

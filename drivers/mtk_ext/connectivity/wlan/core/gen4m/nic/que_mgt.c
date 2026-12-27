@@ -1436,6 +1436,7 @@ void qmDetermineStaRecIndex(struct ADAPTER *prAdapter,
 #endif
 }
 
+struct STA_RECORD *qmDetermineStaToBeDequeued( struct ADAPTER *prAdapter, uint32_t u4StartStaRecIndex);
 struct STA_RECORD *qmDetermineStaToBeDequeued(
 	struct ADAPTER *prAdapter,
 	uint32_t u4StartStaRecIndex)
@@ -1444,6 +1445,7 @@ struct STA_RECORD *qmDetermineStaToBeDequeued(
 	return NULL;
 }
 
+struct QUE *qmDequeueStaTxPackets(struct ADAPTER *prAdapter);
 struct QUE *qmDequeueStaTxPackets(struct ADAPTER *prAdapter)
 {
 
@@ -2242,6 +2244,7 @@ struct MSDU_INFO *qmDequeueTxPacketsMthread(
  * \return (none)
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t _qmAdjustTcQuotasMthread_PLE(struct ADAPTER *prAdapter, struct TX_TCQ_ADJUST *prTcqAdjust, struct TX_TCQ_STATUS *prTcqStatus);
 u_int8_t
 _qmAdjustTcQuotasMthread_PLE(struct ADAPTER *prAdapter,
 	struct TX_TCQ_ADJUST *prTcqAdjust,
@@ -3549,6 +3552,7 @@ static void processAPPktDst(struct ADAPTER *prAdapter,
 }
 
 #if CFG_RX_REORDERING_ENABLED
+u_int8_t qmTkipWoMicValidation(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 u_int8_t qmTkipWoMicValidation(struct ADAPTER *prAdapter,
 	struct SW_RFB *prSwRfb)
 {
@@ -3592,6 +3596,7 @@ end:
 	return fgMicErr;
 }
 
+void qmProcessPktWithoutReordering(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb, struct QUE *prReturnedQue);
 void qmProcessPktWithoutReordering(struct ADAPTER *prAdapter,
 	struct SW_RFB *prSwRfb,
 	struct QUE *prReturnedQue)
@@ -4708,6 +4713,7 @@ end:
 
 
 #if CFG_SUPPORT_DHCP_RESET_BA_WINDOW
+u_int8_t qmIsBaNeedReset(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb);
 u_int8_t qmIsBaNeedReset(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb)
 {
 	u_int8_t fgRet = FALSE;
@@ -4728,6 +4734,7 @@ end:
 	return fgRet;
 }
 
+void qmBaResetCheck(struct ADAPTER *prAdapter, struct SW_RFB *prSwRfb, struct RX_BA_ENTRY *prReorderQueParm, struct QUE *prReturnedQue);
 void qmBaResetCheck(struct ADAPTER *prAdapter,
 	struct SW_RFB *prSwRfb,
 	struct RX_BA_ENTRY *prReorderQueParm,
@@ -6152,6 +6159,7 @@ u_int8_t qmIsIndependentPkt(struct SW_RFB *prSwRfb)
 	return FALSE;
 }
 
+void mqmParseAssocReqWmmIe(struct ADAPTER *prAdapter, uint8_t *pucIE, struct STA_RECORD *prStaRec);
 void mqmParseAssocReqWmmIe(struct ADAPTER *prAdapter,
 	uint8_t *pucIE, struct STA_RECORD *prStaRec)
 {
@@ -6283,6 +6291,7 @@ void mqmProcessAssocReq(struct ADAPTER *prAdapter,
 	}
 }
 
+void mqmParseAssocRspWmmIe(const uint8_t *pucIE, struct STA_RECORD *prStaRec);
 void mqmParseAssocRspWmmIe(const uint8_t *pucIE,
 	struct STA_RECORD *prStaRec)
 {
@@ -7616,6 +7625,7 @@ uint32_t mqmGenerateWmmParamIEByParam(struct ADAPTER *prAdapter,
 
 #endif
 
+u_int8_t isProbeResponse(struct MSDU_INFO *prMgmtTxMsdu);
 u_int8_t isProbeResponse(struct MSDU_INFO *prMgmtTxMsdu)
 {
 	struct WLAN_MAC_HEADER *prWlanHdr = NULL;
@@ -8422,6 +8432,7 @@ u_int8_t qmRxPNtoU64(uint8_t *pucPN, uint8_t uPNNum,
 /* To check PN/TSC between RxStatus and local record.
  * return TRUE if PNS is not bigger than PNT
  */
+u_int8_t qmRxDetectReplay(uint8_t *pucPNS, uint8_t *pucPNT);
 u_int8_t qmRxDetectReplay(uint8_t *pucPNS, uint8_t *pucPNT)
 {
 	uint64_t u8RxNum = 0;
@@ -8538,6 +8549,7 @@ u_int8_t qmHandleRxReplay(struct ADAPTER *prAdapter,
 }
 #endif
 
+u_int8_t qmIsIPLayerPacket(uint8_t *pucPkt);
 u_int8_t
 qmIsIPLayerPacket(uint8_t *pucPkt)
 {

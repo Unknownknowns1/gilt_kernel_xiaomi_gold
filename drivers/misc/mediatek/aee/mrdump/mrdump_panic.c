@@ -174,6 +174,7 @@ static void mrdump_cblock_update(enum AEE_REBOOT_MODE reboot_mode,
 }
 
 static void (*p_show_task_info)(void);
+void mrdump_regist_hang_bt(void (*fn)(void));
 void mrdump_regist_hang_bt(void (*fn)(void))
 {
 	p_show_task_info = fn;

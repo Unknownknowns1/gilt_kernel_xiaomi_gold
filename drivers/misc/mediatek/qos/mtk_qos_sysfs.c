@@ -91,11 +91,13 @@ static struct attribute_group qos_attr_group = {
 	.attrs = qos_attrs,
 };
 
+int qos_add_interface(struct device *dev);
 int qos_add_interface(struct device *dev)
 {
 	return sysfs_create_group(&dev->kobj, &qos_attr_group);
 }
 
+void qos_remove_interface(struct device *dev);
 void qos_remove_interface(struct device *dev)
 {
 	sysfs_remove_group(&dev->kobj, &qos_attr_group);

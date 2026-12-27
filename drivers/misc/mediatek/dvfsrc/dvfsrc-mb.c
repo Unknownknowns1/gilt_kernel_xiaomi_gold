@@ -141,11 +141,13 @@ static struct platform_driver mtk_dvfsrc_mb_driver = {
 	},
 };
 
+int mtk_dvfsrc_mb_init(void);
 int __init mtk_dvfsrc_mb_init(void)
 {
 	return platform_driver_register(&mtk_dvfsrc_mb_driver);
 }
 
+void mtk_dvfsrc_mb_exit(void);
 void __exit mtk_dvfsrc_mb_exit(void)
 {
 	platform_driver_unregister(&mtk_dvfsrc_mb_driver);

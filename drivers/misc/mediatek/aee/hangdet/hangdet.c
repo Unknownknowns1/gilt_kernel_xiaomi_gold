@@ -252,6 +252,7 @@ static void dump_hrtimer_burst_history(void)
 #endif
 #endif
 
+void mt_irq_dump_status(unsigned int irq);
 __weak void mt_irq_dump_status(unsigned int irq)
 {
 	pr_info("empty gic dump\n");
@@ -510,23 +511,6 @@ static void kwdt_time_sync(void)
 		(unsigned int)(tv_android.tv_nsec / 1000));
 }
 
-#if IS_ENABLED(CONFIG_ARM64)
-static int irq_to_ipi_type(int irq)
-{
-	struct irq_desc **ipi_desc = ipi_desc_get();
-	struct irq_desc *desc = irq_to_desc(irq);
-	int nr_ipi = nr_ipi_get();
-	int i = 0;
-
-	if (!ipi_desc || !desc)
-		return -1;
-
-	for (i = 0; i < nr_ipi; i++)
-		if (ipi_desc[i] == desc)
-			return i;
-	return -1;
-}
-#else
 static int irq_to_ipi_type(int irq)
 {
 	int temp_irq = 0;
@@ -546,7 +530,6 @@ static int irq_to_ipi_type(int irq)
 	}
 	return -1;
 }
-#endif
 
 #define MAX_HWT_IRQ_FILE_SIZE SZ_128K
 #define MAX_HWT_IRQ_BUF_SIZE (MAX_HWT_IRQ_FILE_SIZE / 2)
@@ -610,7 +593,7 @@ static void show_irq_info(char *addr)
 	log_hwt_irq_info(addr, "%s\n", msg);
 
 	/*record irq info*/
-	for (irq = 1; irq < min_t(int, nr_irqs, MAX_IRQ_NUM); irq++) {
+	for (irq = 1; irq < min_t(int, irq_get_nr_irqs(), MAX_IRQ_NUM); irq++) {
 		index = 0;
 		memset(msg, 0, SZ_256);
 		desc = irq_to_desc(irq);
@@ -720,7 +703,7 @@ static void show_irq_count(void)
 		return;
 	if (toprgu_base)
 		iowrite32(WDT_RST_RELOAD, toprgu_base + WDT_RST);
-	for (irq = 0; irq < min_t(int, nr_irqs, MAX_IRQ_NUM); irq++) {
+	for (irq = 0; irq < min_t(int, irq_get_nr_irqs(), MAX_IRQ_NUM); irq++) {
 		desc = irq_to_desc(irq);
 		if (desc && desc->kstat_irqs) {
 			 /*
@@ -732,7 +715,7 @@ static void show_irq_count(void)
 	}
 	mdelay(2000);
 	aee_sram_fiq_log("show irq count in 2s:\n");
-	for (irq = 0; irq < min_t(int, nr_irqs, MAX_IRQ_NUM); irq++) {
+	for (irq = 0; irq < min_t(int, irq_get_nr_irqs(), MAX_IRQ_NUM); irq++) {
 		desc = irq_to_desc(irq);
 		if (!desc || !desc->kstat_irqs)
 			continue;

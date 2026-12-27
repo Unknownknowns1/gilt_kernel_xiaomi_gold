@@ -45,13 +45,6 @@ enum eyemon_attr {
 	RX_EYEMON_TIMING_MAX_OFFSET_CAPABILITY	= 0xF3,
 	RX_EYEMON_VOLTAGE_MAX_STEPS_CAPABILITY	= 0xF4,
 	RX_EYEMON_VOLTAGE_MAX_OFFSET_CAPABILITY	= 0xF5,
-	RX_EYEMON_ENABLE			= 0xF6,
-	RX_EYEMON_TIMING_STEPS			= 0xF7,
-	RX_EYEMON_VOLTAGE_STEPS			= 0xF8,
-	RX_EYEMON_TARGET_TEST_COUNT		= 0xF9,
-	RX_EYEMON_TESTED_COUNT			= 0xFA,
-	RX_EYEMON_ERROR_COUNT			= 0xFB,
-	RX_EYEMON_START				= 0xFC,
 };
 
 enum eyemon_cmd_type {
@@ -88,6 +81,7 @@ struct eyemon_cmd eyemon_cmd_para[]= {
 	{EYEMON_GET, RX_EYEMON_ENABLE, 0},
 };
 
+int eyemon_cmd_parameter_setting(struct eyemon_cmd *cmd, int cmd_type, int write_val);
 int eyemon_cmd_parameter_setting(struct eyemon_cmd *cmd,
 	int cmd_type, int write_val)
 {
@@ -103,6 +97,7 @@ int eyemon_cmd_parameter_setting(struct eyemon_cmd *cmd,
 	return err;
 }
 
+int eyemon_dev_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int write_val, int lane_index, int cmd_type);
 int eyemon_dev_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
 	int write_val, int lane_index, int cmd_type)
 {
@@ -121,6 +116,7 @@ int eyemon_dev_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
 	return err;
 }
 
+int eyemon_host_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int write_val, int lane_index, int cmd_type);
 int eyemon_host_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
 	int write_val, int lane_index, int cmd_type)
 {
@@ -139,6 +135,7 @@ int eyemon_host_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
 	return err;
 }
 
+int eyemon_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int host_device, int write_val, int lane_index, int cmd_type);
 int eyemon_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int host_device,
 	int write_val, int lane_index, int cmd_type)
 {
@@ -157,6 +154,7 @@ int eyemon_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int host_device,
 /*
  * Get the eye data index by timing & voltage, and prevent index out of bounds
  */
+int eyemon_get_eye_index(struct ufs_hba *hba, int timing, int voltage, int eye_data_cnt,int timing_step, int voltage_step, int timing_start, int timing_end, int voltage_start, int voltage_end, int *index);
 int eyemon_get_eye_index(struct ufs_hba *hba, int timing, int voltage,
 	int eye_data_cnt,int timing_step, int voltage_step, int timing_start,
 	int timing_end, int voltage_start, int voltage_end, int *index)
@@ -188,6 +186,7 @@ int eyemon_get_eye_index(struct ufs_hba *hba, int timing, int voltage,
 	return err;
 }
 
+int eyemon_scan(struct ufs_hba *hba, int lane, int host_device, int target_test_count, int timing_step, int voltage_step, char *out, ssize_t *size);
 int eyemon_scan(struct ufs_hba *hba, int lane, int host_device,
 	int target_test_count, int timing_step, int voltage_step,
 	char *out,  ssize_t *size)
@@ -511,6 +510,7 @@ exit_free_eye_data:
 	return err;
 }
 
+void eyemon_scan_show(struct ufs_hba *hba, char *out, ssize_t *size, int host_device, int lane);
 void eyemon_scan_show(struct ufs_hba *hba, char *out, ssize_t *size,
 	int host_device, int lane)
 {
@@ -1049,6 +1049,7 @@ struct attribute_group ufs_mtk_sysfs_group = {
 	.attrs = ufs_mtk_sysfs_attrs,
 };
 
+void ufs_mtk_init_sysfs(struct ufs_hba *hba);
 void ufs_mtk_init_sysfs(struct ufs_hba *hba)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
@@ -1068,6 +1069,7 @@ void ufs_mtk_init_sysfs(struct ufs_hba *hba)
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_init_sysfs);
 
+void ufs_mtk_remove_sysfs(struct ufs_hba *hba);
 void ufs_mtk_remove_sysfs(struct ufs_hba *hba)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);

@@ -43,6 +43,7 @@ static struct rpmb_ops ufs_mtk_rpmb_dev_ops = {
 #define SEC_PROTOCOL_RETRIES_ON_RESET 10
 #define SEC_PROTOCOL_TIMEOUT msecs_to_jiffies(30000)
 
+int ufs_mtk_rpmb_security_out(struct scsi_device *sdev, struct rpmb_frame *frames, u32 cnt, u8 region);
 int ufs_mtk_rpmb_security_out(struct scsi_device *sdev,
 			 struct rpmb_frame *frames, u32 cnt, u8 region)
 {
@@ -86,6 +87,7 @@ retry:
 	return ret;
 }
 
+int ufs_mtk_rpmb_security_in(struct scsi_device *sdev, struct rpmb_frame *frames, u32 cnt, u8 region);
 int ufs_mtk_rpmb_security_in(struct scsi_device *sdev,
 			struct rpmb_frame *frames, u32 cnt, u8 region)
 {

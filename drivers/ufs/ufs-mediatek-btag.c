@@ -42,6 +42,7 @@ static struct ufs_hw_queue *ufs_mtk_mcq_req_to_hwq(struct ufs_hba *hba,
 	return &hba->uhq[hwq];
 }
 
+void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp);
 void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
@@ -61,6 +62,7 @@ void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_btag_send_command);
 
+void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp);
 void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
@@ -80,6 +82,7 @@ void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_btag_compl_command);
 
+void ufs_mtk_btag_init(struct ufs_hba *hba);
 void ufs_mtk_btag_init(struct ufs_hba *hba)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
@@ -103,6 +106,7 @@ void ufs_mtk_btag_init(struct ufs_hba *hba)
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_btag_init);
 
+void ufs_mtk_btag_exit(struct ufs_hba *hba);
 void ufs_mtk_btag_exit(struct ufs_hba *hba)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);

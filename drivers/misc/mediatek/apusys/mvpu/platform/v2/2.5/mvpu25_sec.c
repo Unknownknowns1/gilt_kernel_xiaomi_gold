@@ -1269,6 +1269,7 @@ int mvpu25_replace_mem(uint32_t session_id,
 	return ret;
 }
 
+void mvpu25_CopyArgToPrimem(char *dst_ptr, char *src_ptr, int src_size);
 void mvpu25_CopyArgToPrimem(char *dst_ptr, char *src_ptr, int src_size)
 {
 	char dup_buf[MVPU_DUP_BUF_SIZE] = { 0 };
@@ -1285,6 +1286,7 @@ void mvpu25_CopyArgToPrimem(char *dst_ptr, char *src_ptr, int src_size)
 	}
 }
 
+void mvpu25_CheckPrimemArg(char *dst_ptr, int src_size);
 void mvpu25_CheckPrimemArg(char *dst_ptr, int src_size)
 {
 	int i, j;
@@ -1437,6 +1439,7 @@ void mvpu25_get_pool_kreg_iova(uint32_t *kreg_iova_pool,
 				+ hash_pool[session_id]->hash_offset[hash_id][buf_cmd_kreg];
 }
 
+void mvpu25_region_sort(uint32_t region_num, uint32_t *region);
 void mvpu25_region_sort(uint32_t region_num, uint32_t *region)
 {
 	int i = 0, j = 0;
@@ -1453,6 +1456,7 @@ void mvpu25_region_sort(uint32_t region_num, uint32_t *region)
 	}
 }
 
+int mvpu25_region_info_set(uint32_t buf_num, uint32_t *sec_chk_addr, uint32_t *sec_buf_size, uint32_t *sec_buf_attr, uint32_t *buf_io_addr, uint32_t *buf_io_size, bool protect_phase);
 int mvpu25_region_info_set(uint32_t buf_num,
 							uint32_t *sec_chk_addr,
 							uint32_t *sec_buf_size,
@@ -1550,6 +1554,7 @@ int mvpu25_region_info_set(uint32_t buf_num,
 	return buf_io_total;
 }
 
+int mvpu25_region_merge(uint32_t region_num, uint32_t *curr_addr_list, uint32_t *curr_size_list, uint32_t *merged_region);
 int mvpu25_region_merge(uint32_t region_num,
 						uint32_t *curr_addr_list,
 						uint32_t *curr_size_list,
@@ -1614,6 +1619,7 @@ int mvpu25_region_merge(uint32_t region_num,
 	return merged_region_cnt;
 }
 
+int mvpu25_region_mpu_set(uint32_t session_id, uint32_t hash_id, uint32_t pmu_buff, uint32_t buff_size, uint32_t *mpu_seg, uint32_t buf_io_total_merged, uint32_t *buf_io_addr_merged, bool protect_phase);
 int mvpu25_region_mpu_set(uint32_t session_id,
 						uint32_t hash_id,
 						uint32_t pmu_buff,

@@ -572,6 +572,7 @@ static void mdla_v1_x_reset(u32 core_id, const char *str)
 
 /* platform public functions */
 
+int mdla_v1_x_init(struct platform_device *pdev);
 int mdla_v1_x_init(struct platform_device *pdev)
 {
 	struct mdla_cmd_cb_func *cmd_cb = mdla_cmd_plat_cb();
@@ -636,6 +637,7 @@ err:
 	return -1;
 }
 
+void mdla_v1_x_deinit(struct platform_device *pdev);
 void mdla_v1_x_deinit(struct platform_device *pdev)
 {
 	int i;

@@ -1205,6 +1205,7 @@ void cnmCsaResetParams(struct ADAPTER *prAdapter,
 #define CFG_SUPPORT_IDC_CROSS_BAND_SWITCH   1
 
 #if CFG_SUPPORT_IDC_CH_SWITCH
+uint8_t cnmIsSafeCh(struct BSS_INFO *prBssInfo);
 uint8_t cnmIsSafeCh(struct BSS_INFO *prBssInfo)
 {
 	enum ENUM_BAND eBand;
@@ -1253,6 +1254,7 @@ uint8_t cnmIsSafeCh(struct BSS_INFO *prBssInfo)
 	return FALSE;
 }
 
+uint8_t cnmDecideSapNewChannel( struct GLUE_INFO *prGlueInfo, struct BSS_INFO *prBssInfo);
 uint8_t cnmDecideSapNewChannel(
 	struct GLUE_INFO *prGlueInfo,
 	struct BSS_INFO *prBssInfo)
@@ -1408,11 +1410,13 @@ uint8_t cnmIdcCsaReq(struct ADAPTER *prAdapter,
 	}
 }
 
+void cnmSetIdcBssIdx(struct ADAPTER *prAdapter, uint8_t hwBssIdx);
 void cnmSetIdcBssIdx(struct ADAPTER *prAdapter, uint8_t hwBssIdx)
 {
 	g_rLteSafeChInfo.aucReserved[0] = hwBssIdx;
 }
 
+uint8_t cnmGetIdcBssIdx(struct ADAPTER *prAdapter);
 uint8_t cnmGetIdcBssIdx(struct ADAPTER *prAdapter)
 {
 	return g_rLteSafeChInfo.aucReserved[0];
@@ -1509,6 +1513,7 @@ SKIP_COOL_DOWN:
 	cnmIdcSwitchSapChannel(prAdapter);
 }
 
+uint8_t cnmIsBssCoBand(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo);
 uint8_t cnmIsBssCoBand(struct ADAPTER *prAdapter,
 	struct BSS_INFO *prBssInfo)
 {
@@ -3197,6 +3202,7 @@ next:
 	return fgDBDCConcurrent;
 }
 
+uint8_t cnmGetDbdcNss(struct ADAPTER *prAdapter, uint8_t ucBssIndex, u_int8_t fgDbdcEn);
 uint8_t cnmGetDbdcNss(struct ADAPTER *prAdapter,
 		uint8_t ucBssIndex, u_int8_t fgDbdcEn)
 {
@@ -5449,6 +5455,7 @@ void cnmFreeWmmIndex(
 	prBssInfo->fgIsWmmInited = FALSE;
 }
 
+enum ENUM_CNM_OPMODE_REQ_T cnmOpModeMapEvtReason( enum ENUM_EVENT_OPMODE_CHANGE_REASON eEvt );
 enum ENUM_CNM_OPMODE_REQ_T
 cnmOpModeMapEvtReason(
 	enum ENUM_EVENT_OPMODE_CHANGE_REASON eEvt
@@ -5497,6 +5504,7 @@ cnmOpModeMapEvtReason(
 	return eReqIdx;
 }
 
+void cnmOpModeDump( struct ADAPTER *prAdapter, uint8_t ucBssIndex );
 void cnmOpModeDump(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex
@@ -5516,6 +5524,7 @@ void cnmOpModeDump(
 			prBssInfo->ucOpChangeRxNss : 0xFF);
 }
 
+void cnmOpModeCallbackDispatcher( struct ADAPTER *prAdapter, uint8_t ucBssIndex, bool fgSuccess);
 void cnmOpModeCallbackDispatcher(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex,
@@ -6462,6 +6471,7 @@ void cnmRddOpmodeEventHandler(
 }
 #endif /* CFG_SUPPORT_DFS_MASTER */
 
+enum ENUM_CNM_WMM_QUOTA_REQ_T cnmWmmQuotaReqDispatcher( struct CNM_WMM_QUOTA_CONTROL_T *prWmmQuotaCtrl );
 enum ENUM_CNM_WMM_QUOTA_REQ_T
 cnmWmmQuotaReqDispatcher(
 	struct CNM_WMM_QUOTA_CONTROL_T *prWmmQuotaCtrl
@@ -6906,6 +6916,7 @@ uint8_t cnmIncreaseTokenId(struct ADAPTER *prAdapter)
 	return ++prAdapter->ucCnmTokenID;
 }
 
+enum ENUM_CNM_MODE cnmGetMode( struct ADAPTER *prAdapter, uint8_t ucPreferBssIdx, uint8_t ucPreferChannel, enum ENUM_BAND ePreferBand);
 enum ENUM_CNM_MODE cnmGetMode(
 	struct ADAPTER *prAdapter,
 	uint8_t ucPreferBssIdx,
@@ -6970,6 +6981,7 @@ enum ENUM_CNM_MODE cnmGetMode(
 }
 
 #if CFG_ENABLE_WIFI_DIRECT
+void _cnmOwnGcCsaCmd( struct ADAPTER *prAdapter, uint8_t ucBssIdx, uint8_t ucChannel, enum ENUM_BAND eBand);
 void _cnmOwnGcCsaCmd(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIdx,

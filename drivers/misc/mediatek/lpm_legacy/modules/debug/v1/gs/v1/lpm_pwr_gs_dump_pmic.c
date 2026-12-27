@@ -20,6 +20,7 @@ struct lpm_gs_pmic_info_inst {
 	struct lpm_gs_pmic_info *info;
 };
 static struct lpm_gs_pmic_info_inst lpm_pmics;
+void generic_dump_pmic(const char *pmic_name, int pmic_num, struct lpm_gs_pmic_user *user, struct regmap *regmap);
 void generic_dump_pmic(const char *pmic_name, int pmic_num,
 			      struct lpm_gs_pmic_user *user,
 			      struct regmap *regmap)
@@ -103,6 +104,7 @@ void generic_dump_pmic(const char *pmic_name, int pmic_num,
 ERROR:
 	return;
 }
+int lpm_gs_pmic_cmp_init(void *data);
 int lpm_gs_pmic_cmp_init(void *data)
 {
 	int i = 0;
@@ -123,6 +125,7 @@ int lpm_gs_pmic_cmp_init(void *data)
 #define LPM_GS_NODE "power-gs"
 #define LPM_GS_REGULATOR_NAME "value"
 #define LPM_GS_REGULATOR_NODE "target"
+struct regmap *lpm_gs_get_regmap(struct lpm_gs_pmic const *pmic);
 struct regmap *lpm_gs_get_regmap(struct lpm_gs_pmic const *pmic)
 {
 	struct device_node *lpm, *regulator_node, *np;
@@ -197,6 +200,7 @@ static struct regmap *pmic_get_regmap(const char *name)
 	return dev_get_regmap(pdev->dev.parent, NULL);
 }
 
+int lpm_gs_pmic_cmp(int user);
 int lpm_gs_pmic_cmp(int user)
 {
 	int i = 0;
@@ -236,12 +240,14 @@ struct lpm_gs_cmp lpm_gs_cmp_pmic = {
 	.cmp_init = lpm_gs_pmic_cmp_init,
 	.cmp = lpm_gs_pmic_cmp,
 };
+int lpm_gs_dump_pmic_init(void);
 int lpm_gs_dump_pmic_init(void)
 {
 	lpm_pwr_gs_compare_register(LPM_GS_CMP_PMIC,
 					&lpm_gs_cmp_pmic);
 	return 0;
 }
+void lpm_gs_dump_pmic_deinit(void);
 void lpm_gs_dump_pmic_deinit(void)
 {
 	lpm_pwr_gs_compare_unregister(LPM_GS_CMP_PMIC);

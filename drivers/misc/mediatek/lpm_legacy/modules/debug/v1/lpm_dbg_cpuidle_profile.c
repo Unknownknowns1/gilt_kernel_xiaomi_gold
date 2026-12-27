@@ -88,6 +88,7 @@ static ssize_t lpm_cpuidle_profile_write(char *FromUserBuf,
 	return sz;
 }
 
+void lpm_cpuidle_profile_init(void);
 void lpm_cpuidle_profile_init(void)
 {
 	mtk_cpuidle_sysfs_sub_entry_add("profile", MTK_CPUIDLE_SYS_FS_MODE,

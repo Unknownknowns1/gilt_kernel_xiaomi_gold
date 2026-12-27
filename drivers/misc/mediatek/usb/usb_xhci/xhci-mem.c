@@ -69,6 +69,7 @@ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
 	return seg;
 }
 
+void xhci_segment_free_(struct xhci_hcd *xhci, struct xhci_segment *seg);
 void xhci_segment_free_(struct xhci_hcd *xhci, struct xhci_segment *seg)
 {
 	if (seg->trbs) {
@@ -80,6 +81,7 @@ void xhci_segment_free_(struct xhci_hcd *xhci, struct xhci_segment *seg)
 }
 EXPORT_SYMBOL_GPL(xhci_segment_free_);
 
+void xhci_free_segments_for_ring(struct xhci_hcd *xhci, struct xhci_segment *first);
 void xhci_free_segments_for_ring(struct xhci_hcd *xhci,
 				struct xhci_segment *first)
 {

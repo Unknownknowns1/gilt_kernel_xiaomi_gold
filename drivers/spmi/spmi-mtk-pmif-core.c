@@ -386,6 +386,7 @@ static struct spmi_dev spmidev[16];
 static struct spmi_nack_monitor_pair nack_monitor_list[MAX_MONITOR_LIST_SIZE];
 static int nack_monitor_list_size;
 
+struct spmi_dev *get_spmi_device(int slaveid);
 struct spmi_dev *get_spmi_device(int slaveid)
 {
 	if ((slaveid < SPMI_SLAVE_0) || (slaveid > SPMI_SLAVE_15)) {
@@ -510,6 +511,7 @@ static int mt6316_revision_check(struct pmif *arb, unsigned int slvid)
 		return MT6316_E3;
 }
 
+unsigned long long get_current_time_ms(void);
 unsigned long long get_current_time_ms(void)
 {
 	unsigned long long cur_ts;

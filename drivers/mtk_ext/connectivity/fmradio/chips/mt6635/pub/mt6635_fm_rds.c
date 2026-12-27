@@ -238,6 +238,7 @@ static void mt6635_RDS_Init_Data(struct rds_t *pstRDSData)
 	fm_memset(pstRDSData->PS_ON, 0x20, sizeof(pstRDSData->PS_ON));
 }
 
+bool mt6635_RDS_OnOff(struct rds_t *dst, bool bFlag);
 bool mt6635_RDS_OnOff(struct rds_t *dst, bool bFlag)
 {
 	signed int ret = 0;
@@ -294,6 +295,7 @@ static signed int mt6635_rds_gc_reset(struct rds_t *rdsp)
 	return rds_grp_counter_reset(&rdsp->gc);
 }
 
+signed int mt6635_fm_rds_ops_register(struct fm_basic_interface *bi, struct fm_rds_interface *ri);
 signed int mt6635_fm_rds_ops_register(struct fm_basic_interface *bi, struct fm_rds_interface *ri)
 {
 	signed int ret = 0;
@@ -320,6 +322,7 @@ signed int mt6635_fm_rds_ops_register(struct fm_basic_interface *bi, struct fm_r
 	return ret;
 }
 
+signed int mt6635_fm_rds_ops_unregister(struct fm_rds_interface *ri);
 signed int mt6635_fm_rds_ops_unregister(struct fm_rds_interface *ri)
 {
 	signed int ret = 0;

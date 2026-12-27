@@ -7655,6 +7655,7 @@ static void init_buffer(struct bitstream_buffer *a, uint32_t initialSize)
 	a->size = initialSize;
 }
 
+void free_buffer(struct bitstream_buffer *a);
 void free_buffer(struct bitstream_buffer *a)
 {
 	vfree(a->_buffer);

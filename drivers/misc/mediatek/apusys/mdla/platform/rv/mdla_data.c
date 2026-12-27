@@ -118,6 +118,7 @@ static int mdla_plat_load_pre_secure_boot(
 	return 0;
 }
 
+int mdla_plat_load_data(struct device *dev, unsigned int *cfg0_data, unsigned int *cfg1_data);
 int mdla_plat_load_data(struct device *dev, unsigned int *cfg0_data, unsigned int *cfg1_data)
 {
 	int ret;
@@ -157,6 +158,7 @@ int mdla_plat_load_data(struct device *dev, unsigned int *cfg0_data, unsigned in
 	return ret;
 }
 
+void mdla_plat_unload_data(struct device *dev);
 void mdla_plat_unload_data(struct device *dev)
 {
 	switch (load_data_method) {

@@ -8,6 +8,7 @@
 #include <gs/v1/lpm_pwr_gs_internal.h>
 #include <linux/module.h>
 
+int lpm_pwr_gs_common_init(void);
 int lpm_pwr_gs_common_init(void)
 {
 	lpm_gs_dump_pmic_init();
@@ -16,6 +17,7 @@ int lpm_pwr_gs_common_init(void)
 }
 EXPORT_SYMBOL(lpm_pwr_gs_common_init);
 
+void lpm_pwr_gs_common_deinit(void);
 void lpm_pwr_gs_common_deinit(void)
 {
 	lpm_gs_dump_pmic_deinit();

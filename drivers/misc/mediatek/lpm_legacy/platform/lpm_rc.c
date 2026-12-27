@@ -18,6 +18,7 @@
 #define LPM_RC_ID	"id"
 #define LPM_RC_VALUE	"value"
 
+int lpm_rc_parsing(struct device_node *parent);
 int __init lpm_rc_parsing(struct device_node *parent)
 {
 	int ret = 0, idx = 0;

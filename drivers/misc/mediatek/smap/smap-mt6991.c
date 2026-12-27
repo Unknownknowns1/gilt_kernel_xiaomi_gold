@@ -241,6 +241,7 @@ static struct attribute_group smap_sysfs_attr_group = {
 	.attrs = smap_sysfs_attrs,
 };
 
+int smap_register_sysfs(struct device *dev);
 int smap_register_sysfs(struct device *dev)
 {
 	int ret;

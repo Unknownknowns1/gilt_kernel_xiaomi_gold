@@ -61,6 +61,7 @@ static struct ssmr_operations tmem_ssmr_ops = {
 	.online = tmem_ssmr_put,
 };
 
+void get_ssmr_ops(struct ssmr_operations **ops);
 void get_ssmr_ops(struct ssmr_operations **ops)
 {
 	*ops = &tmem_ssmr_ops;

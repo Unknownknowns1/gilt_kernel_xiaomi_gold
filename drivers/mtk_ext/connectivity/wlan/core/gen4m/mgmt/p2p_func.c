@@ -882,6 +882,7 @@ p2pFuncIsPendingTxMgmtNeedWait(struct ADAPTER *prAdapter, uint8_t ucRoleIndex,
 	return FALSE;
 }
 
+uint32_t p2pFunMgmtFrameTxDone(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, enum ENUM_TX_RESULT_CODE rTxDoneStatus);
 uint32_t
 p2pFunMgmtFrameTxDone(struct ADAPTER *prAdapter,
 		struct MSDU_INFO *prMsduInfo,
@@ -910,6 +911,7 @@ p2pFunMgmtFrameTxDone(struct ADAPTER *prAdapter,
 
 }				/* p2pFunMgmtFrameTxDone */
 
+const char * p2pActionFrameToString(enum ENUM_P2P_ACTION_FRAME_TYPE eP2pAction);
 const char *
 p2pActionFrameToString(enum ENUM_P2P_ACTION_FRAME_TYPE eP2pAction)
 {
@@ -937,6 +939,7 @@ p2pActionFrameToString(enum ENUM_P2P_ACTION_FRAME_TYPE eP2pAction)
 	return "UNKNOWN P2P Public Action";
 }
 
+const char * paToString(int32_t u4PaAction);
 const char *
 paToString(int32_t u4PaAction)
 {
@@ -961,6 +964,7 @@ paToString(int32_t u4PaAction)
 }
 
 
+const char * actionToString(int32_t u4WlanAction);
 const char *
 actionToString(int32_t u4WlanAction)
 {
@@ -1003,6 +1007,7 @@ actionToString(int32_t u4WlanAction)
 }
 
 
+enum ENUM_P2P_CONNECT_STATE p2pFuncTagActionActionP2PFrame(struct MSDU_INFO *prMgmtTxMsdu, struct WLAN_ACTION_FRAME *prActFrame, uint8_t ucP2pAction, uint64_t u8Cookie);
 enum ENUM_P2P_CONNECT_STATE
 p2pFuncTagActionActionP2PFrame(struct MSDU_INFO *prMgmtTxMsdu,
 		struct WLAN_ACTION_FRAME *prActFrame,
@@ -1019,6 +1024,7 @@ p2pFuncTagActionActionP2PFrame(struct MSDU_INFO *prMgmtTxMsdu,
 	return ucP2pAction + 1;
 }
 
+enum ENUM_P2P_CONNECT_STATE p2pFuncTagActionActionFrame(struct MSDU_INFO *prMgmtTxMsdu, struct WLAN_ACTION_FRAME *prActFrame, uint8_t ucAction, uint64_t u8Cookie);
 enum ENUM_P2P_CONNECT_STATE
 p2pFuncTagActionActionFrame(struct MSDU_INFO *prMgmtTxMsdu,
 		struct WLAN_ACTION_FRAME *prActFrame,
@@ -1069,6 +1075,7 @@ p2pFuncTagActionActionFrame(struct MSDU_INFO *prMgmtTxMsdu,
 	return eCNNState;
 }
 
+enum ENUM_P2P_CONNECT_STATE p2pFuncTagActionCategoryFrame(struct MSDU_INFO *prMgmtTxMsdu, struct WLAN_ACTION_FRAME *prActFrame, uint8_t ucCategory, uint64_t u8Cookie);
 enum ENUM_P2P_CONNECT_STATE
 p2pFuncTagActionCategoryFrame(struct MSDU_INFO *prMgmtTxMsdu,
 		struct WLAN_ACTION_FRAME *prActFrame,
@@ -1097,6 +1104,7 @@ p2pFuncTagActionCategoryFrame(struct MSDU_INFO *prMgmtTxMsdu,
 	return eCNNState;
 }
 
+void p2pProcessActionResponse(struct ADAPTER *prAdapter, enum ENUM_P2P_ACTION_FRAME_TYPE eType);
 void p2pProcessActionResponse(struct ADAPTER *prAdapter,
 		enum ENUM_P2P_ACTION_FRAME_TYPE eType)
 {
@@ -1152,6 +1160,7 @@ void p2pProcessActionResponse(struct ADAPTER *prAdapter,
  * Provision Discovery Req
  * Provision Discovery Res
  */
+enum ENUM_P2P_CONNECT_STATE p2pFuncTagMgmtFrame(struct MSDU_INFO *prMgmtTxMsdu, uint64_t u8Cookie);
 enum ENUM_P2P_CONNECT_STATE
 p2pFuncTagMgmtFrame(struct MSDU_INFO *prMgmtTxMsdu,
 		uint64_t u8Cookie)
@@ -1211,6 +1220,7 @@ p2pFuncTagMgmtFrame(struct MSDU_INFO *prMgmtTxMsdu,
 	return eCNNState;
 }
 
+struct MSDU_INFO *p2pFuncProcessAuth( struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, uint8_t ucBssIdx, struct MSDU_INFO *prMgmtTxMsdu);
 struct MSDU_INFO *p2pFuncProcessAuth(
 	struct ADAPTER *prAdapter,
 	struct STA_RECORD *prStaRec,
@@ -1277,6 +1287,7 @@ struct MSDU_INFO *p2pFuncProcessAuth(
 #endif
 }
 
+struct MSDU_INFO *p2pFuncProcessP2pAssocResp( struct ADAPTER *prAdapter, struct STA_RECORD *prStaRec, uint8_t ucBssIdx, struct MSDU_INFO *prMgmtTxMsdu);
 struct MSDU_INFO *p2pFuncProcessP2pAssocResp(
 	struct ADAPTER *prAdapter,
 	struct STA_RECORD *prStaRec,
@@ -3315,6 +3326,7 @@ void p2pFuncSetCsaBssIndex(uint8_t ucBssIdx)
 	g_ucBssIdx = ucBssIdx;
 }
 
+void p2pFuncParseH2E(struct BSS_INFO *prP2pBssInfo);
 void p2pFuncParseH2E(struct BSS_INFO *prP2pBssInfo)
 {
 	if (prP2pBssInfo) {
@@ -4855,6 +4867,7 @@ static void p2pFunBufferP2pActionFrame(struct ADAPTER *prAdapter,
 	kalMemCopy(prFrame->prHeader, prSwRfb->pvHeader, prSwRfb->u2PacketLen);
 }
 
+uint32_t p2pFuncValidateP2pDevRxActionFrame(struct ADAPTER *prAdapter, u_int8_t fgIsDevInterface, uint8_t ucSwRfbChannel, uint8_t ucCategory);
 uint32_t
 p2pFuncValidateP2pDevRxActionFrame(struct ADAPTER *prAdapter,
 	u_int8_t fgIsDevInterface, uint8_t ucSwRfbChannel, uint8_t ucCategory)
@@ -7388,6 +7401,7 @@ p2pFuncGetSpecAttriAction(struct IE_P2P *prP2pIE,
 	}			/* ucOuiType */
 }
 
+uint32_t p2pFuncGenerateBeaconProbeRsp(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo, struct MSDU_INFO *prMsduInfo, u_int8_t fgIsProbeRsp);
 uint32_t
 p2pFuncGenerateBeaconProbeRsp(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prBssInfo,
@@ -7426,6 +7440,7 @@ p2pFuncGenerateBeaconProbeRsp(struct ADAPTER *prAdapter,
 	return rWlanStatus;
 }				/* p2pFuncGenerateBeaconProbeRsp */
 
+uint32_t p2pFuncComposeBeaconProbeRspTemplate(struct ADAPTER *prAdapter, struct BSS_INFO *prP2pBssInfo, uint8_t *pucBcnBuffer, uint32_t u4BcnBufLen, u_int8_t fgIsProbeRsp, struct P2P_PROBE_RSP_UPDATE_INFO *prP2pProbeRspInfo, u_int8_t fgSynToFW);
 uint32_t
 p2pFuncComposeBeaconProbeRspTemplate(struct ADAPTER *prAdapter,
 		struct BSS_INFO *prP2pBssInfo,
@@ -7598,6 +7613,7 @@ void wfdFuncGenerateWfdIEForAssocRsp(struct ADAPTER *prAdapter,
 }				/* wfdFuncGenerateWfdIEForAssocRsp */
 #endif
 
+void p2pFuncComposeNoaAttribute(struct ADAPTER *prAdapter, uint8_t ucBssIndex, uint8_t *aucNoaAttrArray, uint32_t *pu4Len);
 void
 p2pFuncComposeNoaAttribute(struct ADAPTER *prAdapter,
 		uint8_t ucBssIndex,
@@ -7949,6 +7965,7 @@ void p2pFuncSwitchGcChannel(
 				      P2P_ROLE_STATE_SWITCH_CHANNEL);
 }
 
+void p2pFuncRemoveOneSap(struct ADAPTER *prAdapter);
 void p2pFuncRemoveOneSap(struct ADAPTER *prAdapter)
 {
 	struct BSS_INFO *prSapBssInfo;
@@ -8026,6 +8043,7 @@ struct BSS_INFO *p2pGetAisBssByBand(
 	return NULL;
 }
 
+struct BSS_INFO *p2pGetAisBssRfBand( struct ADAPTER *ad, enum ENUM_BAND eBand);
 struct BSS_INFO *p2pGetAisBssRfBand(
 	struct ADAPTER *ad,
 	enum ENUM_BAND eBand)
@@ -8081,6 +8099,18 @@ struct BSS_INFO *p2pGetAisConnectedBss(
 		return aisGetConnectedBssInfo(ad);
 }
 
+void p2pFuncCrossBandChannelSwitchCheck(
+	struct ADAPTER *prAdapter,
+	struct BSS_INFO *prP2pBssInfo,
+	uint8_t *ucStaChannelNum,
+	uint8_t *ucSapChannelNum,
+	enum ENUM_BAND *eStaBand,
+	enum ENUM_BAND *eSapBand,
+#if (CFG_SUPPORT_CONNAC3X == 1)
+	enum ENUM_MBMC_BN eStaHwBand,
+	enum ENUM_MBMC_BN eSapHwBand,
+#endif
+	u_int8_t *fgDbDcModeEn);
 void p2pFuncCrossBandChannelSwitchCheck(
 	struct ADAPTER *prAdapter,
 	struct BSS_INFO *prP2pBssInfo,
@@ -8159,6 +8189,7 @@ void p2pFuncCrossBandChannelSwitchCheck(
 
 }
 
+void p2pCrossBandStaSccFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwithCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pCrossBandStaSccFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwithCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8184,6 +8215,7 @@ void p2pCrossBandStaSccFilter(struct ADAPTER *prAdapter,
 
 }
 
+void p2pRemoveDfsChFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwithCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pRemoveDfsChFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwithCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8229,6 +8261,7 @@ void p2pRemoveDfsChFilter(struct ADAPTER *prAdapter,
 			prSapSwitchCand[i].ucChUpperBound);
 }
 
+void p2pBtDesenseChFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwithCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pBtDesenseChFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwithCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8263,6 +8296,7 @@ void p2pBtDesenseChFilter(struct ADAPTER *prAdapter,
 #endif
 }
 
+void p2pDualApChFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwithCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pDualApChFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwithCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8297,6 +8331,7 @@ void p2pDualApChFilter(struct ADAPTER *prAdapter,
 #endif
 }
 
+void p2pSapSwitchCandidateRemove( uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, uint8_t ucRemoveIdx);
 void p2pSapSwitchCandidateRemove(
 		uint8_t *ucChSwitchCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8313,6 +8348,7 @@ void p2pSapSwitchCandidateRemove(
 		ucRemoveIdx);
 }
 
+void p2pUserPrefChFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pUserPrefChFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwitchCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8361,6 +8397,7 @@ void p2pUserPrefChFilter(struct ADAPTER *prAdapter,
 #endif
 }
 
+void p2pMccAliveBssSyncFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwithCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pMccAliveBssSyncFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwithCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8406,6 +8443,7 @@ void p2pMccAliveBssSyncFilter(struct ADAPTER *prAdapter,
 	}
 }
 
+void p2pSetDefaultFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwithCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pSetDefaultFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwithCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8478,6 +8516,7 @@ void p2pSetDefaultFilter(struct ADAPTER *prAdapter,
 	}
 }
 
+void p2pFuncFillChInfo(struct ADAPTER *prAdapter, struct P2P_CH_BW_RANGE *prChBwRange, uint8_t ucBitIdx);
 void p2pFuncFillChInfo(struct ADAPTER *prAdapter,
 		       struct P2P_CH_BW_RANGE *prChBwRange,
 		       uint8_t ucBitIdx)
@@ -8597,6 +8636,7 @@ void p2pFuncFillChInfo(struct ADAPTER *prAdapter,
 	}
 }
 
+void p2pFuncGetChBwBitmap(struct ADAPTER *prAdapter, struct P2P_CH_BW_RANGE *prChBwRange);
 void p2pFuncGetChBwBitmap(struct ADAPTER *prAdapter,
 			  struct P2P_CH_BW_RANGE *prChBwRange)
 {
@@ -8649,6 +8689,7 @@ void p2pFuncGetChBwBitmap(struct ADAPTER *prAdapter,
 }
 
 #if CFG_SUPPORT_CCM
+void p2pAAChCandModify(struct ADAPTER *prAdapter, uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct P2P_HW_BAND_UNIT *prHwBandUnit);
 void p2pAAChCandModify(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwitchCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8935,6 +8976,7 @@ void p2pAAChCandModify(struct ADAPTER *prAdapter,
 }
 #endif /* CFG_SUPPORT_CCM */
 
+void p2pForbiddenChRemove(struct ADAPTER *prAdapter, uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct P2P_HW_BAND_GROUP *prHwBandGroup);
 void p2pForbiddenChRemove(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwitchCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -8991,6 +9033,7 @@ void p2pForbiddenChRemove(struct ADAPTER *prAdapter,
 	}
 }
 
+void p2pHwBandMccRemove(struct ADAPTER *prAdapter, uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand);
 void p2pHwBandMccRemove(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwitchCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand)
@@ -9061,6 +9104,7 @@ void p2pHwBandMccRemove(struct ADAPTER *prAdapter,
 
 }
 
+void p2pDualABandFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pDualABandFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwitchCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -9091,6 +9135,7 @@ void p2pDualABandFilter(struct ADAPTER *prAdapter,
 
 }
 
+void p2pRfBandCheckFilter(struct ADAPTER *prAdapter, uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 void p2pRfBandCheckFilter(struct ADAPTER *prAdapter,
 		uint8_t *ucChSwitchCandNum,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -9133,6 +9178,7 @@ void p2pRfBandCheckFilter(struct ADAPTER *prAdapter,
 #endif
 }
 
+void p2pFuncSapAvailibilityCheck( struct ADAPTER *prAdapter, struct BSS_INFO *prCsaBss);
 void p2pFuncSapAvailibilityCheck(
 		struct ADAPTER *prAdapter,
 		struct BSS_INFO *prCsaBss)
@@ -9181,6 +9227,7 @@ void p2pFuncSapAvailibilityCheck(
 }
 
 
+void p2pFuncSapFilterTrace( struct ADAPTER *prAdapter, uint8_t *ucChSwitchCandNum, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, uint8_t ucFilterIdx);
 void p2pFuncSapFilterTrace(
 		struct ADAPTER *prAdapter,
 		uint8_t *ucChSwitchCandNum,
@@ -9204,6 +9251,7 @@ void p2pFuncSapFilterTrace(
 
 }
 
+void p2pFuncSapSwitchChCheck( struct ADAPTER *prAdapter, struct P2P_CH_SWITCH_INTERFACE *prSwitchInterface, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE *eFilterScnario);
 void p2pFuncSapSwitchChCheck(
 		struct ADAPTER *prAdapter,
 		struct P2P_CH_SWITCH_INTERFACE *prSwitchInterface,
@@ -9415,6 +9463,7 @@ uint8_t p2pFuncSapFilteredChListGen(
 }
 #endif /* CFG_SUPPORT_CCM */
 
+uint8_t p2pFuncSapSwichCandidatGen( struct ADAPTER *prAdapter, struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand, struct BSS_INFO *prP2pBssInfo, enum ENUM_P2P_FILTER_SCENARIO_TYPE *eFilterScnario);
 uint8_t p2pFuncSapSwichCandidatGen(
 		struct ADAPTER *prAdapter,
 		struct P2P_CH_SWITCH_CANDIDATE *prSapSwitchCand,
@@ -9587,6 +9636,7 @@ uint8_t p2pFuncSapSwichCandidatGen(
 }
 
 
+bool p2pFuncSwitchSapChannel( struct ADAPTER *prAdapter, enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario);
 bool p2pFuncSwitchSapChannel(
 		struct ADAPTER *prAdapter,
 		enum ENUM_P2P_FILTER_SCENARIO_TYPE eFilterScnario)
@@ -9737,6 +9787,7 @@ exit:
 	return FALSE;
 }
 
+void p2pFuncNotifySapStarted(struct ADAPTER *prAdapter, uint8_t ucBssIdx);
 void p2pFuncNotifySapStarted(struct ADAPTER *prAdapter,
 	uint8_t ucBssIdx)
 {
@@ -9796,6 +9847,7 @@ void p2pFuncNotifySapStarted(struct ADAPTER *prAdapter,
  * \retval The number of the preferred freq obtained.
  */
 /*---------------------------------------------------------------------------*/
+uint8_t p2pFunGetTopPreferFreqByBand(struct ADAPTER *prAdapter, enum ENUM_BAND eBandPrefer, uint8_t ucTopPreferNum, uint32_t *pu4Freq);
 uint8_t
 p2pFunGetTopPreferFreqByBand(struct ADAPTER *prAdapter,
 		enum ENUM_BAND eBandPrefer,
@@ -9855,6 +9907,7 @@ p2pFunGetTopPreferFreqByBand(struct ADAPTER *prAdapter,
 	return i;
 }
 
+uint8_t p2pFuncGetFreqAllowList(struct ADAPTER *prAdapter, uint32_t *pau4AllowFreqList);
 uint8_t p2pFuncGetFreqAllowList(struct ADAPTER *prAdapter,
 			      uint32_t *pau4AllowFreqList)
 {
@@ -9942,6 +9995,7 @@ exit:
 	return ucChnlNum;
 }
 
+uint8_t p2pFuncGetAllAcsFreqList(struct ADAPTER *prAdapter, uint32_t *ucChnlNum, struct RF_CHANNEL_INFO *arChnlList, uint32_t *pau4SafeFreqList);
 uint8_t p2pFuncGetAllAcsFreqList(struct ADAPTER *prAdapter,
 					uint32_t *ucChnlNum,
 					struct RF_CHANNEL_INFO *arChnlList,
@@ -9984,6 +10038,7 @@ uint8_t p2pFuncGetAllAcsFreqList(struct ADAPTER *prAdapter,
  * \retval Number of appended freq.
  */
 /*---------------------------------------------------------------------------*/
+uint8_t p2pFuncAppendPrefFreq(struct BSS_INFO **prBssList, uint8_t ucNumOfAliveBss, uint32_t *pau4FreqList);
 uint8_t p2pFuncAppendPrefFreq(struct BSS_INFO **prBssList,
 	uint8_t ucNumOfAliveBss, uint32_t *pau4FreqList)
 {
@@ -10025,6 +10080,7 @@ uint8_t p2pFuncAppendPrefFreq(struct BSS_INFO **prBssList,
  * \retval void.
  */
 /*---------------------------------------------------------------------------*/
+void p2pFuncGetSafeFreq(enum ENUM_IFTYPE eIftype, uint32_t *targetFreqList, uint32_t *targetFreqListNum, uint32_t *pau4FreqAllowList, uint8_t ucAllowFreqNum);
 void p2pFuncGetSafeFreq(enum ENUM_IFTYPE eIftype,
 			uint32_t *targetFreqList, uint32_t *targetFreqListNum,
 			uint32_t *pau4FreqAllowList, uint8_t ucAllowFreqNum)
@@ -10064,6 +10120,7 @@ void p2pFuncGetSafeFreq(enum ENUM_IFTYPE eIftype,
 }
 
 #if CFG_SUPPORT_CCM
+uint32_t p2pFuncAppendAaFreq(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo, uint32_t *apu4FreqList);
 uint32_t p2pFuncAppendAaFreq(struct ADAPTER *prAdapter,
 			     struct BSS_INFO *prBssInfo, uint32_t *apu4FreqList)
 {
@@ -10157,6 +10214,7 @@ uint32_t p2pFuncAppendAaFreq(struct ADAPTER *prAdapter,
 }
 #endif /* CFG_SUPPORT_CCM */
 
+uint32_t p2pFuncGetPreferAliveBssByBand(struct ADAPTER *prAdapter, enum ENUM_BAND eBand, struct BSS_INFO **prBssList, u_int8_t fgIsSkipDfs);
 uint32_t p2pFuncGetPreferAliveBssByBand(struct ADAPTER *prAdapter,
 					enum ENUM_BAND eBand,
 					struct BSS_INFO **prBssList,
@@ -10299,6 +10357,7 @@ uint32_t p2pFunGetPreferredFreqList(struct ADAPTER *prAdapter,
 }
 
 
+enum ENUM_P2P_CONNECT_STATE p2pFuncGetP2pActionFrameType(struct MSDU_INFO *prMgmtMsdu);
 enum ENUM_P2P_CONNECT_STATE
 p2pFuncGetP2pActionFrameType(struct MSDU_INFO *prMgmtMsdu)
 {
@@ -10326,6 +10385,7 @@ p2pFuncGetP2pActionFrameType(struct MSDU_INFO *prMgmtMsdu)
 		return P2P_CNN_NORMAL;
 }
 
+u_int8_t p2pFuncCheckOnRocChnl(struct RF_CHANNEL_INFO *prTxChnl, struct P2P_CHNL_REQ_INFO *prChnlReqInfo);
 u_int8_t
 p2pFuncCheckOnRocChnl(struct RF_CHANNEL_INFO *prTxChnl,
 		struct P2P_CHNL_REQ_INFO *prChnlReqInfo)
@@ -10340,6 +10400,7 @@ p2pFuncCheckOnRocChnl(struct RF_CHANNEL_INFO *prTxChnl,
 	return FALSE;
 }
 
+u_int8_t p2pFuncNeedWaitRsp(struct ADAPTER *prAdapter, enum ENUM_P2P_CONNECT_STATE eConnState);
 u_int8_t
 p2pFuncNeedWaitRsp(struct ADAPTER *prAdapter,
 		enum ENUM_P2P_CONNECT_STATE eConnState)
@@ -10357,6 +10418,7 @@ p2pFuncNeedWaitRsp(struct ADAPTER *prAdapter,
 	}
 }
 
+u_int8_t p2pFuncNeedForceSleep(struct ADAPTER *prAdapter);
 u_int8_t
 p2pFuncNeedForceSleep(struct ADAPTER *prAdapter)
 {
@@ -10395,6 +10457,7 @@ p2pFuncNeedForceSleep(struct ADAPTER *prAdapter)
 	return TRUE;
 }
 
+void p2pFunClearAllTxReq(struct ADAPTER *prAdapter, struct P2P_MGMT_TX_REQ_INFO *prP2pMgmtTxInfo);
 void
 p2pFunClearAllTxReq(struct ADAPTER *prAdapter,
 		struct P2P_MGMT_TX_REQ_INFO *prP2pMgmtTxInfo)
@@ -10417,6 +10480,7 @@ p2pFunClearAllTxReq(struct ADAPTER *prAdapter,
 	}
 }
 
+uint8_t p2pFunGetAcsBestCh(struct ADAPTER *prAdapter, enum ENUM_BAND eBand, enum ENUM_MAX_BANDWIDTH_SETTING eChnlBw, uint32_t u4LteSafeChnMask_2G, uint32_t u4LteSafeChnMask_5G_1, uint32_t u4LteSafeChnMask_5G_2, uint32_t u4LteSafeChnMask_6G);
 uint8_t p2pFunGetAcsBestCh(struct ADAPTER *prAdapter,
 		enum ENUM_BAND eBand,
 		enum ENUM_MAX_BANDWIDTH_SETTING eChnlBw,
@@ -10654,6 +10718,7 @@ void p2pFunGetAcsBestChList(struct ADAPTER *prAdapter,
 }
 #endif
 
+void p2pFunProcessAcsReport(struct ADAPTER *prAdapter, uint8_t ucRoleIndex, struct P2P_ACS_REQ_INFO *prAcsReqInfo);
 void p2pFunProcessAcsReport(struct ADAPTER *prAdapter,
 		uint8_t ucRoleIndex,
 		struct P2P_ACS_REQ_INFO *prAcsReqInfo)
@@ -10822,6 +10887,7 @@ skip_bw_overwrite:
 				prAcsReqInfo->eHwMode);
 }
 
+void p2pFunCalAcsChnScores(struct ADAPTER *prAdapter);
 void p2pFunCalAcsChnScores(struct ADAPTER *prAdapter)
 {
 	struct BSS_DESC *prBssDesc = NULL;
@@ -10859,6 +10925,7 @@ void p2pFunCalAcsChnScores(struct ADAPTER *prAdapter)
 }
 
 #if CFG_ENABLE_CSA_BLOCK_SCAN
+uint8_t p2pFuncIsCsaBlockScan(struct ADAPTER *prAdapter);
 uint8_t p2pFuncIsCsaBlockScan(struct ADAPTER *prAdapter)
 {
 	struct BSS_INFO *prP2pBssInfo;
@@ -10874,6 +10941,7 @@ uint8_t p2pFuncIsCsaBlockScan(struct ADAPTER *prAdapter)
 }
 #endif
 
+enum ENUM_CHNL_SWITCH_POLICY p2pFunDetermineChnlSwitchPolicy(struct ADAPTER *prAdapter, uint8_t ucBssIdx, struct RF_CHANNEL_INFO *prNewChannelInfo);
 enum ENUM_CHNL_SWITCH_POLICY
 p2pFunDetermineChnlSwitchPolicy(struct ADAPTER *prAdapter,
 		uint8_t ucBssIdx,
@@ -10927,6 +10995,7 @@ p2pFunDetermineChnlSwitchPolicy(struct ADAPTER *prAdapter,
 	return ePolicy;
 }
 
+void p2pFunNotifyChnlSwitch(struct ADAPTER *prAdapter, uint8_t ucBssIdx, enum ENUM_CHNL_SWITCH_POLICY ePolicy, struct RF_CHANNEL_INFO *prNewChannelInfo);
 void
 p2pFunNotifyChnlSwitch(struct ADAPTER *prAdapter,
 		uint8_t ucBssIdx,
@@ -11140,6 +11209,7 @@ uint8_t p2pFuncIsBufferableMMPDU(struct ADAPTER *prAdapter,
 	return fgIsBufferableMMPDU;
 }
 
+void p2pFuncSetAclPolicy( struct ADAPTER *prAdapter, uint8_t ucBssIdx, enum ENUM_PARAM_CUSTOM_ACL_POLICY ePolicy, uint8_t aucAddr[]);
 void p2pFuncSetAclPolicy(
 	struct ADAPTER *prAdapter,
 	uint8_t ucBssIdx,
@@ -11363,6 +11433,7 @@ void p2pFunMulAPAgentBssStatusNotification(
 }
 #endif /* CFG_AP_80211KVR_INTERFACE */
 
+uint32_t p2pFuncStoreFilsInfo(struct ADAPTER *prAdapter, struct MSG_P2P_FILS_DISCOVERY_UPDATE *prMsg, uint8_t ucBssIndex);
 uint32_t p2pFuncStoreFilsInfo(struct ADAPTER *prAdapter,
 	struct MSG_P2P_FILS_DISCOVERY_UPDATE *prMsg,
 	uint8_t ucBssIndex)
@@ -11401,6 +11472,7 @@ uint32_t p2pFuncStoreFilsInfo(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+void p2pFuncClearFilsInfo(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void p2pFuncClearFilsInfo(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -11423,6 +11495,7 @@ void p2pFuncClearFilsInfo(struct ADAPTER *prAdapter,
 	prFilsInfo->u4Length = 0;
 }
 
+uint32_t p2pFuncStoreUnsolProbeInfo(struct ADAPTER *prAdapter, struct MSG_P2P_UNSOL_PROBE_UPDATE *prMsg, uint8_t ucBssIndex);
 uint32_t p2pFuncStoreUnsolProbeInfo(struct ADAPTER *prAdapter,
 	struct MSG_P2P_UNSOL_PROBE_UPDATE *prMsg,
 	uint8_t ucBssIndex)
@@ -11459,6 +11532,7 @@ uint32_t p2pFuncStoreUnsolProbeInfo(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+void p2pFuncClearUnsolProbeInfo(struct ADAPTER *prAdapter, uint8_t ucBssIndex);
 void p2pFuncClearUnsolProbeInfo(struct ADAPTER *prAdapter,
 	uint8_t ucBssIndex)
 {
@@ -11481,6 +11555,7 @@ void p2pFuncClearUnsolProbeInfo(struct ADAPTER *prAdapter,
 	prUnsolProbeInfo->u4Length = 0;
 }
 
+uint32_t p2pFuncCalculateP2p_IELenForOwe(struct ADAPTER *prAdapter, uint8_t ucBssIndex, struct STA_RECORD *prStaRec);
 uint32_t p2pFuncCalculateP2p_IELenForOwe(struct ADAPTER *prAdapter,
 		uint8_t ucBssIndex, struct STA_RECORD *prStaRec)
 {
@@ -11509,6 +11584,7 @@ uint32_t p2pFuncCalculateP2p_IELenForOwe(struct ADAPTER *prAdapter,
 	return prP2pSpecBssInfo->ucDHIELen;
 }
 
+void p2pFuncGenerateP2p_IEForOwe(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo);
 void p2pFuncGenerateP2p_IEForOwe(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo)
 {
@@ -11544,6 +11620,7 @@ void p2pFuncGenerateP2p_IEForOwe(struct ADAPTER *prAdapter,
 	prMsduInfo->u2FrameLength += prP2pSpecBssInfo->ucDHIELen;
 }
 
+u_int8_t p2pFuncIsLteSafeChnl(enum ENUM_BAND eBand, uint8_t ucChnlNum, uint32_t *pau4SafeChnl);
 u_int8_t p2pFuncIsLteSafeChnl(enum ENUM_BAND eBand, uint8_t ucChnlNum,
 				 uint32_t *pau4SafeChnl)
 {
@@ -11741,6 +11818,7 @@ p2pFuncIsAllClientSupportCh(struct ADAPTER *prAdapter,
 	return TRUE;
 }
 
+enum ENUM_CSA_STATUS p2pFuncIsCsaAllowed(struct ADAPTER *prAdapter, struct BSS_INFO *prBssInfo, uint32_t u4TargetCh, enum ENUM_BAND eTargetBand);
 enum ENUM_CSA_STATUS p2pFuncIsCsaAllowed(struct ADAPTER *prAdapter,
 			       struct BSS_INFO *prBssInfo,
 			       uint32_t u4TargetCh,

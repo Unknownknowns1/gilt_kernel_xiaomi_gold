@@ -85,6 +85,7 @@ void __attribute__ ((weak))
 {
 }
 
+void fg_drv_update_daemon(struct mtk_battery *gm);
 void __attribute__ ((weak))
 	fg_drv_update_daemon(struct mtk_battery *gm)
 {
@@ -361,6 +362,7 @@ int wakeup_fg_algo(struct mtk_battery *gm, unsigned int flow_state)
 	return wakeup_fg_algo_cmd(gm, flow_state, 0, 0);
 }
 
+bool is_recovery_mode(struct mtk_battery *gm);
 bool is_recovery_mode(struct mtk_battery *gm)
 {
 	bm_err(gm, "%s, bootmdoe = %d\n", __func__, gm->bootmode);
@@ -730,6 +732,7 @@ void gp_number_to_name(struct mtk_battery *gm, char *gp_name, unsigned int gp_no
 /* ============================================================ */
 /* voltage to battery temperature */
 /* ============================================================ */
+int adc_battemp(struct mtk_battery *gm, int res);
 int adc_battemp(struct mtk_battery *gm, int res)
 {
 	int i = 0;
@@ -769,6 +772,7 @@ int adc_battemp(struct mtk_battery *gm, int res)
 	return tbatt_value;
 }
 
+int volttotemp(struct mtk_battery *gm, int dwVolt, int volt_cali);
 int volttotemp(struct mtk_battery *gm, int dwVolt, int volt_cali)
 {
 	long long tres_temp;
@@ -1014,6 +1018,7 @@ int force_get_tbat(struct mtk_battery *gm, bool update)
 }
 EXPORT_SYMBOL(force_get_tbat);
 
+void fg_update_porp_control(struct property_control *prop_control);
 void fg_update_porp_control(struct property_control *prop_control)
 {
 	ktime_t ctime, diff;
@@ -1040,6 +1045,7 @@ void fg_update_porp_control(struct property_control *prop_control)
 /* load .h/dtsi */
 /* ============================================================ */
 
+void fg_custom_init_from_header(struct mtk_battery *gm);
 void fg_custom_init_from_header(struct mtk_battery *gm)
 {
 	int i, j;
@@ -1524,6 +1530,7 @@ void fg_custom_init_from_header(struct mtk_battery *gm)
 	}
 }
 
+void fg_convert_prop_tolower(char *s);
 void fg_convert_prop_tolower(char *s)
 {
 	int loop = 0;
@@ -1803,6 +1810,7 @@ void reload_battery_zcv_table(
 	}
 }
 
+void fg_check_bat_type(struct platform_device *dev, struct mtk_battery *gm);
 void fg_check_bat_type(struct platform_device *dev,
 	struct mtk_battery *gm)
 {
@@ -1820,6 +1828,7 @@ void fg_check_bat_type(struct platform_device *dev,
 		__func__, gm->battery_id, bat_dect);
 }
 
+void fg_custom_init_from_dts(struct platform_device *dev, struct mtk_battery *gm);
 void fg_custom_init_from_dts(struct platform_device *dev,
 	struct mtk_battery *gm)
 {
@@ -2578,6 +2587,7 @@ bool fg_interrupt_check(struct mtk_battery *gm)
 	return true;
 }
 
+int fg_coulomb_int_h_handler(struct mtk_battery *gm, struct gauge_consumer *consumer);
 int fg_coulomb_int_h_handler(struct mtk_battery *gm,
 	struct gauge_consumer *consumer)
 {
@@ -2601,6 +2611,7 @@ int fg_coulomb_int_h_handler(struct mtk_battery *gm,
 	return 0;
 }
 
+int fg_coulomb_int_l_handler(struct mtk_battery *gm, struct gauge_consumer *consumer);
 int fg_coulomb_int_l_handler(struct mtk_battery *gm,
 	struct gauge_consumer *consumer)
 {
@@ -2624,6 +2635,7 @@ int fg_coulomb_int_l_handler(struct mtk_battery *gm,
 	return 0;
 }
 
+int fg_bat_int2_h_handler(struct mtk_battery *gm, struct gauge_consumer *consumer);
 int fg_bat_int2_h_handler(struct mtk_battery *gm,
 	struct gauge_consumer *consumer)
 {
@@ -2638,6 +2650,7 @@ int fg_bat_int2_h_handler(struct mtk_battery *gm,
 	return 0;
 }
 
+int fg_bat_int2_l_handler(struct mtk_battery *gm, struct gauge_consumer *consumer);
 int fg_bat_int2_l_handler(struct mtk_battery *gm,
 	struct gauge_consumer *consumer)
 {
@@ -3336,6 +3349,7 @@ static void fg_drv_update_hw_status(struct mtk_battery *gm)
 	hrtimer_start(&gm->fg_hrtimer, ktime, HRTIMER_MODE_REL);
 }
 
+int battery_update_routine(void *arg);
 int battery_update_routine(void *arg)
 {
 	struct mtk_battery *gm = (struct mtk_battery *)arg;
@@ -3400,12 +3414,14 @@ static int system_pm_notify(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
+void fg_update_routine_wakeup(struct mtk_battery *gm);
 void fg_update_routine_wakeup(struct mtk_battery *gm)
 {
 	gm->fg_update_flag = 1;
 	wake_up(&gm->wait_que);
 }
 
+enum hrtimer_restart fg_drv_thread_hrtimer_func(struct hrtimer *timer);
 enum hrtimer_restart fg_drv_thread_hrtimer_func(struct hrtimer *timer)
 {
 	struct mtk_battery *gm;
@@ -3416,6 +3432,7 @@ enum hrtimer_restart fg_drv_thread_hrtimer_func(struct hrtimer *timer)
 	return HRTIMER_NORESTART;
 }
 
+void fg_drv_thread_hrtimer_init(struct mtk_battery *gm);
 void fg_drv_thread_hrtimer_init(struct mtk_battery *gm)
 {
 	ktime_t ktime;
@@ -3438,7 +3455,7 @@ static void tracking_timer_work_handler(struct work_struct *data)
 	wakeup_fg_algo(gm, FG_INTR_FG_TIME);
 }
 
-static enum alarmtimer_restart tracking_timer_callback(
+static void tracking_timer_callback(
 	struct alarm *alarm, ktime_t now)
 {
 	struct mtk_battery *gm;
@@ -3447,7 +3464,6 @@ static enum alarmtimer_restart tracking_timer_callback(
 		struct mtk_battery, tracking_timer);
 	bm_debug(gm, "[%s] into\n", __func__);
 	schedule_work(&gm->tracking_timer_work);
-	return ALARMTIMER_NORESTART;
 }
 
 static void one_percent_timer_work_handler(struct work_struct *data)

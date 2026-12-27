@@ -942,11 +942,13 @@ static void host_request_vcore(struct urb *urb)
 	usb_boost_by_id(TYPE_VCORE);
 }
 
+void xhci_urb_enqueue_dbg(void *unused, struct urb *urb);
 void xhci_urb_enqueue_dbg(void *unused, struct urb *urb)
 {
 	host_request_vcore(urb);
 }
 
+void xhci_urb_giveback_dbg(void *unused, struct urb *urb);
 void xhci_urb_giveback_dbg(void *unused, struct urb *urb)
 {
 	switch (usb_endpoint_type(&urb->ep->desc)) {
