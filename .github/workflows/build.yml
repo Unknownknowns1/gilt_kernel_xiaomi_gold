@@ -137,6 +137,7 @@ jobs:
           cp "$KO/include/config/kernel.release" "$OUT/gki/kernel.release"
           cp "$KO/.config" "$OUT/gki/.config"
           cp "$KO/Module.symvers" "$OUT/gki/Module.symvers"
+          cp "$KO/modules.builtin" "$OUT/gki/modules.builtin"
 
           python3 - <<'PYEOF'
           import sys
@@ -318,8 +319,13 @@ jobs:
           dep_dir = Path(sys.argv[2])
           out_dir = Path(sys.argv[3])
           preload_file = Path(sys.argv[4]) if sys.argv[4] != "-" else None
-          extra_out = Path(sys.argv[5])
-          seed_lists = [Path(p) for p in sys.argv[6:]]
+          builtin_file = Path(sys.argv[5]) if sys.argv[5] != "-" else None
+          extra_out = Path(sys.argv[6])
+          seed_lists = [Path(p) for p in sys.argv[7:]]
+
+          builtins = set()
+          if builtin_file and builtin_file.exists():
+              builtins = {Path(l.strip()).name for l in builtin_file.read_text().splitlines() if l.strip()}
 
           norm = lambda s: s.replace("-", "_")
           name_to_file = {}
@@ -340,6 +346,7 @@ jobs:
 
           seeds = []
           missing = []
+          skipped_builtin = []
           for p in seed_lists:
               for raw in p.read_text().splitlines():
                   m = raw.strip()
@@ -348,6 +355,9 @@ jobs:
                   if (dist / m).is_file():
                       if m not in seeds:
                           seeds.append(m)
+                  elif m in builtins:
+                      if m not in skipped_builtin:
+                          skipped_builtin.append(m)
                   elif m not in missing:
                       missing.append(m)
 
@@ -355,7 +365,7 @@ jobs:
           if preload_file and preload_file.exists():
               preloaded = {l.strip() for l in preload_file.read_text().splitlines() if l.strip()}
 
-          seen = set(seeds) | preloaded
+          seen = set(seeds) | preloaded | builtins
           resolved = []
           queue = list(seeds)
           while queue:
@@ -372,6 +382,8 @@ jobs:
               shutil.copy2(dist / ko, out_dir / ko)
 
           extra_out.write_text("\n".join(resolved) + ("\n" if resolved else ""))
+          if skipped_builtin:
+              print(f"Satisfied built-in in vmlinux ({out_dir}): {skipped_builtin}")
           if resolved:
               print(f"Auto-resolved transitive deps into {out_dir}: {resolved}")
           if missing:
@@ -389,9 +401,10 @@ jobs:
           mkdir -p "$VB_DEP/lib/modules/0.0" "$VB_FS/lib/modules"
           extra_touch_list="$RUNNER_TEMP/vboot_extra.list"
           printf "%s\n" mt6359p-accdet.ko hq_notifier.ko xiaomi_touch.ko focaltech_tp.ko gt9916r.ko > "$extra_touch_list"
-          resolve_copy "$OUT/dist" "$VB_DEP/lib/modules/0.0" "$VB_FS/lib/modules" - "$RUNNER_TEMP/vboot_resolved.list" \
+          resolve_copy "$OUT/dist" "$VB_DEP/lib/modules/0.0" "$VB_FS/lib/modules" - "$OUT/gki/modules.builtin" "$RUNNER_TEMP/vboot_resolved.list" \
             "$DT/modules/modules.load.vendor_ramdisk" "$DT/modules/modules.load.recovery" "$extra_touch_list"
-          touch "$VB_DEP/lib/modules/0.0"/modules.{order,builtin,builtin.modinfo}
+          cp "$OUT/gki/modules.builtin" "$VB_DEP/lib/modules/0.0/modules.builtin"
+          touch "$VB_DEP/lib/modules/0.0"/modules.{order,builtin.modinfo}
           depmod -b "$VB_DEP" 0.0
           python3 - "$VB_DEP/lib/modules/0.0" "$VB_FS/lib/modules" "$DT/modules/modules.load.vendor_ramdisk" "$DT/modules/modules.load.recovery" "$RUNNER_TEMP/vboot_resolved.list" <<'PYEOF'
           import sys
@@ -429,9 +442,10 @@ jobs:
           VD_ROOT="$RUNNER_TEMP/vdlkm_root"
           rm -rf "$VD_DEP" "$VD_ROOT"
           mkdir -p "$VD_DEP/lib/modules/0.0" "$VD_ROOT/lib/modules"
-          resolve_copy "$OUT/dist" "$VD_DEP/lib/modules/0.0" "$VD_ROOT/lib/modules" "$VB_FS/lib/modules/modules.load" "$RUNNER_TEMP/vdlkm_resolved.list" \
+          resolve_copy "$OUT/dist" "$VD_DEP/lib/modules/0.0" "$VD_ROOT/lib/modules" "$VB_FS/lib/modules/modules.load" "$OUT/gki/modules.builtin" "$RUNNER_TEMP/vdlkm_resolved.list" \
             "$DT/modules/modules.list.vendor_dlkm"
-          touch "$VD_DEP/lib/modules/0.0"/modules.{order,builtin,builtin.modinfo}
+          cp "$OUT/gki/modules.builtin" "$VD_DEP/lib/modules/0.0/modules.builtin"
+          touch "$VD_DEP/lib/modules/0.0"/modules.{order,builtin.modinfo}
           depmod -b "$VD_DEP" 0.0
           python3 - "$VD_DEP/lib/modules/0.0" "$VD_ROOT/lib/modules" "$DT/modules/modules.load.vendor" "$RUNNER_TEMP/vdlkm_resolved.list" <<'PYEOF'
           import sys
