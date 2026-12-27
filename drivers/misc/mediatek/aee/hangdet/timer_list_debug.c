@@ -78,11 +78,17 @@ void timer_list_debug_exit(void)
 	timer_list_info = NULL;
 }
 
+static enum hrtimer_restart debug_hrtimer_dummy(struct hrtimer *timer)
+{
+	return HRTIMER_NORESTART;
+}
+
 void percpu_debug_timer_init(void)
 {
 	struct hrtimer *hrtimer = this_cpu_ptr(&debug_hrtimer);
 
-	hrtimer_setup(hrtimer, NULL, CLOCK_MONOTONIC, HRTIMER_MODE_ABS_PINNED_HARD);
+	hrtimer_setup(hrtimer, debug_hrtimer_dummy, CLOCK_MONOTONIC,
+		      HRTIMER_MODE_ABS_PINNED_HARD);
 	per_cpu(debug_hrtimer_ready, smp_processor_id()) = 1;
 }
 
