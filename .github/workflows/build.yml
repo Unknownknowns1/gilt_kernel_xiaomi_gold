@@ -16,11 +16,24 @@ concurrency:
   group: build-gilt-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  ANYKERNEL3_SHA: 41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1
+
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
+      - name: Cache Rust, bindgen & pahole toolchain
+        id: toolchain_cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo
+            ~/.rustup
+            ~/.local/pahole
+          key: ${{ runner.os }}-toolchain-rust-1.91.1-bindgen-0.73.2-pahole-v1.32
+
       - name: Free disk & install build deps
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
@@ -30,30 +43,46 @@ jobs:
           sudo apt-get install -y -qq bc bison build-essential ccache cmake cpio flex libelf-dev libssl-dev \
             clang lld llvm libclang-dev libdw-dev zlib1g-dev python3 zip unzip curl git device-tree-compiler \
             erofs-utils lz4 kmod
-          if ! command -v rustup >/dev/null 2>&1; then
-            curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          export PATH="$HOME/.cargo/bin:$HOME/.local/pahole/bin:$PATH"
+          if [ "${{ steps.toolchain_cache.outputs.cache-hit }}" != "true" ]; then
+            if ! command -v rustup >/dev/null 2>&1; then
+              curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            fi
+            mkdir -p "$HOME/.cargo/bin" "$HOME/.local/pahole"
+            rustup toolchain install 1.91.1 --profile minimal --component rust-src
+            rustup default 1.91.1
+            cargo install --locked bindgen-cli --version 0.73.2
+            rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git"
+            for attempt in 1 2 3; do
+              if git clone --depth=1 --recurse-submodules --shallow-submodules --branch v1.32 \
+                  https://git.kernel.org/pub/scm/devel/pahole/pahole.git "$RUNNER_TEMP/pahole"; then
+                break
+              fi
+              rm -rf "$RUNNER_TEMP/pahole"
+              [ "$attempt" -lt 3 ] && sleep 5 || exit 1
+            done
+            cmake -S "$RUNNER_TEMP/pahole" -B "$RUNNER_TEMP/pahole/build" \
+              -D__LIB=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+              -DCMAKE_INSTALL_PREFIX="$HOME/.local/pahole"
+            cmake --build "$RUNNER_TEMP/pahole/build" -j"$(nproc)"
+            cmake --install "$RUNNER_TEMP/pahole/build"
+            rm -rf "$RUNNER_TEMP/pahole"
           fi
-          export PATH="$HOME/.cargo/bin:$PATH"
-          mkdir -p "$HOME/.cargo/bin"
-          rustup toolchain install 1.91.1 --profile minimal --component rust-src
-          rustup default 1.91.1
-          cargo install --locked bindgen-cli --version 0.73.2
+          sudo ln -sf "$HOME/.local/pahole/bin/pahole" /usr/local/bin/pahole
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           rustc --version
           bindgen --version
-          git clone --depth=1 https://github.com/LineageOS/android_system_tools_mkbootimg.git "$RUNNER_TEMP/mkbootimg"
+          pahole --version
+          for attempt in 1 2 3; do
+            if git clone --depth=1 https://github.com/LineageOS/android_system_tools_mkbootimg.git "$RUNNER_TEMP/mkbootimg"; then
+              break
+            fi
+            rm -rf "$RUNNER_TEMP/mkbootimg"
+            [ "$attempt" -lt 3 ] && sleep 5 || exit 1
+          done
           sudo mv "$RUNNER_TEMP/mkbootimg" /opt/mkbootimg
           sudo chmod +x /opt/mkbootimg/mkbootimg.py
           sudo ln -sf /opt/mkbootimg/mkbootimg.py /usr/local/bin/mkbootimg
-          git clone --depth=1 --recurse-submodules --shallow-submodules --branch v1.32 \
-            https://git.kernel.org/pub/scm/devel/pahole/pahole.git "$RUNNER_TEMP/pahole"
-          cmake -S "$RUNNER_TEMP/pahole" -B "$RUNNER_TEMP/pahole/build" \
-            -D__LIB=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF
-          cmake --build "$RUNNER_TEMP/pahole/build" -j"$(nproc)"
-          sudo cmake --install "$RUNNER_TEMP/pahole/build"
-          sudo ldconfig
-          rm -rf "$RUNNER_TEMP/pahole"
-          pahole --version
           if ! curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
               "https://android.googlesource.com/platform/system/libufdt/+/refs/heads/main/utils/src/mkdtboimg.py?format=TEXT" \
               -o "$RUNNER_TEMP/mkdtboimg.b64" || ! base64 -d "$RUNNER_TEMP/mkdtboimg.b64" | sudo tee /usr/local/bin/mkdtboimg > /dev/null; then
@@ -64,6 +93,16 @@ jobs:
           rm -f "$RUNNER_TEMP/mkdtboimg.b64"
           test -s /usr/local/bin/mkdtboimg
           sudo chmod +x /usr/local/bin/mkdtboimg
+          if ! curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
+              "https://android.googlesource.com/platform/external/avb/+/refs/heads/main/avbtool.py?format=TEXT" \
+              -o "$RUNNER_TEMP/avbtool.b64" || ! base64 -d "$RUNNER_TEMP/avbtool.b64" | sudo tee /usr/local/bin/avbtool > /dev/null; then
+            curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
+              "https://raw.githubusercontent.com/LineageOS/android_external_avb/lineage-24.0/avbtool.py" \
+              | sudo tee /usr/local/bin/avbtool > /dev/null
+          fi
+          rm -f "$RUNNER_TEMP/avbtool.b64"
+          test -s /usr/local/bin/avbtool
+          sudo chmod +x /usr/local/bin/avbtool
 
       - name: Checkout kernel tree
         uses: actions/checkout@v7
@@ -91,11 +130,13 @@ jobs:
         id: build_kernel
         run: |
           set -euo pipefail
-          export CCACHE_DIR="$HOME/.ccache"
-          export CCACHE_MAXSIZE=6G
-          export CCACHE_COMPRESS=1
-          ccache -z
           R="$GITHUB_WORKSPACE"
+          export CCACHE_DIR="$HOME/.ccache"
+          export CCACHE_MAXSIZE=3G
+          export CCACHE_COMPRESS=1
+          export CCACHE_SLOPPINESS=time_macros
+          export CCACHE_BASEDIR="$R"
+          ccache -z
           OUT="$R/out"
           KO="$OUT/build"
           mkdir -p "$KO" "$OUT/logs"
@@ -163,6 +204,8 @@ jobs:
                           stock[nm] = f"0x{int(crc, 16):08x}"
                       insym = False
           common = sorted(set(ours) & set(stock))
+          if not common:
+              sys.exit("ERROR: 0 common symbols compared against gki/aarch64/abi.stg")
           drift = [(s, ours[s], stock[s]) for s in common if ours[s] != stock[s]]
           print(f"ABI gate: compared={len(common)} symbols against gki/aarch64/abi.stg, drifted={len(drift)}")
           if drift:
@@ -218,6 +261,8 @@ jobs:
               return d
           s1, s2 = load_vmlinux(sys.argv[1]), load_vmlinux(sys.argv[2])
           common = set(s1) & set(s2)
+          if not common:
+              sys.exit("ERROR: 0 common vmlinux symbols compared between Stage 1 and Stage 2")
           drift = [k for k in sorted(common) if s1[k] != s2[k]]
           print(f"Stage2 vs Stage1 vmlinux CRC parity: compared={len(common)}, drifted={len(drift)}")
           if drift:
@@ -260,7 +305,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: ~/.ccache
-          key: ${{ runner.os }}-ccache-gilt-6.18-${{ github.sha }}
+          key: ${{ runner.os }}-ccache-gilt-6.18-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Stage Modules, Images & Package AnyKernel3
         id: pkg
@@ -284,16 +329,13 @@ jobs:
           echo "Staged .ko count: $(ls "$OUT/dist"/*.ko | wc -l)"
 
           # dtbo.img & boot.img (100% from source; padded to exact stock partition sizes + AVB hash footer)
-          AVBTOOL="$RUNNER_TEMP/avbtool.py"
-          if command -v avbtool >/dev/null 2>&1; then
-            AVBTOOL="$(command -v avbtool)"
-          else
-            curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors "https://android.googlesource.com/platform/external/avb/+/refs/heads/main/avbtool.py?format=TEXT" | base64 -d > "$AVBTOOL"
-            chmod +x "$AVBTOOL"
-          fi
+          AVBTOOL="$(command -v avbtool)"
           cp "$OUT/dtb/dtbo.img" "$IMG/dtbo.img"
           [ "$(stat -c%s "$IMG/dtbo.img")" -le 8388608 ]
-          truncate -s 8388608 "$IMG/dtbo.img"
+          "$AVBTOOL" add_hash_footer \
+            --image "$IMG/dtbo.img" \
+            --partition_size 8388608 \
+            --partition_name dtbo
           mkbootimg \
             --header_version 4 \
             --pagesize 4096 \
@@ -336,19 +378,29 @@ jobs:
           norm = lambda s: s.replace("-", "_")
           name_to_file = {}
           deps_map = {}
-          for ko in sorted(dist.glob("*.ko")):
-              info = subprocess.check_output(["modinfo", str(ko)], text=True)
-              mname, deps = None, []
+          kos = sorted(dist.glob("*.ko"))
+          if kos:
+              info = subprocess.check_output(["modinfo", *(str(k) for k in kos)], text=True)
+              cur_file = mname = None
+              deps = []
+              def flush():
+                  if cur_file:
+                      if mname:
+                          name_to_file[mname] = cur_file
+                      deps_map[cur_file] = deps
               for line in info.splitlines():
-                  if line.startswith("name:"):
+                  if line.startswith("filename:"):
+                      flush()
+                      cur_file = Path(line.split(":", 1)[1].strip()).name
+                      mname = None
+                      deps = []
+                  elif line.startswith("name:"):
                       mname = norm(line.split(":", 1)[1].strip())
                   elif line.startswith("depends:"):
                       d = line.split(":", 1)[1].strip()
                       if d:
                           deps = [norm(x.strip()) for x in d.split(",") if x.strip()]
-              if mname:
-                  name_to_file[mname] = ko.name
-              deps_map[ko.name] = deps
+              flush()
 
           seeds = []
           missing = []
@@ -412,20 +464,21 @@ jobs:
           cp "$OUT/gki/modules.builtin" "$VB_DEP/lib/modules/0.0/modules.builtin"
           touch "$VB_DEP/lib/modules/0.0"/modules.{order,builtin.modinfo}
           depmod -b "$VB_DEP" 0.0
-          python3 - "$VB_DEP/lib/modules/0.0" "$VB_FS/lib/modules" "$DT/modules/modules.load.vendor_ramdisk" "$DT/modules/modules.load.recovery" "$RUNNER_TEMP/vboot_resolved.list" <<'PYEOF'
+          python3 - "$VB_DEP/lib/modules/0.0" "$VB_FS/lib/modules" "$DT/modules/modules.load.vendor_ramdisk" "$DT/modules/modules.load.recovery" "$RUNNER_TEMP/vboot_resolved.list" "$extra_touch_list" <<'PYEOF'
           import sys
           from pathlib import Path
-          dep_dir, out_dir, load_vr, load_rec, res_file = map(Path, sys.argv[1:6])
+          dep_dir, out_dir, load_vr, load_rec, res_file, extra_list = map(Path, sys.argv[1:7])
           present = {p.name for p in out_dir.glob("*.ko")}
-          extra = [m.strip() for m in res_file.read_text().splitlines() if m.strip() in present]
-          for src_load, dst_name in ((load_vr, "modules.load"), (load_rec, "modules.load.recovery")):
-              ordered = []
-              for m in src_load.read_text().splitlines():
+          extra_deps = [m.strip() for m in res_file.read_text().splitlines() if m.strip() in present]
+          extra_rec = [m.strip() for m in extra_list.read_text().splitlines() if m.strip() in present]
+          for src_load, dst_name, tail in (
+              (load_vr, "modules.load", []),
+              (load_rec, "modules.load.recovery", extra_rec),
+          ):
+              ordered = [m for m in extra_deps]
+              for m in src_load.read_text().splitlines() + tail:
                   m = m.strip()
                   if m in present and m not in ordered:
-                      ordered.append(m)
-              for m in extra:
-                  if m not in ordered:
                       ordered.append(m)
               (out_dir / dst_name).write_text("\n".join(ordered) + "\n")
           for fname in ("modules.dep", "modules.softdep", "modules.alias", "modules.devname"):
@@ -482,18 +535,23 @@ jobs:
             '/(vendor_dlkm|vendor/vendor_dlkm|system/vendor/vendor_dlkm)(/.*)? u:object_r:vendor_file:s0' \
             '/(vendor_dlkm|vendor/vendor_dlkm|system/vendor/vendor_dlkm)/etc(/.*)? u:object_r:vendor_configs_file:s0' \
             > "$RUNNER_TEMP/vdlkm_file_contexts"
-          mkfs.erofs -z lz4hc,9 -T 0 --mount-point=/vendor_dlkm \
-            --file-contexts="$RUNNER_TEMP/vdlkm_file_contexts" \
-            --force-uid=0 --force-gid=0 "$IMG/vendor_dlkm.img" "$VD_ROOT" || \
+          if ! mkfs.erofs -z lz4hc,9 -T 0 --mount-point=/vendor_dlkm \
+              --file-contexts="$RUNNER_TEMP/vdlkm_file_contexts" \
+              --force-uid=0 --force-gid=0 "$IMG/vendor_dlkm.img" "$VD_ROOT"; then
+            echo "::warning::mkfs.erofs -z lz4hc,9 failed; falling back to uncompressed EROFS"
             mkfs.erofs -T 0 --mount-point=/vendor_dlkm \
               --file-contexts="$RUNNER_TEMP/vdlkm_file_contexts" \
               --force-uid=0 --force-gid=0 "$IMG/vendor_dlkm.img" "$VD_ROOT"
+          fi
 
           # Package AnyKernel3 zip (boot Image.gz + existing vendor_boot dtb/modules injection + vendor_dlkm.img + dtbo.img)
           AK="$RUNNER_TEMP/AnyKernel3"
           rm -rf "$AK"
           for attempt in 1 2 3; do
-            if git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git "$AK"; then
+            if git init -q "$AK" && \
+               git -C "$AK" remote add origin https://github.com/osm0sis/AnyKernel3.git && \
+               git -C "$AK" fetch --depth=1 origin "$ANYKERNEL3_SHA" && \
+               git -C "$AK" checkout -q FETCH_HEAD; then
               break
             fi
             rm -rf "$AK"
@@ -541,6 +599,18 @@ jobs:
           echo "zip_base=$zip_base" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/ak3_out"
           (cd "$AK" && zip -r9 "$RUNNER_TEMP/ak3_out/${zip_base}.zip" . -x '*.git*')
+          ls -lh "$IMG" "$RUNNER_TEMP/ak3_out/${zip_base}.zip"
+
+      - name: Clean stale release assets
+        if: ${{ inputs.publish_release == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            for asset in $(gh release view latest --json assets -q '.assets[].name | select(endswith("-AnyKernel3.zip"))'); do
+              gh release delete-asset latest "$asset" -y || true
+            done
+          fi
 
       - name: Publish Gilt AnyKernel3 zip to Release
         if: ${{ inputs.publish_release == true }}
@@ -549,7 +619,7 @@ jobs:
           tag_name: latest
           name: Gilt Kernel CI (latest)
           prerelease: true
-          make_latest: true
+          make_latest: false
           files: ${{ runner.temp }}/ak3_out/${{ steps.pkg.outputs.zip_base }}.zip
 
       - name: Upload Gilt AnyKernel3 zip
@@ -558,6 +628,7 @@ jobs:
           name: ${{ steps.pkg.outputs.zip_base }}.zip
           path: ${{ runner.temp }}/ak3_out/${{ steps.pkg.outputs.zip_base }}.zip
           archive: false
+          retention-days: 14
 
       - name: Upload boot.img
         uses: actions/upload-artifact@v7
@@ -565,6 +636,7 @@ jobs:
           name: boot.img
           path: out/images/boot.img
           archive: false
+          retention-days: 14
 
       - name: Upload dtbo.img
         uses: actions/upload-artifact@v7
@@ -572,6 +644,7 @@ jobs:
           name: dtbo.img
           path: out/images/dtbo.img
           archive: false
+          retention-days: 14
 
       - name: Upload vendor_dlkm.img
         uses: actions/upload-artifact@v7
@@ -579,9 +652,11 @@ jobs:
           name: vendor_dlkm.img
           path: out/images/vendor_dlkm.img
           archive: false
+          retention-days: 14
 
       - name: Upload Gilt Vendor Modules
         uses: actions/upload-artifact@v7
         with:
           name: gilt-6.18-vendor-modules
           path: out/dist/
+          retention-days: 14
