@@ -1005,6 +1005,9 @@ static enum mt_cpu_dvfs_id _get_cpu_dvfs_id(unsigned int cpu_id)
 	return cluster_id;
 }
 
+int mtk_cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
+				    struct cpufreq_frequency_table *table);
+
 static int _mt_cpufreq_setup_freqs_table(struct cpufreq_policy *policy,
 	struct mt_cpu_freq_info *freqs, int num)
 {
@@ -1235,9 +1238,6 @@ static int mtk_cpufreq_get_cpu_power( struct device *dev, unsigned long *uW, uns
 int cci_is_inited;
 #endif
 int turbo_is_inited;
-int mtk_cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
-				    struct cpufreq_frequency_table *table);
-
 static int _mt_cpufreq_init(struct cpufreq_policy *policy)
 {
 	int ret = -EINVAL;
@@ -1400,12 +1400,9 @@ static struct cpufreq_driver _mt_cpufreq_driver = {
 	.register_em = _mt_cpufreq_register_em,
 	.get = _mt_cpufreq_get,
 	.name = "mt-cpufreq",
-	.attr = cpufreq_generic_attr,
 };
 
 
-int mtk_cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
-				    struct cpufreq_frequency_table *table);
 int mtk_cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
 				    struct cpufreq_frequency_table *table)
 {
