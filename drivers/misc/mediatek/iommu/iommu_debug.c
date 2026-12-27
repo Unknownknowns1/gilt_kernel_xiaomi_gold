@@ -8,7 +8,7 @@
 #include <linux/bitfield.h>
 #include <linux/bits.h>
 #include <linux/iova.h>
-#include <linux/io-pgtable-arm.h>
+#include "../../../iommu/io-pgtable-arm.h"
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/of_platform.h>
@@ -367,6 +367,7 @@ static void mtk_iommu_system_time(u64 *high, u32 *low)
 	*high = temp;
 }
 
+void mtk_iova_map(u64 tab_id, u64 iova, size_t size);
 void mtk_iova_map(u64 tab_id, u64 iova, size_t size)
 {
 	u32 id = (iova >> 32);
@@ -401,6 +402,7 @@ iova_trace:
 }
 EXPORT_SYMBOL_GPL(mtk_iova_map);
 
+void mtk_iova_unmap(u64 tab_id, u64 iova, size_t size);
 void mtk_iova_unmap(u64 tab_id, u64 iova, size_t size)
 {
 	u32 id = (iova >> 32);
@@ -453,6 +455,7 @@ iova_trace:
 EXPORT_SYMBOL_GPL(mtk_iova_unmap);
 
 /* For smmu, tab_id is smmu hardware id */
+int mtk_iova_map_dump(u64 iova, u64 tab_id);
 int mtk_iova_map_dump(u64 iova, u64 tab_id)
 {
 	return mtk_iommu_iova_map_dump(NULL, iova, tab_id);
@@ -460,6 +463,7 @@ int mtk_iova_map_dump(u64 iova, u64 tab_id)
 EXPORT_SYMBOL_GPL(mtk_iova_map_dump);
 
 /* For smmu, tab_id is smmu hardware id */
+int mtk_iova_dump(u64 iova, u64 tab_id);
 int mtk_iova_dump(u64 iova, u64 tab_id)
 {
 	return mtk_iommu_iova_dump(NULL, iova, tab_id);
@@ -632,12 +636,14 @@ static int mtk_iommu_trace_dump(struct seq_file *s)
 	return __iommu_trace_dump(s, 0);
 }
 
+int mtk_iova_trace_dump(u64 iova);
 int mtk_iova_trace_dump(u64 iova)
 {
 	return __iommu_trace_dump(NULL, iova);
 }
 EXPORT_SYMBOL_GPL(mtk_iova_trace_dump);
 
+void mtk_iommu_debug_reset(void);
 void mtk_iommu_debug_reset(void)
 {
 	iommu_globals.enable = 1;
@@ -807,6 +813,7 @@ static void report_custom_fault(
 		fault_pa);
 }
 
+void report_custom_iommu_fault( u64 fault_iova, u64 fault_pa, u32 fault_id, enum mtk_iommu_type type, int id);
 void report_custom_iommu_fault(
 	u64 fault_iova, u64 fault_pa,
 	u32 fault_id, enum mtk_iommu_type type,
@@ -816,6 +823,7 @@ void report_custom_iommu_fault(
 }
 EXPORT_SYMBOL_GPL(report_custom_iommu_fault);
 
+void report_iommu_mau_fault( u32 assert_id, u32 falut_id, char *port_name, u32 assert_addr, u32 assert_b32);
 void report_iommu_mau_fault(
 	u32 assert_id, u32 falut_id, char *port_name,
 	u32 assert_addr, u32 assert_b32)
@@ -825,6 +833,7 @@ void report_iommu_mau_fault(
 }
 EXPORT_SYMBOL_GPL(report_iommu_mau_fault);
 
+int mtk_iommu_register_fault_callback(int port, mtk_iommu_fault_callback_t fn, void *cb_data, bool is_vpu);
 int mtk_iommu_register_fault_callback(int port,
 	mtk_iommu_fault_callback_t fn,
 	void *cb_data, bool is_vpu)
@@ -853,6 +862,7 @@ int mtk_iommu_register_fault_callback(int port,
 }
 EXPORT_SYMBOL_GPL(mtk_iommu_register_fault_callback);
 
+int mtk_iommu_unregister_fault_callback(int port, bool is_vpu);
 int mtk_iommu_unregister_fault_callback(int port, bool is_vpu)
 {
 	enum mtk_iommu_type type = is_vpu ? APU_IOMMU : MM_IOMMU;
@@ -879,6 +889,7 @@ int mtk_iommu_unregister_fault_callback(int port, bool is_vpu)
 }
 EXPORT_SYMBOL_GPL(mtk_iommu_unregister_fault_callback);
 
+char *mtk_iommu_get_port_name(enum mtk_iommu_type type, int id, int tf_id);
 char *mtk_iommu_get_port_name(enum mtk_iommu_type type, int id, int tf_id)
 {
 	const struct mtk_iommu_port *port_list;
@@ -906,6 +917,7 @@ char *mtk_iommu_get_port_name(enum mtk_iommu_type type, int id, int tf_id)
 }
 EXPORT_SYMBOL_GPL(mtk_iommu_get_port_name);
 
+const struct mau_config_info *mtk_iommu_get_mau_config( enum mtk_iommu_type type, int id, unsigned int slave, unsigned int mau);
 const struct mau_config_info *mtk_iommu_get_mau_config(
 	enum mtk_iommu_type type, int id,
 	unsigned int slave, unsigned int mau)
@@ -931,6 +943,7 @@ EXPORT_SYMBOL_GPL(mtk_iommu_get_mau_config);
 #if IS_ENABLED(CONFIG_DEVICE_MODULES_ARM_SMMU_V3)
 static const struct mtk_smmu_ops *smmu_ops;
 
+int mtk_smmu_set_debug_ops(const struct mtk_smmu_ops *ops);
 int mtk_smmu_set_debug_ops(const struct mtk_smmu_ops *ops)
 {
 	if (smmu_ops == NULL)
@@ -973,6 +986,7 @@ static int get_smmu_common_id(u32 smmu_type, u32 tbu_id)
 	return id;
 }
 
+void report_custom_smmu_fault(u64 fault_iova, u64 fault_pa, u32 fault_id, u32 smmu_id);
 void report_custom_smmu_fault(u64 fault_iova, u64 fault_pa,
 			      u32 fault_id, u32 smmu_id)
 {
@@ -1043,6 +1057,7 @@ static void dump_wrapper_register(struct seq_file *s,
 	}
 }
 
+void mtk_smmu_wpreg_dump(struct seq_file *s, u32 smmu_type);
 void mtk_smmu_wpreg_dump(struct seq_file *s, u32 smmu_type)
 {
 	struct mtk_smmu_data *data;
@@ -1480,6 +1495,7 @@ static void dump_ste_info_list(struct seq_file *s,
 	}
 }
 
+void mtk_smmu_ste_cd_dump(struct seq_file *s, u32 smmu_type);
 void mtk_smmu_ste_cd_dump(struct seq_file *s, u32 smmu_type)
 {
 	struct mtk_smmu_data *data;
@@ -1492,6 +1508,7 @@ void mtk_smmu_ste_cd_dump(struct seq_file *s, u32 smmu_type)
 }
 EXPORT_SYMBOL_GPL(mtk_smmu_ste_cd_dump);
 
+void mtk_smmu_ste_cd_info_dump(struct seq_file *s, u32 smmu_type, u32 sid);
 void mtk_smmu_ste_cd_info_dump(struct seq_file *s, u32 smmu_type, u32 sid)
 {
 	struct arm_smmu_device *smmu = NULL;
@@ -1549,6 +1566,7 @@ static void smmu_pgtable_dump(struct seq_file *s, struct arm_smmu_device *smmu, 
 	}
 }
 
+void mtk_smmu_pgtable_dump(struct seq_file *s, u32 smmu_type, bool dump_rawdata);
 void mtk_smmu_pgtable_dump(struct seq_file *s, u32 smmu_type, bool dump_rawdata)
 {
 	struct mtk_smmu_data *data;
@@ -1561,18 +1579,21 @@ void mtk_smmu_pgtable_dump(struct seq_file *s, u32 smmu_type, bool dump_rawdata)
 }
 EXPORT_SYMBOL_GPL(mtk_smmu_pgtable_dump);
 
+void mtk_smmu_pgtable_ops_dump(struct seq_file *s, struct io_pgtable_ops *ops);
 void mtk_smmu_pgtable_ops_dump(struct seq_file *s, struct io_pgtable_ops *ops)
 {
 	arm_lpae_ops_dump(s, ops);
 }
 EXPORT_SYMBOL_GPL(mtk_smmu_pgtable_ops_dump);
 
+u64 mtk_smmu_iova_to_iopte(struct io_pgtable_ops *ops, u64 iova);
 u64 mtk_smmu_iova_to_iopte(struct io_pgtable_ops *ops, u64 iova)
 {
 	return arm_lpae_iova_to_iopte(ops, iova);
 }
 EXPORT_SYMBOL_GPL(mtk_smmu_iova_to_iopte);
 
+int mtk_smmu_latest_trace_dump(struct seq_file *s, u32 smmu_type);
 int mtk_smmu_latest_trace_dump(struct seq_file *s, u32 smmu_type)
 {
 	int dump_count = 0, trace_count = 0;
@@ -1732,6 +1753,7 @@ static char *mt6983_peri_tf(enum peri_iommu id, u32 fault_id)
 	}
 }
 
+enum peri_iommu get_peri_iommu_id(u32 bus_id);
 enum peri_iommu get_peri_iommu_id(u32 bus_id)
 {
 	int i;
@@ -2115,6 +2137,7 @@ static void mtk_iommu_iova_trace(int event,
 #endif
 }
 
+void mtk_iommu_tlb_sync_trace(u64 iova, size_t size, int iommu_ids);
 void mtk_iommu_tlb_sync_trace(u64 iova, size_t size, int iommu_ids)
 {
 	mtk_iommu_trace_rec_write(IOMMU_SYNC, (unsigned long) iova, size,
@@ -2122,6 +2145,7 @@ void mtk_iommu_tlb_sync_trace(u64 iova, size_t size, int iommu_ids)
 }
 EXPORT_SYMBOL_GPL(mtk_iommu_tlb_sync_trace);
 
+void mtk_iommu_pm_trace(int event, int iommu_id, int pd_sta, unsigned long flags, struct device *dev);
 void mtk_iommu_pm_trace(int event, int iommu_id, int pd_sta,
 	unsigned long flags, struct device *dev)
 {

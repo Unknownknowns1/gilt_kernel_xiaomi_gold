@@ -1505,6 +1505,7 @@ static void release_all_general_buffer_info(struct mtk_vcodec_ctx *ctx)
 	mutex_unlock(&ctx->gen_buf_list_lock);
 }
 
+int mtk_vdec_defer_put_fb_job(struct mtk_vcodec_ctx *ctx, int type);
 int mtk_vdec_defer_put_fb_job(struct mtk_vcodec_ctx *ctx, int type)
 {
 	int ret = -1;
@@ -1526,6 +1527,7 @@ unlock:
 	return ret;
 }
 
+int mtk_vdec_cancel_put_fb_job_locked(struct mtk_vcodec_ctx *ctx);
 int mtk_vdec_cancel_put_fb_job_locked(struct mtk_vcodec_ctx *ctx)
 {
 	int resched = ctx->resched;
@@ -1539,6 +1541,7 @@ int mtk_vdec_cancel_put_fb_job_locked(struct mtk_vcodec_ctx *ctx)
 	return resched;
 }
 
+void mtk_vdec_cancel_put_fb_job(struct mtk_vcodec_ctx *ctx);
 void mtk_vdec_cancel_put_fb_job(struct mtk_vcodec_ctx *ctx)
 {
 	mutex_lock(&ctx->resched_lock);
@@ -1546,6 +1549,7 @@ void mtk_vdec_cancel_put_fb_job(struct mtk_vcodec_ctx *ctx)
 	mutex_unlock(&ctx->resched_lock);
 }
 
+void mtk_vdec_process_put_fb_job(struct mtk_vcodec_ctx *ctx);
 void mtk_vdec_process_put_fb_job(struct mtk_vcodec_ctx *ctx)
 {
 	struct mtk_video_dec_buf *src_buf_info;
@@ -4922,6 +4926,7 @@ static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {
 };
 
 
+void mtk_vcodec_dec_custom_ctrls_check(struct v4l2_ctrl_handler *hdl, const struct v4l2_ctrl_config *cfg, void *priv);
 void mtk_vcodec_dec_custom_ctrls_check(struct v4l2_ctrl_handler *hdl,
 			const struct v4l2_ctrl_config *cfg, void *priv)
 {

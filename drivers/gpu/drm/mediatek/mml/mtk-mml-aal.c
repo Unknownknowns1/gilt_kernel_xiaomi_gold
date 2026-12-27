@@ -2164,6 +2164,7 @@ exit:
 	mml_pq_trace_ex_end();
 }
 
+s32 aal_clk_enable(struct mml_comp *comp);
 s32 aal_clk_enable(struct mml_comp *comp)
 {
 	u32 i;

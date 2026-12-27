@@ -310,6 +310,7 @@ void mtk_venc_trigger_vcp_halt(struct venc_inst *inst)
 }
 #endif
 
+int isVencAfbc10BFormat(enum venc_yuv_fmt format);
 int isVencAfbc10BFormat(enum venc_yuv_fmt format)
 {
 	switch (format) {
@@ -320,6 +321,7 @@ int isVencAfbc10BFormat(enum venc_yuv_fmt format)
 	}
 }
 
+int isVencAfbcFormat(enum venc_yuv_fmt format);
 int isVencAfbcFormat(enum venc_yuv_fmt format)
 {
 	switch (format) {
@@ -336,6 +338,7 @@ int isVencAfbcFormat(enum venc_yuv_fmt format)
 	}
 }
 
+int isVencAfbcRgbFormat(enum venc_yuv_fmt format);
 int isVencAfbcRgbFormat(enum venc_yuv_fmt format)
 {
 	switch (format) {
@@ -349,6 +352,7 @@ int isVencAfbcRgbFormat(enum venc_yuv_fmt format)
 	}
 }
 
+void venc_dump_data_section(char *pbuf, unsigned int dump_size);
 void venc_dump_data_section(char *pbuf, unsigned int dump_size)
 {
 	char debug_fb[256] = {0};
@@ -3455,6 +3459,7 @@ static int mtk_venc_param_change(struct mtk_vcodec_ctx *ctx)
 	return 0;
 }
 
+void mtk_venc_check_queue_cnt(struct mtk_vcodec_ctx *ctx, struct vb2_queue *vq);
 void mtk_venc_check_queue_cnt(struct mtk_vcodec_ctx *ctx, struct vb2_queue *vq)
 {
 	int done_list_cnt = 0;
@@ -3834,6 +3839,7 @@ void mtk_vcodec_enc_set_default_params(struct mtk_vcodec_ctx *ctx)
 
 }
 
+void mtk_vcodec_enc_custom_ctrls_check(struct v4l2_ctrl_handler *hdl, const struct v4l2_ctrl_config *cfg, void *priv);
 void mtk_vcodec_enc_custom_ctrls_check(struct v4l2_ctrl_handler *hdl,
 			const struct v4l2_ctrl_config *cfg, void *priv)
 {

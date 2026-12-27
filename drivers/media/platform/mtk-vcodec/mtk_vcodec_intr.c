@@ -80,6 +80,7 @@ int mtk_vcodec_wait_for_done_ctx(struct mtk_vcodec_ctx  *ctx,
 EXPORT_SYMBOL_GPL(mtk_vcodec_wait_for_done_ctx);
 
 /* Wake up context wait_queue */
+void wake_up_dec_ctx(struct mtk_vcodec_ctx *ctx, int core_id);
 void wake_up_dec_ctx(struct mtk_vcodec_ctx *ctx, int core_id)
 {
 	ctx->int_cond[core_id] = 1;
@@ -337,6 +338,7 @@ void clean_irq_status(unsigned int irq_status, void __iomem *addr)
 }
 
 /* Wake up context wait_queue */
+void wake_up_enc_ctx(struct mtk_vcodec_ctx *ctx, unsigned int reason, int core_id);
 void wake_up_enc_ctx(struct mtk_vcodec_ctx *ctx, unsigned int reason, int core_id)
 {
 	ctx->int_cond[core_id] = 1;

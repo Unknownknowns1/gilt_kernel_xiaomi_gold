@@ -1599,6 +1599,7 @@ static struct attribute *battery_health_attrs[] = {
 };
 ATTRIBUTE_GROUPS(battery_health);
 
+void bm_battery_service_init(struct mtk_battery_manager *bm);
 void bm_battery_service_init(struct mtk_battery_manager *bm)
 {
 	struct battery_data *bs_data;
@@ -1646,6 +1647,7 @@ void bm_battery_service_init(struct mtk_battery_manager *bm)
 	mtk_battery_external_power_changed(bm->bs_data.psy);
 }
 
+void mtk_bm_send_to_user(struct mtk_battery_manager *bm, u32 pid, int seq, struct afw_header *reply_msg);
 void mtk_bm_send_to_user(struct mtk_battery_manager *bm, u32 pid,
 	int seq, struct afw_header *reply_msg)
 {
@@ -1698,6 +1700,7 @@ void mtk_bm_send_to_user(struct mtk_battery_manager *bm, u32 pid,
 	}
 }
 
+void mtk_bm_handler(struct mtk_battery *gm, int seq, struct afw_header *reply_msg);
 void mtk_bm_handler(struct mtk_battery *gm,
 	int seq, struct afw_header *reply_msg)
 {
@@ -1842,6 +1845,7 @@ static void mtk_battery_manager_handler(struct mtk_battery_manager *bm, void *nl
 
 }
 
+void mtk_bm_netlink_handler(struct sk_buff *skb);
 void mtk_bm_netlink_handler(struct sk_buff *skb)
 {
 	int seq;
@@ -1933,12 +1937,14 @@ static int mtk_bm_create_netlink(struct platform_device *pdev)
 	return 0;
 }
 
+void bm_custom_init_from_header(struct mtk_battery_manager *bm);
 void bm_custom_init_from_header(struct mtk_battery_manager *bm)
 {
 	bm->vsys_det_voltage1  = VSYS_DET_VOLTAGE1;
 	bm->vsys_det_voltage2  = VSYS_DET_VOLTAGE2;
 }
 
+void bm_custom_init_from_dts(struct platform_device *pdev, struct mtk_battery_manager *bm);
 void bm_custom_init_from_dts(struct platform_device *pdev, struct mtk_battery_manager *bm)
 {
 	struct device *dev = &pdev->dev;

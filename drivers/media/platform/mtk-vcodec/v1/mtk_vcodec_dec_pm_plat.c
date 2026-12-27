@@ -404,6 +404,7 @@ void mtk_unprepare_vdec_emi_bw(struct mtk_vcodec_dev *dev)
 #endif
 }
 
+void set_vdec_opp(struct mtk_vcodec_dev *dev, u32 freq);
 void set_vdec_opp(struct mtk_vcodec_dev *dev, u32 freq)
 {
 #if DEC_DVFS

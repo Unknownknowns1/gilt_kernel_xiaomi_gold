@@ -1140,6 +1140,7 @@ static int dmabuf_rbtree_add_fd_cb(const void *data, struct file *file,
 	return 0;
 }
 
+int dmabuf_rbtree_dbg_add_cb(const struct dma_buf *dmabuf, void *priv);
 __maybe_unused int dmabuf_rbtree_dbg_add_cb(const struct dma_buf *dmabuf, void *priv)
 {
 	struct dmabuf_debug_node *node;
@@ -1295,6 +1296,7 @@ struct dump_fd_data *dmabuf_rbtree_add_all(struct dma_heap *heap,
 	return fddata;
 }
 
+unsigned int dmabuf_rbtree_cal_stats(struct dump_fd_data *fd_data, unsigned long *krn_rss, unsigned long flag);
 unsigned int dmabuf_rbtree_cal_stats(struct dump_fd_data *fd_data,
 			     unsigned long *krn_rss, unsigned long flag)
 {
@@ -1318,6 +1320,7 @@ unsigned int dmabuf_rbtree_cal_stats(struct dump_fd_data *fd_data,
 	return i;
 }
 
+void dmabuf_rbtree_dump_stats(struct seq_file *s, struct pid_map *map, unsigned int map_cnt, unsigned long krn_rss);
 void dmabuf_rbtree_dump_stats(struct seq_file *s, struct pid_map *map,
 			      unsigned int map_cnt, unsigned long krn_rss)
 {
@@ -1562,6 +1565,7 @@ static int dmabuf_id_cmp(const struct dma_buf *dmabuf, u64 tab_id, u32 dom_id)
 	return 0;
 }
 
+void dmabuf_rbtree_dump_domain(u64 tab_id, u32 dom_id);
 void dmabuf_rbtree_dump_domain(u64 tab_id, u32 dom_id)
 {
 	struct rb_node *tmp_rb;

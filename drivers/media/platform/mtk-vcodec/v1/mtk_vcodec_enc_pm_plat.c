@@ -419,6 +419,7 @@ void mtk_unprepare_venc_emi_bw(struct mtk_vcodec_dev *dev)
 #endif
 }
 
+void set_venc_opp(struct mtk_vcodec_dev *dev, u32 freq);
 void set_venc_opp(struct mtk_vcodec_dev *dev, u32 freq)
 {
 #if ENC_DVFS

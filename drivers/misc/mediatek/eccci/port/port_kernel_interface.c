@@ -197,6 +197,7 @@ void test_code_for_call_slbc(unsigned int id)
 #endif
 
 /* linux kernel user communicate with modem interface */
+void port_kernel_user_interface_init(struct device_node *mddriver_node);
 void port_kernel_user_interface_init(struct device_node *mddriver_node)
 {
 	/* modem and kernel slbc interface */

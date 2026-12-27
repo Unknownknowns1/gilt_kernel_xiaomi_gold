@@ -5026,6 +5026,7 @@ int32_t kalThreadSchedMark(struct task_struct *pThread,
  *	-1 : Kernel's schedstats feature not enabled
  *	-2 : pThread not yet initialized or invalid parameters
  */
+int32_t kalThreadSchedUnmark(struct task_struct *pThread, struct KAL_THREAD_SCHEDSTATS *pSchedstats);
 int32_t kalThreadSchedUnmark(struct task_struct *pThread,
 				struct KAL_THREAD_SCHEDSTATS *pSchedstats)
 {
@@ -5525,6 +5526,7 @@ void kalClearCommandQueue(struct GLUE_INFO *prGlueInfo,
  * \retval is TRUE (run CmdData path flow) or FALSE (not use)
  */
 /*----------------------------------------------------------------------------*/
+uint32_t kalProcessTxPacket(struct GLUE_INFO *prGlueInfo, struct sk_buff *prSkb);
 uint32_t kalProcessTxPacket(struct GLUE_INFO *prGlueInfo,
 			    struct sk_buff *prSkb)
 {
@@ -5549,6 +5551,7 @@ uint32_t kalProcessTxPacket(struct GLUE_INFO *prGlueInfo,
  * \retval none
  */
 /*----------------------------------------------------------------------------*/
+void kalProcessTxReq(struct GLUE_INFO *prGlueInfo, u_int8_t *pfgNeedHwAccess);
 void kalProcessTxReq(struct GLUE_INFO *prGlueInfo,
 		     u_int8_t *pfgNeedHwAccess)
 {
@@ -7068,6 +7071,7 @@ void kalSetSerTimeoutEvent(struct GLUE_INFO *pr)
 	wake_up_interruptible(&pr->waitq);
 }
 
+void kalRxTaskletSchedule(struct GLUE_INFO *pr);
 void kalRxTaskletSchedule(struct GLUE_INFO *pr)
 {
 	tasklet_hi_schedule(&pr->rRxTask);
@@ -8379,6 +8383,7 @@ kalGetIPv6Address(struct net_device *prDev,
  * @pucIPv6Addr: buffer holding IPv6 addresses
  * @u4NumIPv6Addr: number of IPv6 address in pucIPv6Addr
  */
+void kalSetNetAddress(struct GLUE_INFO *prGlueInfo, uint8_t ucBssIdx, uint8_t *pucIPv4Addr, uint32_t u4NumIPv4Addr, uint8_t *pucIPv6Addr, uint32_t u4NumIPv6Addr);
 void kalSetNetAddress(struct GLUE_INFO *prGlueInfo,
 		 uint8_t ucBssIdx,
 		 uint8_t *pucIPv4Addr, uint32_t u4NumIPv4Addr,
@@ -8548,6 +8553,7 @@ void kalSetNetAddressFromInterface(struct GLUE_INFO
 
 #if CFG_MET_PACKET_TRACE_SUPPORT
 
+u_int8_t kalMetCheckProfilingPacket(struct GLUE_INFO *prGlueInfo, void *prPacket);
 u_int8_t kalMetCheckProfilingPacket(struct GLUE_INFO
 				    *prGlueInfo, void *prPacket)
 {
@@ -8745,6 +8751,7 @@ u_int8_t kalSendUevent(struct ADAPTER *prAdapter, const char *src)
 	return TRUE;
 }
 
+void kalSendUeventHandler(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr);
 void kalSendUeventHandler(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr)
 {
 	struct MSG_UEVENT_REQ *prUevnetReq;
@@ -9086,6 +9093,7 @@ void kalWowInit(struct GLUE_INFO *prGlueInfo)
 #endif
 }
 
+void kalWowCmdEventSetCb(struct ADAPTER *prAdapter, struct CMD_INFO *prCmdInfo, uint8_t *pucEventBuf);
 void kalWowCmdEventSetCb(struct ADAPTER *prAdapter,
 			struct CMD_INFO *prCmdInfo, uint8_t *pucEventBuf)
 {
@@ -10820,12 +10828,14 @@ void kalPerMonDump(struct GLUE_INFO *prGlueInfo)
 #define PERF_UPDATE_PERIOD      1000 /* ms */
 #define BYTE_PER_MBIT (2^17)
 #if (CFG_SUPPORT_PERF_IND == 1)
+void kalPerfIndReset(struct ADAPTER *prAdapter);
 void kalPerfIndReset(struct ADAPTER *prAdapter)
 {
 	kalMemZero(&prAdapter->prGlueInfo->PerfIndCache,
 		sizeof(prAdapter->prGlueInfo->PerfIndCache));
 } /* kalPerfIndReset */
 
+void kalSetPerfReport(struct ADAPTER *prAdapter);
 void kalSetPerfReport(struct ADAPTER *prAdapter)
 {
 	struct CMD_PERF_IND *prCmdPerfReport;
@@ -11984,6 +11994,7 @@ void kalTputFactorUpdate(struct ADAPTER *prAdapter)
 #endif
 
 #if CFG_SUPPORT_MCC_BOOST_CPU
+void kalMccBoostCheck(struct ADAPTER *prAdapter, uint32_t u4TputLv);
 void kalMccBoostCheck(struct ADAPTER *prAdapter, uint32_t u4TputLv)
 {
 	struct WIFI_VAR *prWifiVar = &prAdapter->rWifiVar;
@@ -12030,11 +12041,13 @@ end:
 	prAdapter->fgMccBoost = fgMccBoost;
 }
 
+u_int8_t kalIsMccStateChange(struct ADAPTER *prAdapter);
 u_int8_t kalIsMccStateChange(struct ADAPTER *prAdapter)
 {
 	return prAdapter->fgMccStateChange;
 }
 
+u_int8_t kalIsMccBoost(struct ADAPTER *prAdapter);
 u_int8_t __weak kalIsMccBoost(struct ADAPTER *prAdapter)
 {
 	return prAdapter->fgMccBoost;
@@ -12627,12 +12640,14 @@ uint32_t __weak kalGetConnInfraId(void)
 }
 #endif /* CFG_SUPPORT_HOST_OFFLOAD */
 
+uint32_t kalGetTxBigCpuMask(void);
 uint32_t __weak kalGetTxBigCpuMask(void)
 {
 	return 0xFF;
 }
 
 /* mimic store_rps_map as net-sysfs.c does */
+int wlan_set_rps_map(struct netdev_rx_queue *queue, unsigned long rps_value);
 int wlan_set_rps_map(struct netdev_rx_queue *queue, unsigned long rps_value)
 {
 #if KERNEL_VERSION(4, 14, 0) <= CFG80211_VERSION_CODE
@@ -12828,6 +12843,7 @@ int32_t kalPerMonSetForceEnableFlag(uint8_t uFlag)
 
 #if CFG_MTK_ANDROID_WMT && \
 	KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE
+enum ENUM_WLAN_FB_EVENT kalGetMtkDispEvent(const uint8_t *fn, unsigned long event, void *data);
 enum ENUM_WLAN_FB_EVENT kalGetMtkDispEvent(const uint8_t *fn,
 	unsigned long event, void *data)
 {
@@ -12990,6 +13006,7 @@ void kalIndicateAllQueueTxAllowed(struct GLUE_INFO *prGlueInfo,
 		netif_tx_stop_all_queues(prDevHandler);
 }
 
+void __kalIndicateChannelSwitch(struct GLUE_INFO *prGlueInfo, enum ENUM_CHNL_EXT eSco, uint8_t ucChannelNum, enum ENUM_BAND eBand, uint8_t ucBssIndex);
 void __kalIndicateChannelSwitch(struct GLUE_INFO *prGlueInfo,
 				enum ENUM_CHNL_EXT eSco,
 				uint8_t ucChannelNum,
@@ -13087,6 +13104,7 @@ void __kalIndicateChannelSwitch(struct GLUE_INFO *prGlueInfo,
 		P2P_DEFAULT_SCENARIO);
 }
 #if (KERNEL_VERSION(6, 6, 0) <= CFG80211_VERSION_CODE)
+void kalAisChnlSwitchNotifyWork(struct work_struct *work);
 void kalAisChnlSwitchNotifyWork(struct work_struct *work)
 {
 	struct GL_CH_SWITCH_WORK *prWorkContainer =
@@ -13191,6 +13209,7 @@ void kalInitDevWakeup(struct ADAPTER *prAdapter, struct device *prDev)
 #endif
 }
 
+u_int8_t kalIsOuiMask(const uint8_t pucMacAddrMask[MAC_ADDR_LEN]);
 u_int8_t kalIsOuiMask(const uint8_t pucMacAddrMask[MAC_ADDR_LEN])
 {
 	return (pucMacAddrMask[0] == 0xFF &&
@@ -13198,12 +13217,14 @@ u_int8_t kalIsOuiMask(const uint8_t pucMacAddrMask[MAC_ADDR_LEN])
 		pucMacAddrMask[2] == 0xFF);
 }
 
+u_int8_t kalIsValidMacAddr(const uint8_t *addr);
 u_int8_t kalIsValidMacAddr(const uint8_t *addr)
 {
 	return (addr != NULL) && is_valid_ether_addr(addr);
 }
 
 #if (KERNEL_VERSION(3, 19, 0) <= CFG80211_VERSION_CODE)
+u_int8_t kalParseRandomMac(const struct net_device *ndev, uint8_t *pucMacAddr, uint8_t *pucMacAddrMask, uint8_t *pucRandomMac);
 u_int8_t kalParseRandomMac(const struct net_device *ndev,
 		uint8_t *pucMacAddr, uint8_t *pucMacAddrMask,
 		uint8_t *pucRandomMac)
@@ -13250,6 +13271,7 @@ u_int8_t kalParseRandomMac(const struct net_device *ndev,
 	return TRUE;
 }
 
+u_int8_t kalScanParseRandomMac(const struct net_device *ndev, const struct cfg80211_scan_request *request, uint8_t *pucRandomMac);
 u_int8_t kalScanParseRandomMac(const struct net_device *ndev,
 	const struct cfg80211_scan_request *request, uint8_t *pucRandomMac)
 {
@@ -13279,6 +13301,7 @@ u_int8_t kalScanParseRandomMac(const struct net_device *ndev,
 	return kalParseRandomMac(ndev, ucMacAddr, ucMacAddrMask, pucRandomMac);
 }
 
+u_int8_t kalSchedScanParseRandomMac(const struct net_device *ndev, const struct cfg80211_sched_scan_request *request, uint8_t *pucRandomMac, uint8_t *pucRandomMacMask);
 u_int8_t kalSchedScanParseRandomMac(const struct net_device *ndev,
 	const struct cfg80211_sched_scan_request *request,
 	uint8_t *pucRandomMac, uint8_t *pucRandomMacMask)
@@ -13314,6 +13337,7 @@ u_int8_t kalSchedScanParseRandomMac(const struct net_device *ndev,
 }
 #endif
 
+void kalScanReqLog(struct cfg80211_scan_request *request);
 void kalScanReqLog(struct cfg80211_scan_request *request)
 {
 	char *strbuf = NULL, *pos = NULL, *end = NULL;
@@ -13404,6 +13428,7 @@ void kalScanLogCacheFlushBSS(struct ADAPTER *prAdapter,
 }
 
 
+u_int8_t kalChannelScoSwitch(enum nl80211_channel_type channel_type, enum ENUM_CHNL_EXT *prChnlSco);
 u_int8_t
 kalChannelScoSwitch(enum nl80211_channel_type channel_type,
 		enum ENUM_CHNL_EXT *prChnlSco)
@@ -13437,6 +13462,7 @@ kalChannelScoSwitch(enum nl80211_channel_type channel_type,
 	return fgIsValid;
 }
 
+u_int8_t kalChannelFormatSwitch(struct cfg80211_chan_def *channel_def, struct ieee80211_channel *channel, struct RF_CHANNEL_INFO *prRfChnlInfo);
 u_int8_t
 kalChannelFormatSwitch(struct cfg80211_chan_def *channel_def,
 		struct ieee80211_channel *channel,
@@ -13515,6 +13541,7 @@ kalChannelFormatSwitch(struct cfg80211_chan_def *channel_def,
  *
  */
 /*----------------------------------------------------------------------------*/
+void kalRemoveBss(struct GLUE_INFO *prGlueInfo, uint8_t aucBSSID[], uint8_t ucChannelNum, enum ENUM_BAND eBand);
 void kalRemoveBss(struct GLUE_INFO *prGlueInfo,
 	uint8_t aucBSSID[],
 	uint8_t ucChannelNum,
@@ -13572,6 +13599,7 @@ void kalRemoveBss(struct GLUE_INFO *prGlueInfo,
 	}
 }
 
+int kalMaskMemCmp(const void *cs, const void *ct, const void *mask, size_t count);
 int kalMaskMemCmp(const void *cs, const void *ct,
 	const void *mask, size_t count)
 {
@@ -13594,6 +13622,7 @@ int kalMaskMemCmp(const void *cs, const void *ct,
 /*
  * This func is mainly from bionic's strtok.c
  */
+char *strtok_r(char *s, const char *delim, char **last);
 char *strtok_r(char *s, const char *delim, char **last)
 {
 	char *spanp;
@@ -13637,6 +13666,7 @@ cont:
 }
 
 #if CFG_SUPPORT_WPA3
+int kalExternalAuthRequest(struct GLUE_INFO *prGlueInfo, struct STA_RECORD *prStaRec);
 int kalExternalAuthRequest(struct GLUE_INFO *prGlueInfo,
 			   struct STA_RECORD *prStaRec)
 {
@@ -13809,6 +13839,7 @@ int kalExternalAuthRequest(struct GLUE_INFO *prGlueInfo,
 }
 #endif /* CFG_SUPPORT_WPA3 */
 
+const uint8_t *kalFindIeMatchMask(uint8_t eid, const uint8_t *ies, int len, const uint8_t *match, int match_len, int match_offset, const uint8_t *match_mask);
 const uint8_t *kalFindIeMatchMask(uint8_t eid,
 				const uint8_t *ies, int len,
 				const uint8_t *match,
@@ -13833,6 +13864,7 @@ const uint8_t *kalFindIeMatchMask(uint8_t eid,
 	return NULL;
 }
 
+const uint8_t *kalFindIeExtIE(uint8_t eid, uint8_t exteid, const uint8_t *ies, int len);
 const uint8_t *kalFindIeExtIE(uint8_t eid,
 				uint8_t exteid,
 				const uint8_t *ies, int len)
@@ -13843,6 +13875,7 @@ const uint8_t *kalFindIeExtIE(uint8_t eid,
 		return kalFindIeMatchMask(eid, ies, len, &exteid, 1, 2, NULL);
 }
 
+const uint8_t *kalFindVendorIe(uint32_t oui, int type, const uint8_t *ies, int len);
 const uint8_t *kalFindVendorIe(uint32_t oui, int type,
 				const uint8_t *ies, int len)
 {
@@ -13862,6 +13895,7 @@ const uint8_t *kalFindVendorIe(uint32_t oui, int type,
 	return ie;
 }
 
+int _kalSnprintf(char *buf, size_t size, const char *fmt, ...);
 int _kalSnprintf(char *buf, size_t size, const char *fmt, ...)
 {
 	int retval;
@@ -13873,6 +13907,7 @@ int _kalSnprintf(char *buf, size_t size, const char *fmt, ...)
 	return (retval < 0)?(0):(retval);
 }
 
+int _kalSprintf(char *buf, const char *fmt, ...);
 int _kalSprintf(char *buf, const char *fmt, ...)
 {
 	int retval;
@@ -13897,6 +13932,7 @@ int _kalSprintf(char *buf, const char *fmt, ...)
  * @retval -1            prTs1 value < prTs2 value
  */
 /*----------------------------------------------------------------------------*/
+int kalTimeCompare(struct timespec64 *prTs1, struct timespec64 *prTs2);
 int kalTimeCompare(struct timespec64 *prTs1, struct timespec64 *prTs2)
 {
 	if (prTs1->tv_sec > prTs2->tv_sec)
@@ -13911,6 +13947,7 @@ int kalTimeCompare(struct timespec64 *prTs1, struct timespec64 *prTs2)
 	return 0;
 }
 
+u_int8_t kalGetDeltaTime(struct timespec64 *prTs1, struct timespec64 *prTs2, struct timespec64 *prTsRst);
 u_int8_t kalGetDeltaTime(struct timespec64 *prTs1, struct timespec64 *prTs2,
 			 struct timespec64 *prTsRst)
 {
@@ -13928,6 +13965,7 @@ u_int8_t kalGetDeltaTime(struct timespec64 *prTs1, struct timespec64 *prTs2,
 	return TRUE;
 }
 
+void setTimeParameter( struct PARAM_CUSTOM_CHIP_CONFIG_STRUCT *prChipConfigInfo, int chipConfigInfoSize, unsigned int second, unsigned int usecond);
 void setTimeParameter(
 		struct PARAM_CUSTOM_CHIP_CONFIG_STRUCT *prChipConfigInfo,
 		int chipConfigInfoSize, unsigned int second,
@@ -14049,6 +14087,7 @@ __kalSyncTimeToFWByIoctl(struct ADAPTER *prAdapter,
 	return kalSyncTimeToFW(prAdapter, FALSE);
 }
 
+void kalSyncTimeToFWByIoctl(void);
 void
 kalSyncTimeToFWByIoctl(void)
 {
@@ -14109,6 +14148,7 @@ void kalUpdateCompHdlrRec(struct ADAPTER *prAdapter,
 #if CFG_SUPPORT_SA_LOG
 #define SA_LOG_TIMEBUF_LEN (128)
 
+void kalPrintUTC(char *msg_buf, int msg_buf_size);
 void kalPrintUTC(char *msg_buf, int msg_buf_size)
 {
 	u64 ts;
@@ -14148,6 +14188,7 @@ void kalPrintUTC(char *msg_buf, int msg_buf_size)
 	}
 }
 
+void kalPrintSALog(const char *fmt, ...);
 void kalPrintSALog(const char *fmt, ...)
 {
 	char buffer[WIFI_LOG_MSG_BUFFER] = {0};
@@ -14184,6 +14225,7 @@ void kalPrintSALog(const char *fmt, ...)
 #endif /* CFG_SUPPORT_SA_LOG */
 
 #if (CFG_SUPPORT_POWER_THROTTLING == 1)
+void kalPwrLevelHdlrRegister(struct ADAPTER *prAdapter, PFN_PWR_LEVEL_HANDLER hdlr);
 void kalPwrLevelHdlrRegister(struct ADAPTER *prAdapter,
 					PFN_PWR_LEVEL_HANDLER hdlr)
 {
@@ -14206,6 +14248,7 @@ void kalPwrLevelHdlrRegister(struct ADAPTER *prAdapter,
 	prRegisterHdlr->prPwrLevelHandler(prAdapter, prAdapter->u4PwrLevel);
 }
 
+void kalPwrLevelHdlrUnregisterAll(struct ADAPTER *prAdapter);
 void kalPwrLevelHdlrUnregisterAll(struct ADAPTER *prAdapter)
 {
 	struct PWR_LEVEL_HANDLER_ELEMENT *prRegisterHdlr = NULL;
@@ -14300,6 +14343,7 @@ void connsysPowerTempNotify(struct ADAPTER *prAdapter)
 						u4MaxTemp, u4RecoveryTemp);
 }
 
+void connsysPowerTempUpdate(enum conn_pwr_msg_type status, int currentTemp);
 void connsysPowerTempUpdate(enum conn_pwr_msg_type status,
 					int currentTemp)
 {
@@ -14373,6 +14417,7 @@ static const char *nan_unisubevent_str(uint32_t u4SubEvent)
 		return "";
 }
 
+void kalNanHandleVendorEvent(struct ADAPTER *prAdapter, uint8_t *prBuffer);
 void kalNanHandleVendorEvent(struct ADAPTER *prAdapter, uint8_t *prBuffer)
 {
 	struct UNI_CMD_EVENT_TLV_ELEMENT_T *prTlvElement = NULL;
@@ -14656,6 +14701,7 @@ void kalNanHandleVendorEvent(struct ADAPTER *prAdapter, uint8_t *prBuffer)
 #endif
 
 #if (CFG_SUPPORT_SINGLE_SKU_LOCAL_DB == 1)
+void kalApplyCustomRegulatory(const void *pRegdom, uint8_t fgNeedHoldRtnlLock);
 void kalApplyCustomRegulatory(const void *pRegdom,
 	uint8_t fgNeedHoldRtnlLock)
 {
@@ -14743,6 +14789,7 @@ void kalUpdateCustomRegulatoryByWiphy(struct wiphy *pWiphy,
 #endif
 
 #if CFG_MODIFY_TX_POWER_BY_BAT_VOLT
+void kalEnableTxPwrBackoffByBattVolt(struct ADAPTER *prAdapter, bool ucEnable);
 void kalEnableTxPwrBackoffByBattVolt(struct ADAPTER *prAdapter, bool ucEnable)
 {
 	struct CMD_TX_POWER_PERCENTAGE_CTRL_T  rTxPwrPercentage = {0};
@@ -14766,6 +14813,7 @@ void kalEnableTxPwrBackoffByBattVolt(struct ADAPTER *prAdapter, bool ucEnable)
 			    (uint8_t *)&rTxPwrPercentage, NULL, 0);
 }
 
+void kalSetTxPwrBackoffByBattVolt(struct ADAPTER *prAdapter, bool ucEnable);
 void kalSetTxPwrBackoffByBattVolt(struct ADAPTER *prAdapter, bool ucEnable)
 {
 	struct CMD_TX_POWER_PERCENTAGE_DROP_CTRL_T  rTxPwrDrop = {0};
@@ -14847,6 +14895,7 @@ static void kal_bat_volt_notifier_callback(unsigned int volt)
 	}
 }
 
+int32_t kalBatNotifierReg(struct GLUE_INFO *prGlueInfo);
 int32_t kalBatNotifierReg(struct GLUE_INFO *prGlueInfo)
 {
 	int32_t i4Ret = 0;
@@ -14877,6 +14926,7 @@ int32_t kalBatNotifierReg(struct GLUE_INFO *prGlueInfo)
 	return i4Ret;
 }
 
+void kalBatNotifierUnReg(void);
 void kalBatNotifierUnReg(void)
 {
 	wlan_bat_volt_notifier_priv_data = NULL;
@@ -14907,6 +14957,7 @@ int32_t kalCoalescingInt(struct ADAPTER *prAdapter,
 }
 #endif
 
+void kal_sched_set(struct task_struct *p, int policy, const struct sched_param *param, int nice);
 void kal_sched_set(struct task_struct *p, int policy,
 		const struct sched_param *param,
 		int nice)
@@ -14960,6 +15011,7 @@ MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");
 #endif
 
 /* For Linux kernel version wrapper */
+void kal_napi_complete_done(struct napi_struct *n, int work_done);
 void kal_napi_complete_done(struct napi_struct *n, int work_done)
 {
 	if (!n)
@@ -14984,6 +15036,7 @@ void kal_napi_schedule(struct napi_struct *n)
 }
 
 #if CFG_SUPPORT_RX_GRO
+uint8_t kalRxGroInit(struct net_device *prDev);
 uint8_t kalRxGroInit(struct net_device *prDev)
 {
 	/* Register GRO function to kernel */
@@ -15003,6 +15056,7 @@ uint8_t kalRxGroInit(struct net_device *prDev)
 }
 
 #if CFG_SUPPORT_RX_NAPI_THREADED
+void kalNapiThreadedInit(struct GLUE_INFO *prGlueInfo);
 void kalNapiThreadedInit(struct GLUE_INFO *prGlueInfo)
 {
 #if KERNEL_VERSION(5, 15, 0) <= CFG80211_VERSION_CODE
@@ -15018,6 +15072,7 @@ void kalNapiThreadedInit(struct GLUE_INFO *prGlueInfo)
 #endif
 }
 
+void kalNapiThreadedUninit(struct GLUE_INFO *prGlueInfo);
 void kalNapiThreadedUninit(struct GLUE_INFO *prGlueInfo)
 {
 	prGlueInfo->napi_thread = NULL;
@@ -15025,6 +15080,7 @@ void kalNapiThreadedUninit(struct GLUE_INFO *prGlueInfo)
 }
 #endif /* CFG_SUPPORT_RX_NAPI_THREADED */
 
+uint8_t kalNapiInit(struct GLUE_INFO *prGlueInfo);
 uint8_t kalNapiInit(struct GLUE_INFO *prGlueInfo)
 {
 	spin_lock_init(&prGlueInfo->napi_spinlock);
@@ -15048,6 +15104,7 @@ uint8_t kalNapiInit(struct GLUE_INFO *prGlueInfo)
 	return 0;
 }
 
+uint8_t kalNapiUninit(struct GLUE_INFO *prGlueInfo);
 uint8_t kalNapiUninit(struct GLUE_INFO *prGlueInfo)
 {
 	netif_napi_del(&prGlueInfo->napi);
@@ -15153,6 +15210,7 @@ static void kalNapiScheduleCheck(struct GLUE_INFO *pr)
 }
 
 #if CFG_NAPI_DELAY
+enum hrtimer_restart kalNapiDelayTimeout(struct hrtimer *timer);
 enum hrtimer_restart kalNapiDelayTimeout(struct hrtimer *timer)
 {
 	struct GLUE_INFO *pr = container_of(timer, struct GLUE_INFO,
@@ -15254,6 +15312,7 @@ void kalNapiSchedule(struct ADAPTER *ad)
 	_kalNapiSchedule(ad);
 }
 
+uint8_t kalNapiRxDirectInit(struct GLUE_INFO *prGlueInfo);
 uint8_t kalNapiRxDirectInit(struct GLUE_INFO *prGlueInfo)
 {
 	if (!prGlueInfo
@@ -15294,6 +15353,7 @@ uint8_t kalNapiRxDirectInit(struct GLUE_INFO *prGlueInfo)
 	return TRUE;
 }
 
+uint8_t kalNapiRxDirectUninit(struct GLUE_INFO *prGlueInfo);
 uint8_t kalNapiRxDirectUninit(struct GLUE_INFO *prGlueInfo)
 {
 	struct SW_RFB *prSwRfb;
@@ -15427,6 +15487,7 @@ static int kalNapiPollSwRfb(struct napi_struct *napi, int budget)
  * \return false
  */
 /*----------------------------------------------------------------------------*/
+int kalNapiPoll(struct napi_struct *napi, int budget);
 int kalNapiPoll(struct napi_struct *napi, int budget)
 {
 #if CFG_SUPPORT_RX_NAPI
@@ -15545,6 +15606,7 @@ next_try:
 #endif /* CFG_SUPPORT_RX_NAPI */
 }
 
+uint8_t kalNapiEnable(struct GLUE_INFO *prGlueInfo);
 uint8_t kalNapiEnable(struct GLUE_INFO *prGlueInfo)
 {
 	napi_enable(&prGlueInfo->napi);
@@ -15552,6 +15614,7 @@ uint8_t kalNapiEnable(struct GLUE_INFO *prGlueInfo)
 	return 0;
 }
 
+uint8_t kalNapiDisable(struct GLUE_INFO *prGlueInfo);
 uint8_t kalNapiDisable(struct GLUE_INFO *prGlueInfo)
 {
 	DBGLOG(RX, INFO, "RX NAPI disable ongoing\n");
@@ -15573,6 +15636,7 @@ uint8_t kalNapiDisable(struct GLUE_INFO *prGlueInfo)
 }
 #endif
 
+uint8_t kalRxNapiValidSkb(struct GLUE_INFO *prGlueInfo, struct sk_buff *prSkb);
 uint8_t kalRxNapiValidSkb(struct GLUE_INFO *prGlueInfo,
 	struct sk_buff *prSkb)
 {
@@ -15588,6 +15652,7 @@ uint8_t kalRxNapiValidSkb(struct GLUE_INFO *prGlueInfo,
 }
 
 #if (CFG_WLAN_ATF_SUPPORT == 1)
+uint32_t kalSendAtfSmcCmd(uint32_t u4Opid, uint32_t u4Arg2, uint32_t u4Arg3, uint32_t u4Arg4);
 uint32_t kalSendAtfSmcCmd(uint32_t u4Opid, uint32_t u4Arg2,
 	uint32_t u4Arg3, uint32_t u4Arg4)
 {
@@ -15634,6 +15699,7 @@ uint32_t kalSendAtfSmcCmd(uint32_t u4Opid, uint32_t u4Arg2,
 }
 #endif
 
+void kalSetLogTooMuch(uint32_t u4DriverLevel, uint32_t u4FwLevel);
 void kalSetLogTooMuch(uint32_t u4DriverLevel,
 	uint32_t u4FwLevel)
 {
@@ -15659,11 +15725,13 @@ void kalSetLogTooMuch(uint32_t u4DriverLevel,
 #endif /* KERNEL_VERSION(4, 14, 0) >= LINUX_VERSION_CODE */
 }
 
+uint64_t kalGetUIntRealTime(void);
 uint64_t kalGetUIntRealTime(void)
 {
 	return ktime_get_real_ns();
 }
 
+void kalGetRealTime(struct REAL_TIME *prRealTime);
 void kalGetRealTime(struct REAL_TIME *prRealTime)
 {
 	struct rtc_time tm;
@@ -15680,6 +15748,7 @@ void kalGetRealTime(struct REAL_TIME *prRealTime)
 	prRealTime->u4TvValUsec = (uint32_t)KAL_GET_USEC(tv);
 }
 
+void kalVendorEventRssiBeyondRange( struct GLUE_INFO *prGlueInfo, uint8_t ucBssIdx, int rssi);
 void kalVendorEventRssiBeyondRange(
 	struct GLUE_INFO *prGlueInfo,
 	uint8_t ucBssIdx, int rssi)
@@ -15692,6 +15761,7 @@ void kalVendorEventRssiBeyondRange(
 
 
 #if CFG_SUPPORT_TPENHANCE_MODE
+uint64_t kalTpeTimeUs(void);
 inline uint64_t kalTpeTimeUs(void)
 {
 	struct timespec64 _now;
@@ -15702,6 +15772,7 @@ inline uint64_t kalTpeTimeUs(void)
 			(int)KAL_GET_USEC(_now));
 }
 
+void kalTpeUpdate(struct GLUE_INFO *prGlueInfo, struct QUE *prSrcQue, uint8_t ucPktJump);
 void kalTpeUpdate(struct GLUE_INFO *prGlueInfo, struct QUE *prSrcQue,
 		uint8_t ucPktJump)
 {
@@ -15828,6 +15899,7 @@ void kalTpeUpdate(struct GLUE_INFO *prGlueInfo, struct QUE *prSrcQue,
 			addPktCnt, prSrcQue->u4NumElem);
 }
 
+void kalTpeFlush(struct GLUE_INFO *prGlueInfo);
 void kalTpeFlush(struct GLUE_INFO *prGlueInfo)
 {
 	struct QUE rTempQue;
@@ -15891,6 +15963,7 @@ void kalTpeTimeoutHandler(unsigned long ulData)
 	}
 }
 
+void kalTpeInit(struct GLUE_INFO *prGlueInfo);
 void kalTpeInit(struct GLUE_INFO *prGlueInfo)
 {
 	struct QUE *prTpeAckQueue;
@@ -15930,6 +16003,7 @@ void kalTpeInit(struct GLUE_INFO *prGlueInfo)
 }
 
 
+void kalTpeUninit(struct GLUE_INFO *prGlueInfo);
 void kalTpeUninit(struct GLUE_INFO *prGlueInfo)
 {
 	struct ADAPTER *prAdapter = NULL;
@@ -15946,6 +16020,7 @@ void kalTpeUninit(struct GLUE_INFO *prGlueInfo)
 	timer_delete_sync(&(prGlueInfo->rTpeTimer));
 }
 
+int kalTpeProcess(struct GLUE_INFO *prGlueInfo, struct sk_buff *prSkb, struct net_device *prDev);
 int kalTpeProcess(struct GLUE_INFO *prGlueInfo,
 			struct sk_buff *prSkb,
 			struct net_device *prDev)
@@ -16067,11 +16142,13 @@ TpeEndFlush:
 #endif /* CFG_SUPPORT_TPENHANCE_MODE */
 
 
+void kalTxDirectInitSkbQ(struct GLUE_INFO *prGlueInfo);
 void kalTxDirectInitSkbQ(struct GLUE_INFO *prGlueInfo)
 {
 	skb_queue_head_init(&prGlueInfo->rTxDirectSkbQueue);
 }
 
+void kalTxDirectClearSkbQ(struct GLUE_INFO *prGlueInfo);
 void kalTxDirectClearSkbQ(struct GLUE_INFO *prGlueInfo)
 {
 	struct sk_buff *prSkb;
@@ -16093,6 +16170,7 @@ void kalTxDirectClearSkbQ(struct GLUE_INFO *prGlueInfo)
 	}
 }
 
+void kalTxDirectStartCheckQTimer(struct GLUE_INFO *prGlueInfo, uint8_t offset);
 void kalTxDirectStartCheckQTimer(struct GLUE_INFO *prGlueInfo,
 				uint8_t offset)
 {
@@ -16104,6 +16182,7 @@ void kalTxDirectStartCheckQTimer(struct GLUE_INFO *prGlueInfo,
 	mod_timer(&prGlueInfo->rTxDirectHifTimer, jiffies + offset);
 }
 
+void kalTxDirectStartCheckSkbQTimer(struct GLUE_INFO *prGlueInfo, uint8_t offset);
 void kalTxDirectStartCheckSkbQTimer(struct GLUE_INFO *prGlueInfo,
 				uint8_t offset)
 {
@@ -16254,6 +16333,7 @@ uint32_t kalTxDirectStartXmit(struct sk_buff *prSkb,
 	return ret;
 }
 
+uint32_t kalGetTxDirectQueueLength( struct GLUE_INFO *prGlueInfo);
 uint32_t kalGetTxDirectQueueLength(
 				struct GLUE_INFO *prGlueInfo)
 {
@@ -16272,6 +16352,7 @@ void kalKfreeSkb(void *pvPacket, u_int8_t fgIsFreeData)
 	}
 }
 
+void *kalBuildSkb(void *pvPacket, uint32_t u4MgmtLength, uint32_t u4TotLen, u_int8_t fgIsSetLen);
 void *kalBuildSkb(void *pvPacket, uint32_t u4MgmtLength,
 	uint32_t u4TotLen, u_int8_t fgIsSetLen)
 {
@@ -16300,6 +16381,7 @@ uint32_t kalGetSKBSharedInfoSize(void)
 		SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
 }
 
+uint32_t kalGetChannelFrequency( uint8_t ucChannel, uint8_t ucBand);
 uint32_t kalGetChannelFrequency(
 				uint8_t ucChannel,
 				uint8_t ucBand)
@@ -16333,6 +16415,7 @@ uint32_t kalGetChannelFrequency(
  * \return TRUE/FALSE
  */
 /*----------------------------------------------------------------------------*/
+u_int8_t kalIsValidChnl(struct GLUE_INFO *prGlueInfo, uint8_t ucNumOfChannel, enum ENUM_BAND eBand);
 u_int8_t kalIsValidChnl(struct GLUE_INFO *prGlueInfo,
 			uint8_t ucNumOfChannel,
 			enum ENUM_BAND eBand)
@@ -16372,6 +16455,7 @@ u_int8_t kalIsValidChnl(struct GLUE_INFO *prGlueInfo,
  * @ buf: string buffer to put the transformed string
  * @ buf_size: size of the buf
  **/
+void kalChannelFlagString(u32 flags, char *buf, size_t buf_size);
 void kalChannelFlagString(u32 flags, char *buf, size_t buf_size)
 {
 	int32_t buf_written = 0;
@@ -16399,6 +16483,7 @@ void kalChannelFlagString(u32 flags, char *buf, size_t buf_size)
 		LOGBUF(buf, ((int32_t)buf_size), buf_written, "NO_160MHZ ");
 }
 
+uint8_t kalGetChannelCount(struct GLUE_INFO *prGlueInfo);
 uint8_t kalGetChannelCount(struct GLUE_INFO *prGlueInfo)
 {
 	uint8_t channel_count = 0;
@@ -16428,6 +16513,7 @@ uint8_t kalGetChannelCount(struct GLUE_INFO *prGlueInfo)
 }
 
 #if (CFG_SUPPORT_SINGLE_SKU == 1)
+u_int8_t kalFillChannels( struct GLUE_INFO *prGlueInfo, struct CMD_DOMAIN_CHANNEL *pChBase, uint8_t ucChSize, uint8_t ucOpChannelNum, u_int8_t fgDisconnectUponInvalidOpChannel );
 u_int8_t kalFillChannels(
 	struct GLUE_INFO *prGlueInfo,
 	struct CMD_DOMAIN_CHANNEL *pChBase,
@@ -16519,6 +16605,7 @@ u_int8_t kalFillChannels(
 }
 #endif
 
+void *kalGetNetDevPriv(void *prNet);
 void *kalGetNetDevPriv(void *prNet)
 {
 	void *prPriv = NULL;
@@ -16534,6 +16621,7 @@ void *kalGetNetDevPriv(void *prNet)
 	return prPriv;
 }
 
+uint32_t kalGetNetDevRxPacket(void *prNet);
 uint32_t kalGetNetDevRxPacket(void *prNet)
 {
 	struct net_device *prNetDev = NULL;
@@ -16548,6 +16636,7 @@ uint32_t kalGetNetDevRxPacket(void *prNet)
 
 #if CFG_SUPPORT_TDLS
 
+void kalTdlsOpReq( struct GLUE_INFO *prGlueInfo, uint8_t ucBssIndex, uint8_t *aucMacAddr, uint16_t eOpMode, uint16_t u2ReasonCode );
 void kalTdlsOpReq(
 	struct GLUE_INFO *prGlueInfo,
 	uint8_t ucBssIndex,
@@ -16594,6 +16683,7 @@ void kalTdlsOpReq(
 #endif
 
 #if defined(_HIF_PCIE)
+void kalSetPcieKeepWakeup(struct GLUE_INFO *prGlueInfo, u_int8_t fgKeepPcieWakeup);
 void kalSetPcieKeepWakeup(struct GLUE_INFO *prGlueInfo,
 	u_int8_t fgKeepPcieWakeup)
 {
@@ -16608,6 +16698,7 @@ void kalSetPcieKeepWakeup(struct GLUE_INFO *prGlueInfo,
 #endif /* CFG_SUPPORT_PCIE_ASPM */
 }
 
+void kalConfigWfdmaTh(struct GLUE_INFO *prGlueInfo, uint32_t u4Th);
 void kalConfigWfdmaTh(struct GLUE_INFO *prGlueInfo, uint32_t u4Th)
 {
 	struct ADAPTER *prAdapter;
@@ -16624,6 +16715,7 @@ void kalConfigWfdmaTh(struct GLUE_INFO *prGlueInfo, uint32_t u4Th)
 #endif /* defined(_HIF_PCIE) */
 
 #if defined(_HIF_PCIE) || defined(_HIF_AXI)
+void kalSetISRMask(struct ADAPTER *prAdapter, uint32_t set_mask);
 void kalSetISRMask(struct ADAPTER *prAdapter, uint32_t set_mask)
 {
 #define CPU_ALL_CORE (0xff)
@@ -16662,6 +16754,7 @@ void kalSetISRMask(struct ADAPTER *prAdapter, uint32_t set_mask)
 #endif /* defined(_HIF_PCIE) || defined(_HIF_AXI) */
 
 #if CFG_TCP_IP_CHKSUM_OFFLOAD
+void kalConfigChksumOffload( struct GLUE_INFO *prGlueInfo, u_int8_t fgEnable);
 void kalConfigChksumOffload(
 	struct GLUE_INFO *prGlueInfo, u_int8_t fgEnable)
 {
@@ -16678,6 +16771,7 @@ void kalConfigChksumOffload(
 }
 #endif
 
+void kalConfigWiFiSnappingForceDisable( struct GLUE_INFO *prGlueInfo, u_int8_t fgForceDis);
 void kalConfigWiFiSnappingForceDisable(
 	struct GLUE_INFO *prGlueInfo, u_int8_t fgForceDis)
 {
@@ -16772,6 +16866,7 @@ static const struct thermal_zone_of_device_ops wf_thermal_ops = {
 };
 #endif
 
+int thermal_cbs_register(struct platform_device *pdev);
 int thermal_cbs_register(struct platform_device *pdev)
 {
 	struct mt66xx_hif_driver_data *data = NULL;
@@ -16851,6 +16946,7 @@ void thermal_cbs_unregister(struct platform_device *pdev)
 	}
 }
 
+void thermal_state_reset(struct ADAPTER *ad);
 void thermal_state_reset(struct ADAPTER *ad)
 {
 	struct mt66xx_chip_info *chip_info = ad->chip_info;
@@ -16871,6 +16967,7 @@ void thermal_state_reset(struct ADAPTER *ad)
 #endif
 
 #if defined(_HIF_USB)
+void kalAcquiretHifStateLock(struct GLUE_INFO *prGlueInfo, unsigned long *plFlags);
 void kalAcquiretHifStateLock(struct GLUE_INFO *prGlueInfo,
 		unsigned long *plFlags)
 
@@ -16896,6 +16993,7 @@ void kalAcquiretHifStateLock(struct GLUE_INFO *prGlueInfo,
 	*plFlags = ulFlags;
 }
 
+void kalReleaseHifStateLock(struct GLUE_INFO *prGlueInfo, unsigned long ulFlags);
 void kalReleaseHifStateLock(struct GLUE_INFO *prGlueInfo,
 		unsigned long ulFlags)
 {
@@ -16919,6 +17017,7 @@ void kalReleaseHifStateLock(struct GLUE_INFO *prGlueInfo,
 }
 #endif
 
+void kalWlanHardStartXmit(void *pvPacket, void *pvDev);
 void kalWlanHardStartXmit(void *pvPacket, void *pvDev)
 {
 	struct sk_buff *skb;
@@ -16929,6 +17028,7 @@ void kalWlanHardStartXmit(void *pvPacket, void *pvDev)
 
 	wlanHardStartXmit(skb, dev);
 }
+int32_t kalNlaPut(void *pvPacket, uint32_t attrType, uint32_t attrLen, const void *data);
 int32_t kalNlaPut(void *pvPacket, uint32_t attrType,
 		uint32_t attrLen, const void *data)
 {
@@ -16937,6 +17037,7 @@ int32_t kalNlaPut(void *pvPacket, uint32_t attrType,
 	return nla_put(skb, attrType, attrLen, data);
 }
 
+void * kalProcessRttReportDone(struct GLUE_INFO *prGlueInfo, uint32_t u4DataLen, uint32_t u4Count);
 void *
 kalProcessRttReportDone(struct GLUE_INFO *prGlueInfo,
 		uint32_t u4DataLen, uint32_t u4Count)
@@ -16966,16 +17067,19 @@ kalProcessRttReportDone(struct GLUE_INFO *prGlueInfo,
 	return (void *) skb;
 }
 
+void *kalGetGlueNetDevHdl(struct GLUE_INFO *prGlueInfo);
 void *kalGetGlueNetDevHdl(struct GLUE_INFO *prGlueInfo)
 {
 	return (void *)(prGlueInfo->prDevHandler);
 }
 
+struct device *kalGetGlueDevHdl(struct GLUE_INFO *prGlueInfo);
 struct device *kalGetGlueDevHdl(struct GLUE_INFO *prGlueInfo)
 {
 	return prGlueInfo->prDev;
 }
 
+void kalGetPlatDev(struct platform_device **pdev);
 void kalGetPlatDev(struct platform_device **pdev)
 {
 	struct mt66xx_chip_info *prChipInfo = NULL;
@@ -16987,6 +17091,7 @@ void kalGetPlatDev(struct platform_device **pdev)
 		*pdev = NULL;
 }
 
+void kalGetDev(void **dev);
 void kalGetDev(void **dev)
 {
 	struct platform_device *prPlatDev;
@@ -16998,21 +17103,25 @@ void kalGetDev(void **dev)
 		*dev = NULL;
 }
 
+void kalClearGlueScanReq(struct GLUE_INFO *prGlueInfo);
 void kalClearGlueScanReq(struct GLUE_INFO *prGlueInfo)
 {
 	prGlueInfo->prScanRequest = NULL;
 }
 
+void *kalGetGlueScanReq(struct GLUE_INFO *prGlueInfo);
 void *kalGetGlueScanReq(struct GLUE_INFO *prGlueInfo)
 {
 	return (void *)(prGlueInfo->prScanRequest);
 }
 
+void *kalGetGlueSchedScanReq(struct GLUE_INFO *prGlueInfo);
 void *kalGetGlueSchedScanReq(struct GLUE_INFO *prGlueInfo)
 {
 	return (void *)(prGlueInfo->prSchedScanRequest);
 }
 
+void kalClearGlueSchedScanReq(struct GLUE_INFO *prGlueInfo);
 void kalClearGlueSchedScanReq(struct GLUE_INFO *prGlueInfo)
 {
 	kalMemFree(prGlueInfo->prSchedScanRequest->pucIE,
@@ -17024,6 +17133,7 @@ void kalClearGlueSchedScanReq(struct GLUE_INFO *prGlueInfo)
 	prGlueInfo->prSchedScanRequest = NULL;
 }
 
+void kalGetFtIeParam(void *pvftie, uint16_t *pu2MDID, uint32_t *pu4IeLength, const uint8_t **pucIe);
 void kalGetFtIeParam(void *pvftie,
 	uint16_t *pu2MDID, uint32_t *pu4IeLength,
 	const uint8_t **pucIe)
@@ -17036,6 +17146,7 @@ void kalGetFtIeParam(void *pvftie,
 	*pucIe = ftie->ie;
 }
 
+int kalRegulatoryHint(char *country);
 int kalRegulatoryHint(char *country)
 {
 	struct wiphy *pWiphy;
@@ -17056,6 +17167,7 @@ int kalRegulatoryHint(char *country)
  * \return value : Volt info enable or not
  */
 /*----------------------------------------------------------------------------*/
+uint8_t kalVnfGetEnInitStatus(void);
 uint8_t __weak kalVnfGetEnInitStatus(void)
 {
 	return FEATURE_DISABLED;
@@ -17071,6 +17183,7 @@ uint8_t __weak kalVnfGetEnInitStatus(void)
  * \return value : voltage low bound
  */
 /*----------------------------------------------------------------------------*/
+uint32_t kalVnfGetVoltLowBnd(void);
 uint32_t __weak kalVnfGetVoltLowBnd(void)
 {
 	return VOLT_INFO_LOW_BOUND_UNLMT;
@@ -17122,6 +17235,7 @@ static void kalVnfSchedule(struct VOLT_INFO_T *prVnfInfo)
  * \return value : void
  */
 /*----------------------------------------------------------------------------*/
+void kalVnfEventHandler(struct ADAPTER *prAdapter);
 void kalVnfEventHandler(struct ADAPTER *prAdapter)
 {
 	if (prAdapter == NULL) {
@@ -17605,6 +17719,7 @@ static void kalVnfHandler(struct work_struct *work)
  * \return value : void
  */
 /*----------------------------------------------------------------------------*/
+void kalVnfActive(struct ADAPTER *prAdapter);
 void kalVnfActive(struct ADAPTER *prAdapter)
 {
 	if (prAdapter == NULL) {
@@ -17672,6 +17787,7 @@ static void kalVnfRstParam(struct VOLT_INFO_T *prVnfInfo)
  * \return value : void
  */
 /*----------------------------------------------------------------------------*/
+void kalVnfUninit(void);
 void kalVnfUninit(void)
 {
 	uint8_t ret_BatWork;
@@ -17693,6 +17809,7 @@ void kalVnfUninit(void)
  * \return value : void
  */
 /*----------------------------------------------------------------------------*/
+void kalVnfInit(struct ADAPTER *prAdapter);
 void kalVnfInit(struct ADAPTER *prAdapter)
 {
 	if (prAdapter == NULL) {
@@ -17709,6 +17826,7 @@ void kalVnfInit(struct ADAPTER *prAdapter)
 }
 #endif /* CFG_VOLT_INFO */
 
+void kalTxDirectInit(struct GLUE_INFO *prGlueInfo);
 void kalTxDirectInit(struct GLUE_INFO *prGlueInfo)
 {
 	struct ADAPTER *prAdapter = prGlueInfo->prAdapter;
@@ -17744,6 +17862,7 @@ void kalTxDirectInit(struct GLUE_INFO *prGlueInfo)
 	}
 }
 
+void kalTxDirectUninit(struct GLUE_INFO *prGlueInfo);
 void kalTxDirectUninit(struct GLUE_INFO *prGlueInfo)
 {
 	struct ADAPTER *prAdapter = prGlueInfo->prAdapter;
@@ -17810,12 +17929,14 @@ const struct ieee80211_regdomain default_regdom_ww = {
 };
 #endif
 
+const void *kalGetDefaultRegWW(void);
 const void *kalGetDefaultRegWW(void)
 {
 	return &default_regdom_ww;
 }
 #endif
 
+uint8_t kalGetRdmVal(uint8_t dfs_region);
 uint8_t kalGetRdmVal(uint8_t dfs_region)
 {
 	uint8_t retVal = 0;
@@ -17847,6 +17968,7 @@ uint8_t kalGetRdmVal(uint8_t dfs_region)
 	return retVal;
 }
 
+u_int8_t kalIsETSIDfsRegin(void);
 u_int8_t kalIsETSIDfsRegin(void)
 {
 	return rlmDomainGetDfsRegion() == NL80211_DFS_ETSI ? TRUE : FALSE;
@@ -17854,6 +17976,7 @@ u_int8_t kalIsETSIDfsRegin(void)
 
 #endif
 
+u_int8_t kalIsChFlagMatch(uint32_t uFlags, enum CHAN_FLAGS matchFlag);
 u_int8_t kalIsChFlagMatch(uint32_t uFlags,
 	enum CHAN_FLAGS matchFlag)
 {
@@ -17886,18 +18009,21 @@ u_int8_t kalIsChFlagMatch(uint32_t uFlags,
 }
 
 #if CFG_SUPPORT_TASKLET_FREE_MSDU
+void kalTxFreeMsduTaskSchedule(struct GLUE_INFO *prGlueInfo);
 void kalTxFreeMsduTaskSchedule(struct GLUE_INFO *prGlueInfo)
 {
 	tasklet_schedule(&prGlueInfo->rTxMsduRetTask);
 }
 #endif /* CFG_SUPPORT_TASKLET_FREE_MSDU */
 
+struct GL_WORK *kalGetWork(struct GLUE_INFO *pr, enum ENUM_WORK eWork);
 inline struct GL_WORK *kalGetWork(struct GLUE_INFO *pr,
 	enum ENUM_WORK eWork)
 {
 	return &pr->arGlWork[eWork];
 }
 
+struct workqueue_struct *__kalWorkQueueInit(uint8_t *WqName);
 inline struct workqueue_struct *__kalWorkQueueInit(uint8_t *WqName)
 {
 	struct workqueue_struct *prWorkQueue;
@@ -17911,6 +18037,7 @@ inline struct workqueue_struct *__kalWorkQueueInit(uint8_t *WqName)
 	return prWorkQueue;
 }
 
+void __kalWorkQueueUninit(struct workqueue_struct *prWq);
 inline void __kalWorkQueueUninit(struct workqueue_struct *prWq)
 {
 	if (!prWq)
@@ -18073,6 +18200,7 @@ end:
 	return WLAN_STATUS_SUCCESS;
 }
 
+struct GLUE_INFO *kalWorkGetGlueInfo( struct work_struct *work);
 inline struct GLUE_INFO *kalWorkGetGlueInfo(
 	struct work_struct *work)
 {
@@ -18084,6 +18212,7 @@ inline struct GLUE_INFO *kalWorkGetGlueInfo(
 	return pr;
 }
 
+enum ENUM_WORK_INDEX kalWorkGetIdx( struct work_struct *work);
 inline enum ENUM_WORK_INDEX kalWorkGetIdx(
 	struct work_struct *work)
 {
@@ -18093,6 +18222,7 @@ inline enum ENUM_WORK_INDEX kalWorkGetIdx(
 	return prWorkContainer->eIdx;
 }
 
+uint32_t kalWorkCheckState(struct work_struct *work);
 inline uint32_t kalWorkCheckState(struct work_struct *work)
 {
 	struct WORK_CONTAINER *prWorkContainer;
@@ -18140,6 +18270,7 @@ static void kalConWorkRun(struct work_struct *work)
 #endif /* CFG_ENABLE_WAKE_LOCK */
 }
 
+void kalConWorkInit(struct GLUE_INFO *pr, struct CON_WORK *prConWork, const char *name, uint8_t ucIdx, PFN_CON_WORK_FUNC func);
 inline void kalConWorkInit(struct GLUE_INFO *pr, struct CON_WORK *prConWork,
 	const char *name, uint8_t ucIdx, PFN_CON_WORK_FUNC func)
 {
@@ -18157,6 +18288,7 @@ inline void kalConWorkInit(struct GLUE_INFO *pr, struct CON_WORK *prConWork,
 #endif /* CFG_ENABLE_WAKE_LOCK */
 }
 
+void kalConWorkUninit(struct GLUE_INFO *pr, struct CON_WORK *prConWork);
 inline void kalConWorkUninit(struct GLUE_INFO *pr, struct CON_WORK *prConWork)
 {
 	struct workqueue_struct *prWq;
@@ -18173,6 +18305,7 @@ inline void kalConWorkUninit(struct GLUE_INFO *pr, struct CON_WORK *prConWork)
 #endif /* CFG_ENABLE_WAKE_LOCK */
 }
 
+void kalConWorkSchedule(struct GLUE_INFO *pr, struct CON_WORK *prConWork, enum CPU_CORE_TYPE eCoreType);
 inline void kalConWorkSchedule(struct GLUE_INFO *pr, struct CON_WORK *prConWork,
 	enum CPU_CORE_TYPE eCoreType)
 {
@@ -18200,6 +18333,7 @@ inline void kalConWorkSchedule(struct GLUE_INFO *pr, struct CON_WORK *prConWork,
 		queue_work(prConWork->prWorkQueue, &prConWork->rWork);
 }
 
+unsigned long kalConWorkDispatchJobs(uint32_t arJobs[], uint32_t u4ReqNum);
 inline unsigned long kalConWorkDispatchJobs(uint32_t arJobs[],
 	uint32_t u4ReqNum)
 {
@@ -18227,6 +18361,7 @@ inline unsigned long kalConWorkDispatchJobs(uint32_t arJobs[],
 }
 
 #if CFG_SUPPORT_TX_FREE_MSDU_WORK
+void kalTxFreeMsduWork(struct work_struct *work);
 void kalTxFreeMsduWork(struct work_struct *work)
 {
 	struct GLUE_INFO *pr = kalWorkGetGlueInfo(work);
@@ -18237,22 +18372,26 @@ void kalTxFreeMsduWork(struct work_struct *work)
 	TRACE(halWpdmaFreeMsduWork(pr), "TxFreeMsduWork");
 }
 
+void kalTxFreeMsduWorkInit(struct GLUE_INFO *pr);
 inline void kalTxFreeMsduWorkInit(struct GLUE_INFO *pr)
 {
 	kalWorkInit(pr, TX_FREE_MSDU_WORK, "TxFreeMsduWork", kalTxFreeMsduWork);
 }
 
+void kalTxFreeMsduWorkSetCpu(struct GLUE_INFO *pr, int32_t cpu);
 inline void kalTxFreeMsduWorkSetCpu(struct GLUE_INFO *pr,
 	int32_t cpu)
 {
 	kalWorkSetCpu(pr, TX_FREE_MSDU_WORK, cpu);
 }
 
+void kalTxFreeMsduWorkUninit(struct GLUE_INFO *pr);
 inline void kalTxFreeMsduWorkUninit(struct GLUE_INFO *pr)
 {
 	kalWorkUninit(pr, TX_FREE_MSDU_WORK);
 }
 
+void kalTxFreeMsduWorkSchedule(struct GLUE_INFO *pr);
 inline void kalTxFreeMsduWorkSchedule(struct GLUE_INFO *pr)
 {
 	kalWorkSchedule(pr, TX_FREE_MSDU_WORK);
@@ -18287,6 +18426,7 @@ static void kalDoTxFreeSkb(struct GLUE_INFO *pr, uint8_t ucIdx)
 #endif /* CFG_SUPPORT_CPU_STAT */
 }
 
+void kalTxFreeSkbWorkSetCpu(struct GLUE_INFO *pr, enum CPU_CORE_TYPE eCoreType);
 void kalTxFreeSkbWorkSetCpu(struct GLUE_INFO *pr, enum CPU_CORE_TYPE eCoreType)
 {
 	struct TX_FREE_INFO *prTxFreeInfo = &pr->rTxFreeInfo;
@@ -18294,6 +18434,7 @@ void kalTxFreeSkbWorkSetCpu(struct GLUE_INFO *pr, enum CPU_CORE_TYPE eCoreType)
 	prTxFreeInfo->eCoreType = eCoreType;
 }
 
+void kalTxFreeSkbWorkInit(struct GLUE_INFO *pr);
 void kalTxFreeSkbWorkInit(struct GLUE_INFO *pr)
 {
 	struct TX_FREE_INFO *prTxFreeInfo = &pr->rTxFreeInfo;
@@ -18318,6 +18459,7 @@ void kalTxFreeSkbWorkInit(struct GLUE_INFO *pr)
 	}
 }
 
+void kalTxFreeSkbWorkUninit(struct GLUE_INFO *pr);
 void kalTxFreeSkbWorkUninit(struct GLUE_INFO *pr)
 {
 	struct TX_FREE_INFO *prTxFreeInfo = &pr->rTxFreeInfo;
@@ -18333,6 +18475,7 @@ void kalTxFreeSkbWorkUninit(struct GLUE_INFO *pr)
 	}
 }
 
+void kalTxFreeSkbWorkSchedule(struct GLUE_INFO *pr, struct TX_FREE_INFO *prTxFreeInfo, uint8_t ucIdx);
 inline void kalTxFreeSkbWorkSchedule(struct GLUE_INFO *pr,
 	struct TX_FREE_INFO *prTxFreeInfo, uint8_t ucIdx)
 {
@@ -18342,6 +18485,7 @@ inline void kalTxFreeSkbWorkSchedule(struct GLUE_INFO *pr,
 	kalConWorkSchedule(pr, prConWork, prTxFreeInfo->eCoreType);
 }
 
+uint32_t kalTxFreeSkbQueuePrepare(struct GLUE_INFO *pr, struct MSDU_INFO *prMsduInfo, struct QUE *prQue, uint8_t *pucIdx);
 uint32_t kalTxFreeSkbQueuePrepare(struct GLUE_INFO *pr,
 	struct MSDU_INFO *prMsduInfo, struct QUE *prQue, uint8_t *pucIdx)
 {
@@ -18376,6 +18520,7 @@ uint32_t kalTxFreeSkbQueuePrepare(struct GLUE_INFO *pr,
 	return WLAN_STATUS_SUCCESS;
 }
 
+void kalTxFreeSkbQueueConcat(struct GLUE_INFO *pr, struct QUE *prQue);
 void kalTxFreeSkbQueueConcat(struct GLUE_INFO *pr, struct QUE *prQue)
 {
 	struct TX_FREE_INFO *prTxFreeInfo = &pr->rTxFreeInfo;
@@ -18402,6 +18547,7 @@ void kalTxFreeSkbQueueConcat(struct GLUE_INFO *pr, struct QUE *prQue)
 #endif /* CFG_SUPPORT_TX_FREE_SKB_WORK */
 
 #if CFG_SUPPORT_RX_NAPI_WORK
+void kalRxNapiWork(struct work_struct *work);
 void kalRxNapiWork(struct work_struct *work)
 {
 	struct GLUE_INFO *pr = kalWorkGetGlueInfo(work);
@@ -18421,17 +18567,20 @@ void kalRxNapiWork(struct work_struct *work)
 #endif /* CFG_SUPPORT_RX_WORK */
 }
 
+void kalRxNapiWorkSetCpu(struct GLUE_INFO *pr, int32_t i4CpuIdx);
 inline void kalRxNapiWorkSetCpu(struct GLUE_INFO *pr,
 	int32_t i4CpuIdx)
 {
 	kalWorkSetCpu(pr, RX_NAPI_WORK, i4CpuIdx);
 }
 
+void kalRxNapiWorkInit(struct GLUE_INFO *pr);
 inline void kalRxNapiWorkInit(struct GLUE_INFO *pr)
 {
 	kalWorkInit(pr, RX_NAPI_WORK, "RxNapiWork", kalRxNapiWork);
 }
 
+void kalRxNapiWorkUninit(struct GLUE_INFO *pr);
 inline void kalRxNapiWorkUninit(struct GLUE_INFO *pr)
 {
 	kalWorkUninit(pr, RX_NAPI_WORK);
@@ -18453,6 +18602,7 @@ inline void kalRxNapiWorkSchedule(struct GLUE_INFO *pr)
 #endif /* CFG_SUPPORT_RX_NAPI_WORK */
 
 #if CFG_SUPPORT_RX_WORK
+void kalRxWork(struct work_struct *work);
 void kalRxWork(struct work_struct *work)
 {
 	struct GLUE_INFO *pr = kalWorkGetGlueInfo(work);
@@ -18480,18 +18630,21 @@ end:
 	GLUE_DEC_REF_CNT(i4UserCnt);
 }
 
+void kalRxWorkSetCpu(struct GLUE_INFO *pr, int32_t i4CpuIdx);
 inline void kalRxWorkSetCpu(struct GLUE_INFO *pr,
 	int32_t i4CpuIdx)
 {
 	kalWorkSetCpu(pr, RX_WORK, i4CpuIdx);
 }
 
+void kalRxWorkInit(struct GLUE_INFO *pr);
 inline void kalRxWorkInit(struct GLUE_INFO *pr)
 {
 	kalWorkInit(pr, RX_WORK, "RxWork", kalRxWork);
 	kalWorkSetFlag(pr, RX_WORK, ENUM_WORK_FLAG_MULTIWORK);
 }
 
+void kalRxWorkUninit(struct GLUE_INFO *pr);
 inline void kalRxWorkUninit(struct GLUE_INFO *pr)
 {
 	kalWorkUninit(pr, RX_WORK);
@@ -18504,6 +18657,7 @@ inline void kalRxWorkSchedule(struct GLUE_INFO *pr)
 #endif /* CFG_SUPPORT_RX_WORK */
 
 #if CFG_SUPPORT_TX_WORK
+void kalTxWork(struct work_struct *work);
 void kalTxWork(struct work_struct *work)
 {
 	struct GLUE_INFO *pr = kalWorkGetGlueInfo(work);
@@ -18519,17 +18673,20 @@ void kalTxWork(struct work_struct *work)
 #endif /* CFG_SUPPORT_CPU_STAT */
 }
 
+void kalTxWorkSetCpu(struct GLUE_INFO *pr, int32_t i4CpuIdx);
 inline void kalTxWorkSetCpu(struct GLUE_INFO *pr,
 	int32_t i4CpuIdx)
 {
 	kalWorkSetCpu(pr, TX_WORK, i4CpuIdx);
 }
 
+void kalTxWorkInit(struct GLUE_INFO *pr);
 inline void kalTxWorkInit(struct GLUE_INFO *pr)
 {
 	kalWorkInit(pr, TX_WORK, "TxWork", kalTxWork);
 }
 
+void kalTxWorkUninit(struct GLUE_INFO *pr);
 inline void kalTxWorkUninit(struct GLUE_INFO *pr)
 {
 	kalWorkUninit(pr, TX_WORK);
@@ -18686,6 +18843,7 @@ static void kalPerCpuTxRun(unsigned long data)
 	__kalPerCpuTxRun(pr);
 }
 
+void kalPerCpuTxInit(struct GLUE_INFO *pr);
 void kalPerCpuTxInit(struct GLUE_INFO *pr)
 {
 	struct PER_CPU_TX_INFO *prPerCpuTxInfo = &pr->rPerCpuTxInfo;
@@ -18708,6 +18866,7 @@ void kalPerCpuTxInit(struct GLUE_INFO *pr)
 	prPerCpuTxInfo->fgReady = TRUE;
 }
 
+void kalPerCpuTxUninit(struct GLUE_INFO *pr);
 void kalPerCpuTxUninit(struct GLUE_INFO *pr)
 {
 	struct PER_CPU_TX_INFO *prPerCpuTxInfo = &pr->rPerCpuTxInfo;
@@ -18750,6 +18909,7 @@ void kalPerCpuTxUninit(struct GLUE_INFO *pr)
 #endif /* CFG_SUPPORT_PER_CPU_TX */
 
 #if CFG_SUPPORT_RETURN_WORK
+void kalRxRfbReturnWork(struct work_struct *work);
 void kalRxRfbReturnWork(struct work_struct *work)
 {
 	struct GLUE_INFO *pr = kalWorkGetGlueInfo(work);
@@ -18805,18 +18965,21 @@ skip:
 	TRACE(wlanReturnPacketDelaySetup(prAdapter), "RxRfbReturnWork");
 }
 
+void kalRxRfbReturnWorkSetCpu(struct GLUE_INFO *pr, int32_t cpu);
 inline void kalRxRfbReturnWorkSetCpu(struct GLUE_INFO *pr,
 	int32_t cpu)
 {
 	kalWorkSetCpu(pr, RX_RETURN_RFB_WORK, cpu);
 }
 
+void kalRxRfbReturnWorkInit(struct GLUE_INFO *pr);
 inline void kalRxRfbReturnWorkInit(struct GLUE_INFO *pr)
 {
 	kalWorkInit(pr, RX_RETURN_RFB_WORK,
 		"RxReturnRfbWork", kalRxRfbReturnWork);
 }
 
+void kalRxRfbReturnWorkUninit(struct GLUE_INFO *pr);
 inline void kalRxRfbReturnWorkUninit(struct GLUE_INFO *pr)
 {
 	kalWorkUninit(pr, RX_RETURN_RFB_WORK);
@@ -18890,6 +19053,7 @@ static void kalDoSkbAlloc(struct GLUE_INFO *pr, uint8_t ucIdx)
 #endif /* CFG_SUPPORT_CPU_STAT */
 }
 
+uint32_t kalSkbAllocDeqSkb(struct GLUE_INFO *pr, void **pvPacket, uint8_t **ppucData);
 uint32_t kalSkbAllocDeqSkb(struct GLUE_INFO *pr, void **pvPacket,
 	uint8_t **ppucData)
 {
@@ -18913,6 +19077,7 @@ uint32_t kalSkbAllocDeqSkb(struct GLUE_INFO *pr, void **pvPacket,
 		return WLAN_STATUS_SUCCESS;
 }
 
+void kalSkbAllocWorkSetCpu(struct GLUE_INFO *pr, enum CPU_CORE_TYPE eCoreType);
 void kalSkbAllocWorkSetCpu(struct GLUE_INFO *pr, enum CPU_CORE_TYPE eCoreType)
 {
 	struct ADAPTER *ad;
@@ -18930,6 +19095,7 @@ void kalSkbAllocWorkSetCpu(struct GLUE_INFO *pr, enum CPU_CORE_TYPE eCoreType)
 	}
 }
 
+void kalSkbAllocWorkInit(struct GLUE_INFO *pr);
 void kalSkbAllocWorkInit(struct GLUE_INFO *pr)
 {
 	struct SKB_ALLOC_INFO *prSkbAllocInfo = &pr->rSkbAllocInfo;
@@ -18948,6 +19114,7 @@ void kalSkbAllocWorkInit(struct GLUE_INFO *pr)
 	}
 }
 
+void kalSkbAllocWorkUninit(struct GLUE_INFO *pr);
 void kalSkbAllocWorkUninit(struct GLUE_INFO *pr)
 {
 	struct SKB_ALLOC_INFO *prSkbAllocInfo = &pr->rSkbAllocInfo;
@@ -19026,6 +19193,7 @@ end:
 	prSkbAllocInfo->u4ScheCnt = 0;
 }
 
+u_int8_t kalSkbAllocIsNoOOM(struct GLUE_INFO *pr);
 u_int8_t kalSkbAllocIsNoOOM(struct GLUE_INFO *pr)
 {
 	struct SKB_ALLOC_INFO *prSkbAllocInfo = &pr->rSkbAllocInfo;
@@ -19078,6 +19246,7 @@ void kalSetPcieGen(struct ADAPTER *prAdapter)
 }
 #endif /* CFG_SUPPORT_PCIE_GEN_SWITCH */
 
+void kalIndicateControlPortTxStatus(struct ADAPTER *prAdapter, struct MSDU_INFO *prMsduInfo, enum ENUM_TX_RESULT_CODE rTxDoneStatus);
 void kalIndicateControlPortTxStatus(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo,
 	enum ENUM_TX_RESULT_CODE rTxDoneStatus)
@@ -19130,11 +19299,13 @@ void kalIndicateControlPortTxStatus(struct ADAPTER *prAdapter,
 }
 
 #if CFG_SUPPORT_HIF_REG_WORK
+void kalHifRegWork(struct work_struct *work);
 void kalHifRegWork(struct work_struct *work)
 {
 	halHandleHifRegReq(kalWorkGetGlueInfo(work));
 }
 
+void kalHifRegWorkInit(struct GLUE_INFO *pr);
 inline void kalHifRegWorkInit(struct GLUE_INFO *pr)
 {
 	GLUE_SET_REF_CNT(0, pr->u4HifRegStartCnt);
@@ -19152,6 +19323,7 @@ inline void kalHifRegWorkInit(struct GLUE_INFO *pr)
 #endif
 }
 
+void kalHifRegWorkUninit(struct GLUE_INFO *pr);
 inline void kalHifRegWorkUninit(struct GLUE_INFO *pr)
 {
 	uint32_t u4Idx;
@@ -19188,12 +19360,14 @@ inline void kalHifRegWorkUninit(struct GLUE_INFO *pr)
 	}
 }
 
+void kalHifRegWorkSchedule(struct GLUE_INFO *pr);
 inline void kalHifRegWorkSchedule(struct GLUE_INFO *pr)
 {
 	kalWorkSchedule(pr, HIF_REG_WORK);
 }
 #endif /* CFG_SUPPORT_HIF_REG_WORK */
 
+void kalPmicCtrl(u_int8_t fgIsEnabled);
 void __weak kalPmicCtrl(u_int8_t fgIsEnabled)
 {
 	DBGLOG(SW4, WARN, "PMIC control is not defined\n");

@@ -799,6 +799,7 @@ static int __init aov_init(void)
 	return ret;
 }
 
+void aov_exit(void);
 void aov_exit(void)
 {
 	platform_driver_unregister(&apusys_aov_driver);
