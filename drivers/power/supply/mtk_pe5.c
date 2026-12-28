@@ -1237,7 +1237,7 @@ static int pe50_set_dvchg_protection(struct pe50_algo_info *info)
 	struct pe50_algo_data *data = info->data;
 	struct pe50_algo_desc *desc = info->desc;
 	struct pe50_ta_auth_data *auth_data = &data->ta_auth_data;
-	u32 ita_lmt, vbusovp, vbusovp_alarm, ibusocp, vbatovp, ibatocp;
+	u32 ita_lmt, ocp_ita, vbusovp, vbusovp_alarm, ibusocp, vbatovp, ibatocp;
 
 	/* VBATOVP ALARM */
 	ret = pe50_hal_set_vbatovp_alarm(info->alg, DVCHG1,
@@ -1249,7 +1249,10 @@ static int pe50_set_dvchg_protection(struct pe50_algo_info *info)
 
 	/* VBUSOVP */
 	ita_lmt = pe50_get_ita_lmt(info);
-	vbusovp = pe50_get_dvchg_vbusovp(info, ita_lmt);
+	/* Keep HW OCP/OVP above live TA current while stepping down so lowering
+	 * ita_lmt does not trip SC8551X IBUS_OCP and cause 14s PE5.0 restarts. */
+	ocp_ita = max(ita_lmt, min(data->ita_measure, data->idvchg_cc));
+	vbusovp = pe50_get_dvchg_vbusovp(info, ocp_ita);
 	/*N17 code for HQ-319855 by yeyinzi at 2023/09/02 */
 	vbusovp = min(vbusovp, PE50_2_1_VCAP_MAX);
 	ret = pe50_hal_set_vbusovp(info->alg, DVCHG1, vbusovp);
@@ -1265,7 +1268,7 @@ static int pe50_set_dvchg_protection(struct pe50_algo_info *info)
 		}
 	}
 	if (!auth_data->support_cc || data->force_ta_cv) {
-		vbusovp_alarm = pe50_get_dvchg_vbusovp_alarm(info, ita_lmt);
+		vbusovp_alarm = pe50_get_dvchg_vbusovp_alarm(info, ocp_ita);
 		ret = pe50_hal_set_vbusovp_alarm(info->alg, DVCHG1,
 						 vbusovp_alarm);
 		if (ret < 0) {
@@ -1275,7 +1278,7 @@ static int pe50_set_dvchg_protection(struct pe50_algo_info *info)
 	}
 
 	/* IBUSOCP */
-	ibusocp = pe50_get_dvchg_ibusocp(info, ita_lmt);
+	ibusocp = pe50_get_dvchg_ibusocp(info, ocp_ita);
 	ret = pe50_hal_set_ibusocp(info->alg, DVCHG1, ibusocp);
 	if (ret < 0) {
 		PE50_ERR("set ibusocp fail(%d)\n", ret);
@@ -1298,7 +1301,7 @@ static int pe50_set_dvchg_protection(struct pe50_algo_info *info)
 	}
 
 	/* IBATOCP */
-	ibatocp = pe50_get_ibatocp(info, ita_lmt);
+	ibatocp = pe50_get_ibatocp(info, ocp_ita);
 	ret = pe50_hal_set_ibatocp(info->alg, DVCHG1, ibatocp);
 	if (ret < 0) {
 		PE50_ERR("set ibatocp fail(%d)\n", ret);
