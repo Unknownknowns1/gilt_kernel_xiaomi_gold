@@ -144,6 +144,18 @@ static int mtk_pinconf_get(struct pinctrl_dev *pctldev,
 			ret = !ret;
 
 		break;
+	case PIN_CONFIG_LEVEL:
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_DIR, &ret);
+		if (err)
+			break;
+
+		if (!ret) {
+			err = -EINVAL;
+			break;
+		}
+
+		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_DO, &ret);
+		break;
 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
 		err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_DIR, &ret);
 		if (err)
@@ -250,6 +262,15 @@ static int mtk_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
 	case PIN_CONFIG_SLEW_RATE:
 		/* regard all non-zero value as enable */
 		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_SR, !!arg);
+		break;
+	case PIN_CONFIG_LEVEL:
+		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DO,
+				       arg);
+		if (err)
+			break;
+
+		err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DIR,
+				       MTK_OUTPUT);
 		break;
 	case PIN_CONFIG_INPUT_SCHMITT:
 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
@@ -1274,6 +1295,18 @@ static int mt63xx_pinconf_get(struct pinctrl_dev *pctldev,
 			ret = !ret;
 
 		break;
+	case PIN_CONFIG_LEVEL:
+		err = mt63xx_hw_get_value(hw, pin, PINCTRL_PIN_REG_DIR, &ret);
+		if (err)
+			goto out;
+
+		if (!ret) {
+			err = -EINVAL;
+			goto out;
+		}
+
+		err = mt63xx_hw_get_value(hw, pin, PINCTRL_PIN_REG_DO, &ret);
+		break;
 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
 		err = mt63xx_hw_get_value(hw, pin, PINCTRL_PIN_REG_DIR, &ret);
 		if (err)
@@ -1344,6 +1377,15 @@ static int mt63xx_pinconf_set(struct pinctrl_dev *pctldev, unsigned int pin,
 	case PIN_CONFIG_INPUT_ENABLE:
 		err = mt63xx_hw_set_value(hw, pin, PINCTRL_PIN_REG_DIR,
 				       MTK_INPUT);
+		break;
+	case PIN_CONFIG_LEVEL:
+		err = mt63xx_hw_set_value(hw, pin, PINCTRL_PIN_REG_DO,
+				       arg);
+		if (err)
+			goto err;
+
+		err = mt63xx_hw_set_value(hw, pin, PINCTRL_PIN_REG_DIR,
+				       MTK_OUTPUT);
 		break;
 	case PIN_CONFIG_INPUT_SCHMITT:
 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
