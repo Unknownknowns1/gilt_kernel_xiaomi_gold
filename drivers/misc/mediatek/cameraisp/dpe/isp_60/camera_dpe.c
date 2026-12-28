@@ -35,6 +35,7 @@
 // V4L2
 #include <linux/mutex.h>
 #include <media/v4l2-device.h>
+#include <media/v4l2-fh.h>
 #include <media/videobuf2-v4l2.h>
 #include <media/v4l2-ioctl.h>
 #include <linux/completion.h>
@@ -409,6 +410,7 @@ struct tee_mmu {
  *
  **************************************************************/
 struct DPE_USER_INFO_STRUCT {
+	struct v4l2_fh fh;
 	pid_t Pid;
 	pid_t Tid;
 };
@@ -4247,7 +4249,7 @@ static signed int DPE_open(struct inode *pInode, struct file *pFile)
 	// spin_lock(&(DPEInfo.SpinLockDPERef));
 	mutex_lock(&(MutexDPERef));
 	pFile->private_data = NULL;
-	pFile->private_data = kmalloc(sizeof(struct DPE_USER_INFO_STRUCT),
+	pFile->private_data = kzalloc(sizeof(struct DPE_USER_INFO_STRUCT),
 								GFP_ATOMIC);
 	if (pFile->private_data == NULL) {
 		LOG_DBG("kmalloc failed, (proc, pid, tgid)=(%s, %d, %d)",
@@ -4496,11 +4498,29 @@ EXIT:
  ******************************************************************************/
 static int dpe_fop_open(struct file *filp)
 {
-	DPE_open(NULL, filp);
+	struct DPE_USER_INFO_STRUCT *pUserInfo;
+	int ret;
+
+	ret = DPE_open(NULL, filp);
+	if (ret)
+		return ret;
+
+	pUserInfo = (struct DPE_USER_INFO_STRUCT *)filp->private_data;
+	v4l2_fh_init(&pUserInfo->fh, video_devdata(filp));
+	v4l2_fh_add(&pUserInfo->fh, filp);
 	return 0;
 }
 static int dpe_fop_release(struct file *file)
 {
+	struct v4l2_fh *fh = file_to_v4l2_fh(file);
+	struct DPE_USER_INFO_STRUCT *pUserInfo;
+
+	if (fh) {
+		pUserInfo = container_of(fh, struct DPE_USER_INFO_STRUCT, fh);
+		v4l2_fh_del(fh, file);
+		v4l2_fh_exit(fh);
+		file->private_data = pUserInfo;
+	}
 	DPE_release(NULL, file);
 	return 0;
 }
