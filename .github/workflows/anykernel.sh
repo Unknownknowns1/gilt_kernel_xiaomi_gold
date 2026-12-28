@@ -62,7 +62,9 @@ patch_vendor_boot() {
   cd "$vb_work" || abort "Failed to enter vendor_boot work directory.";
 
   dd if="$vb_block" of="$vb_work/vendor_boot.img" bs=1048576 || abort "Dumping vendor_boot failed.";
-  "$BIN/magiskboot" unpack -h "$vb_work/vendor_boot.img" >/dev/null 2>&1 || abort "Unpacking vendor_boot failed.";
+  "$BIN/magiskboot" unpack -h "$vb_work/vendor_boot.img" >/dev/null 2>&1;
+  vb_rc=$?;
+  [ "$vb_rc" -eq 0 ] || [ "$vb_rc" -eq 3 ] || abort "Unpacking vendor_boot failed (rc=$vb_rc).";
 
   if [ -f "$vb_work/vendor_ramdisk/ramdisk.cpio" ]; then
     vr_path="$vb_work/vendor_ramdisk/ramdisk.cpio";
