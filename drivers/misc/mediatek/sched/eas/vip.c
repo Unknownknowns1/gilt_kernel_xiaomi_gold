@@ -271,8 +271,14 @@ struct task_struct *next_vip_runnable_in_cpu(struct rq *rq, int type)
 			continue;
 
 		p = vts_to_ts(tmp_vts);
-		/* we should pull runnable here, so don't pull curr*/
-		if (!rq->curr || p->pid != rq->curr->pid)
+		if (task_rq(p) != rq || !task_on_rq_queued(p))
+			continue;
+		if (task_on_cpu(rq, p) || task_current_donor(rq, p) ||
+		    task_is_blocked(p) || p->se.sched_delayed ||
+		    is_migration_disabled(p))
+			continue;
+		/* we should pull runnable here, so don't pull curr */
+		if (p != rq->curr && p != rq->donor)
 			return p;
 	}
 
@@ -991,6 +997,15 @@ out:
 }
 EXPORT_SYMBOL_GPL(get_vip_task_prio);
 
+static inline bool vip_task_throttled(struct task_struct *p)
+{
+#ifdef CONFIG_CFS_BANDWIDTH
+	return p->se.cfs_rq && p->se.cfs_rq->throttle_count > 0;
+#else
+	return false;
+#endif
+}
+
 void vip_enqueue_task(struct rq *rq, struct task_struct *p)
 {
 	struct vip_task_struct *vts = &(mtk_task_get(p))->vip_task;
@@ -1002,6 +1017,12 @@ void vip_enqueue_task(struct rq *rq, struct task_struct *p)
 	if (vip_prio == NOT_VIP)
 		return;
 
+	if (!p->se.on_rq || p->se.sched_delayed || vip_task_throttled(p))
+		return;
+
+	if (vts->vip_list.next && link_with_others(&vts->vip_list))
+		return;
+
 	/*
 	 * This can happen during migration or enq/deq for prio/class change.
 	 * it was once VIP but got demoted, it will not be VIP until
@@ -1010,7 +1031,7 @@ void vip_enqueue_task(struct rq *rq, struct task_struct *p)
 	if (vts->total_exec > vip_task_limit(p))
 		return;
 
-	insert_vip_task(rq, vts, task_on_cpu(rq, p), false, vip_prio);
+	insert_vip_task(rq, vts, task_on_cpu(rq, p) || task_current_donor(rq, p), false, vip_prio);
 
 	/*
 	 * We inserted the task at the appropriate position. Take the
@@ -1092,12 +1113,12 @@ static void vip_check_preempt_wakeup(void *unused, struct rq *rq, struct task_st
 {
 	struct vip_rq *vrq = &per_cpu(vip_rq, cpu_of(rq));
 	struct vip_task_struct *vts_p = &(mtk_task_get(p))->vip_task;
-	struct task_struct *c = rq->curr;
+	struct task_struct *c = rq->donor;
 	struct vip_task_struct *vts_c;
 	bool resched = false;
 	bool p_is_vip, curr_is_vip;
 
-	vts_c = &(mtk_task_get(rq->curr))->vip_task;
+	vts_c = &(mtk_task_get(c))->vip_task;
 
 	if (unlikely(!vip_enable))
 		return;
@@ -1141,18 +1162,19 @@ static void vip_cfs_tick(struct rq *rq)
 {
 	struct vip_rq *vrq = &per_cpu(vip_rq, cpu_of(rq));
 	struct vip_task_struct *vts;
+	struct task_struct *donor;
 	struct rq_flags rf;
-
-	vts = &(mtk_task_get(rq->curr))->vip_task;
 
 	if (unlikely(!vip_enable))
 		return;
 
 	rq_lock(rq, &rf);
+	donor = rq->donor;
+	vts = &(mtk_task_get(donor))->vip_task;
 
 	if (vts->vip_list.next && !link_with_others(&vts->vip_list))
 		goto out;
-	account_vip_runtime(rq, rq->curr);
+	account_vip_runtime(rq, donor);
 	/*
 	 * If the current is not VIP means, we have to re-schedule to
 	 * see if we can run any other task including VIP tasks.
@@ -1171,7 +1193,7 @@ static void vip_lb_tick(struct rq *rq)
 
 static void vip_scheduler_tick(void *unused, struct rq *rq)
 {
-	struct task_struct *p = rq->curr;
+	struct task_struct *p = rq->donor;
 
 	if (unlikely(!vip_enable))
 		return;
@@ -1206,11 +1228,16 @@ static void vip_replace_next_task_fair(void *unused, struct rq *rq, struct task_
 		return;
 	}
 
-	/* Return the first task from VIP queue */
-	vts = list_first_entry(&vrq->vip_tasks, struct vip_task_struct, vip_list);
-	vip = vts_to_ts(vts);
-
-	*p = vip;
+	/* Return the first eligible task from VIP queue */
+	list_for_each_entry(vts, &vrq->vip_tasks, vip_list) {
+		vip = vts_to_ts(vts);
+		if (task_rq(vip) != rq || !task_on_rq_queued(vip) ||
+		    !vip->se.on_rq || vip->se.sched_delayed ||
+		    !vip_fair_task(vip) || vip_task_throttled(vip))
+			continue;
+		*p = vip;
+		return;
+	}
 }
 
 __no_kcsan
@@ -1309,7 +1336,10 @@ static void vip_push_runnable(struct rq *src_rq)
 	if (in_interrupt())
 		goto put_task;
 
-	if (cpumask_weight(task_to_pushed->cpus_ptr) <= 1)
+	if (cpumask_weight(task_to_pushed->cpus_ptr) <= 1 ||
+	    is_migration_disabled(task_to_pushed) ||
+	    task_is_blocked(task_to_pushed) ||
+	    task_to_pushed->se.sched_delayed)
 		goto put_task;
 
 	vts = &(mtk_task_get(task_to_pushed))->vip_task;
@@ -1329,7 +1359,12 @@ static void vip_push_runnable(struct rq *src_rq)
 		goto unlock;
 
 	if ((task_rq(task_to_pushed) != src_rq) ||
-		(cpu_rq(task_cpu(task_to_pushed))->curr->pid == task_to_pushed->pid) ||
+		task_on_cpu(src_rq, task_to_pushed) ||
+		task_current_donor(src_rq, task_to_pushed) ||
+		task_is_blocked(task_to_pushed) ||
+		task_to_pushed->se.sched_delayed ||
+		is_migration_disabled(task_to_pushed) ||
+		(!cpumask_test_cpu(new_cpu, task_to_pushed->cpus_ptr)) ||
 		(!task_on_rq_queued(task_to_pushed)))
 		goto unlock;
 
@@ -1369,6 +1404,10 @@ void vip_sched_switch(struct task_struct *prev, struct task_struct *next, struct
 		return;
 
 	if (next->prio == 0)
+		return;
+
+	if (task_current_donor(rq, prev) || task_is_blocked(prev) ||
+	    is_migration_disabled(prev) || prev->se.sched_delayed)
 		return;
 
 	/* VIP task is runnable, push it. */

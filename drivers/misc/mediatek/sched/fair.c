@@ -2490,7 +2490,11 @@ static struct task_struct *detach_a_hint_task(struct rq *src_rq, int dst_cpu)
 		if (!cpumask_test_cpu(dst_cpu, p->cpus_ptr))
 			continue;
 
-		if (task_on_cpu(src_rq, p))
+		if (task_on_cpu(src_rq, p) || task_current_donor(src_rq, p))
+			continue;
+
+		if (task_is_blocked(p) || p->se.sched_delayed ||
+		    is_migration_disabled(p) || !task_on_rq_queued(p))
 			continue;
 
 		task_util = uclamp_task_util(p);
@@ -2541,6 +2545,10 @@ static int mtk_active_load_balance_cpu_stop(void *data)
 	if (task_cpu(target_task) != busiest_cpu ||
 		(!cpumask_test_cpu(target_cpu, target_task->cpus_ptr)) ||
 		task_on_cpu(busiest_rq, target_task) ||
+		task_current_donor(busiest_rq, target_task) ||
+		task_is_blocked(target_task) ||
+		target_task->se.sched_delayed ||
+		is_migration_disabled(target_task) ||
 		target_rq == busiest_rq)
 		goto out_unlock;
 
@@ -2652,8 +2660,10 @@ void try_to_pull_VVIP(int this_cpu, bool *had_pull_vvip, struct rq_flags *src_rf
 
 			else if (num_vip_in_cpu(cpu, VVIP) == 1) {
 				/* the only one VVIP in cpu is running */
-				if (src_rq->curr) {
-					vip_prio = get_vip_task_prio(src_rq->curr);
+				struct task_struct *curr_vip = src_rq->donor ? src_rq->donor : src_rq->curr;
+
+				if (curr_vip) {
+					vip_prio = get_vip_task_prio(curr_vip);
 					if (prio_is_vip(vip_prio, VVIP))
 						continue;
 				}
@@ -2664,7 +2674,11 @@ void try_to_pull_VVIP(int this_cpu, bool *had_pull_vvip, struct rq_flags *src_rf
 			if (src_rq->curr)
 				update_rq_clock(src_rq);
 			p = next_vip_runnable_in_cpu(src_rq, VVIP);
-			if (p && cpumask_test_cpu(this_cpu, p->cpus_ptr)) {
+			if (p && cpumask_test_cpu(this_cpu, p->cpus_ptr) &&
+			    task_rq(p) == src_rq && task_on_rq_queued(p) &&
+			    !task_on_cpu(src_rq, p) && !task_current_donor(src_rq, p) &&
+			    !task_is_blocked(p) && !p->se.sched_delayed &&
+			    !is_migration_disabled(p)) {
 				deactivate_task(src_rq, p, DEQUEUE_NOCLOCK);
 				set_task_cpu(p, this_cpu);
 				rq_unlock_irqrestore(src_rq, src_rf);
@@ -2766,7 +2780,8 @@ void mtk_sched_newidle_balance(void *data, struct rq *this_rq, struct rq_flags *
 		if ((src_rq->misfit_task_load > misfit_load) &&
 			(cpu_cap_ceiling(this_cpu) > cpu_cap_ceiling(cpu))) {
 			p = src_rq->curr;
-			if (p) {
+			if (p && !task_is_blocked(p) && !p->se.sched_delayed &&
+			    !is_migration_disabled(p)) {
 				compute_effective_softmask(p, &latency_sensitive,
 							&effective_softmask);
 				if (p->policy == SCHED_NORMAL &&
