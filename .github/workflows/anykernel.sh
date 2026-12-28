@@ -88,26 +88,12 @@ patch_vendor_boot() {
   "$BIN/magiskboot" cpio "$vr_path" "exists lib" || \
     "$BIN/magiskboot" cpio "$vr_path" "mkdir 0755 lib" || \
     abort "Failed to prepare lib directory in vendor ramdisk.";
-  "$BIN/magiskboot" cpio "$vr_path" "exists lib/modules" && \
-    "$BIN/magiskboot" cpio "$vr_path" "rm -r lib/modules";
-  "$BIN/magiskboot" cpio "$vr_path" "mkdir 0755 lib/modules" || \
-    abort "Failed to create lib/modules in vendor ramdisk.";
-
-  set --;
-  n=0;
+  set -- "rm -r lib/modules" "mkdir 0755 lib/modules";
   for f in "$AKHOME/vboot_modules/"*; do
     [ -f "$f" ] || continue;
     set -- "$@" "add 0644 lib/modules/$(basename "$f") $f";
-    n=$((n + 1));
-    if [ "$n" -ge 20 ]; then
-      "$BIN/magiskboot" cpio "$vr_path" "$@" || abort "Injecting modules into vendor ramdisk failed.";
-      set --;
-      n=0;
-    fi;
   done;
-  if [ "$n" -gt 0 ]; then
-    "$BIN/magiskboot" cpio "$vr_path" "$@" || abort "Injecting modules into vendor ramdisk failed.";
-  fi;
+  "$BIN/magiskboot" cpio "$vr_path" "$@" || abort "Injecting modules into vendor ramdisk failed.";
 
   if [ -n "$comp" ]; then
     mv -f "$vr_path" "$vr_path.raw";
