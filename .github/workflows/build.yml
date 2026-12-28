@@ -24,16 +24,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
-      - name: Cache Rust, bindgen & pahole toolchain
-        id: toolchain_cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo
-            ~/.rustup
-            ~/.local/pahole
-          key: ${{ runner.os }}-toolchain-rust-1.91.1-bindgen-0.73.2-pahole-v1.32
-
       - name: Free disk & install build deps
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
@@ -43,32 +33,29 @@ jobs:
           sudo apt-get install -y -qq bc bison build-essential ccache cmake cpio flex libelf-dev libssl-dev \
             clang lld llvm libclang-dev libdw-dev zlib1g-dev python3 zip unzip curl git device-tree-compiler \
             erofs-utils lz4 kmod
-          export PATH="$HOME/.cargo/bin:$HOME/.local/pahole/bin:$PATH"
-          if [ "${{ steps.toolchain_cache.outputs.cache-hit }}" != "true" ]; then
-            if ! command -v rustup >/dev/null 2>&1; then
-              curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
-            fi
-            mkdir -p "$HOME/.cargo/bin" "$HOME/.local/pahole"
-            rustup toolchain install 1.91.1 --profile minimal --component rust-src
-            rustup default 1.91.1
-            cargo install --locked bindgen-cli --version 0.73.2
-            rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git"
-            for attempt in 1 2 3; do
-              if git clone --depth=1 --recurse-submodules --shallow-submodules --branch v1.32 \
-                  https://git.kernel.org/pub/scm/devel/pahole/pahole.git "$RUNNER_TEMP/pahole"; then
-                break
-              fi
-              rm -rf "$RUNNER_TEMP/pahole"
-              [ "$attempt" -lt 3 ] && sleep 5 || exit 1
-            done
-            cmake -S "$RUNNER_TEMP/pahole" -B "$RUNNER_TEMP/pahole/build" \
-              -D__LIB=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
-              -DCMAKE_INSTALL_PREFIX="$HOME/.local/pahole"
-            cmake --build "$RUNNER_TEMP/pahole/build" -j"$(nproc)"
-            cmake --install "$RUNNER_TEMP/pahole/build"
-            rm -rf "$RUNNER_TEMP/pahole"
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
           fi
-          sudo ln -sf "$HOME/.local/pahole/bin/pahole" /usr/local/bin/pahole
+          mkdir -p "$HOME/.cargo/bin"
+          rustup toolchain install 1.91.1 --profile minimal --component rust-src
+          rustup default 1.91.1
+          cargo install --locked bindgen-cli --version 0.73.2
+          rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git"
+          for attempt in 1 2 3; do
+            if git clone --depth=1 --recurse-submodules --shallow-submodules --branch v1.32 \
+                https://git.kernel.org/pub/scm/devel/pahole/pahole.git "$RUNNER_TEMP/pahole"; then
+              break
+            fi
+            rm -rf "$RUNNER_TEMP/pahole"
+            [ "$attempt" -lt 3 ] && sleep 5 || exit 1
+          done
+          cmake -S "$RUNNER_TEMP/pahole" -B "$RUNNER_TEMP/pahole/build" \
+            -D__LIB=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF
+          cmake --build "$RUNNER_TEMP/pahole/build" -j"$(nproc)"
+          sudo cmake --install "$RUNNER_TEMP/pahole/build"
+          sudo ldconfig
+          rm -rf "$RUNNER_TEMP/pahole"
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           rustc --version
           bindgen --version
@@ -122,9 +109,9 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ~/.ccache
-          key: ${{ runner.os }}-ccache-gilt-6.18-${{ github.sha }}
+          key: ${{ runner.os }}-ccache-gilt-6.18-custom-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-ccache-gilt-6.18-
+            ${{ runner.os }}-ccache-gilt-6.18-custom-
 
       - name: Build Kernel
         id: build_kernel
@@ -305,7 +292,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: ~/.ccache
-          key: ${{ runner.os }}-ccache-gilt-6.18-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ runner.os }}-ccache-gilt-6.18-custom-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Stage Modules, Images & Package AnyKernel3
         id: pkg
@@ -601,16 +588,18 @@ jobs:
           (cd "$AK" && zip -r9 "$RUNNER_TEMP/ak3_out/${zip_base}.zip" . -x '*.git*')
           ls -lh "$IMG" "$RUNNER_TEMP/ak3_out/${zip_base}.zip"
 
-      - name: Clean stale release assets
+      - name: Delete previous releases and tags
         if: ${{ inputs.publish_release == true }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view latest >/dev/null 2>&1; then
-            for asset in $(gh release view latest --json assets -q '.assets[].name | select(endswith("-AnyKernel3.zip"))'); do
-              gh release delete-asset latest "$asset" -y || true
-            done
-          fi
+          set -euo pipefail
+          for tag in $(gh release list --limit 100 --json tagName -q '.[].tagName'); do
+            gh release delete "$tag" --yes --cleanup-tag || true
+          done
+          for tag in $(git ls-remote --tags origin | awk '{print $2}' | sed 's|^refs/tags/||' | grep -v '\^{}$'); do
+            git push origin --delete "$tag" || true
+          done
 
       - name: Publish Gilt AnyKernel3 zip to Release
         if: ${{ inputs.publish_release == true }}
