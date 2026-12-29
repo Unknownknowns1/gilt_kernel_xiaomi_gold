@@ -1813,7 +1813,7 @@ static const struct mtk_composite top_composites[] = {
 
 static const struct mtk_pll_div_table mfgpll_div_table[] = {
 	{ .div = 0, .freq = 1900000000},
-	{ .div = 1, .freq = 1069000000 },
+	{ .div = 1, .freq = 1500000000 },
 	{ .div = 2, .freq = 954000000 },
 	{ .div = 3, .freq = 389000000 },
 	{ .div = 4, .freq = 1 },
