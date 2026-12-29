@@ -134,6 +134,24 @@ static inline void unregister_handler_proc(unsigned int irq,
 					   struct irqaction *action) { }
 #endif
 
+#ifdef CONFIG_IRQ_SBALANCE
+extern void sbalance_desc_add(struct irq_desc *desc);
+extern void sbalance_desc_del(struct irq_desc *desc);
+static inline void sbalance_set_last_cpu(struct irq_desc *desc, unsigned int cpu)
+{
+	WRITE_ONCE(desc->android_vendor_data1, (u64)cpu);
+}
+
+static inline unsigned int sbalance_get_last_cpu(struct irq_desc *desc)
+{
+	return (unsigned int)READ_ONCE(desc->android_vendor_data1);
+}
+#else
+static inline void sbalance_desc_add(struct irq_desc *desc) { }
+static inline void sbalance_desc_del(struct irq_desc *desc) { }
+#endif
+
+extern bool __irq_can_set_affinity(struct irq_desc *desc);
 extern bool irq_can_set_affinity_usr(unsigned int irq);
 
 extern int irq_do_set_affinity(struct irq_data *data,
@@ -254,6 +272,9 @@ static inline void irq_state_set_masked(struct irq_desc *desc)
 
 static inline void __kstat_incr_irqs_this_cpu(struct irq_desc *desc)
 {
+#ifdef CONFIG_IRQ_SBALANCE
+	sbalance_set_last_cpu(desc, raw_smp_processor_id());
+#endif
 	__this_cpu_inc(desc->kstat_irqs->cnt);
 	__this_cpu_inc(kstat.irqs_sum);
 }
