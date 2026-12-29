@@ -102,6 +102,8 @@ config WIREGUARD_DEBUG
 
 	  Say N here unless you know what you're doing.
 
+source "drivers/net/amneziawg/Kconfig"
+
 config OVPN
 	tristate "OpenVPN data channel offload"
 	depends on NET && INET
