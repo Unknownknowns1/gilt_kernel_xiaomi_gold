@@ -89,6 +89,17 @@ static int kcal_val = 255;
 static int kcal_cont = 255;
 static int kcal_hue;
 
+static int disp_ccorr_write_coef_reg(struct mtk_ddp_comp *comp,
+	struct cmdq_pkt *handle, int lock);
+
+static void disp_ccorr_bypass(struct mtk_ddp_comp *comp, int bypass,
+	int caller, struct cmdq_pkt *handle);
+
+inline struct mtk_disp_ccorr *comp_to_ccorr(struct mtk_ddp_comp *comp)
+{
+	return container_of(comp, struct mtk_disp_ccorr, ddp_comp);
+}
+
 static inline bool mtk_kcal_is_active(void)
 {
 	return kcal_enable && (kcal_r != 256 || kcal_g != 256 || kcal_b != 256 ||
@@ -250,22 +261,22 @@ static int mtk_kcal_commit(void)
 	mtk_kcal_fill_matrix(primary_data);
 	mutex_unlock(&primary_data->data_lock);
 
-	DDP_MUTEX_LOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+	mutex_lock(&mtk_crtc->lock);
 	if (!mtk_crtc->enabled) {
-		DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+		mutex_unlock(&mtk_crtc->lock);
 		return 0;
 	}
 
 	mtk_drm_idlemgr_kick(__func__, &mtk_crtc->base, 0);
 	client = mtk_crtc->gce_obj.client[CLIENT_PQ] ?: mtk_crtc->gce_obj.client[CLIENT_CFG];
 	if (!client) {
-		DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+		mutex_unlock(&mtk_crtc->lock);
 		return 0;
 	}
 
 	mtk_crtc_pkt_create(&cmdq_handle, &mtk_crtc->base, client);
 	if (!cmdq_handle) {
-		DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+		mutex_unlock(&mtk_crtc->lock);
 		return -ENOMEM;
 	}
 
@@ -280,7 +291,7 @@ static int mtk_kcal_commit(void)
 
 	cmdq_pkt_flush(cmdq_handle);
 	cmdq_pkt_destroy(cmdq_handle);
-	DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+	mutex_unlock(&mtk_crtc->lock);
 
 	return ret;
 }
@@ -363,17 +374,6 @@ static struct attribute *kcal_attrs[] = {
 static const struct attribute_group kcal_attr_group = {
 	.attrs = kcal_attrs,
 };
-
-static int disp_ccorr_write_coef_reg(struct mtk_ddp_comp *comp,
-	struct cmdq_pkt *handle, int lock);
-
-static void disp_ccorr_bypass(struct mtk_ddp_comp *comp, int bypass,
-	int caller, struct cmdq_pkt *handle);
-
-inline struct mtk_disp_ccorr *comp_to_ccorr(struct mtk_ddp_comp *comp)
-{
-	return container_of(comp, struct mtk_disp_ccorr, ddp_comp);
-}
 
 static void disp_ccorr_multiply_3x3(struct mtk_ddp_comp *comp,
 		unsigned int ccorrCoef[3][3], int color_matrix[3][3],
