@@ -377,7 +377,7 @@ static void sbalance_wait(long poll_jiffies)
 	add_timer(&timer.timer);
 	schedule();
 	timer_delete_sync(&timer.timer);
-	destroy_timer_on_stack(&timer.timer);
+	timer_destroy_on_stack(&timer.timer);
 }
 
 static int __noreturn sbalance_thread(void *data)
