@@ -821,11 +821,70 @@ static struct kobj_attribute sc_lineout_gain_attr = __ATTR_RW(lineout_gain);
 static struct kobj_attribute sc_earpiece_gain_attr = __ATTR_RW(earpiece_gain);
 static struct kobj_attribute sc_mic_gain_attr = __ATTR_RW(mic_gain);
 
+static void mt6359_sc_apply_hifi_mode(bool en)
+{
+	unsigned int val;
+
+	if (!mt6359_sc_priv || !mt6359_sc_priv->regmap)
+		return;
+
+	mt6359_sc_priv->hp_hifi_mode = en ? 1 : 0;
+	if (regmap_read(mt6359_sc_priv->regmap, MT6359_AUDDEC_ANA_CON0, &val) < 0)
+		return;
+
+	/* Only touch analog DAC registers live when HP DAC playback is active */
+	if (val & 0x3000) {
+		regmap_write(mt6359_sc_priv->regmap, MT6359_AUDDEC_ANA_CON9,
+			     en ? 0xf201 : 0xf200);
+		regmap_update_bits(mt6359_sc_priv->regmap, MT6359_AUDDEC_ANA_CON11,
+				   DRBIAS_HP_MASK_SFT,
+				   (en ? DRBIAS_6UA : DRBIAS_5UA) << DRBIAS_HP_SFT);
+		regmap_update_bits(mt6359_sc_priv->regmap, MT6359_AUDDEC_ANA_CON12,
+				   IBIAS_ZCD_MASK_SFT,
+				   (en ? IBIAS_ZCD_4UA : IBIAS_ZCD_3UA) << IBIAS_ZCD_SFT);
+		regmap_update_bits(mt6359_sc_priv->regmap, MT6359_AUDDEC_ANA_CON12,
+				   IBIAS_HP_MASK_SFT,
+				   (en ? IBIAS_5UA : IBIAS_4UA) << IBIAS_HP_SFT);
+	}
+}
+
+static ssize_t hp_hifi_mode_show(struct kobject *kobj,
+				 struct kobj_attribute *attr, char *buf)
+{
+	int val = 1;
+
+	mutex_lock(&mt6359_sc_lock);
+	if (mt6359_sc_priv)
+		val = mt6359_sc_priv->hp_hifi_mode ? 1 : 0;
+	mutex_unlock(&mt6359_sc_lock);
+
+	return sysfs_emit(buf, "%d\n", val);
+}
+
+static ssize_t hp_hifi_mode_store(struct kobject *kobj,
+				  struct kobj_attribute *attr,
+				  const char *buf, size_t count)
+{
+	bool en;
+
+	if (kstrtobool(buf, &en))
+		return -EINVAL;
+
+	mutex_lock(&mt6359_sc_lock);
+	mt6359_sc_apply_hifi_mode(en);
+	mutex_unlock(&mt6359_sc_lock);
+
+	return count;
+}
+
+static struct kobj_attribute sc_hp_hifi_mode_attr = __ATTR_RW(hp_hifi_mode);
+
 static struct attribute *mt6359_sc_attrs[] = {
 	&sc_headphone_gain_attr.attr,
 	&sc_lineout_gain_attr.attr,
 	&sc_earpiece_gain_attr.attr,
 	&sc_mic_gain_attr.attr,
+	&sc_hp_hifi_mode_attr.attr,
 	NULL,
 };
 
@@ -5807,8 +5866,8 @@ static int mt6359_codec_init_reg(struct snd_soc_component *cmpnt)
 	priv->hp_gain_ctl = HP_GAIN_CTL_ZCD;
 	hp_gain_ctl_select(priv, priv->hp_gain_ctl);
 
-	/* hp hifi mode, default normal mode */
-	priv->hp_hifi_mode = 0;
+	/* Enable low-noise Hi-Fi bias mode by default; toggleable via sound_control */
+	priv->hp_hifi_mode = 1;
 
 	/* Disable AUD_ZCD */
 	zcd_enable(priv, false, DEVICE_HP);
