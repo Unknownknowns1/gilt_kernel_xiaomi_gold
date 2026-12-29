@@ -4492,7 +4492,7 @@ static signed int FDVT_probe(struct platform_device *pDev)
 	if (!node && nr_fdvt_devs == 1)
 		return -EINVAL;
 	pdev = of_find_device_by_node(node);
-	if (WARN_ON(!pdev) && nr_fdvt_devs == 1) {
+	if (nr_fdvt_devs == 1 && WARN_ON(!pdev)) {
 		of_node_put(node);
 		return -EINVAL;
 	}

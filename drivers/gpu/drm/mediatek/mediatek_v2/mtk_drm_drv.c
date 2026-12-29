@@ -12329,6 +12329,8 @@ static void mtk_drm_shutdown(struct platform_device *pdev)
 		return;
 	}
 	mtk_drm_pm_ctrl(private, DISP_PM_GET);
+	mtkfb_set_backlight_level(0, 0, (0x1 << SET_BACKLIGHT_LEVEL));
+	msleep(25);
 	drm_atomic_helper_shutdown(drm);
 	mtk_drm_pm_ctrl(private, DISP_PM_PUT);
 	mtk_vidle_force_power_ctrl_by_cpu(false);

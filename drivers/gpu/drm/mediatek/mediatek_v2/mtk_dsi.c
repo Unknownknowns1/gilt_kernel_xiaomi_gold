@@ -15560,6 +15560,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		if (dsi->panel) {
 			dsi->panel->prepared = true;
 			dsi->panel->enabled = true;
+			if (!dsi->is_slave)
+				lcm_power_inited = 1;
 		}
 		dsi->clk_refcnt = 1;
 		if (dsi->ext && dsi->ext->is_connected == -1)

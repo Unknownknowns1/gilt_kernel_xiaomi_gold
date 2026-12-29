@@ -407,8 +407,9 @@ static int panel_unprepare(struct drm_panel *panel)
 	pr_err("[XMFP] : %s ++++ blank = DRM_BLANK_POWERDOWN ++++", __func__);
 /*N17 code for HQ-301563 by p-chenzimo at 2023/07/06 end*/
 	mutex_lock(&ctx->panel_lock);
+	panel_6382_dcs_write(ctx, 0x51, 0x00, 0x00);
 	panel_6382_dcs_write(ctx, 0x28);
-	msleep(1);
+	msleep(20);
 	panel_6382_dcs_write(ctx, 0x10);
 	msleep(120);
 	mutex_unlock(&ctx->panel_lock);

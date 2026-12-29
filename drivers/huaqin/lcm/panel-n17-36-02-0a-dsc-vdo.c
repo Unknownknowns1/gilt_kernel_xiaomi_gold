@@ -611,8 +611,9 @@ static int lcm_unprepare(struct drm_panel *panel)
 	mutex_lock(&ctx->panel_lock);
 /*N17 code for HQ-290795 by p-chenzimo at 2023/04/26 end*/
 /*N17 code for HQ-301563 by p-chenzimo at 2023/07/14 start*/
+	lcm_dcs_write_seq_static(ctx, 0x51, 0x00, 0x00);
 	lcm_dcs_write_seq_static(ctx, 0x28);
-	msleep(1);
+	msleep(20);
 	lcm_dcs_write_seq_static(ctx, 0x10);
 /*N17 code for HQ-301563 by p-chenzimo at 2023/07/14 end*/
 	msleep(120);
