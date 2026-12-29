@@ -27,14 +27,10 @@ static unsigned encode_state_bytes_min(void)
 	return bytes_total;
 }
 
-#if !defined(LZ4K_DELTA) && !defined(LZ4K_MAX_CR)
-
 unsigned lz4kd_encode_state_bytes_min(void)
 {
 	return encode_state_bytes_min();
 }
-
-#endif /* !defined(LZ4K_DELTA) && !defined(LZ4K_MAX_CR) */
 
 /* minimum encoded size for non-compressible data */
 static inline uint_fast32_t encoded_bytes_min(
