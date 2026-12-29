@@ -1442,6 +1442,20 @@ config CHECKPOINT_RESTORE
 
 	  If unsure, say N here.
 
+config SCHED_BORE
+	bool "Burst-Oriented Response Enhancer"
+	depends on ANDROID_VENDOR_OEM_DATA
+	default y
+	help
+	  In Desktop and Mobile computing, one might prefer interactive
+	  tasks to keep responsive no matter what they run in the background.
+
+	  Enabling this kernel feature modifies the scheduler to discriminate
+	  tasks by their burst time (runtime since it last went sleeping or
+	  yielding state) and prioritize those that run less bursty.
+
+	  If unsure, say Y here.
+
 config SCHED_CASS
 	bool "Capacity Aware Superset Scheduler"
 	depends on SMP
