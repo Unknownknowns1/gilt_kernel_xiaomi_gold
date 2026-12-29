@@ -12,17 +12,16 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: build-gilt-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   ANYKERNEL3_SHA: 41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1
 
 jobs:
-  build:
+  build_oss:
+    name: Build Gilt
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    outputs:
+      zip_base: ${{ steps.pkg.outputs.zip_base }}
     steps:
       - name: Free disk & install build deps
         run: |
@@ -95,23 +94,25 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
-          submodules: recursive
+          submodules: false
 
-      - name: Prepare submodules
+      - name: Prepare kernel
         run: |
           set -euo pipefail
-          git -C BakaSU fetch --unshallow --tags 2>/dev/null || true
-          git -C NoMount fetch --unshallow --tags 2>/dev/null || true
-          git -C BakaSU apply ../.github/patches/bakasu-ksun-compat.patch
+          sed -i '/source "drivers\/kernelsu\/Kconfig"/d' drivers/Kconfig
+          sed -i '/source "fs\/nomount\/Kconfig"/d' fs/Kconfig
+          sed -i '/source "security\/baseband-guard\/Kconfig"/d' security/Kconfig
+          sed -i 's/,baseband_guard//g' security/Kconfig
+          sed -i '/^CONFIG_KSU/d;/^CONFIG_NOMOUNT=/d;/^CONFIG_BBG=/d' arch/arm64/configs/gilt_defconfig
 
       - name: Restore ccache
         id: cache_restore
         uses: actions/cache/restore@v6
         with:
           path: ~/.ccache
-          key: ${{ runner.os }}-ccache-gilt-6.18-custom-${{ github.sha }}
+          key: ${{ runner.os }}-ccache-gilt-6.18-oss-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-ccache-gilt-6.18-custom-
+            ${{ runner.os }}-ccache-gilt-6.18-oss-
 
       - name: Build Kernel
         id: build_kernel
@@ -149,8 +150,7 @@ jobs:
           make -j"$(nproc)" "${MAKE_ARGS[@]}" Image.gz modules 2>&1 | tee "$OUT/logs/kernel.log"
           ccache -s
 
-          for sym in CONFIG_RUST=y CONFIG_ASHMEM=y CONFIG_KSU=y CONFIG_KSU_SUSFS=y CONFIG_KSU_MULTI_MANAGER_SUPPORT=y \
-                     CONFIG_NOMOUNT=y CONFIG_BBG=y CONFIG_NTSYNC=y CONFIG_TCP_CONG_BBR3=y \
+          for sym in CONFIG_RUST=y CONFIG_ASHMEM=y CONFIG_NTSYNC=y CONFIG_TCP_CONG_BBR3=y \
                      CONFIG_SCHED_CASS=y CONFIG_VDSO_GETRANDOM=y \
                      CONFIG_MQ_IOSCHED_ADIOS=y CONFIG_MQ_IOSCHED_DEFAULT_ADIOS=y \
                      CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y CONFIG_BOEFFLA_WL_BLOCKER=y CONFIG_DAMON_PADDR=y \
@@ -159,6 +159,10 @@ jobs:
                      CONFIG_SHADOW_CALL_STACK=y; do
             grep -qx "$sym" "$KO/.config" || { echo "ERROR: missing $sym in out/build/.config" >&2; exit 1; }
           done
+          if grep -qE '^CONFIG_(KSU|NOMOUNT|BBG)' "$KO/.config"; then
+            echo "ERROR: unexpected KSU/NoMount/BBG config enabled in oss build" >&2
+            exit 1
+          fi
           echo "Kernel release: $(cat "$KO/include/config/kernel.release")"
           mkdir -p "$OUT/gki"
           cp "$KO/arch/arm64/boot/Image.gz" "$OUT/gki/Image.gz"
@@ -251,7 +255,7 @@ jobs:
           if not common:
               sys.exit("ERROR: 0 common vmlinux symbols compared between Stage 1 and Stage 2")
           drift = [k for k in sorted(common) if s1[k] != s2[k]]
-          print(f"Stage2 vs Stage1 vmlinux CRC parity: compared={len(common)}, drifted={len(drift)}")
+          print(f"Stage2 vs Stage 1 vmlinux CRC parity: compared={len(common)}, drifted={len(drift)}")
           if drift:
               print("ERROR: Stage2 vmlinux CRCs drifted from Stage1 Image.gz:", drift[:20])
               sys.exit(1)
@@ -292,7 +296,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: ~/.ccache
-          key: ${{ runner.os }}-ccache-gilt-6.18-custom-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ runner.os }}-ccache-gilt-6.18-oss-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Stage Modules, Images & Package AnyKernel3
         id: pkg
@@ -588,29 +592,6 @@ jobs:
           (cd "$AK" && zip -r9 "$RUNNER_TEMP/ak3_out/${zip_base}.zip" . -x '*.git*')
           ls -lh "$IMG" "$RUNNER_TEMP/ak3_out/${zip_base}.zip"
 
-      - name: Delete previous releases and tags
-        if: ${{ inputs.publish_release == true }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          for tag in $(gh release list --limit 100 --json tagName -q '.[].tagName'); do
-            gh release delete "$tag" --yes --cleanup-tag || true
-          done
-          for tag in $(git ls-remote --tags origin | awk '{print $2}' | sed 's|^refs/tags/||' | grep -v '\^{}$'); do
-            git push origin --delete "$tag" || true
-          done
-
-      - name: Publish Gilt AnyKernel3 zip to Release
-        if: ${{ inputs.publish_release == true }}
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: latest
-          name: Gilt Kernel CI (latest)
-          prerelease: true
-          make_latest: false
-          files: ${{ runner.temp }}/ak3_out/${{ steps.pkg.outputs.zip_base }}.zip
-
       - name: Upload Gilt AnyKernel3 zip
         uses: actions/upload-artifact@v7
         with:
@@ -649,3 +630,359 @@ jobs:
           name: gilt-6.18-vendor-modules
           path: out/dist/
           retention-days: 14
+
+  build_ksu:
+    name: Build Kernel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Free disk & install build deps
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium
+          sudo docker image prune -af > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bc bison build-essential ccache cmake cpio flex libelf-dev libssl-dev \
+            clang lld llvm libclang-dev libdw-dev zlib1g-dev python3 curl git
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          fi
+          mkdir -p "$HOME/.cargo/bin"
+          rustup toolchain install 1.91.1 --profile minimal --component rust-src
+          rustup default 1.91.1
+          cargo install --locked bindgen-cli --version 0.73.2
+          rm -rf "$HOME/.cargo/registry" "$HOME/.cargo/git"
+          for attempt in 1 2 3; do
+            if git clone --depth=1 --recurse-submodules --shallow-submodules --branch v1.32 \
+                https://git.kernel.org/pub/scm/devel/pahole/pahole.git "$RUNNER_TEMP/pahole"; then
+              break
+            fi
+            rm -rf "$RUNNER_TEMP/pahole"
+            [ "$attempt" -lt 3 ] && sleep 5 || exit 1
+          done
+          cmake -S "$RUNNER_TEMP/pahole" -B "$RUNNER_TEMP/pahole/build" \
+            -D__LIB=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF
+          cmake --build "$RUNNER_TEMP/pahole/build" -j"$(nproc)"
+          sudo cmake --install "$RUNNER_TEMP/pahole/build"
+          sudo ldconfig
+          rm -rf "$RUNNER_TEMP/pahole"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          rustc --version
+          bindgen --version
+          pahole --version
+          for attempt in 1 2 3; do
+            if git clone --depth=1 https://github.com/LineageOS/android_system_tools_mkbootimg.git "$RUNNER_TEMP/mkbootimg"; then
+              break
+            fi
+            rm -rf "$RUNNER_TEMP/mkbootimg"
+            [ "$attempt" -lt 3 ] && sleep 5 || exit 1
+          done
+          sudo mv "$RUNNER_TEMP/mkbootimg" /opt/mkbootimg
+          sudo chmod +x /opt/mkbootimg/mkbootimg.py
+          sudo ln -sf /opt/mkbootimg/mkbootimg.py /usr/local/bin/mkbootimg
+          if ! curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
+              "https://android.googlesource.com/platform/external/avb/+/refs/heads/main/avbtool.py?format=TEXT" \
+              -o "$RUNNER_TEMP/avbtool.b64" || ! base64 -d "$RUNNER_TEMP/avbtool.b64" | sudo tee /usr/local/bin/avbtool > /dev/null; then
+            curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
+              "https://raw.githubusercontent.com/LineageOS/android_external_avb/lineage-24.0/avbtool.py" \
+              | sudo tee /usr/local/bin/avbtool > /dev/null
+          fi
+          rm -f "$RUNNER_TEMP/avbtool.b64"
+          test -s /usr/local/bin/avbtool
+          sudo chmod +x /usr/local/bin/avbtool
+
+      - name: Checkout kernel tree
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Prepare submodules
+        run: |
+          set -euo pipefail
+          git -C BakaSU fetch --unshallow --tags 2>/dev/null || true
+          git -C NoMount fetch --unshallow --tags 2>/dev/null || true
+          git -C BakaSU apply ../.github/patches/bakasu-ksun-compat.patch
+
+      - name: Restore ccache
+        id: cache_restore
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.ccache
+          key: ${{ runner.os }}-ccache-gilt-6.18-custom-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-ccache-gilt-6.18-custom-
+
+      - name: Build Kernel
+        run: |
+          set -euo pipefail
+          R="$GITHUB_WORKSPACE"
+          export CCACHE_DIR="$HOME/.ccache"
+          export CCACHE_MAXSIZE=3G
+          export CCACHE_COMPRESS=1
+          export CCACHE_SLOPPINESS=time_macros
+          export CCACHE_BASEDIR="$R"
+          ccache -z
+          OUT="$R/out"
+          KO="$OUT/build"
+          IMG="$OUT/images"
+          mkdir -p "$KO" "$OUT/logs" "$IMG"
+
+          MAKE_ARGS=(
+            O=out/build
+            ARCH=arm64
+            LLVM=1
+            LLVM_IAS=1
+            CC="ccache clang"
+            HOSTCC=clang
+            CROSS_COMPILE=aarch64-linux-gnu-
+            LOCALVERSION=""
+            KBUILD_GENDWARFKSYMS_STABLE=1
+            KCFLAGS=-D__ANDROID_COMMON_KERNEL__
+            PAHOLE=/usr/local/bin/pahole
+          )
+
+          cp arch/arm64/configs/gilt_defconfig "$KO/.config"
+          make "${MAKE_ARGS[@]}" olddefconfig > "$OUT/logs/config.log" 2>&1 || { cat "$OUT/logs/config.log"; exit 1; }
+          make "${MAKE_ARGS[@]}" rustavailable >> "$OUT/logs/config.log" 2>&1 || { cat "$OUT/logs/config.log"; exit 1; }
+          make "${MAKE_ARGS[@]}" prepare >> "$OUT/logs/config.log" 2>&1 || { cat "$OUT/logs/config.log"; exit 1; }
+          make -j"$(nproc)" "${MAKE_ARGS[@]}" Image.gz modules 2>&1 | tee "$OUT/logs/kernel.log"
+          ccache -s
+
+          for sym in CONFIG_RUST=y CONFIG_ASHMEM=y CONFIG_NTSYNC=y CONFIG_TCP_CONG_BBR3=y \
+                     CONFIG_SCHED_CASS=y CONFIG_VDSO_GETRANDOM=y \
+                     CONFIG_MQ_IOSCHED_ADIOS=y CONFIG_MQ_IOSCHED_DEFAULT_ADIOS=y \
+                     CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y CONFIG_BOEFFLA_WL_BLOCKER=y CONFIG_DAMON_PADDR=y \
+                     CONFIG_DAMON_RECLAIM=y CONFIG_DAMON_LRU_SORT=y CONFIG_ZRAM=y CONFIG_ZSMALLOC=y CONFIG_ZRAM_DEF_COMP_LZ4=y \
+                     CONFIG_NET_SCH_FQ_PIE=y CONFIG_MODVERSIONS=y CONFIG_CFI=y \
+                     CONFIG_SHADOW_CALL_STACK=y CONFIG_KSU=y CONFIG_KSU_SUSFS=y \
+                     CONFIG_KSU_MULTI_MANAGER_SUPPORT=y CONFIG_NOMOUNT=y CONFIG_BBG=y; do
+            grep -qx "$sym" "$KO/.config" || { echo "ERROR: missing $sym in out/build/.config" >&2; exit 1; }
+          done
+          echo "Kernel release: $(cat "$KO/include/config/kernel.release")"
+
+          python3 - <<'PYEOF'
+          import sys
+          ours = {}
+          with open("out/build/Module.symvers") as f:
+              for line in f:
+                  parts = line.strip().split("\t")
+                  if len(parts) >= 2 and parts[0].startswith("0x"):
+                      ours[parts[1]] = f"0x{int(parts[0], 16):08x}"
+          stock = {}
+          insym = False
+          nm = crc = ""
+          with open("gki/aarch64/abi.stg") as f:
+              for line in f:
+                  if line.startswith("elf_symbol {"):
+                      insym = True; nm = crc = ""
+                  elif insym and 'name: "' in line:
+                      nm = line.split('name: "')[1].split('"')[0]
+                  elif insym and "crc: 0x" in line:
+                      crc = line.split("crc:")[1].strip().split()[0]
+                  elif insym and line.startswith("}"):
+                      if nm and crc:
+                          stock[nm] = f"0x{int(crc, 16):08x}"
+                      insym = False
+          common = sorted(set(ours) & set(stock))
+          if not common:
+              sys.exit("ERROR: 0 common symbols compared against gki/aarch64/abi.stg")
+          drift = [(s, ours[s], stock[s]) for s in common if ours[s] != stock[s]]
+          print(f"ABI gate: compared={len(common)} symbols against gki/aarch64/abi.stg, drifted={len(drift)}")
+          if drift:
+              for s, o, st in drift[:50]:
+                  print(f"  {s}  ours={o} stock={st}", file=sys.stderr)
+              sys.exit(1)
+          PYEOF
+
+          mkbootimg \
+            --header_version 4 \
+            --pagesize 4096 \
+            --kernel "$KO/arch/arm64/boot/Image.gz" \
+            --output "$IMG/boot-ksu.img"
+          [ "$(stat -c%s "$IMG/boot-ksu.img")" -le 67108864 ]
+          avbtool add_hash_footer \
+            --image "$IMG/boot-ksu.img" \
+            --partition_size 67108864 \
+            --partition_name boot
+          ls -lh "$IMG/boot-ksu.img"
+
+      - name: Save ccache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.ccache
+          key: ${{ runner.os }}-ccache-gilt-6.18-custom-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload boot-ksu.img
+        uses: actions/upload-artifact@v7
+        with:
+          name: boot-ksu.img
+          path: out/images/boot-ksu.img
+          archive: false
+          retention-days: 14
+
+  package_ksu:
+    name: Package AnyKernel3
+    needs: [build_oss, build_ksu]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download AnyKernel3 zip & boot-ksu.img
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          IN="$RUNNER_TEMP/pkg_in"
+          rm -rf "$IN"
+          mkdir -p "$IN"
+          python3 - "${{ github.repository }}" "${{ github.run_id }}" "$IN" "${{ needs.build_oss.outputs.zip_base }}.zip" "boot-ksu.img" <<'PYEOF'
+          import json, os, sys, urllib.request
+          from pathlib import Path
+
+          class NoAuthRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+                  if new_req is not None:
+                      new_req.remove_header("Authorization")
+                  return new_req
+
+          repo, run_id, out_dir = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+          targets = sys.argv[4:]
+          hdrs = {
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "gilt-ci-pkg",
+          }
+          opener = urllib.request.build_opener(NoAuthRedirect())
+          arts = json.loads(opener.open(urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts", headers=hdrs
+          ), timeout=30).read()).get("artifacts", [])
+          by_name = {a["name"]: a for a in arts}
+          for name in targets:
+              art = by_name.get(name)
+              assert art is not None, f"artifact {name} not found"
+              dst = out_dir / name
+              with opener.open(urllib.request.Request(art["archive_download_url"], headers=hdrs), timeout=120) as r:
+                  dst.write_bytes(r.read())
+              assert dst.stat().st_size == art["size_in_bytes"], f"size mismatch on {name}"
+              print(f"Downloaded {name} ({dst.stat().st_size} bytes)")
+          PYEOF
+
+      - name: Repack AnyKernel3 zip
+        id: pkg
+        run: |
+          set -euo pipefail
+          IN="$RUNNER_TEMP/pkg_in"
+          AK="$RUNNER_TEMP/ak3_ksu"
+          OUT="$RUNNER_TEMP/ak3_out"
+          rm -rf "$AK" "$OUT"
+          mkdir -p "$AK" "$OUT"
+
+          oss_zip="$IN/${{ needs.build_oss.outputs.zip_base }}.zip"
+          ksu_boot="$IN/boot-ksu.img"
+          test -s "$oss_zip"
+          test -s "$ksu_boot"
+          ksu_base="${{ needs.build_oss.outputs.zip_base }}"
+          ksu_base="${ksu_base%-AnyKernel3}-ksu-AnyKernel3"
+
+          unzip -q "$oss_zip" -d "$AK"
+          python3 - "$ksu_boot" "$AK/Image.gz" <<'PYEOF'
+          import gzip, hashlib, struct, sys
+          from pathlib import Path
+          boot_path, out_path = Path(sys.argv[1]), Path(sys.argv[2])
+          oss_sha = hashlib.sha256(out_path.read_bytes()).hexdigest()
+          data = boot_path.read_bytes()
+          magic, ksize, _rsize, _osv, _hdr_sz = struct.unpack_from("<8s4I", data, 0)
+          (hdr_ver,) = struct.unpack_from("<I", data, 40)
+          assert magic == b"ANDROID!" and hdr_ver == 4, f"unexpected boot header: {magic!r} v{hdr_ver}"
+          kernel = data[4096:4096 + ksize]
+          assert kernel[:2] == b"\x1f\x8b", "extracted kernel is not gzip Image.gz"
+          gzip.decompress(kernel)
+          ksu_sha = hashlib.sha256(kernel).hexdigest()
+          assert ksu_sha != oss_sha, "KSU Image.gz matches OSS Image.gz unexpectedly"
+          out_path.write_bytes(kernel)
+          print(f"Swapped Image.gz: oss={oss_sha[:12]} ksu={ksu_sha[:12]} size={len(kernel)}")
+          PYEOF
+
+          (cd "$AK" && zip -r9 "$OUT/${ksu_base}.zip" .)
+          echo "zip_base=$ksu_base" >> "$GITHUB_OUTPUT"
+          ls -lh "$OUT/${ksu_base}.zip"
+
+      - name: Upload Gilt AnyKernel3 zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.pkg.outputs.zip_base }}.zip
+          path: ${{ runner.temp }}/ak3_out/${{ steps.pkg.outputs.zip_base }}.zip
+          archive: false
+          retention-days: 14
+
+  release:
+    needs: [build_oss, package_ksu]
+    if: ${{ inputs.publish_release == true }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Download AnyKernel3 zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/release_zips"
+          rm -rf "$OUT"
+          mkdir -p "$OUT"
+          python3 - "${{ github.repository }}" "${{ github.run_id }}" "$OUT" <<'PYEOF'
+          import json, os, sys, urllib.request
+          from pathlib import Path
+
+          class NoAuthRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+                  if new_req is not None:
+                      new_req.remove_header("Authorization")
+                  return new_req
+
+          repo, run_id, out_dir = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+          hdrs = {
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "gilt-ci-release",
+          }
+          opener = urllib.request.build_opener(NoAuthRedirect())
+          arts = json.loads(opener.open(urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts", headers=hdrs
+          ), timeout=30).read()).get("artifacts", [])
+          zips = [a for a in arts if a["name"].endswith("-AnyKernel3.zip")]
+          assert len(zips) == 2, f"expected 2 AnyKernel3 zips, got {[a['name'] for a in zips]}"
+          for art in zips:
+              dst = out_dir / art["name"]
+              with opener.open(urllib.request.Request(art["archive_download_url"], headers=hdrs), timeout=120) as r:
+                  dst.write_bytes(r.read())
+              assert dst.stat().st_size == art["size_in_bytes"], f"size mismatch on {art['name']}"
+              print(f"Downloaded {art['name']} ({dst.stat().st_size} bytes)")
+          PYEOF
+
+      - name: Delete previous releases and tags
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for tag in $(gh release list --limit 100 --json tagName -q '.[].tagName'); do
+            gh release delete "$tag" --yes --cleanup-tag || true
+          done
+          for tag in $(git ls-remote --tags origin | awk '{print $2}' | sed 's|^refs/tags/||' | grep -v '\^{}$'); do
+            git push origin --delete "$tag" || true
+          done
+
+      - name: Publish Gilt AnyKernel3 zip to Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: Gilt Kernel CI (latest)
+          prerelease: true
+          make_latest: false
+          files: ${{ runner.temp }}/release_zips/*-AnyKernel3.zip
