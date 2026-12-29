@@ -178,7 +178,7 @@ static u32 inherit_from_parent(struct task_struct *parent,
 	if (clone_flags & CLONE_PARENT)
 		parent = rcu_dereference(parent->real_parent);
 
-	struct bore_bc *bc = task_bore(parent).subtree;
+	struct bore_bc *bc = &task_bore(parent)->subtree;
 
 	if (burst_cache_expired(bc, now)) {
 		struct task_struct *child;
@@ -215,7 +215,7 @@ static u32 inherit_from_ancestor_hub(struct task_struct *parent,
 			count_children_upto2(ancestor) <= sole_child_count;
 			ancestor = next, sole_child_count = 1) {}
 
-	struct bore_bc *bc = task_bore(ancestor).subtree;
+	struct bore_bc *bc = &task_bore(ancestor)->subtree;
 
 	if (burst_cache_expired(bc, now)) {
 		struct task_struct *direct_child;
@@ -244,7 +244,7 @@ static u32 inherit_from_ancestor_hub(struct task_struct *parent,
 static u32 inherit_from_thread_group(struct task_struct *p, u64 now) {
 	struct bore_bc bc_val;
 	struct task_struct *leader = p->group_leader;
-	struct bore_bc *bc = task_bore(leader).group;
+	struct bore_bc *bc = &task_bore(leader)->group;
 
 	if (burst_cache_expired(bc, now)) {
 		struct task_struct *sibling;
