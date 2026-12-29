@@ -118,8 +118,60 @@ patch_vendor_boot() {
   cd "$AKHOME" || true;
 }
 
+is_live_android() {
+  [ -n "$(getprop init.svc.zygote 2>/dev/null)" ] && return 0;
+  ps -A 2>/dev/null | grep -q '[z]ygote' && return 0;
+  ps 2>/dev/null | grep -q '[z]ygote' && return 0;
+  return 1;
+}
+
+get_ko_vermagic() {
+  local ko line bb_bin;
+
+  bb_bin="";
+  if [ -x "$AKHOME/tools/busybox" ] && "$AKHOME/tools/busybox" >/dev/null 2>&1; then
+    bb_bin="$AKHOME/tools/busybox";
+  fi;
+  for ko in "$1"/*.ko; do
+    [ -f "$ko" ] || continue;
+    if [ -n "$bb_bin" ]; then
+      line="$("$bb_bin" strings "$ko" 2>/dev/null | "$bb_bin" grep '^vermagic=' | "$bb_bin" head -n 1)";
+    else
+      line="$(strings "$ko" 2>/dev/null | grep '^vermagic=' | head -n 1)";
+    fi;
+    [ -n "$line" ] || continue;
+    line="${line#vermagic=}";
+    echo "${line%% *}";
+    return 0;
+  done;
+  return 1;
+}
+
+check_live_vendor_dlkm() {
+  local cur_vm zip_vm;
+
+  is_live_android || return 0;
+  grep -qE '[[:space:]]/vendor_dlkm[[:space:]]' /proc/mounts 2>/dev/null || return 0;
+
+  zip_vm="$(get_ko_vermagic "$AKHOME/vboot_modules")";
+  cur_vm="$(get_ko_vermagic /vendor_dlkm/lib/modules)";
+  if [ -z "$cur_vm" ] || [ -z "$zip_vm" ] || [ "$cur_vm" != "$zip_vm" ]; then
+    abort "vendor_dlkm is mounted read-only in live Android (installed: ${cur_vm:-unknown}, zip: ${zip_vm:-unknown}). Please flash in recovery.";
+  fi;
+}
+
+flash_vendor_dlkm() {
+  if is_live_android && grep -qE '[[:space:]]/vendor_dlkm[[:space:]]' /proc/mounts 2>/dev/null; then
+    ui_print " " "Skipping vendor_dlkm (mounted read-only in live Android; keeping existing modules).";
+    ui_print " " "Flash in recovery if vendor_dlkm modules changed.";
+    return 0;
+  fi;
+  flash_generic vendor_dlkm;
+}
+
+check_live_vendor_dlkm;
 split_boot;
 flash_boot;
 patch_vendor_boot;
-flash_generic vendor_dlkm;
+flash_vendor_dlkm;
 flash_generic dtbo;
