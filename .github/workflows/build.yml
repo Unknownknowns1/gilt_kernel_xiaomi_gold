@@ -632,7 +632,7 @@ jobs:
           retention-days: 14
 
   build_ksu:
-    name: Build Kernel
+    name: Build Gilt
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
