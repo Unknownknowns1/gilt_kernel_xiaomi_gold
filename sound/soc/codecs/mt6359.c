@@ -575,6 +575,264 @@ static int mt6359_snd_soc_put_volsw(struct snd_kcontrol *kcontrol,
 	return err;
 }
 
+static DEFINE_MUTEX(mt6359_sc_lock);
+static struct mt6359_priv *mt6359_sc_priv;
+static struct kobject *mt6359_sc_kobj;
+
+static int sc_hp_gain[2];
+static int sc_ep_gain;
+static int sc_lo_gain[2];
+static int sc_mic_gain;
+
+static int sc_hp_base[2] = { DL_GAIN_0DB, DL_GAIN_0DB };
+static int sc_ep_base = DL_GAIN_0DB;
+static int sc_lo_base[2] = { DL_GAIN_0DB, DL_GAIN_0DB };
+static int sc_mic_base[3] = { 0, 0, 0 };
+
+static inline long mt6359_sc_adjust_val(long base, int offset, int max,
+					  bool dl_inverted)
+{
+	/*
+	 * MT6359 downlink ZCD attenuation registers decrease as dB gain rises
+	 * (0x00 = +8 dB .. 0x1E = -22 dB), while UL PGA step increases with dB.
+	 */
+	long val = dl_inverted ? (base - offset) : (base + offset);
+
+	return clamp_t(long, val, 0, max);
+}
+
+static void mt6359_sc_apply_dl_stereo(unsigned int reg_addr, int *base,
+				      int *gain, int max)
+{
+	unsigned int reg, l, r;
+
+	if (!mt6359_sc_priv || !mt6359_sc_priv->regmap)
+		return;
+	if (regmap_read(mt6359_sc_priv->regmap, reg_addr, &reg) < 0)
+		return;
+
+	l = (reg >> RG_AUDHPLGAIN_SFT) & RG_AUDHPLGAIN_MASK;
+	r = (reg >> RG_AUDHPRGAIN_SFT) & RG_AUDHPRGAIN_MASK;
+
+	/* Skip inactive/muted ZCD state (0x1f = -40 dB mute) to avoid pops */
+	if (l <= max) {
+		unsigned int nv = mt6359_sc_adjust_val(base[0], gain[0], max, true);
+
+		regmap_update_bits(mt6359_sc_priv->regmap, reg_addr,
+				   RG_AUDHPLGAIN_MASK_SFT,
+				   nv << RG_AUDHPLGAIN_SFT);
+	}
+	if (r <= max) {
+		unsigned int nv = mt6359_sc_adjust_val(base[1], gain[1], max, true);
+
+		regmap_update_bits(mt6359_sc_priv->regmap, reg_addr,
+				   RG_AUDHPRGAIN_MASK_SFT,
+				   nv << RG_AUDHPRGAIN_SFT);
+	}
+}
+
+static void mt6359_sc_apply_earpiece(void)
+{
+	unsigned int reg, cur, nv;
+
+	if (!mt6359_sc_priv || !mt6359_sc_priv->regmap)
+		return;
+	if (regmap_read(mt6359_sc_priv->regmap, MT6359_ZCD_CON3, &reg) < 0)
+		return;
+
+	cur = (reg >> RG_AUDHSGAIN_SFT) & RG_AUDHSGAIN_MASK;
+	if (cur <= 0x12) {
+		nv = mt6359_sc_adjust_val(sc_ep_base, sc_ep_gain, 0x12, true);
+		regmap_update_bits(mt6359_sc_priv->regmap, MT6359_ZCD_CON3,
+				   RG_AUDHSGAIN_MASK_SFT,
+				   nv << RG_AUDHSGAIN_SFT);
+	}
+}
+
+static void mt6359_sc_apply_mic(void)
+{
+	static const unsigned int regs[3] = {
+		MT6359_AUDENC_ANA_CON0,
+		MT6359_AUDENC_ANA_CON1,
+		MT6359_AUDENC_ANA_CON2,
+	};
+	static const unsigned int sfts[3] = {
+		RG_AUDPREAMPLGAIN_SFT,
+		RG_AUDPREAMPRGAIN_SFT,
+		RG_AUDPREAMP3GAIN_SFT,
+	};
+	static const unsigned int masks[3] = {
+		RG_AUDPREAMPLGAIN_MASK_SFT,
+		RG_AUDPREAMPRGAIN_MASK_SFT,
+		RG_AUDPREAMP3GAIN_MASK_SFT,
+	};
+	int i;
+
+	if (!mt6359_sc_priv || !mt6359_sc_priv->regmap)
+		return;
+
+	for (i = 0; i < ARRAY_SIZE(regs); i++) {
+		unsigned int nv = mt6359_sc_adjust_val(sc_mic_base[i],
+						       sc_mic_gain, 4, false);
+
+		regmap_update_bits(mt6359_sc_priv->regmap, regs[i], masks[i],
+				   nv << sfts[i]);
+	}
+}
+
+static ssize_t headphone_gain_show(struct kobject *kobj,
+				   struct kobj_attribute *attr, char *buf)
+{
+	int l, r;
+
+	mutex_lock(&mt6359_sc_lock);
+	l = sc_hp_gain[0];
+	r = sc_hp_gain[1];
+	mutex_unlock(&mt6359_sc_lock);
+
+	return sysfs_emit(buf, "%d %d\n", l, r);
+}
+
+static ssize_t headphone_gain_store(struct kobject *kobj,
+				    struct kobj_attribute *attr,
+				    const char *buf, size_t count)
+{
+	int l, r, n;
+
+	n = sscanf(buf, "%d %d", &l, &r);
+	if (n == 1)
+		r = l;
+	else if (n != 2)
+		return -EINVAL;
+
+	l = clamp(l, -22, 20);
+	r = clamp(r, -22, 20);
+
+	mutex_lock(&mt6359_sc_lock);
+	sc_hp_gain[0] = l;
+	sc_hp_gain[1] = r;
+	mt6359_sc_apply_dl_stereo(MT6359_ZCD_CON2, sc_hp_base, sc_hp_gain, 0x1E);
+	mutex_unlock(&mt6359_sc_lock);
+
+	return count;
+}
+
+static ssize_t lineout_gain_show(struct kobject *kobj,
+				 struct kobj_attribute *attr, char *buf)
+{
+	int l, r;
+
+	mutex_lock(&mt6359_sc_lock);
+	l = sc_lo_gain[0];
+	r = sc_lo_gain[1];
+	mutex_unlock(&mt6359_sc_lock);
+
+	return sysfs_emit(buf, "%d %d\n", l, r);
+}
+
+static ssize_t lineout_gain_store(struct kobject *kobj,
+				  struct kobj_attribute *attr,
+				  const char *buf, size_t count)
+{
+	int l, r, n;
+
+	n = sscanf(buf, "%d %d", &l, &r);
+	if (n == 1)
+		r = l;
+	else if (n != 2)
+		return -EINVAL;
+
+	l = clamp(l, -18, 18);
+	r = clamp(r, -18, 18);
+
+	mutex_lock(&mt6359_sc_lock);
+	sc_lo_gain[0] = l;
+	sc_lo_gain[1] = r;
+	mt6359_sc_apply_dl_stereo(MT6359_ZCD_CON1, sc_lo_base, sc_lo_gain, 0x12);
+	mutex_unlock(&mt6359_sc_lock);
+
+	return count;
+}
+
+static ssize_t earpiece_gain_show(struct kobject *kobj,
+				  struct kobj_attribute *attr, char *buf)
+{
+	int val;
+
+	mutex_lock(&mt6359_sc_lock);
+	val = sc_ep_gain;
+	mutex_unlock(&mt6359_sc_lock);
+
+	return sysfs_emit(buf, "%d\n", val);
+}
+
+static ssize_t earpiece_gain_store(struct kobject *kobj,
+				   struct kobj_attribute *attr,
+				   const char *buf, size_t count)
+{
+	int val;
+
+	if (kstrtoint(buf, 10, &val))
+		return -EINVAL;
+
+	val = clamp(val, -18, 18);
+
+	mutex_lock(&mt6359_sc_lock);
+	sc_ep_gain = val;
+	mt6359_sc_apply_earpiece();
+	mutex_unlock(&mt6359_sc_lock);
+
+	return count;
+}
+
+static ssize_t mic_gain_show(struct kobject *kobj,
+			     struct kobj_attribute *attr, char *buf)
+{
+	int val;
+
+	mutex_lock(&mt6359_sc_lock);
+	val = sc_mic_gain;
+	mutex_unlock(&mt6359_sc_lock);
+
+	return sysfs_emit(buf, "%d\n", val);
+}
+
+static ssize_t mic_gain_store(struct kobject *kobj,
+			      struct kobj_attribute *attr,
+			      const char *buf, size_t count)
+{
+	int val;
+
+	if (kstrtoint(buf, 10, &val))
+		return -EINVAL;
+
+	val = clamp(val, -4, 4);
+
+	mutex_lock(&mt6359_sc_lock);
+	sc_mic_gain = val;
+	mt6359_sc_apply_mic();
+	mutex_unlock(&mt6359_sc_lock);
+
+	return count;
+}
+
+static struct kobj_attribute sc_headphone_gain_attr = __ATTR_RW(headphone_gain);
+static struct kobj_attribute sc_lineout_gain_attr = __ATTR_RW(lineout_gain);
+static struct kobj_attribute sc_earpiece_gain_attr = __ATTR_RW(earpiece_gain);
+static struct kobj_attribute sc_mic_gain_attr = __ATTR_RW(mic_gain);
+
+static struct attribute *mt6359_sc_attrs[] = {
+	&sc_headphone_gain_attr.attr,
+	&sc_lineout_gain_attr.attr,
+	&sc_earpiece_gain_attr.attr,
+	&sc_mic_gain_attr.attr,
+	NULL,
+};
+
+static const struct attribute_group mt6359_sc_attr_group = {
+	.attrs = mt6359_sc_attrs,
+};
+
 static int mt6359_put_volsw(struct snd_kcontrol *kcontrol,
 			    struct snd_ctl_elem_value *ucontrol)
 {
@@ -584,10 +842,53 @@ static int mt6359_put_volsw(struct snd_kcontrol *kcontrol,
 	struct soc_mixer_control *mc =
 			(struct soc_mixer_control *)kcontrol->private_value;
 	unsigned int reg;
-	int index = ucontrol->value.integer.value[0];
+	long orig0 = ucontrol->value.integer.value[0];
+	long orig1 = ucontrol->value.integer.value[1];
+	int index = orig0;
 	int ret;
 
+	mutex_lock(&mt6359_sc_lock);
+	switch (mc->reg) {
+	case MT6359_ZCD_CON2:
+		sc_hp_base[0] = clamp_t(long, orig0, 0, mc->max);
+		sc_hp_base[1] = clamp_t(long, orig1, 0, mc->max);
+		ucontrol->value.integer.value[0] =
+			mt6359_sc_adjust_val(sc_hp_base[0], sc_hp_gain[0], mc->max, true);
+		ucontrol->value.integer.value[1] =
+			mt6359_sc_adjust_val(sc_hp_base[1], sc_hp_gain[1], mc->max, true);
+		break;
+	case MT6359_ZCD_CON1:
+		sc_lo_base[0] = clamp_t(long, orig0, 0, mc->max);
+		sc_lo_base[1] = clamp_t(long, orig1, 0, mc->max);
+		ucontrol->value.integer.value[0] =
+			mt6359_sc_adjust_val(sc_lo_base[0], sc_lo_gain[0], mc->max, true);
+		ucontrol->value.integer.value[1] =
+			mt6359_sc_adjust_val(sc_lo_base[1], sc_lo_gain[1], mc->max, true);
+		break;
+	case MT6359_ZCD_CON3:
+		sc_ep_base = clamp_t(long, orig0, 0, mc->max);
+		ucontrol->value.integer.value[0] =
+			mt6359_sc_adjust_val(sc_ep_base, sc_ep_gain, mc->max, true);
+		break;
+	case MT6359_AUDENC_ANA_CON0:
+	case MT6359_AUDENC_ANA_CON1:
+	case MT6359_AUDENC_ANA_CON2: {
+		int ch = mc->reg - MT6359_AUDENC_ANA_CON0;
+
+		if (ch >= 0 && ch < 3) {
+			sc_mic_base[ch] = clamp_t(long, orig0, 0, mc->max);
+			ucontrol->value.integer.value[0] =
+				mt6359_sc_adjust_val(sc_mic_base[ch], sc_mic_gain,
+						     mc->max, false);
+		}
+		break;
+	}
+	}
+	mutex_unlock(&mt6359_sc_lock);
+
 	ret = mt6359_snd_soc_put_volsw(kcontrol, ucontrol);
+	ucontrol->value.integer.value[0] = orig0;
+	ucontrol->value.integer.value[1] = orig1;
 	if (ret < 0)
 		return ret;
 
@@ -5556,11 +5857,33 @@ static int mt6359_codec_probe(struct snd_soc_component *cmpnt)
 			pr_err("%s: aw87xxx_add_codec_controls success, ret= %d\n", __func__, ret);
 	}
 
+	mutex_lock(&mt6359_sc_lock);
+	mt6359_sc_priv = priv;
+	if (!mt6359_sc_kobj) {
+		mt6359_sc_kobj = kobject_create_and_add("sound_control", kernel_kobj);
+		if (mt6359_sc_kobj) {
+			if (sysfs_create_group(mt6359_sc_kobj, &mt6359_sc_attr_group)) {
+				kobject_put(mt6359_sc_kobj);
+				mt6359_sc_kobj = NULL;
+			}
+		}
+	}
+	mutex_unlock(&mt6359_sc_lock);
+
 	return mt6359_codec_init_reg(cmpnt);
 }
 
 static void mt6359_codec_remove(struct snd_soc_component *cmpnt)
 {
+	mutex_lock(&mt6359_sc_lock);
+	mt6359_sc_priv = NULL;
+	if (mt6359_sc_kobj) {
+		sysfs_remove_group(mt6359_sc_kobj, &mt6359_sc_attr_group);
+		kobject_put(mt6359_sc_kobj);
+		mt6359_sc_kobj = NULL;
+	}
+	mutex_unlock(&mt6359_sc_lock);
+
 	snd_soc_component_exit_regmap(cmpnt);
 }
 

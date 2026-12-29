@@ -1193,6 +1193,62 @@ static DEVICE_ATTR(touch_hdle, (S_IRUGO | S_IWUSR | S_IWGRP), NULL, touch_hdle_s
 static DEVICE_ATTR(touch_dfs_test, (S_IRUGO | S_IWUSR | S_IWGRP),
 		   touch_dfs_test_show, touch_dfs_test_store);
 
+static ssize_t xiaomi_touch_mode_show(struct device *dev, enum MODE_TYPE mode,
+				      char *buf)
+{
+	struct xiaomi_touch_pdata *pdata = dev_get_drvdata(dev);
+	int val;
+
+	if (!pdata || !pdata->touch_data[0] || !pdata->touch_data[0]->getModeValue)
+		return -ENODEV;
+
+	mutex_lock(&xiaomi_touch_dev.mutex);
+	val = pdata->touch_data[0]->getModeValue(mode, GET_CUR_VALUE);
+	mutex_unlock(&xiaomi_touch_dev.mutex);
+
+	return sysfs_emit(buf, "%d\n", val);
+}
+
+static ssize_t xiaomi_touch_mode_store(struct device *dev, enum MODE_TYPE mode,
+				       const char *buf, size_t count)
+{
+	struct xiaomi_touch_pdata *pdata = dev_get_drvdata(dev);
+	int val, ret;
+
+	if (kstrtoint(buf, 10, &val))
+		return -EINVAL;
+
+	if (!pdata || !pdata->touch_data[0] || !pdata->touch_data[0]->setModeValue)
+		return -ENODEV;
+
+	mutex_lock(&xiaomi_touch_dev.mutex);
+	ret = pdata->touch_data[0]->setModeValue(mode, val);
+	mutex_unlock(&xiaomi_touch_dev.mutex);
+
+	return ret < 0 ? ret : count;
+}
+
+#define XIAOMI_TOUCH_MODE_ATTR(_name, _mode)				\
+static ssize_t _name##_show(struct device *dev,				\
+			    struct device_attribute *attr, char *buf)	\
+{									\
+	return xiaomi_touch_mode_show(dev, _mode, buf);			\
+}									\
+static ssize_t _name##_store(struct device *dev,			\
+			     struct device_attribute *attr,		\
+			     const char *buf, size_t count)		\
+{									\
+	return xiaomi_touch_mode_store(dev, _mode, buf, count);		\
+}									\
+static DEVICE_ATTR_RW(_name)
+
+XIAOMI_TOUCH_MODE_ATTR(game_mode, Touch_Game_Mode);
+XIAOMI_TOUCH_MODE_ATTR(touch_sensitivity, Touch_Aim_Sensitivity);
+XIAOMI_TOUCH_MODE_ATTR(touch_tolerance, Touch_Tolerance);
+XIAOMI_TOUCH_MODE_ATTR(touch_up_threshold, Touch_UP_THRESHOLD);
+XIAOMI_TOUCH_MODE_ATTR(touch_report_rate, Touch_Report_Rate);
+XIAOMI_TOUCH_MODE_ATTR(double_tap, Touch_Doubletap_Mode);
+
 static struct attribute *touch_attr_group[] = {
 	&dev_attr_enable_touch_raw.attr,
 	&dev_attr_enable_touch_delta.attr,
@@ -1226,6 +1282,12 @@ static struct attribute *touch_attr_group[] = {
 	&dev_attr_touch_hdle.attr,
 /* N17 code for HQ-310258 by zhangzhijian5 at 2023/7/29 end */
 	&dev_attr_touch_dfs_test.attr,
+	&dev_attr_game_mode.attr,
+	&dev_attr_touch_sensitivity.attr,
+	&dev_attr_touch_tolerance.attr,
+	&dev_attr_touch_up_threshold.attr,
+	&dev_attr_touch_report_rate.attr,
+	&dev_attr_double_tap.attr,
 	NULL,
 };
 

@@ -498,25 +498,8 @@ __ATTR(input_suspend, 0644, input_suspend_show, input_suspend_store);
  * charger's cmd_discharging, so the charger thread keeps charging off while it
  * is set, whatever its algorithms do in a cycle that overlaps the write.
  */
-static ssize_t battery_charging_enabled_show(struct device *dev,
-					     struct device_attribute *attr,
-					     char *buf)
+static void hq_set_battery_charging(struct mtk_charger *info, bool enable)
 {
-	return sprintf(buf, "%d\n", !READ_ONCE(g_desc->info->cmd_discharging));
-}
-
-static ssize_t battery_charging_enabled_store(struct device *dev,
-					      struct device_attribute *attr,
-					      const char *buf, size_t count)
-{
-	struct mtk_charger *info = g_desc->info;
-	bool enable;
-
-	if (kstrtobool(buf, &enable)) {
-		sysfs_err("parsing number fail\n");
-		return -EINVAL;
-	}
-
 	mutex_lock(&charge_ctl_lock);
 	WRITE_ONCE(info->cmd_discharging, !enable);
 	/*
@@ -529,6 +512,27 @@ static ssize_t battery_charging_enabled_store(struct device *dev,
 	mutex_unlock(&charge_ctl_lock);
 	_wake_up_charger(info);
 	power_supply_changed(info->psy1);
+}
+
+static ssize_t battery_charging_enabled_show(struct device *dev,
+					     struct device_attribute *attr,
+					     char *buf)
+{
+	return sprintf(buf, "%d\n", !READ_ONCE(g_desc->info->cmd_discharging));
+}
+
+static ssize_t battery_charging_enabled_store(struct device *dev,
+					      struct device_attribute *attr,
+					      const char *buf, size_t count)
+{
+	bool enable;
+
+	if (kstrtobool(buf, &enable)) {
+		sysfs_err("parsing number fail\n");
+		return -EINVAL;
+	}
+
+	hq_set_battery_charging(g_desc->info, enable);
 
 	return count;
 }
@@ -536,6 +540,31 @@ static ssize_t battery_charging_enabled_store(struct device *dev,
 static struct device_attribute battery_charging_enabled_attr =
 __ATTR(battery_charging_enabled, 0644, battery_charging_enabled_show,
        battery_charging_enabled_store);
+
+static ssize_t bypass_charging_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	return sprintf(buf, "%d\n", !!READ_ONCE(g_desc->info->cmd_discharging));
+}
+
+static ssize_t bypass_charging_store(struct device *dev,
+				     struct device_attribute *attr,
+				     const char *buf, size_t count)
+{
+	bool bypass;
+
+	if (kstrtobool(buf, &bypass)) {
+		sysfs_err("parsing number fail\n");
+		return -EINVAL;
+	}
+
+	hq_set_battery_charging(g_desc->info, !bypass);
+
+	return count;
+}
+
+static struct device_attribute bypass_charging_attr =
+__ATTR(bypass_charging, 0644, bypass_charging_show, bypass_charging_store);
 
 /* N17 code for HQ-295595 by tongjiacheng at 20230509 start*/
 static ssize_t chip_ok_show(struct device *dev,
@@ -672,6 +701,34 @@ static ssize_t mtbf_mode_store(struct device *dev,
 static struct device_attribute mtbf_mode_attr =
 __ATTR(mtbf_mode, 0644, mtbf_mode_show, mtbf_mode_store);
 
+static ssize_t force_fast_charge_show(struct device *dev,
+				      struct device_attribute *attr, char *buf)
+{
+	return sprintf(buf, "%d\n", !!READ_ONCE(g_desc->info->force_fast_charge));
+}
+
+static ssize_t force_fast_charge_store(struct device *dev,
+				       struct device_attribute *attr,
+				       const char *buf, size_t count)
+{
+	bool enable;
+
+	if (kstrtobool(buf, &enable)) {
+		sysfs_err("parsing number fail\n");
+		return -EINVAL;
+	}
+
+	WRITE_ONCE(g_desc->info->force_fast_charge, enable);
+	_wake_up_charger(g_desc->info);
+	power_supply_changed(g_desc->info->psy2);
+
+	return count;
+}
+
+static struct device_attribute force_fast_charge_attr =
+__ATTR(force_fast_charge, 0644, force_fast_charge_show,
+       force_fast_charge_store);
+
 static struct attribute *usb_psy_attrs[] = {
 	&quick_charge_type_attr.attr,
 	&real_type_attr.attr,
@@ -689,6 +746,7 @@ static struct attribute *usb_psy_attrs[] = {
 	&pd_verifed_attr.attr,
 /* N17 code for HQ-308327 by liunianliang at 2023/7/31 end */
 	&mtbf_mode_attr.attr,
+	&force_fast_charge_attr.attr,
 	NULL,
 };
 
@@ -698,6 +756,7 @@ static struct attribute *bat_psy_attrs[] = {
 	&input_suspend_attr.attr,
 /* N17 code for HQ-292525 by tongjiacheng at 20230506 end */
 	&battery_charging_enabled_attr.attr,
+	&bypass_charging_attr.attr,
 /* N17 code for HQ-294995 by miaozhichao at 20230525 start */
 	&shipmode_count_reset_attr.attr,
 /* N17 code for HQ-294995 by miaozhichao at 20230525 end */

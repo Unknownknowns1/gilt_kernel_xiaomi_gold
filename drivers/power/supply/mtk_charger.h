@@ -608,6 +608,7 @@ struct mtk_charger {
 	/* gold: set while a charger is plugged in, for hq_notify's listeners */
 	bool plugged_in;
 	bool pd_verifed;
+	bool force_fast_charge;
 };
 /* N17 code for HQ-292280 by tongjiacheng at 20230610 start */
 static const int thermal_mitigation_pps[] = {

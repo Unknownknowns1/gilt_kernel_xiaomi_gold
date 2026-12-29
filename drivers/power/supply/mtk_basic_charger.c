@@ -266,6 +266,11 @@ static bool select_charging_current_limit(struct mtk_charger *info,
 				info->data.charging_host_charger_current;
 			pdata->charging_current_limit =
 				info->data.charging_host_charger_current;
+		} else if (info->force_fast_charge) {
+			pdata->input_current_limit =
+				info->data.charging_host_charger_current;
+			pdata->charging_current_limit =
+				info->data.charging_host_charger_current;
 		} else {
 			pdata->input_current_limit =
 				info->data.usb_charger_current;

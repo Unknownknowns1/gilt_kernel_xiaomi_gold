@@ -70,11 +70,299 @@
 	max : ((val <= min) ? min : val))
 
 static struct drm_device *g_drm_dev;
+static struct mtk_ddp_comp *kcal_comp;
+static struct platform_device *kcal_pdev;
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO) && IS_ENABLED(CONFIG_DRM_MTK_R2Y)
 static struct mtk_ddp_comp *default_comp;
 static struct mtk_ddp_comp *default_comp1;
 struct mtk_drm_crtc *global_r2y_mtk_crtc[2] = {NULL, NULL};
 #endif
+
+static DEFINE_MUTEX(kcal_lock);
+static int kcal_r = 256;
+static int kcal_g = 256;
+static int kcal_b = 256;
+static int kcal_min = 35;
+static int kcal_enable = 1;
+static int kcal_sat = 255;
+static int kcal_val = 255;
+static int kcal_cont = 255;
+static int kcal_hue;
+
+static inline bool mtk_kcal_is_active(void)
+{
+	return kcal_enable && (kcal_r != 256 || kcal_g != 256 || kcal_b != 256 ||
+			       kcal_sat != 255 || kcal_val != 255 ||
+			       kcal_cont != 255 || kcal_hue != 0);
+}
+
+static int mtk_kcal_cos_q10(int deg_idx)
+{
+	/* Quarter-wave Q10 cosine LUT for deg_idx in 0..90 (mod 360 handled by caller) */
+	static const int lut[19] = {
+		1024, 1020, 1008, 989, 963, 929, 887, 839, 784,
+		724, 658, 588, 512, 433, 350, 265, 178, 89, 0
+	};
+	int q, rem, d0, d1;
+
+	deg_idx = ((deg_idx % 360) + 360) % 360;
+	if (deg_idx <= 90) {
+		q = deg_idx / 5;
+		rem = deg_idx % 5;
+		d0 = lut[q];
+		d1 = lut[q + 1];
+		return d0 + ((d1 - d0) * rem) / 5;
+	} else if (deg_idx <= 180) {
+		return -mtk_kcal_cos_q10(180 - deg_idx);
+	} else if (deg_idx <= 270) {
+		return -mtk_kcal_cos_q10(deg_idx - 180);
+	}
+	return mtk_kcal_cos_q10(360 - deg_idx);
+}
+
+static int mtk_kcal_ensure_coef(struct mtk_disp_ccorr_primary *primary_data)
+{
+	struct DRM_DISP_CCORR_COEF_T *ccorr;
+	int i;
+
+	if (primary_data->disp_ccorr_coef)
+		return 0;
+
+	ccorr = kzalloc(sizeof(*ccorr), GFP_KERNEL);
+	if (!ccorr)
+		return -ENOMEM;
+
+	for (i = 0; i < 3; i++)
+		ccorr->coef[i][i] = primary_data->ccorr_offset_base;
+	primary_data->disp_ccorr_coef = ccorr;
+	return 0;
+}
+
+static void mtk_kcal_fill_matrix(struct mtk_disp_ccorr_primary *primary_data)
+{
+	const int base = primary_data->ccorr_offset_base;
+	int rgb[3], sat_fp, val_fp, cont_fp, scale_fp;
+	int cos_fp, sin_fp, hue_diag, hue_pos, hue_neg;
+	int sat[3][3], rot[3][3], tmp[3][3];
+	const int luma[3] = { 218, 732, 74 }; /* Rec.709 Q10 */
+	int i, j, k;
+
+	if (!kcal_enable) {
+		for (i = 0; i < 3; i++)
+			for (j = 0; j < 3; j++)
+				primary_data->rgb_matrix[i][j] = (i == j) ? base : 0;
+		return;
+	}
+
+	rgb[0] = max(kcal_r, kcal_min);
+	rgb[1] = max(kcal_g, kcal_min);
+	rgb[2] = max(kcal_b, kcal_min);
+
+	/* Fixed-point Q10 (1024 = 1.0) factors matching standard KCAL neutral points */
+	sat_fp = (kcal_sat <= 128) ? 0 :
+		 ((kcal_sat == 255) ? 1024 : (kcal_sat - 128) * 1024 / 127);
+	val_fp = (kcal_val == 255) ? 1024 : (kcal_val * 1024 / 255);
+	cont_fp = (kcal_cont == 255) ? 1024 : (kcal_cont * 1024 / 255);
+	scale_fp = (val_fp * cont_fp) >> 10;
+
+	/* Saturation matrix (Rec.709 luminance preserving) */
+	for (i = 0; i < 3; i++)
+		for (j = 0; j < 3; j++)
+			sat[i][j] = (((1024 - sat_fp) * luma[j]) >> 10) +
+				    (i == j ? sat_fp : 0);
+
+	/* Rodrigues rotation matrix around (1,1,1)/sqrt(3) in Q10 */
+	if (kcal_hue) {
+		int deg = (kcal_hue * 360) / 1536;
+		int k1, k2;
+
+		cos_fp = mtk_kcal_cos_q10(deg);
+		sin_fp = mtk_kcal_cos_q10(90 - deg);
+		k1 = (1024 - cos_fp) / 3;
+		k2 = (sin_fp * 591) >> 10; /* 1024 / sqrt(3) ~= 591 */
+		hue_diag = cos_fp + k1;
+		hue_pos = k1 + k2;
+		hue_neg = k1 - k2;
+	} else {
+		hue_diag = 1024;
+		hue_pos = 0;
+		hue_neg = 0;
+	}
+
+	rot[0][0] = hue_diag; rot[0][1] = hue_neg;  rot[0][2] = hue_pos;
+	rot[1][0] = hue_pos;  rot[1][1] = hue_diag; rot[1][2] = hue_neg;
+	rot[2][0] = hue_neg;  rot[2][1] = hue_pos;  rot[2][2] = hue_diag;
+
+	for (i = 0; i < 3; i++) {
+		for (j = 0; j < 3; j++) {
+			int sum = 0;
+
+			for (k = 0; k < 3; k++)
+				sum += sat[i][k] * rot[k][j];
+			tmp[i][j] = sum >> 10;
+		}
+	}
+
+	/* Apply per-channel RGB gain (256 = 1.0) and value/contrast scale */
+	for (i = 0; i < 3; i++) {
+		int gain_fp = (rgb[i] << 2) * scale_fp >> 10; /* Q10 */
+
+		for (j = 0; j < 3; j++) {
+			s64 v = (s64)tmp[i][j] * gain_fp;
+			int scaled = (int)((v * base) >> 20);
+
+			primary_data->rgb_matrix[i][j] =
+				clamp(scaled, primary_data->ccorr_max_negative,
+				      primary_data->ccorr_max_positive);
+		}
+	}
+}
+
+static int mtk_kcal_commit(void)
+{
+	struct mtk_ddp_comp *comp = READ_ONCE(kcal_comp);
+	struct mtk_disp_ccorr *ccorr_data;
+	struct mtk_disp_ccorr_primary *primary_data;
+	struct mtk_drm_crtc *mtk_crtc;
+	struct cmdq_client *client;
+	struct cmdq_pkt *cmdq_handle;
+	int ret = 0;
+
+	if (!comp || !comp->mtk_crtc)
+		return 0;
+
+	ccorr_data = comp_to_ccorr(comp);
+	primary_data = ccorr_data->primary_data;
+	mtk_crtc = comp->mtk_crtc;
+
+	if (!primary_data)
+		return 0;
+
+	mutex_lock(&primary_data->data_lock);
+	if (mtk_kcal_is_active()) {
+		ret = mtk_kcal_ensure_coef(primary_data);
+		if (ret) {
+			mutex_unlock(&primary_data->data_lock);
+			return ret;
+		}
+		primary_data->ccorr_hw_valid = 1;
+	}
+	mtk_kcal_fill_matrix(primary_data);
+	mutex_unlock(&primary_data->data_lock);
+
+	DDP_MUTEX_LOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+	if (!mtk_crtc->enabled) {
+		DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+		return 0;
+	}
+
+	mtk_drm_idlemgr_kick(__func__, &mtk_crtc->base, 0);
+	client = mtk_crtc->gce_obj.client[CLIENT_PQ] ?: mtk_crtc->gce_obj.client[CLIENT_CFG];
+	if (!client) {
+		DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+		return 0;
+	}
+
+	mtk_crtc_pkt_create(&cmdq_handle, &mtk_crtc->base, client);
+	if (!cmdq_handle) {
+		DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+		return -ENOMEM;
+	}
+
+	mutex_lock(&primary_data->data_lock);
+	ret = disp_ccorr_write_coef_reg(comp, cmdq_handle, 0);
+	if (!ret && mtk_crtc->is_dual_pipe && ccorr_data->companion)
+		ret = disp_ccorr_write_coef_reg(ccorr_data->companion, cmdq_handle, 0);
+	mutex_unlock(&primary_data->data_lock);
+
+	if (primary_data->ccorr_hw_valid)
+		disp_ccorr_bypass(comp, 0, PQ_FEATURE_DEFAULT, cmdq_handle);
+
+	cmdq_pkt_flush(cmdq_handle);
+	cmdq_pkt_destroy(cmdq_handle);
+	DDP_MUTEX_UNLOCK_CONDITION(&mtk_crtc->lock, __func__, __LINE__, false);
+
+	return ret;
+}
+
+static ssize_t kcal_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	int r, g, b;
+
+	mutex_lock(&kcal_lock);
+	r = kcal_r;
+	g = kcal_g;
+	b = kcal_b;
+	mutex_unlock(&kcal_lock);
+
+	return sysfs_emit(buf, "%d %d %d\n", r, g, b);
+}
+
+static ssize_t kcal_store(struct device *dev, struct device_attribute *attr,
+			  const char *buf, size_t count)
+{
+	int r, g, b;
+
+	if (sscanf(buf, "%d %d %d", &r, &g, &b) != 3)
+		return -EINVAL;
+
+	mutex_lock(&kcal_lock);
+	kcal_r = clamp(r, kcal_min, 256);
+	kcal_g = clamp(g, kcal_min, 256);
+	kcal_b = clamp(b, kcal_min, 256);
+	mtk_kcal_commit();
+	mutex_unlock(&kcal_lock);
+
+	return count;
+}
+
+#define KCAL_INT_ATTR(_name, _var, _min, _max)				\
+static ssize_t _name##_show(struct device *dev,				\
+			    struct device_attribute *attr, char *buf)	\
+{									\
+	int val;							\
+	mutex_lock(&kcal_lock);						\
+	val = _var;							\
+	mutex_unlock(&kcal_lock);					\
+	return sysfs_emit(buf, "%d\n", val);				\
+}									\
+static ssize_t _name##_store(struct device *dev,			\
+			     struct device_attribute *attr,		\
+			     const char *buf, size_t count)		\
+{									\
+	int val;							\
+	if (kstrtoint(buf, 10, &val))					\
+		return -EINVAL;						\
+	mutex_lock(&kcal_lock);						\
+	_var = clamp(val, _min, _max);					\
+	mtk_kcal_commit();						\
+	mutex_unlock(&kcal_lock);					\
+	return count;							\
+}									\
+static DEVICE_ATTR_RW(_name)
+
+static DEVICE_ATTR_RW(kcal);
+KCAL_INT_ATTR(kcal_min, kcal_min, 0, 256);
+KCAL_INT_ATTR(kcal_enable, kcal_enable, 0, 1);
+KCAL_INT_ATTR(kcal_sat, kcal_sat, 128, 383);
+KCAL_INT_ATTR(kcal_val, kcal_val, 128, 383);
+KCAL_INT_ATTR(kcal_cont, kcal_cont, 128, 383);
+KCAL_INT_ATTR(kcal_hue, kcal_hue, 0, 1536);
+
+static struct attribute *kcal_attrs[] = {
+	&dev_attr_kcal.attr,
+	&dev_attr_kcal_min.attr,
+	&dev_attr_kcal_enable.attr,
+	&dev_attr_kcal_sat.attr,
+	&dev_attr_kcal_val.attr,
+	&dev_attr_kcal_cont.attr,
+	&dev_attr_kcal_hue.attr,
+	NULL,
+};
+
+static const struct attribute_group kcal_attr_group = {
+	.attrs = kcal_attrs,
+};
 
 static int disp_ccorr_write_coef_reg(struct mtk_ddp_comp *comp,
 	struct cmdq_pkt *handle, int lock);
@@ -1244,6 +1532,11 @@ static void disp_ccorr_config(struct mtk_ddp_comp *comp,
 	pr_notice("%s, compId: %d, ccorr_hw_valid: %d\n", __func__, comp->id, primary_data->ccorr_hw_valid);
 
 	mutex_lock(&primary_data->data_lock);
+	if (mtk_kcal_is_active() && !mtk_kcal_ensure_coef(primary_data)) {
+		mtk_kcal_fill_matrix(primary_data);
+		primary_data->ccorr_hw_valid = 1;
+		primary_data->relay_state &= ~(0x1 << PQ_FEATURE_DEFAULT);
+	}
 	if (primary_data->ccorr_hw_valid == 1) {
 		primary_data->disp_ccorr_without_gamma = CCORR_INVERSE_GAMMA;
 		if (ccorr_data->is_linear != 1)
@@ -1394,6 +1687,19 @@ static int disp_ccorr_probe(struct platform_device *pdev)
 		mtk_leds_register_notifier(&leds_init_notifier);
 #endif
 
+	if (comp_id == DDP_COMPONENT_CCORR0) {
+		WRITE_ONCE(kcal_comp, &priv->ddp_comp);
+		if (!kcal_pdev) {
+			kcal_pdev = platform_device_register_simple("kcal_ctrl", 0, NULL, 0);
+			if (IS_ERR(kcal_pdev)) {
+				kcal_pdev = NULL;
+			} else if (sysfs_create_group(&kcal_pdev->dev.kobj, &kcal_attr_group)) {
+				platform_device_unregister(kcal_pdev);
+				kcal_pdev = NULL;
+			}
+		}
+	}
+
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO) && IS_ENABLED(CONFIG_DRM_MTK_R2Y)
 	if (!default_comp && comp_id == DDP_COMPONENT_CCORR0)
 		default_comp = &priv->ddp_comp;
@@ -1416,6 +1722,15 @@ error_dev_init:
 static void disp_ccorr_remove(struct platform_device *pdev)
 {
 	struct mtk_disp_ccorr *priv = dev_get_drvdata(&pdev->dev);
+
+	if (priv->ddp_comp.id == DDP_COMPONENT_CCORR0) {
+		WRITE_ONCE(kcal_comp, NULL);
+		if (kcal_pdev) {
+			sysfs_remove_group(&kcal_pdev->dev.kobj, &kcal_attr_group);
+			platform_device_unregister(kcal_pdev);
+			kcal_pdev = NULL;
+		}
+	}
 
 	component_del(&pdev->dev, &mtk_disp_ccorr_component_ops);
 	mtk_ddp_comp_pm_disable(&priv->ddp_comp);
