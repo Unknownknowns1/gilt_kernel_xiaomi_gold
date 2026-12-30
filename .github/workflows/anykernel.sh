@@ -112,8 +112,8 @@ patch_vendor_boot() {
     abort "New vendor_boot ($new_sz B) exceeds partition ($part_sz B).";
 
   blockdev --setrw "$vb_block" 2>/dev/null;
-  dd if="$vb_work/vendor_boot-new.img" of="$vb_block" bs=1048576 || \
-    abort "Flashing vendor_boot$SLOT failed.";
+  dd if="$vb_work/vendor_boot-new.img" of="$vb_block" bs=1048576 conv=fsync || \
+    abort "Flashing vendor_boot$SLOT failed (bootloader write-protects partitions in live Android; flash in recovery or fastboot).";
   sync;
   cd "$AKHOME" || true;
 }
@@ -172,6 +172,16 @@ flash_vendor_dlkm() {
 check_live_vendor_dlkm;
 split_boot;
 flash_boot;
+sync;
+if [ -f boot-new.img ]; then
+  b_blk="/dev/block/by-name/boot$SLOT";
+  [ -e "$b_blk" ] || b_blk="$BLOCK";
+  if [ -e "$b_blk" ]; then
+    dd if=boot-new.img of="$b_blk" bs=1048576 conv=fsync || \
+      abort "Flashing boot$SLOT failed (bootloader write-protects boot/vendor_boot/dtbo in live Android; flash in recovery or fastboot).";
+    sync;
+  fi;
+fi;
 patch_vendor_boot;
 flash_vendor_dlkm;
 flash_generic dtbo;
