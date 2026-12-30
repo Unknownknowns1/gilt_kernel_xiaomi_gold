@@ -1510,8 +1510,8 @@ static int __gpufreq_freq_scale_gpu(unsigned int freq_old, unsigned int freq_new
 
 	g_gpu.cur_freq = __gpufreq_get_real_fgpu();
 	if (unlikely(g_gpu.cur_freq != freq_new))
-		__gpufreq_abort("inconsistent scaled Fgpu, cur_freq: %d, target_freq: %d",
-				g_gpu.cur_freq, freq_new);
+		GPUFREQ_LOGW("scaled Fgpu rounded/capped: cur_freq=%d, target_freq=%d",
+			     g_gpu.cur_freq, freq_new);
 
 	GPUFREQ_LOGD("Fgpu: %d, PCW: 0x%x, CON1: 0x%08x", g_gpu.cur_freq, pcw, pll);
 
