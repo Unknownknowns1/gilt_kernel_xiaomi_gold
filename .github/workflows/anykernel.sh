@@ -95,6 +95,20 @@ patch_vendor_boot() {
   done;
   "$BIN/magiskboot" cpio "$vr_path" "$@" || abort "Injecting modules into vendor ramdisk failed.";
 
+  for fs in $("$BIN/magiskboot" cpio "$vr_path" "ls first_stage_ramdisk" 2>/dev/null | sed -n 's;.*[[:space:]]\(first_stage_ramdisk/fstab[^[:space:]]*\)$;\1;p'); do
+    [ -n "$fs" ] || continue;
+    rm -f "$vb_work/fstab.tmp" "$vb_work/fstab.new";
+    "$BIN/magiskboot" cpio "$vr_path" "extract $fs $vb_work/fstab.tmp" >/dev/null 2>&1 || continue;
+    if grep -qE '^[[:space:]]*vendor_dlkm[[:space:]].*,avb(=|[,[:space:]]|$)' "$vb_work/fstab.tmp"; then
+      ui_print " " "Disabling dm-verity on vendor_dlkm in $fs...";
+      awk '/^[[:space:]]*vendor_dlkm[[:space:]]/ { gsub(/,avb(=[^, \t]*)?/, "") } { print }' \
+        "$vb_work/fstab.tmp" > "$vb_work/fstab.new" && mv -f "$vb_work/fstab.new" "$vb_work/fstab.tmp";
+      "$BIN/magiskboot" cpio "$vr_path" "add 0644 $fs $vb_work/fstab.tmp" || \
+        abort "Patching $fs failed.";
+    fi;
+    rm -f "$vb_work/fstab.tmp" "$vb_work/fstab.new";
+  done;
+
   if [ -n "$comp" ]; then
     mv -f "$vr_path" "$vr_path.raw";
     "$BIN/magiskboot" compress="$comp" "$vr_path.raw" "$vr_path" >/dev/null 2>&1 || \

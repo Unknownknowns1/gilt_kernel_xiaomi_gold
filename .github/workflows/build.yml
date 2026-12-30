@@ -157,10 +157,11 @@ jobs:
                      CONFIG_DAMON_RECLAIM=y CONFIG_DAMON_LRU_SORT=y CONFIG_ZRAM=y CONFIG_ZSMALLOC=y CONFIG_ZRAM_DEF_COMP_LZ4=y \
                      CONFIG_ZRAM_BACKEND_LZ4K=y CONFIG_ZRAM_BACKEND_LZ4KD=y CONFIG_AMNEZIAWG=y \
                      CONFIG_NTFS3_FS=y \
-                     CONFIG_NET_SCH_FQ_PIE=y CONFIG_MODVERSIONS=y CONFIG_CFI=y \
+                     CONFIG_NET_SCH_FQ_PIE=y CONFIG_MODVERSIONS=y \
                      CONFIG_SHADOW_CALL_STACK=y; do
             grep -qx "$sym" "$KO/.config" || { echo "ERROR: missing $sym in out/build/.config" >&2; exit 1; }
           done
+          ! grep -qx "CONFIG_CFI=y" "$KO/.config" || { echo "ERROR: CONFIG_CFI=y breaks MediaTek prebuilt modules" >&2; exit 1; }
           if grep -qE '^CONFIG_(KSU|NOMOUNT|BBG)' "$KO/.config"; then
             echo "ERROR: unexpected KSU/NoMount/BBG config enabled in oss build" >&2
             exit 1
@@ -759,11 +760,12 @@ jobs:
                      CONFIG_DAMON_RECLAIM=y CONFIG_DAMON_LRU_SORT=y CONFIG_ZRAM=y CONFIG_ZSMALLOC=y CONFIG_ZRAM_DEF_COMP_LZ4=y \
                      CONFIG_ZRAM_BACKEND_LZ4K=y CONFIG_ZRAM_BACKEND_LZ4KD=y CONFIG_AMNEZIAWG=y \
                      CONFIG_NTFS3_FS=y \
-                     CONFIG_NET_SCH_FQ_PIE=y CONFIG_MODVERSIONS=y CONFIG_CFI=y \
+                     CONFIG_NET_SCH_FQ_PIE=y CONFIG_MODVERSIONS=y \
                      CONFIG_SHADOW_CALL_STACK=y CONFIG_KSU=y CONFIG_KSU_SUSFS=y \
                      CONFIG_KSU_MULTI_MANAGER_SUPPORT=y CONFIG_NOMOUNT=y CONFIG_BBG=y; do
             grep -qx "$sym" "$KO/.config" || { echo "ERROR: missing $sym in out/build/.config" >&2; exit 1; }
           done
+          ! grep -qx "CONFIG_CFI=y" "$KO/.config" || { echo "ERROR: CONFIG_CFI=y breaks MediaTek prebuilt modules" >&2; exit 1; }
           echo "Kernel release: $(cat "$KO/include/config/kernel.release")"
 
           python3 - <<'PYEOF'
